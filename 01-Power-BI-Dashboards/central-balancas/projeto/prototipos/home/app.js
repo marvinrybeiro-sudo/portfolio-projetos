@@ -55,8 +55,9 @@ T(gHero, 48, 56, 'SITUAÇÃO EM 29/10/2026', 14, '#CFE0F1');
 const tNum = T(gHero, 46, 130, '', 56, '#FFFFFF');
 const tL1 = T(gHero, 48, 172, '', 16, '#FFFFFF', { b: false });
 const tL2 = T(gHero, 48, 204, '', 16, '#CFE0F1', { b: false });
-R(gHero, 48, 236, 300, 52, '#FFFFFF', 6);
-T(gHero, 198, 262, 'Abrir Visão Operacional  →', 16, '#0057A5', { a: 'middle' });
+{ const gBt = G(gHero); gBt.setAttribute('data-pagina', 'Visão Operacional');
+R(gBt, 48, 236, 300, 52, '#FFFFFF', 6);
+T(gBt, 198, 262, 'Abrir Visão Operacional  →', 16, '#0057A5', { a: 'middle' }); }
 
 // ---- ilustração: balança integradora de correia ----
 const cx = 1552 - 300, yb = HA - 40, beltY = yb - 110, vel = 48;
@@ -121,6 +122,7 @@ painel(784, 'Pesos padrão', D.tP, D.vP, D.a30P, D.eP);
 const gCar = G(svg);
 [['Visão Operacional', 'Situação por área, agenda e próximas calibrações'], ['Simulação', 'A demanda de HH cabe na capacidade?'], ['Como usar', 'Filtros, cartões e dicas em 1 minuto']].forEach(([n, d], i) => {
   const w = (1552 - 2 * 16) / 3, x = i * (w + 16), y = 572, h = 184, g = G(gCar);
+  g.setAttribute('data-pagina', n);
   R(g, x, y, w, h, '#FFFFFF', 6, { stroke: '#E3EBF0' });
   T(g, x + 24, y + 44, n, 20, '#123E60');
   T(g, x + 24, y + 84, d, 16, '#566978', { b: false });

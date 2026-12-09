@@ -229,8 +229,10 @@
   }
 
   // ---------- exemplos ----------
+  const FALTA = []; // exemplos ligados a balanças que não existem nos dados fictícios ficam ocultos
   function balanca(parcial) {
     const b = D.linhas.find((l) => l.TipoAtivo === 'Balança' && l.Balanca.includes(parcial));
+    if (!b) { FALTA.push(parcial.replace(/[()]/g, '')); return { b: { ChaveAtivo: '?' }, idD: '?', idA: '?', idB: '?' }; }
     const idD = 'D>' + b.Diretoria;
     const idA = idD + '>' + b.Area;
     return { b, idD, idA, idB: idA + '>' + b.ChaveAtivo };
@@ -269,10 +271,10 @@
       arvore: () => abertos(c13.idD, []), semRota: pesoSemRota && pesoSemRota.ChaveAtivo, tag: pesoSemRota && pesoSemRota.Peso, dicaLista: 0 },
     { id: 'inicial', rotulo: 'Como abre no Power BI',
       nota: 'Estado inicial, igual ao de hoje: diretorias abertas, áreas fechadas. Passe o mouse num peso (árvore ou lista) ou numa coluna da agenda.', arvore: () => '' },
-  ];
+  ].filter((e) => !FALTA.some((t) => e.rotulo.includes(t)));
 
   async function aplicarExemplo(id) {
-    const ex = EXEMPLOS.find((e) => e.id === id);
+    const ex = EXEMPLOS.find((e) => e.id === id) || EXEMPLOS.find((e) => e.id === 'inicial') || EXEMPLOS[0]; id = ex.id;
     document.querySelectorAll('#exemplos button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.exemplo === id));
     document.getElementById('notaExemplo').textContent = ex.nota;
     dica.hidden = true;
@@ -332,7 +334,7 @@
       estado.diretoria = ''; estado.area = ''; estado.tag = null;
       estado.selecao = { arvore: null, cartoes: null, agenda: null, lista: null };
       sel.value = ''; area.value = ''; tag.value = '';
-      alternadosAtual = views.arvore.signal('alternados');
+      if (views.arvore) alternadosAtual = views.arvore.signal('alternados');
       for (const nome of Object.keys(CONFIG)) await montar(nome);   // zera os sinais internos de seleção
       conferir();
     });

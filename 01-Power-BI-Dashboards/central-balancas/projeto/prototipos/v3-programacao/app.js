@@ -101,7 +101,7 @@
   const primeiraK = Math.min(...MODELO0.plan.map((o) => o.k));       // primeira semana com atividade (hoje: S51)
   const estado = {
     visao: Q.get('visao') === 'ideal' ? 'ideal' : 'planejado', diretorias: new Set(), areas: new Set(),
-    k: Q.get('k') !== null ? Number(Q.get('k')) : 0, rolagem: 0, demo: false,      // abre SEMPRE na semana de hoje (k = 0)
+    k: Q.get('k') !== null ? Number(Q.get('k')) : (MODELO0.plan.some((o) => o.k === 0) ? 0 : primeiraK), rolagem: 0, demo: false,      // abre SEMPRE na semana de hoje (k = 0)
   };
   const K_MIN = -8, K_MAX = NMAX - 1;
   const passa = (a) => (!estado.diretorias.size || estado.diretorias.has(a.dir)) && (!estado.areas.size || estado.areas.has(a.area));
@@ -318,7 +318,7 @@
       if (v === '__tudo') selecao.clear(); else if (selecao.has(v)) selecao.delete(v); else selecao.add(v);
       aoMudar(); desenhaRaiz();
     });
-    document.addEventListener('click', (ev) => { if (!raiz.contains(ev.target) && raiz.classList.contains('aberta')) { raiz.classList.remove('aberta'); desenhaRaiz(); } });
+    document.addEventListener('click', (ev) => { if (!ev.composedPath().includes(raiz) && raiz.classList.contains('aberta')) { raiz.classList.remove('aberta'); desenhaRaiz(); } });
     return desenhaRaiz;
   }
   let desenhaArea;

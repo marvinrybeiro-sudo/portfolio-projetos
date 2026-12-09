@@ -17,7 +17,10 @@ O desenvolvimento usou um **framework próprio para projetos com IA (Claude Code
 | [Sorteador de plantão](https://marvinrybeiro-sudo.github.io/portfolio-projetos/04-Python-e-Ferramentas/sorteador-plantao/projeto/sorteador/Sorteador_Plantao_PCS_2027.html) | Sorteador de Plantão |
 | [Horizonte de 52 semanas](https://marvinrybeiro-sudo.github.io/portfolio-projetos/01-Power-BI-Dashboards/central-balancas/projeto/balanceamento/auditoria_eam/grafico_horizonte_v6.html) | Balanceamento da Calibração |
 | [Visão geral da rotina](https://marvinrybeiro-sudo.github.io/portfolio-projetos/01-Power-BI-Dashboards/gerenciamento-da-rotina/projeto/prototipos/rotina-visao-geral/index.html) | Gerenciamento da Rotina |
+| [Visão Operacional (árvore de ativos e agenda)](https://marvinrybeiro-sudo.github.io/portfolio-projetos/01-Power-BI-Dashboards/central-balancas/projeto/prototipos/visao-rotas/index.html) | Central de Balanças |
 | [Retirada de óleo e graxa](https://marvinrybeiro-sudo.github.io/portfolio-projetos/02-Power-Apps/controle-materiais-central-lub/projeto/dashboard/Arquivos/prototipo-retirada-oleo-graxa.html) | Controle de Materiais |
+
+**[Como os projetos foram feitos: o método com IA, explicado com animações](https://marvinrybeiro-sudo.github.io/portfolio-projetos/framework.html)**
 
 > **Sobre os dados:** todo o conteúdo foi anonimizado. A empresa aparece como *EmpresaX*, as contratadas como *Contratada-A, B, C…* e as pessoas, TAGs e valores são fictícios. As planilhas foram regeradas por scripts `dados-ficticios/gerar_dados_ficticios.py`, com semente fixa. Os binários originais (.pbix, .msapp, .pptx) não foram publicados. Os números citados nos documentos são ilustrativos.
 

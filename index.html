@@ -51,7 +51,16 @@
   .simples a b{display:block;color:var(--tinta);margin-bottom:2px}
   .simples a span{font-size:14px;color:var(--suave)}
   .metodo{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:22px 24px;margin:40px 0 0}
-  .metodo ol{margin:8px 0 0;padding-left:20px}
+  .mini{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:18px 0 18px;padding-top:18px}
+  .mini span{font-size:12.5px;font-weight:600;text-align:center;padding:8px 2px;border-radius:8px;background:var(--fundo);border:1px solid var(--linha);color:var(--tinta);animation:acende 8s infinite}
+  .mini span.dest{border-color:var(--azul);color:var(--azul)}
+  .mini span:nth-child(2){animation-delay:1s}.mini span:nth-child(3){animation-delay:2s}.mini span:nth-child(4){animation-delay:3s}.mini span:nth-child(5){animation-delay:4s}.mini span:nth-child(6){animation-delay:5s}.mini span:nth-child(7){animation-delay:6s}.mini span:nth-child(8){animation-delay:7s}
+  @keyframes acende{0%,10%{background:var(--azul-claro);border-color:var(--azul)}14%,100%{background:var(--fundo)}}
+  .mini .bola{position:absolute;top:2px;left:0;width:12px;height:12px;border-radius:50%;background:var(--azul);animation:anda 8s linear infinite}
+  @keyframes anda{from{left:3%}to{left:96%}}
+  .btn-fw{display:inline-block;background:var(--azul);color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+  @media(max-width:700px){.mini{grid-template-columns:repeat(4,minmax(0,1fr))}.mini .bola{display:none}}
+  @media(prefers-reduced-motion:reduce){.mini span,.mini .bola{animation:none}}
   footer{border-top:1px solid var(--linha);padding:24px 0 40px;font-size:14px;color:var(--suave)}
   .oculto{display:none!important}
 </style>
@@ -98,6 +107,7 @@
         <div class="links">
           <a class="demo" href="01-Power-BI-Dashboards/central-balancas/projeto/prototipos/simulacao-dual/index.html">Demanda × capacidade</a>
           <a href="01-Power-BI-Dashboards/central-balancas/projeto/prototipos/v3-programacao/index.html">Programação semanal</a>
+          <a href="01-Power-BI-Dashboards/central-balancas/projeto/prototipos/visao-rotas/index.html">Visão Operacional</a>
           <a href="01-Power-BI-Dashboards/central-balancas/projeto/prototipos/certificados/index.html">Certificados</a>
           <a href="01-Power-BI-Dashboards/central-balancas/projeto/prototipos/home/index.html">Início</a>
           <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/01-Power-BI-Dashboards/central-balancas/">Case completo</a>
@@ -232,18 +242,17 @@
     <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/01-Power-BI-Dashboards/balanco-rotas-lubrificacao/" data-f="bi planej"><b>Balanço de Rotas de Lubrificação</b><span>Carga semanal de H/H de 253 atividades de lubrificação, comparada à referência.</span></a>
     <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/05-Planilhas-e-Processos/planilhas-cadastro-eam/" data-f="planej"><b>Planilhas de Cadastro eAM</b><span>Formulários padronizados para cadastrar ativos, rotas e PMs no Oracle eAM; usados em cerca de 183 PMs.</span></a>
     <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/06-Apresentacoes/apresentacoes-estagio/" data-f="planej"><b>Apresentações do estágio</b><span>A3 de lubrificação automática, reestruturação de rotas e manual do eAM.</span></a>
-    <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/07-Frameworks-e-Metodologia/framework-projetos-com-ia/" data-f="python"><b>Framework de projetos com IA</b><span>O método usado em todos os cases: constitution, 6 fases com gates, agentes, skills e memórias.</span></a>
+    <a href="framework.html" data-f="python"><b>Framework de projetos com IA</b><span>O método usado em todos os cases, explicado com animações: etapas com aprovação, agentes, regras e memórias.</span></a>
   </div>
 
-  <section class="metodo">
+  <section class="metodo" id="metodo">
     <h2 class="secao" style="margin-top:0">Como os projetos foram feitos</h2>
-    <p>Todos seguiram um framework próprio para projetos com IA (Claude Code), com etapas e aprovação do usuário em cada gate:</p>
-    <ol>
-      <li><b>Discovery:</b> o problema, as perguntas de negócio e os dados disponíveis.</li>
-      <li><b>Protótipo em HTML</b> com os dados, aprovado antes de construir o visual no Power BI. São as demos desta página.</li>
-      <li><b>Modelo e medidas como código</b> (PBIP/TMDL, fluxos em JSON), versionados e validados por scripts.</li>
-      <li><b>Qualidade:</b> regras replicadas em Python, reconciliação com a fonte e testes.</li>
-    </ol>
+    <p>Todos seguiram um framework próprio para projetos com IA (Claude Code): 8 etapas, e nenhuma avança sem a aprovação do usuário. As demos desta página são a etapa 4, o protótipo aprovado antes de construir no Power BI.</p>
+    <div class="mini" aria-hidden="true">
+      <span>Discovery</span><span>Modelo</span><span>Medidas</span><span class="dest">Protótipo</span><span>Código</span><span>QA</span><span>Design</span><span>Publicação</span>
+      <i class="bola"></i>
+    </div>
+    <a class="btn-fw" href="framework.html">Ver o método animado, etapa por etapa →</a>
   </section>
 </main>
 

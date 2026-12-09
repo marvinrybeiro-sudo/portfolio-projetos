@@ -713,7 +713,7 @@
       if (v === '__tudo') selecao.clear(); else if (selecao.has(v)) selecao.delete(v); else selecao.add(v);
       aoMudar(); desenhaRaiz();
     });
-    document.addEventListener('click', (ev) => { if (!raiz.contains(ev.target) && raiz.classList.contains('aberta')) { raiz.classList.remove('aberta'); desenhaRaiz(); } });
+    document.addEventListener('click', (ev) => { if (!ev.composedPath().includes(raiz) && raiz.classList.contains('aberta')) { raiz.classList.remove('aberta'); desenhaRaiz(); } });
     return desenhaRaiz;
   }
   let desenhaArea;

@@ -613,7 +613,7 @@
       aoMudar(); desenhaRaiz();
     });
     document.addEventListener('click', (ev) => {
-      if (!raiz.contains(ev.target) && raiz.classList.contains('aberta')) { raiz.classList.remove('aberta'); desenhaRaiz(); }
+      if (!ev.composedPath().includes(raiz) && raiz.classList.contains('aberta')) { raiz.classList.remove('aberta'); desenhaRaiz(); }
     });
     return desenhaRaiz;
   }

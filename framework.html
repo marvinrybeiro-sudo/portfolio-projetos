@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Framework de projetos com IA · Portfólio</title>
+<meta name="description" content="Como o método de projetos com IA (Claude Code) funciona: 8 etapas com aprovação, agentes especialistas, regras que impedem números inventados e um ciclo de aprendizado entre projetos.">
+<style>
+  :root{--tinta:#17202A;--texto:#3A4550;--suave:#66727E;--linha:#DDE3E8;--fundo:#F5F7F9;--cartao:#fff;
+        --azul:#0057A5;--azul-claro:#E6EFF8;--verde:#1E7B4E;--verde-claro:#E3F3EA;--verm:#C0392B;--verm-claro:#FBE9E7;--amar:#B7791F}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55;overflow-x:clip}
+  a{color:var(--azul)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  header{background:var(--tinta);color:#fff;padding:22px 0 40px}
+  .voltar{color:#9FC3EA;text-decoration:none;font-size:14px}
+  header h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:18px 0 12px;color:#fff;max-width:860px;text-wrap:balance}
+  header p{font-size:18px;color:#D5DEE6;max-width:780px;margin:0}
+  section{padding:48px 0 8px}
+  h2{font-size:clamp(22px,2.6vw,28px);color:var(--tinta);margin:0 0 6px;line-height:1.2}
+  .sub{color:var(--suave);margin:0 0 22px;max-width:760px}
+  .painel{background:var(--cartao);border:1px solid var(--linha);border-radius:16px;padding:22px}
+
+  /* ---------- fluxo animado ---------- */
+  .fluxo{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px}
+  .trilho{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 14px;padding:8px 4px}
+  .etapa{position:relative;background:var(--fundo);border:2px solid var(--linha);border-radius:12px;padding:12px 12px 10px;min-height:104px;transition:border-color .35s,background .35s,transform .35s,box-shadow .35s;cursor:pointer}
+  .etapa .n{font-size:12px;font-weight:700;color:var(--suave)}
+  .etapa b{display:block;color:var(--tinta);font-size:15px;line-height:1.25;margin:2px 0 4px}
+  .etapa small{font-size:12.5px;color:var(--suave);line-height:1.35;display:block}
+  .etapa .selo{position:absolute;top:-11px;right:-9px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff;background:var(--verde);transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+  .etapa.feita{border-color:#9ED2B5;background:var(--verde-claro)}
+  .etapa.feita .selo{transform:scale(1)}
+  .etapa.ativa{border-color:var(--azul);background:var(--azul-claro);transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,87,165,.18)}
+  .etapa.erro{border-color:var(--verm);background:var(--verm-claro);animation:treme .45s}
+  .etapa.erro .selo{transform:scale(1);background:var(--verm)}
+  @keyframes treme{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+  .portao{position:absolute;right:-21px;top:50%;width:14px;height:14px;margin-top:-7px;transform:rotate(45deg);background:var(--linha);border-radius:2px;z-index:2;transition:background .3s}
+  .etapa.feita .portao{background:var(--verde)}
+  .etapa:nth-child(4n) .portao{display:none}
+  .pacote{position:absolute;width:30px;height:30px;border-radius:8px;background:var(--azul);color:#fff;font-size:15px;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,87,165,.35);transition:left .7s cubic-bezier(.6,0,.3,1),top .7s cubic-bezier(.6,0,.3,1),background .3s;z-index:3;pointer-events:none}
+  .pacote.ruim{background:var(--verm)}
+  .controles{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .controles button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid var(--linha);background:#fff;color:var(--tinta);cursor:pointer}
+  .controles button.pri{background:var(--azul);border-color:var(--azul);color:#fff}
+  button:focus-visible,.etapa:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+  .detalhe h3{margin:0 0 4px;font-size:20px;color:var(--tinta)}
+  .detalhe .quem{font-size:13px;font-weight:700;color:var(--azul);text-transform:none;margin:0 0 10px}
+  .detalhe dl{margin:0;display:grid;gap:10px}
+  .detalhe dt{font-size:12.5px;font-weight:700;color:var(--suave)}
+  .detalhe dd{margin:0;font-size:15px;color:var(--tinta)}
+  .detalhe .gate{border-left:3px solid var(--verde);padding-left:10px}
+  .detalhe .alerta{border-left:3px solid var(--verm);padding-left:10px;color:var(--verm)}
+  .detalhe .trocar{animation:entra .4s ease}
+  @keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ---------- riscos ---------- */
+  .riscos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .risco{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+  .risco .prob{font-weight:700;color:var(--verm);font-size:16px;position:relative;display:inline-block}
+  .risco .prob::after{content:"";position:absolute;left:0;top:52%;height:2px;width:0;background:var(--verm);transition:width .6s .3s}
+  .risco p{margin:8px 0 12px;font-size:14.5px}
+  .risco .regra{font-size:14px;color:var(--verde);font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .5s .8s,transform .5s .8s}
+  .risco.visto .prob::after{width:100%}
+  .risco.visto .regra{opacity:1;transform:none}
+
+  /* ---------- camadas ---------- */
+  .camadas{display:grid;gap:8px}
+  .camada{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:12px 16px;opacity:0;transform:translateX(-24px);transition:opacity .5s,transform .5s}
+  .camada.visto{opacity:1;transform:none}
+  .camada b{color:var(--tinta)}
+  .camada code{font-size:12.5px;color:var(--suave);display:block}
+  .camada span{font-size:14.5px}
+  .camada .barra{height:6px;border-radius:3px;background:var(--azul);margin-top:6px;width:0;transition:width .9s .25s}
+  .camada.visto .barra{width:var(--w)}
+
+  /* ---------- artigos ---------- */
+  .artigos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .art{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:14px 16px;opacity:0;transform:scale(.96);transition:opacity .4s,transform .4s}
+  .art.visto{opacity:1;transform:none}
+  .art .num{font-size:13px;font-weight:700;color:var(--suave)}
+  .art b{display:block;color:var(--tinta);margin:2px 0 6px;line-height:1.3}
+  .nivel{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;display:inline-block}
+  .nivel.nn{background:var(--verm-claro);color:var(--verm)}.nivel.must{background:var(--azul-claro);color:var(--azul)}.nivel.should{background:#FDF3E1;color:var(--amar)}
+
+  /* ---------- ciclo ---------- */
+  .ciclo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+  .fig{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;margin:0 auto}
+  .fig svg{position:absolute;inset:0;width:100%;height:100%}
+  .orbita{transform-origin:220px 220px;animation:gira 26s linear infinite}
+  .orbita .plan{animation:gira 26s linear infinite reverse;transform-box:fill-box;transform-origin:center}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  .fluxoSeta{stroke-dasharray:6 8;animation:corre 1.2s linear infinite}
+  @keyframes corre{to{stroke-dashoffset:-28}}
+  .numeros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .numero{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:14px 16px}
+  .numero strong{display:block;font-size:30px;line-height:1.1;color:var(--azul);font-variant-numeric:tabular-nums}
+  .numero span{font-size:14px}
+
+  /* ---------- squad ---------- */
+  .squad{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .agente{background:#fff;border:2px solid var(--linha);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--tinta);transition:border-color .3s,background .3s,transform .3s}
+  .agente.on{border-color:var(--azul);background:var(--azul-claro);transform:translateY(-3px)}
+  .agente.rev{border-style:dashed}
+  .seta{color:var(--suave)}
+
+  footer{border-top:1px solid var(--linha);margin-top:48px;padding:24px 0 40px;font-size:14px;color:var(--suave)}
+  @media(max-width:860px){.fluxo,.ciclo{grid-template-columns:minmax(0,1fr)}.trilho{grid-template-columns:repeat(2,minmax(0,1fr))}.etapa:nth-child(4n) .portao{display:block}.etapa:nth-child(2n) .portao{display:none}.camada{grid-template-columns:minmax(0,1fr);gap:4px}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.camada,.art,.risco .regra{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="voltar" href="./">← Voltar aos cases</a>
+    <h1>Como faço a IA trabalhar em projetos reais sem inventar números</h1>
+    <p>Um método próprio para conduzir projetos de BI e automação com o Claude Code: 8 etapas com aprovação, agentes especialistas, regras que viram memória e um kit que aprende com cada projeto. É a base dos cases deste portfólio.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="fluxo">
+  <h2>O caminho de uma entrega, etapa por etapa</h2>
+  <p class="sub">Cada entrega passa por 8 etapas, e nenhuma avança sem aprovação no portão (◆). Aperte <b>Reproduzir</b> para ver o caminho, ou clique numa etapa. Repare no QA: quando um número não bate com a referência, a entrega volta para as medidas.</p>
+  <div class="fluxo">
+    <div class="painel">
+      <div class="trilho" id="trilho"></div>
+      <div class="controles">
+        <button type="button" class="pri" id="play">▶ Reproduzir</button>
+        <button type="button" id="passo">Próxima etapa</button>
+        <button type="button" id="reset">Reiniciar</button>
+      </div>
+    </div>
+    <aside class="painel detalhe" aria-live="polite" id="detalhe"></aside>
+  </div>
+</section>
+
+<section id="riscos">
+  <h2>Os 4 problemas que o método bloqueia</h2>
+  <p class="sub">Eles se repetiam a cada projeto feito com IA. Cada um ganhou uma regra escrita que a IA lê no início de todo trabalho.</p>
+  <div class="riscos" id="listaRiscos"></div>
+</section>
+
+<section id="squad">
+  <h2>Quem trabalha em cada fase</h2>
+  <p class="sub">Cada fase tem um agente especialista com instruções próprias, um template de saída e um checklist de portão. Os squads seguem a ordem do fluxo, e o revisor entra sempre por último.</p>
+  <div class="painel"><div class="squad" id="listaSquad"></div></div>
+</section>
+
+<section id="camadas">
+  <h2>O que tem dentro do kit</h2>
+  <p class="sub">Um script (<code>iniciar-projeto.py</code>) copia o kit, aplica a marca, instala as memórias e inicia o Git. O projeto já nasce com as camadas abaixo.</p>
+  <div class="camadas" id="listaCamadas"></div>
+</section>
+
+<section id="artigos">
+  <h2>A constituição: 8 artigos</h2>
+  <p class="sub">São princípios de BI que a IA não pode contornar. O nível diz o quanto cada um é obrigatório.</p>
+  <div class="artigos" id="listaArtigos"></div>
+</section>
+
+<section id="ciclo">
+  <h2>Um kit que aprende com cada projeto</h2>
+  <p class="sub">O kit nasceu na Central de Balanças. O que cada projeto aprendeu, como armadilhas técnicas e decisões, volta para o kit e vira o ponto de partida do próximo.</p>
+  <div class="ciclo">
+    <div class="fig" aria-label="Diagrama do ciclo: o kit gera projetos, e as lições dos projetos voltam ao kit">
+      <svg viewBox="0 0 440 440" role="img">
+        <defs><marker id="pt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0057A5"/></marker></defs>
+        <circle cx="220" cy="220" r="160" fill="none" stroke="#DDE3E8" stroke-width="2"/>
+        <circle cx="220" cy="220" r="160" fill="none" stroke="#0057A5" stroke-width="2.5" class="fluxoSeta"/>
+        <circle cx="220" cy="220" r="74" fill="#17202A"/>
+        <text x="220" y="212" text-anchor="middle" fill="#fff" font-size="20" font-weight="700" font-family="Segoe UI,Arial,sans-serif">Kit</text>
+        <text x="220" y="236" text-anchor="middle" fill="#9FC3EA" font-size="13" font-family="Segoe UI,Arial,sans-serif">v1 → v2</text>
+        <g class="orbita" id="orbita"></g>
+      </svg>
+    </div>
+    <div>
+      <div class="numeros">
+        <div class="numero"><strong data-n="5">0</strong><span>projetos criados a partir do kit</span></div>
+        <div class="numero"><strong data-n="8">0</strong><span>artigos na constituição</span></div>
+        <div class="numero"><strong data-n="30">0</strong><span>agentes na v2</span></div>
+        <div class="numero"><strong data-n="25">0</strong><span>skills na v2, 20 delas novas</span></div>
+      </div>
+      <p style="font-size:15px;margin:16px 0 0">O contexto de trabalho do projeto de origem chegou a 49 KB. O kit impõe menos de 15 KB, com pendências, histórico e decisões em arquivos próprios. Ganho de tempo ainda não foi medido; o que o método garante é a rastreabilidade de cada decisão.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="painel">
+    <h2 style="font-size:20px">Ver os arquivos do método</h2>
+    <p style="margin:6px 0 0">A constituição, o guia-mestre, os agentes, os templates e as memórias estão no repositório: <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/07-Frameworks-e-Metodologia/framework-projetos-com-ia">07-Frameworks-e-Metodologia/framework-projetos-com-ia</a>.</p>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">Marvin Ribeiro · Os números desta página vêm do README do framework no repositório.</div></footer>
+
+<script>
+{
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- dados ---------- */
+const ETAPAS = [
+  {t:'Discovery', s:'perguntas de negócio', q:'Agente de discovery', saida:'Brief do dashboard (template)', gate:'O usuário aprova as perguntas de negócio e os KPIs. Nenhuma métrica nasce antes da pergunta (Artigo I).'},
+  {t:'Modelo de dados', s:'estrela, fontes, calendário', q:'Agente de modelagem', saida:'Modelo de dados (template) e trava de cabeçalhos', gate:'Modelo em estrela, granularidade definida, cabeçalho que mudar na fonte vira erro visível (Artigo II).'},
+  {t:'Medidas', s:'contrato de dados', q:'Agente de DAX', saida:'Catálogo de medidas: cada visual com suas medidas', gate:'Uma fonte única da verdade por métrica; medida antes de coluna calculada (Artigos III e IV).'},
+  {t:'Protótipo HTML', s:'aprovado antes do Power BI', q:'Agente de design de relatório', saida:'Protótipo navegável com os dados, como as demos deste portfólio', gate:'O usuário aprova o protótipo. Só então o visual é construído no Power BI.'},
+  {t:'Relatório como código', s:'spec + gerador Python', q:'Gerador de páginas PBIP/Deneb', saida:'Páginas geradas a partir de specs JSON versionadas', gate:'O gerador valida campos contra o modelo e os JSON contra os schemas.'},
+  {t:'QA dos números', s:'contra referência Python', q:'Agente de QA', saida:'Conferência no Desktop contra uma referência calculada em Python direto na planilha', gate:'Todos os números batem com a referência. Se algum diverge, a entrega volta.'},
+  {t:'Auditoria de design', s:'design system', q:'Especialista de design', saida:'Revisão contra o design system: limpo, sem redundância', gate:'Visual consistente com o design system e sem elementos repetidos.'},
+  {t:'Publicação', s:'via App, com governança', q:'Agente de governança', saida:'Plano de publicação e de governança', gate:'Publicado via App, com acesso e segurança definidos desde a modelagem (Artigos V e VII).'}
+];
+const RISCOS = [
+  {p:'KPI inventado', d:'A IA sugere métricas e metas "prováveis" que ninguém pediu.', r:'Artigo VIII e memória "sem inventar números": o que falta vira pergunta, com recomendação.'},
+  {p:'Visual antes da pergunta', d:'Gráficos bonitos que não respondem a nenhuma decisão.', r:'Artigo I e portão do Discovery: brief aprovado antes de qualquer visual.'},
+  {p:'Números que não batem', d:'A mesma métrica dá valores diferentes em telas diferentes.', r:'Fonte única da verdade e QA contra uma referência calculada em Python.'},
+  {p:'Contexto perdido', d:'A cada sessão a IA esquece decisões e repete armadilhas já resolvidas.', r:'Memórias, decisões registradas e lições técnicas que o kit carrega de projeto em projeto.'}
+];
+const SQUAD = ['Discovery','Modelagem','DAX','Design de relatório','QA','Governança','Revisor'];
+const CAMADAS = [
+  {n:'Princípios', a:'00-constitution.md', d:'8 artigos que a IA não pode contornar.', w:'100%'},
+  {n:'Orquestração', a:'01-guia-mestre.md', d:'Quando usar cada agente, template e checklist; quando pular fases e como corrigir o rumo.', w:'92%'},
+  {n:'Etapas com portão', a:'CLAUDE.md.tmpl + playbook', d:'Etapas 0 a 7, com uma linha de estado por etapa e contexto abaixo de 15 KB.', w:'84%'},
+  {n:'Agentes e squads', a:'agents/ e .claude/', d:'6 agentes de fase e, na v2, 30 agentes e 25 skills.', w:'76%'},
+  {n:'Templates', a:'templates/', d:'Brief, modelo, catálogo de medidas, spec de página, governança, publicação e design system.', w:'68%'},
+  {n:'Memória', a:'memoria-semente/', d:'6 regras do usuário: protótipo antes do visual, usar agentes, sem inventar números…', w:'60%'},
+  {n:'Conhecimento acumulado', a:'metodologia/', d:'Playbook, ordem de trabalho e lições técnicas: armadilhas já pagas.', w:'52%'},
+  {n:'Gerador', a:'referencia-gerador/', d:'Páginas PBIP/Deneb geradas a partir de specs JSON: relatório como código.', w:'44%'}
+];
+const ARTIGOS = [
+  ['I','Perguntas de negócio antes de métricas','nn','Inegociável'],
+  ['II','Modelo estrela como padrão','must','Obrigatório'],
+  ['III','Medida antes de coluna calculada','should','Recomendado'],
+  ['IV','Fonte única da verdade para métricas','must','Obrigatório'],
+  ['V','Segurança de dados desde a modelagem','must','Obrigatório'],
+  ['VI','Performance é requisito, não detalhe','must','Obrigatório'],
+  ['VII','Governança de publicação','must','Obrigatório'],
+  ['VIII','Sem invenção','must','Obrigatório']
+];
+const PROJ = ['Balanças','Pintura','Andaimes','Hora Extra','Rotina'];
+
+/* ---------- fluxo ---------- */
+const trilho = document.getElementById('trilho');
+const det = document.getElementById('detalhe');
+trilho.innerHTML = ETAPAS.map((e,i)=>`<div class="etapa" tabindex="0" role="button" data-i="${i}" aria-label="Etapa ${i+1}: ${e.t}"><span class="n">ETAPA ${i+1}</span><b>${e.t}</b><small>${e.s}</small><span class="selo">✓</span><span class="portao" aria-hidden="true"></span></div>`).join('') + '<div class="pacote" id="pacote" aria-hidden="true">📦</div>';
+const cards = [...trilho.querySelectorAll('.etapa')];
+const pacote = document.getElementById('pacote');
+let pos = -1, timer = null, qaFalhou = false;
+
+function moverPacote(i){
+  const c = cards[Math.max(i,0)], r = trilho.getBoundingClientRect(), b = c.getBoundingClientRect();
+  pacote.style.left = (b.left - r.left + b.width/2 - 15) + 'px';
+  pacote.style.top = (b.top - r.top - 15) + 'px';
+}
+function mostrar(i, alerta){
+  const e = ETAPAS[i];
+  det.innerHTML = `<div class="trocar"><p class="quem">Etapa ${i+1} de 8 · ${e.q}</p><h3>${e.t}</h3><dl>
+    <dt>O que sai desta etapa</dt><dd>${e.saida}</dd>
+    <dt>Portão de aprovação</dt><dd class="${alerta?'alerta':'gate'}">${alerta||e.gate}</dd></dl></div>`;
+}
+function desenhar(){
+  cards.forEach((c,i)=>{c.classList.toggle('feita', i<pos); c.classList.toggle('ativa', i===pos); c.classList.remove('erro');});
+  moverPacote(pos); pacote.classList.remove('ruim');
+  if (pos>=0) mostrar(pos);
+}
+function avancar(){
+  if (pos >= ETAPAS.length-1){ parar(); det.innerHTML = '<div class="trocar"><p class="quem">Concluído</p><h3>Entrega publicada</h3><dl><dt>Resultado</dt><dd class="gate">Passou pelos 8 portões. Cada decisão ficou registrada, e as lições do projeto voltam para o kit.</dd></dl></div>'; cards.forEach(c=>{c.classList.add('feita');c.classList.remove('ativa')}); return; }
+  // QA: na primeira passagem, um número diverge e a entrega volta para Medidas
+  if (pos === 5 && !qaFalhou){
+    qaFalhou = true;
+    cards[5].classList.add('erro'); pacote.classList.add('ruim');
+    mostrar(5, 'Exemplo ilustrativo: um total diverge da referência calculada em Python. A entrega volta para a etapa de Medidas para correção.');
+    setTimeout(()=>{ pos = 2; desenhar(); mostrar(2, 'Exemplo ilustrativo: a medida é corrigida e a entrega segue de novo para protótipo e QA.'); cards[2].classList.add('ativa'); }, reduz?0:1400);
+    return;
+  }
+  pos++; desenhar();
+}
+function parar(){ clearInterval(timer); timer=null; playBtn.textContent='▶ Reproduzir'; }
+const playBtn = document.getElementById('play');
+playBtn.addEventListener('click',()=>{
+  if (timer){ parar(); return; }
+  if (pos >= ETAPAS.length-1){ reiniciar(); }
+  playBtn.textContent='❚❚ Pausar'; avancar(); timer = setInterval(avancar, reduz?900:1900);
+});
+document.getElementById('passo').addEventListener('click',()=>{ parar(); avancar(); });
+function reiniciar(){ parar(); pos=-1; qaFalhou=false; cards.forEach(c=>c.classList.remove('feita','ativa','erro')); moverPacote(0); pacote.classList.remove('ruim');
+  det.innerHTML = '<div class="trocar"><p class="quem">Como ler</p><h3>Uma entrega, 8 portões</h3><dl><dt>O pacote azul</dt><dd>É a entrega em andamento: um dashboard, um fluxo ou uma planilha.</dd><dt>Os losangos</dt><dd class="gate">São os portões. A entrega só passa quando o usuário aprova o que a etapa produziu.</dd></dl></div>'; }
+document.getElementById('reset').addEventListener('click', reiniciar);
+trilho.addEventListener('click', e=>{ const c=e.target.closest('.etapa'); if(!c) return; parar(); pos=+c.dataset.i; desenhar(); });
+trilho.addEventListener('keydown', e=>{ if((e.key==='Enter'||e.key===' ') && e.target.classList.contains('etapa')){ e.preventDefault(); e.target.click(); }});
+new ResizeObserver(()=>moverPacote(Math.max(pos,0))).observe(trilho);
+reiniciar();
+
+/* ---------- riscos, camadas, artigos ---------- */
+document.getElementById('listaRiscos').innerHTML = RISCOS.map(r=>`<div class="risco anima"><span class="prob">${r.p}</span><p>${r.d}</p><div class="regra">✓ ${r.r}</div></div>`).join('');
+document.getElementById('listaCamadas').innerHTML = CAMADAS.map((c,i)=>`<div class="camada anima" style="transition-delay:${i*70}ms;--w:${c.w}"><div><b>${c.n}</b><code>${c.a}</code><div class="barra"></div></div><span>${c.d}</span></div>`).join('');
+document.getElementById('listaArtigos').innerHTML = ARTIGOS.map((a,i)=>`<div class="art anima" style="transition-delay:${i*60}ms"><span class="num">ARTIGO ${a[0]}</span><b>${a[1]}</b><span class="nivel ${a[2]}">${a[3]}</span></div>`).join('');
+
+/* ---------- squad: o bastão passa de agente em agente ---------- */
+const sq = document.getElementById('listaSquad');
+sq.innerHTML = SQUAD.map((s,i)=>`<span class="agente${i===SQUAD.length-1?' rev':''}">${s}</span>${i<SQUAD.length-1?'<span class="seta" aria-hidden="true">→</span>':''}`).join('');
+const ags = [...sq.querySelectorAll('.agente')]; let ai = 0;
+if (!reduz) setInterval(()=>{ ags.forEach((a,i)=>a.classList.toggle('on', i===ai)); ai=(ai+1)%ags.length; }, 900);
+
+/* ---------- ciclo: projetos em órbita ---------- */
+const orb = document.getElementById('orbita');
+orb.innerHTML = PROJ.map((p,i)=>{ const ang = -Math.PI/2 + i*2*Math.PI/PROJ.length, x = 220+160*Math.cos(ang), y = 220+160*Math.sin(ang);
+  return `<g class="plan"><circle cx="${x}" cy="${y}" r="38" fill="${i===0?'#0057A5':'#fff'}" stroke="#0057A5" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Segoe UI,Arial,sans-serif" fill="${i===0?'#fff':'#17202A'}">${p}</text></g>`; }).join('');
+
+/* ---------- revelar ao rolar + contadores ---------- */
+const contar = el => { const alvo=+el.dataset.n; if(reduz){el.textContent=alvo;return;} let t0=null; const f=ts=>{t0=t0||ts; const p=Math.min((ts-t0)/900,1); el.textContent=Math.round(alvo*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(f);}; requestAnimationFrame(f); };
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; e.target.classList.add('visto'); if(e.target.dataset.n) contar(e.target); io.unobserve(e.target); }), {threshold:.25});
+document.querySelectorAll('.anima, [data-n]').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
