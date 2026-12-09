@@ -1,6 +1,6 @@
 # Dashboard Consumo Pintura
 
-> ▶ **Demo interativa (dados fictícios):** [abrir no navegador](https://marvinrybeiro-sudo.github.io/portfolio-projetos/01-Power-BI-Dashboards/dashboard-consumo-pintura/projeto/prototipos/visao-geral/index.html) · [todos os cases](https://marvinrybeiro-sudo.github.io/portfolio-projetos/)
+> ▶ **Demo interativa (dados fictícios):** [abrir no navegador](https://marvinrybeiro-sudo.github.io/portfolio-projetos/01-Power-BI-Dashboards/dashboard-consumo-pintura/projeto/prototipos/visao-geral/index.html?apresentacao) · [todos os cases](https://marvinrybeiro-sudo.github.io/portfolio-projetos/)
 
 > Painel Power BI de página única que mostra o consumo mensal do contrato de pintura (R$, m², custo por m²) contra a média contratual, para o gestor decidir onde segurar ou liberar novas OS.
 

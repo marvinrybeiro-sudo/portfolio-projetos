@@ -1,6 +1,6 @@
 # Central Contratada-A
 
-> ▶ **Demo interativa (dados fictícios):** [abrir no navegador](https://marvinrybeiro-sudo.github.io/portfolio-projetos/01-Power-BI-Dashboards/central-contratada-a/projeto/Central-Contratada-A/prototipos/visao-geral/index.html) · [todos os cases](https://marvinrybeiro-sudo.github.io/portfolio-projetos/)
+> ▶ **Demo interativa (dados fictícios):** [abrir no navegador](https://marvinrybeiro-sudo.github.io/portfolio-projetos/01-Power-BI-Dashboards/central-contratada-a/projeto/Central-Contratada-A/prototipos/visao-geral/index.html?apresentacao) · [todos os cases](https://marvinrybeiro-sudo.github.io/portfolio-projetos/)
 
 > Painel Power BI (em construção) para acompanhar os contratos de manutenção industrial com uma contratada (Tanques e Vasos, Troca de Tubos) tag a tag: saldo das OCs, custo previsto × real, atrasos, impacto em horas e justificativas. Inclui uma planilha de coleta mensal padronizada, gerada por Python, que a contratada preenche.
 

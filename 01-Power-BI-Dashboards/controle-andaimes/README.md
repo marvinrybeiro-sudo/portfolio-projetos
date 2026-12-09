@@ -1,6 +1,6 @@
 # Controle de Andaimes (BI de faturamento e permanência)
 
-> ▶ **Demo interativa (dados fictícios):** [abrir no navegador](https://marvinrybeiro-sudo.github.io/portfolio-projetos/01-Power-BI-Dashboards/controle-andaimes/projeto/prototipos/visao-mensal/index.html) · [todos os cases](https://marvinrybeiro-sudo.github.io/portfolio-projetos/)
+> ▶ **Demo interativa (dados fictícios):** [abrir no navegador](https://marvinrybeiro-sudo.github.io/portfolio-projetos/01-Power-BI-Dashboards/controle-andaimes/projeto/prototipos/visao-mensal/index.html?apresentacao) · [todos os cases](https://marvinrybeiro-sudo.github.io/portfolio-projetos/)
 
 > Painel analítico em Power BI, ainda em fase de modelagem e protótipo, que mostra mês a mês quanto a EMPRESAX paga pelo aluguel de andaimes (por diretoria, área, classificação de cobrança e TAG) e quanto desse valor é custo de permanência (recobrança e fixo), a partir das planilhas financeiras da contratada.
 

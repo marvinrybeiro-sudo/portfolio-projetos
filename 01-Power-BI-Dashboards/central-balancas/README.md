@@ -1,6 +1,6 @@
 # Central de Balanças
 
-> ▶ **Demo interativa (dados fictícios):** [abrir no navegador](https://marvinrybeiro-sudo.github.io/portfolio-projetos/01-Power-BI-Dashboards/central-balancas/projeto/prototipos/simulacao-dual/index.html) · [todos os cases](https://marvinrybeiro-sudo.github.io/portfolio-projetos/)
+> ▶ **Demo interativa (dados fictícios):** [abrir no navegador](https://marvinrybeiro-sudo.github.io/portfolio-projetos/01-Power-BI-Dashboards/central-balancas/projeto/prototipos/simulacao-dual/index.html?apresentacao) · [todos os cases](https://marvinrybeiro-sudo.github.io/portfolio-projetos/)
 
 > Relatório Power BI (PBIP) que centraliza o controle de calibração das balanças e dos pesos-padrão de uma planta industrial e planeja a carga de trabalho do técnico de calibração contra a capacidade semanal, com visuais Deneb/Vega gerados por Python e um estudo de balanceamento por otimização (MILP).
 

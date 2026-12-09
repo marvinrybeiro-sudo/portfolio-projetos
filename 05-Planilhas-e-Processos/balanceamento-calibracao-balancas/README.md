@@ -1,6 +1,6 @@
 # Balanceamento da Calibração de Balanças e Rotas de Pesos
 
-> ▶ **Demo interativa (dados fictícios):** [abrir no navegador](https://marvinrybeiro-sudo.github.io/portfolio-projetos/01-Power-BI-Dashboards/central-balancas/projeto/balanceamento/auditoria_eam/grafico_horizonte_v6.html) · [todos os cases](https://marvinrybeiro-sudo.github.io/portfolio-projetos/)
+> ▶ **Demo interativa (dados fictícios):** [abrir no navegador](https://marvinrybeiro-sudo.github.io/portfolio-projetos/01-Power-BI-Dashboards/central-balancas/projeto/balanceamento/auditoria_eam/grafico_horizonte_v6.html?apresentacao) · [todos os cases](https://marvinrybeiro-sudo.github.io/portfolio-projetos/)
 
 > Estudo de cenários e plano mestre de 52 semanas que redistribui 95 atividades de calibração (59 balanças, 35 rotas de pesos e 1 rota semanal) para que nenhuma semana passe de 35 HH, respeitando o dia ideal, a precedência metrológica e a validade dos certificados.
 

@@ -96,7 +96,7 @@
       return `<option value="${f}" ${f === E.fech ? 'selected' : ''}>${r}</option>`;
     }).join('');
     el.innerHTML = `
-      <span class="marca" title="Marca do cliente (arquivo a receber)">[marca]</span>
+      <img class="marca marca-img" src="../_comum/empresax-assinatura.png" alt="EMPRESAX (marca fictícia)">
       <div class="titulos"><div class="t1">${titulo}</div><div class="t2">${rotuloPeriodo()}</div></div>
       <nav class="nav" aria-label="Páginas">${PAGINAS.map(p => `<a href="${link(p)}" ${p.id === paginaAtual ? 'aria-current="page"' : ''}>${p.rot}</a>`).join('')}</nav>
       <span class="esp"></span>

@@ -1,6 +1,6 @@
 # Cobrança Automatizada de Andaimes (Power Automate + escopo de app Kaizen)
 
-> ▶ **Demo interativa (dados fictícios):** [abrir no navegador](https://marvinrybeiro-sudo.github.io/portfolio-projetos/03-Automacao-Power-Automate/cobranca-andaimes/projeto/projeto-cobranca-andaimes/documentos/fluxograma-melhoria-antes-depois.html) · [todos os cases](https://marvinrybeiro-sudo.github.io/portfolio-projetos/)
+> ▶ **Demo interativa (dados fictícios):** [abrir no navegador](https://marvinrybeiro-sudo.github.io/portfolio-projetos/03-Automacao-Power-Automate/cobranca-andaimes/projeto/projeto-cobranca-andaimes/documentos/fluxograma-melhoria-antes-depois.html?apresentacao) · [todos os cases](https://marvinrybeiro-sudo.github.io/portfolio-projetos/)
 
 > Redesenho do fluxo mensal do Power Automate que cobra dos gerentes da EMPRESAX a decisão de desmontar ou manter os andaimes alugados da contratada Contratada-C, com envio filtrado pela coordenação, proteção contra envio duplicado, falha visível e relatório ao dono, além do escopo de um app Power Apps para registrar a decisão de cada gerente.
 

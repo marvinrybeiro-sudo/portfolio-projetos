@@ -1,6 +1,6 @@
 # Gerenciamento da Rotina (v2)
 
-> ▶ **Demo interativa (dados fictícios):** [abrir no navegador](https://marvinrybeiro-sudo.github.io/portfolio-projetos/01-Power-BI-Dashboards/gerenciamento-da-rotina/projeto/prototipos/rotina-visao-geral/index.html) · [todos os cases](https://marvinrybeiro-sudo.github.io/portfolio-projetos/)
+> ▶ **Demo interativa (dados fictícios):** [abrir no navegador](https://marvinrybeiro-sudo.github.io/portfolio-projetos/01-Power-BI-Dashboards/gerenciamento-da-rotina/projeto/prototipos/rotina-visao-geral/index.html?apresentacao) · [todos os cases](https://marvinrybeiro-sudo.github.io/portfolio-projetos/)
 
 > Auditoria completa de um painel Power BI legado de rotina de gestão (PC&S/EMPRESAX) e reconstrução do zero, alinhada à norma PR-0028 R005, para mostrar no DMS semanal quem precisa ser cobrado ou apoiado.
 

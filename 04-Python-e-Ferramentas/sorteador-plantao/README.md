@@ -1,6 +1,6 @@
 # Sorteador de Plantão PC&S 2027
 
-> ▶ **Demo interativa (dados fictícios):** [abrir no navegador](https://marvinrybeiro-sudo.github.io/portfolio-projetos/04-Python-e-Ferramentas/sorteador-plantao/projeto/sorteador/Sorteador_Plantao_PCS_2027.html) · [todos os cases](https://marvinrybeiro-sudo.github.io/portfolio-projetos/)
+> ▶ **Demo interativa (dados fictícios):** [abrir no navegador](https://marvinrybeiro-sudo.github.io/portfolio-projetos/04-Python-e-Ferramentas/sorteador-plantao/projeto/sorteador/Sorteador_Plantao_PCS_2027.html?apresentacao) · [todos os cases](https://marvinrybeiro-sudo.github.io/portfolio-projetos/)
 
 > Ferramenta web offline, em um único arquivo .html, que sorteia a escala anual de plantão da equipe PC&S de forma balanceada e justa. Ela aplica as regras de rodízio de feriados, a quantidade de pessoas por bloco e as férias, e permite trocas validadas e ida e volta com o Excel.
 
