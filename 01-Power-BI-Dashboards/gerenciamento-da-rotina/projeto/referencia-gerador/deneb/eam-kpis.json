@@ -1,0 +1,292 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Faixa de 6 indicadores da página Atividades eAM (protótipo aprovado em 23/11/2026): atividades CS-CALIB (com o resumo dos tipos), ordens de serviço (WO), cobertura de WO, HH por ciclo, WOs de 2º+ ciclo (próximos ciclos da programação preventiva no eAM, Cycle Id >= 2, fora o semanal) e pesos nas rotas. Só leitura; responde aos filtros da página (periodicidade, diretoria, mês, busca e exceções). Campos (uma linha, só medidas): Atividades ([Atividades eAM]), Tipos ([Tipos de Atividade (Texto)]), WOs ([WOs eAM]), ComWO ([Atividades com WO]), HHCiclo ([HH por Ciclo]), CiclosExtras ([Ciclos Extras]), AtivExtras ([Atividades com Ciclo Extra]), PesosRotas ([Pesos nas Rotas]), Rotas ([Atividades de Rota]). Entrada ao carregar: números contando; duracaoEntrada = 0 desliga.",
+  "width": {
+    "signal": "pbiContainerWidth"
+  },
+  "height": {
+    "signal": "pbiContainerHeight"
+  },
+  "autosize": {
+    "type": "none"
+  },
+  "padding": 0,
+  "signals": [
+    {
+      "name": "duracaoEntrada",
+      "value": 600
+    },
+    {
+      "name": "passoEntrada",
+      "value": 45
+    },
+    {
+      "name": "t0",
+      "init": "now()"
+    },
+    {
+      "name": "t",
+      "init": "now()",
+      "on": [
+        {
+          "events": {
+            "type": "timer",
+            "throttle": 40
+          },
+          "update": "t - t0 < duracaoEntrada + 30 * passoEntrada + 80 ? now() : t"
+        }
+      ]
+    },
+    {
+      "name": "entrada",
+      "update": "duracaoEntrada > 0 ? t - t0 : 1e9"
+    },
+    {
+      "name": "pEntrada",
+      "update": "(1 - pow(1 - clamp(entrada / duracaoEntrada, 0, 1), 3))"
+    },
+    {
+      "name": "pResumo",
+      "update": "(1 - pow(1 - clamp(entrada / (duracaoEntrada * 0.7), 0, 1), 3))"
+    },
+    {
+      "name": "g",
+      "value": 12
+    },
+    {
+      "name": "w",
+      "update": "(width - 5 * g) / 6"
+    },
+    {
+      "name": "d",
+      "update": "length(data('dataset')) ? data('dataset')[0] : {}"
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "cards",
+      "values": [
+        {
+          "i": 0,
+          "rot": "Atividades CS-CALIB",
+          "dica": "Atividades de calibração do eAM (Quasar, recurso CS-CALIB) no filtro: balanças, rotas de pesos e o atendimento semanal."
+        },
+        {
+          "i": 1,
+          "rot": "Ordens de serviço (WO)",
+          "dica": "WOs do eAM das atividades no filtro, sem as canceladas."
+        },
+        {
+          "i": 2,
+          "rot": "Cobertura de WO",
+          "dica": "Atividades que já têm pelo menos uma WO no eAM, de todas as atividades no filtro."
+        },
+        {
+          "i": 3,
+          "rot": "HH por ciclo",
+          "dica": "Soma do HH de uma execução de cada atividade no filtro (Quasar)."
+        },
+        {
+          "i": 4,
+          "rot": "WOs de 2º+ ciclo",
+          "dica": "WOs dos próximos ciclos da programação preventiva no eAM (Cycle Id ≥ 2), além da 1ª execução de cada atividade (fora o atendimento semanal)."
+        },
+        {
+          "i": 5,
+          "rot": "Pesos nas rotas",
+          "dica": "Pesos ativos que estão nas rotas de pesos das atividades no filtro."
+        }
+      ],
+      "transform": [
+        {
+          "type": "formula",
+          "as": "num",
+          "expr": "[d.Atividades, d.WOs, d.ComWO, d.HHCiclo, d.CiclosExtras, d.PesosRotas][datum.i] || 0"
+        },
+        {
+          "type": "formula",
+          "as": "x",
+          "expr": "datum.i * (w + g)"
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + 0.5"
+          },
+          "y": {
+            "value": 0.5
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "cornerRadius": {
+            "value": 6
+          },
+          "width": {
+            "signal": "w - 1"
+          },
+          "height": {
+            "signal": "height - 1"
+          },
+          "stroke": {
+            "value": "#E3EBF0"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 300), 0, 1), 3))"
+          },
+          "tooltip": {
+            "signal": "datum.dica"
+          }
+        }
+      },
+      "from": {
+        "data": "cards"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + 12"
+          },
+          "y": {
+            "value": 28
+          },
+          "text": {
+            "signal": "datum.rot"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 300), 0, 1), 3))"
+          },
+          "limit": {
+            "signal": "w - 20"
+          }
+        }
+      },
+      "from": {
+        "data": "cards"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + 12"
+          },
+          "y": {
+            "value": 70
+          },
+          "text": {
+            "signal": "datum.i == 2 ? replace(replace(replace(format(datum.num * (1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 300), 0, 1), 3)), ',.0~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' de ' + replace(replace(replace(format(d.Atividades || 0, ',.0~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') : datum.i == 3 ? replace(replace(replace(format(datum.num * (1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 300), 0, 1), 3)), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') : replace(replace(replace(format(datum.num * (1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 300), 0, 1), 3)), ',.0~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.')"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 40
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#123E60"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 300), 0, 1), 3))"
+          },
+          "limit": {
+            "signal": "w - 24"
+          }
+        }
+      },
+      "from": {
+        "data": "cards"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + 12"
+          },
+          "y": {
+            "value": 90
+          },
+          "text": {
+            "signal": "datum.i == 0 ? (d.Tipos || '') : datum.i == 1 ? 'não canceladas' : datum.i == 2 ? 'atividades com WO' : datum.i == 3 ? 'soma de 1 execução de cada' : datum.i == 4 ? (datum.num > 0 ? 'próximos ciclos · ' + (d.AtivExtras || 0) + ' ativ.' : 'apenas 1º ciclo') : 'em ' + (d.Rotas || 0) + ((d.Rotas || 0) == 1 ? ' rota' : ' rotas')"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 300), 0, 1), 3))"
+          },
+          "limit": {
+            "signal": "w - 20"
+          }
+        }
+      },
+      "from": {
+        "data": "cards"
+      }
+    }
+  ]
+}

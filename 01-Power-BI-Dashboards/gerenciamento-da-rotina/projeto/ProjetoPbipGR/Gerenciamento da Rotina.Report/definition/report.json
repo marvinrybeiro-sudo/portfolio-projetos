@@ -1,0 +1,256 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY25SU10",
+      "reportVersionAtImport": {
+        "visual": "2.1.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5675a59c8d6440cd9bfe",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dcalendario"
+              }
+            },
+            "Property": "DiaUtil"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "0d70844e7c54d1d23782",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dResponsavel"
+              }
+            },
+            "Property": "Nome"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "dResponsavel",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "d"
+                              }
+                            },
+                            "Property": "Nome"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'Camargo, Igor B'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "Gantt1448688115699"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY25SU10",
+          "path": "BaseThemes/CY25SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Gerenciamento_da_Rotina_EMPRESAX000052661970839196215.svg",
+          "path": "Gerenciamento_da_Rotina_EMPRESAX000052661970839196215.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Gerenciamento_da_Rotina_EMPRESAX03418808608438795.svg",
+          "path": "Gerenciamento_da_Rotina_EMPRESAX03418808608438795.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Gerenciamento_da_Rotina_EMPRESAX06760835685810107.svg",
+          "path": "Gerenciamento_da_Rotina_EMPRESAX06760835685810107.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Gerenciamento_da_Rotina_EMPRESAX21928713985526516.svg",
+          "path": "Gerenciamento_da_Rotina_EMPRESAX21928713985526516.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Gerenciamento_da_Rotina_EMPRESAX22874818268697394.svg",
+          "path": "Gerenciamento_da_Rotina_EMPRESAX22874818268697394.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Gerenciamento_da_Rotina_EMPRESAX28149323611741484.svg",
+          "path": "Gerenciamento_da_Rotina_EMPRESAX28149323611741484.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Gerenciamento_da_Rotina_EMPRESAX4525326117700942.svg",
+          "path": "Gerenciamento_da_Rotina_EMPRESAX4525326117700942.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Gerenciamento_da_Rotina_EMPRESAX47683159393484564.svg",
+          "path": "Gerenciamento_da_Rotina_EMPRESAX47683159393484564.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Gerenciamento_da_Rotina_EMPRESAX4949421213907035.svg",
+          "path": "Gerenciamento_da_Rotina_EMPRESAX4949421213907035.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Gerenciamento_da_Rotina_EMPRESAX5117732925819815.svg",
+          "path": "Gerenciamento_da_Rotina_EMPRESAX5117732925819815.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Gerenciamento_da_Rotina_EMPRESAX6067009581471874.svg",
+          "path": "Gerenciamento_da_Rotina_EMPRESAX6067009581471874.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Gerenciamento_da_Rotina_EMPRESAX8117166498413378.svg",
+          "path": "Gerenciamento_da_Rotina_EMPRESAX8117166498413378.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Gerenciamento_da_Rotina_EMPRESAX833042953353315.svg",
+          "path": "Gerenciamento_da_Rotina_EMPRESAX833042953353315.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Gerenciamento_da_Rotina_EMPRESAX8680539525358975.svg",
+          "path": "Gerenciamento_da_Rotina_EMPRESAX8680539525358975.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Gerenciamento_da_Rotina_EMPRESAX9744752372604578.svg",
+          "path": "Gerenciamento_da_Rotina_EMPRESAX9744752372604578.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Gerenciamento_da_Rotina_EMPRESAX979796584930248.svg",
+          "path": "Gerenciamento_da_Rotina_EMPRESAX979796584930248.svg",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "filterPaneHiddenInEditMode": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

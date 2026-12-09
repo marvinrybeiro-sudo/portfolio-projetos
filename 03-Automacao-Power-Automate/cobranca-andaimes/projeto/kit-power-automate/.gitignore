@@ -1,0 +1,21 @@
+# Portfólio: dados fictícios (gerados por dados-ficticios/gerar_dados_ficticios.py) são versionados de propósito.
+# Dados internos: o repositÃ³rio Ã© sempre PRIVADO, mas dados reais nÃ£o entram
+*.zip
+*.pdf
+exports/
+saida/
+dados-locais/
+_backup/
+qualidade/relatorios/
+qualidade/snapshots/
+*.mapa.json
+
+# Ambiente
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+*.log
+.claude/settings.local.json
+.power-automate-backups/

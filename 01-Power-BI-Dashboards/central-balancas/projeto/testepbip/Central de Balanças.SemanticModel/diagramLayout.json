@@ -1,0 +1,84 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 16.341269660136732,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Area_Diretoria",
+          "nodeLineageTag": "ea6935f9-148f-4b87-82f4-2806bbef1d94",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 693.788762246506,
+            "y": 6.2851037154372236
+          },
+          "nodeIndex": "Fato_Balanca_Calibracao",
+          "nodeLineageTag": "1c798063-44c7-41f3-8e8c-d793aa39e103",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 703.75824025344377,
+            "y": 697.64651241353044
+          },
+          "nodeIndex": "Fato_Peso_Calibracao",
+          "nodeLineageTag": "981f892c-8fda-4118-9ba6-3346ead855bf",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 296.31014361758855,
+            "y": 364.53601549535824
+          },
+          "nodeIndex": "Dim_Calendario",
+          "nodeLineageTag": "1479ddb5-43e3-4449-8c17-0a143c1a4ab8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "6ac75683-b73c-4ebe-a719-4a22131b3b8f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 70.955543900968848,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

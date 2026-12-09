@@ -1,0 +1,57 @@
+createOrReplace
+
+    table _Medidas
+
+        measure 'Total de Balanças' = COUNTROWS(Fato_Balanca_Calibracao)
+            displayFolder: "Cadastro"
+            formatString: #,##0
+
+        measure 'Total de Pesos' = COUNTROWS(Fato_Peso_Calibracao)
+            displayFolder: "Cadastro"
+            formatString: #,##0
+
+        measure 'Balanças Vencidas' = CALCULATE([Total de Balanças], FILTER(Fato_Balanca_Calibracao, NOT ISBLANK(Fato_Balanca_Calibracao[ProximaCalibracao]) && Fato_Balanca_Calibracao[ProximaCalibracao] < TODAY()))
+            displayFolder: "Prazos - Balanças"
+            formatString: #,##0
+
+        measure 'Balanças Vencendo em Até 30 Dias' = CALCULATE([Total de Balanças], FILTER(Fato_Balanca_Calibracao, NOT ISBLANK(Fato_Balanca_Calibracao[ProximaCalibracao]) && Fato_Balanca_Calibracao[ProximaCalibracao] >= TODAY() && Fato_Balanca_Calibracao[ProximaCalibracao] <= TODAY() + 30))
+            displayFolder: "Prazos - Balanças"
+            formatString: #,##0
+
+        measure 'Balanças em Dia' = CALCULATE([Total de Balanças], FILTER(Fato_Balanca_Calibracao, NOT ISBLANK(Fato_Balanca_Calibracao[ProximaCalibracao]) && Fato_Balanca_Calibracao[ProximaCalibracao] > TODAY() + 30))
+            displayFolder: "Prazos - Balanças"
+            formatString: #,##0
+
+        measure 'Balanças sem Data de Próxima Calibração' = CALCULATE([Total de Balanças], FILTER(Fato_Balanca_Calibracao, ISBLANK(Fato_Balanca_Calibracao[ProximaCalibracao])))
+            displayFolder: "Prazos - Balanças"
+            formatString: #,##0
+
+        measure 'Pesos Vencidos' = CALCULATE([Total de Pesos], FILTER(Fato_Peso_Calibracao, NOT ISBLANK(Fato_Peso_Calibracao[ProximaCalibracao]) && Fato_Peso_Calibracao[ProximaCalibracao] < TODAY()))
+            displayFolder: "Prazos - Pesos"
+            formatString: #,##0
+
+        measure 'Pesos Vencendo em Até 30 Dias' = CALCULATE([Total de Pesos], FILTER(Fato_Peso_Calibracao, NOT ISBLANK(Fato_Peso_Calibracao[ProximaCalibracao]) && Fato_Peso_Calibracao[ProximaCalibracao] >= TODAY() && Fato_Peso_Calibracao[ProximaCalibracao] <= TODAY() + 30))
+            displayFolder: "Prazos - Pesos"
+            formatString: #,##0
+
+        measure 'Pesos em Dia' = CALCULATE([Total de Pesos], FILTER(Fato_Peso_Calibracao, NOT ISBLANK(Fato_Peso_Calibracao[ProximaCalibracao]) && Fato_Peso_Calibracao[ProximaCalibracao] > TODAY() + 30))
+            displayFolder: "Prazos - Pesos"
+            formatString: #,##0
+
+        measure 'Pesos sem Data de Próxima Calibração' = CALCULATE([Total de Pesos], FILTER(Fato_Peso_Calibracao, ISBLANK(Fato_Peso_Calibracao[ProximaCalibracao])))
+            displayFolder: "Prazos - Pesos"
+            formatString: #,##0
+
+        column Placeholder
+            dataType: string
+            isHidden
+            summarizeBy: none
+            sourceColumn: Placeholder
+
+        partition _Medidas = m
+            mode: import
+            source =
+                #table(
+                    type table [Placeholder = text],
+                    {{null}}
+                )

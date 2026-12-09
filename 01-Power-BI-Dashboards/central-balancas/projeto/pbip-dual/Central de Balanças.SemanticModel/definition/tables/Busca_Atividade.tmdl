@@ -1,0 +1,43 @@
+/// Tabela de busca da página Atividades eAM (desconectada de visuais; só filtra a Dim_Atividade_eAM): cada Termo aponta para a atividade que ele deve trazer.
+/// Termos por atividade: código da atividade, Asset Number, TAG, rótulo, descrição da Quasar e número de cada WO (não cancelada). Digite parte do texto no segmentador de busca.
+table Busca_Atividade
+	lineageTag: c4db1f96-94b0-4520-90fa-fd5515afefb1
+
+	/// Texto pesquisável: código da atividade, Asset Number, TAG, rótulo, descrição ou Work Order No.
+	column Termo
+		dataType: string
+		lineageTag: 96f0b6ac-8a4f-440a-b8c2-08ca474bc28a
+		summarizeBy: none
+		sourceColumn: [Termo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Atividade
+		dataType: string
+		isHidden
+		lineageTag: 931bc6ae-dae9-44f6-846d-f7f821cad9e0
+		summarizeBy: none
+		sourceColumn: [Atividade]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Busca_Atividade = calculated
+		mode: import
+		source =
+				VAR Atributos =
+				    UNION(
+				        SELECTCOLUMNS(Dim_Atividade_eAM, "Termo", Dim_Atividade_eAM[Atividade], "Atividade", Dim_Atividade_eAM[Atividade]),
+				        SELECTCOLUMNS(Dim_Atividade_eAM, "Termo", Dim_Atividade_eAM[AssetNumber], "Atividade", Dim_Atividade_eAM[Atividade]),
+				        SELECTCOLUMNS(Dim_Atividade_eAM, "Termo", Dim_Atividade_eAM[TagAtivo], "Atividade", Dim_Atividade_eAM[Atividade]),
+				        SELECTCOLUMNS(Dim_Atividade_eAM, "Termo", Dim_Atividade_eAM[RotuloAtividade], "Atividade", Dim_Atividade_eAM[Atividade]),
+				        SELECTCOLUMNS(Dim_Atividade_eAM, "Termo", Dim_Atividade_eAM[DescricaoAtividade], "Atividade", Dim_Atividade_eAM[Atividade])
+				    )
+				VAR OrdensDeServico =
+				    SELECTCOLUMNS(
+				        FILTER(Fato_WO, Fato_WO[StatusGrupo] <> "Cancelada"),
+				        "Termo", Fato_WO[WorkOrder],
+				        "Atividade", Fato_WO[Atividade]
+				    )
+				RETURN
+				    DISTINCT(FILTER(UNION(Atributos, OrdensDeServico), NOT ISBLANK([Termo]) && [Termo] <> ""))
+

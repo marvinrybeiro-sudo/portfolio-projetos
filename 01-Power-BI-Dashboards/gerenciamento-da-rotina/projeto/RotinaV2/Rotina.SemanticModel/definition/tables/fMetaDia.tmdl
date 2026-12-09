@@ -1,0 +1,94 @@
+/// Meta diária (cota). Grão: 1 pessoa × dia útil × indicador com meta vigente e público que inclui a função. Cota: Diária = Q; Semanal = Q ÷ dias úteis da semana ISO; Mensal = Q ÷ dias úteis do mês. Justificado = 1 quando o dia útil tem justificativa que desconta.
+table fMetaDia
+	lineageTag: c2178356-b141-48c2-a88e-949dca749cdf
+
+	column ChavePessoa
+		dataType: string
+		isHidden
+		lineageTag: 9db88682-523d-48ea-9670-fc89ba76528b
+		summarizeBy: none
+		sourceColumn: ChavePessoa
+
+		annotation SummarizationSetBy = User
+
+	column Data
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 6a2f7df1-d6c1-4ec2-8526-2505345c8561
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = User
+
+	column Indicador
+		dataType: string
+		isHidden
+		lineageTag: b004649f-5b81-4e2a-a9c0-244c6d36e8f0
+		summarizeBy: none
+		sourceColumn: Indicador
+
+		annotation SummarizationSetBy = User
+
+	column Cota
+		dataType: double
+		isHidden
+		formatString: #,0.0000
+		lineageTag: 03d72f3d-2153-4ab4-928b-22a73530afa4
+		summarizeBy: sum
+		sourceColumn: Cota
+
+		annotation SummarizationSetBy = User
+
+	column Justificado
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 105c69aa-b32c-4729-94d6-9305f35fe9b7
+		summarizeBy: none
+		sourceColumn: Justificado
+
+		annotation SummarizationSetBy = User
+
+	partition fMetaDia = m
+		mode: import
+		queryGroup: Modelo
+		source =
+				let
+				    Periodo = PeriodoCarga,
+				    Feriados = List.Buffer(stgFeriados[Data]),
+				    // dias úteis por semana ISO contando também os dias da semana fora do período (virada do ano)
+				    DatasAmpliadas = List.Dates(Date.AddDays(Periodo[Inicio], -6), Duration.Days(Periodo[Fim] - Periodo[Inicio]) + 13, #duration(1, 0, 0, 0)),
+				    UteisAmpliados = List.Select(DatasAmpliadas, each Date.DayOfWeek(_, Day.Monday) < 5 and not List.Contains(Feriados, _)),
+				    ChaveSemana = (d as date) as text => let q = Date.AddDays(d, 3 - Date.DayOfWeek(d, Day.Monday)) in Text.From(Date.Year(q) * 100 + Number.IntegerDivide(Date.DayOfYear(q) - 1, 7) + 1),
+				    PorSemana = Table.Group(Table.FromColumns({List.Transform(UteisAmpliados, ChaveSemana)}, {"Semana"}), {"Semana"}, {{"N", Table.RowCount, Int64.Type}}),
+				    UteisSemana = Record.FromList(PorSemana[N], PorSemana[Semana]),
+				    Cal = Table.Buffer(Table.SelectColumns(Table.SelectRows(dCalendario, each [DiaUtil] = 1), {"Data", "AnoSemanaISO", "AnoMes"})),
+				    PorMes = Table.Group(Cal, {"AnoMes"}, {{"N", Table.RowCount, Int64.Type}}),
+				    UteisMes = Record.FromList(PorMes[N], List.Transform(PorMes[AnoMes], Text.From)),
+				    Metas = Table.Buffer(Table.SelectRows(stgMetas, each [Tipo] = "Contagem")),
+				    Pessoas = Table.SelectColumns(stgPessoasRotina, {"ChavePessoa", "Funcao", "DataEntrada", "DataSaida"}),
+				    // público por função (D-6): "Todos" ou lista separada por ";"
+				    PessoaMeta = Table.ExpandTableColumn(Table.AddColumn(Pessoas, "M", (p) => Table.SelectRows(Metas, (m) =>
+				        let Publico = List.Transform(Text.Split(m[Publico] ?? "", ";"), each Text.Upper(fnTexto(_) ?? ""))
+				        in List.Contains(Publico, "TODOS") or List.Contains(Publico, Text.Upper(p[Funcao] ?? "")))),
+				        "M", {"Indicador", "Quantidade", "CadenciaChave", "VigenciaInicio", "VigenciaFim"}),
+				    ComDias = Table.AddColumn(PessoaMeta, "Dias", (r) =>
+				        let Ini = List.Max({r[VigenciaInicio], r[DataEntrada], Periodo[Inicio]}), Fim = List.Min({r[VigenciaFim], r[DataSaida], Periodo[Fim]})
+				        in Table.SelectRows(Cal, each [Data] >= Ini and [Data] <= Fim)),
+				    Expandido = Table.ExpandTableColumn(ComDias, "Dias", {"Data", "AnoSemanaISO", "AnoMes"}),
+				    ComCota = Table.AddColumn(Expandido, "Cota", each
+				        if [CadenciaChave] = "diaria" then [Quantidade]
+				        else if [CadenciaChave] = "semanal" then [Quantidade] / Record.Field(UteisSemana, Text.From([AnoSemanaISO]))
+				        else if [CadenciaChave] = "mensal" then [Quantidade] / Record.Field(UteisMes, Text.From([AnoMes]))
+				        else null),
+				    ComCotaValida = Table.SelectRows(ComCota, each [Cota] <> null),
+				    Justificados = Table.SelectRows(stgJustificativa, each [DescontaMeta] = true),
+				    ChavesJustificadas = List.Distinct(List.Transform(Table.ToRecords(Justificados), each [ChavePessoa] & "|" & Date.ToText([Data], "yyyyMMdd"))),
+				    MapaJustificado = Record.FromList(List.Repeat({1}, List.Count(ChavesJustificadas)), ChavesJustificadas),
+				    ComJustificado = Table.AddColumn(ComCotaValida, "Justificado", each Record.FieldOrDefault(MapaJustificado, [ChavePessoa] & "|" & Date.ToText([Data], "yyyyMMdd"), 0)),
+				    Final = Table.TransformColumnTypes(Table.SelectColumns(ComJustificado, {"ChavePessoa", "Data", "Indicador", "Cota", "Justificado"}), {{"ChavePessoa", type text}, {"Data", type date}, {"Indicador", type text}, {"Cota", type number}, {"Justificado", Int64.Type}})
+				in
+				    Final
+
+	annotation PBI_ResultType = Table

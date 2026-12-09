@@ -1,0 +1,17 @@
+/// Horas no sábado, por técnico (0 a 12, de meia em meia hora). Sem seleção, 0 (padrão de 23/11/2026: 35 HH por semana). Domingo = 0.
+table Param_Horas_Sabado
+	lineageTag: fcfc34e4-b208-41ac-b45f-0c4340cb91b4
+
+	column Horas
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 97a82753-72fe-4178-b9db-81c31cbaac4e
+		summarizeBy: none
+		sourceColumn: [Horas]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Param_Horas_Sabado = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0, 12, 0.5), "Horas", [Value])
+

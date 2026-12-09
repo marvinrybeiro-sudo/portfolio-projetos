@@ -1,0 +1,157 @@
+/* Protótipo Controle de Andaimes — tokens do design system EMPRESAX
+   (marca-empresax/design-system-empresax/tokens/tokens.css e marca-empresax/templates/design-system.md).
+   Nenhuma outra cor na página. Contrastes medidos com paleta.py (ver NOTAS.md). */
+:root {
+  --brand-primary: #0057A5;          /* marca, selecionado, série Montagem */
+  --brand-area-name: #135B93;        /* "Controle de / Andaimes" */
+  --brand-divider: #C5D8EA;
+  --surface-page: #F3F7F9;
+  --surface-card: #FFFFFF;
+  --surface-accent: #E6EEF6;         /* azul-10: hover / linha selecionada */
+  --text-primary: #163247;           /* 12,3:1 sobre a página */
+  --text-secondary: #566978;         /* 5,69:1 branco · 5,28:1 página */
+  --border-subtle: #E3EBF0;
+  --input: #808284;
+  /* Séries dos grupos de cobrança (≥ 3:1 sobre branco) */
+  --g-montagem: #0057A5;
+  --g-recobranca: #A98C70;
+  --g-fixo: #3795BE;
+  --g-outros: #808284;
+  --g-spot: #1F3A4D;
+  /* Mapa de calor (sequencial EMPRESAX) */
+  --seq-0: #E6EEF6; --seq-1: #A9C6E8; --seq-2: #7FAEDD; --seq-3: #0057A5; --seq-4: #092340;
+  --raio-selo: 2px; --raio-botao: 4px; --raio-cartao: 6px; --raio-painel: 10px;
+  --fonte: Arial, Helvetica, sans-serif;
+  /* Escala: 14 metadados · 16 conteúdo · 20 títulos · 40 números */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font-family: var(--fonte); color: var(--text-primary); }
+body { display: flex; flex-direction: column; background: #DDE5EB; }
+
+/* ---------- Moldura do protótipo (fora do 1600 × 900) ---------- */
+.barra-prototipo { flex: none; display: flex; align-items: center; gap: 16px; padding: 6px 16px; font-size: 14px; background: #fff; border-bottom: 1px solid var(--border-subtle); }
+.barra-prototipo .esp { flex: 1; }
+.barra-prototipo button, .barra-prototipo label { font: inherit; font-size: 14px; color: var(--text-primary); }
+.barra-prototipo button { background: #fff; border: 1px solid var(--input); border-radius: var(--raio-botao); padding: 4px 10px; cursor: pointer; min-height: 28px; }
+.barra-prototipo button:hover { background: var(--surface-accent); }
+.area { position: relative; flex: 1; min-height: 200px; overflow: hidden; }
+.rodape { flex: none; background: #fff; border-top: 1px solid var(--border-subtle); font-size: 14px; max-height: 34vh; overflow: auto; }
+.rodape summary { padding: 6px 16px; cursor: pointer; font-weight: bold; }
+.rodape table { border-collapse: collapse; margin: 0 16px 8px; width: calc(100% - 32px); }
+.rodape th, .rodape td { text-align: left; padding: 3px 8px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+.rodape th { color: var(--text-secondary); font-weight: normal; }
+.rodape .vira-deneb { color: var(--brand-primary); font-weight: bold; }
+.rodape .vira-nativo { color: var(--text-primary); font-weight: bold; }
+.rodape .cortado { padding: 0 16px 8px; color: var(--text-secondary); }
+
+/* Painel de notas (recolhível) */
+.notas { position: fixed; top: 41px; right: 0; bottom: 0; width: 460px; background: #fff; border-left: 1px solid var(--border-subtle); box-shadow: -4px 0 12px rgb(22 50 71 / .12); padding: 16px 20px; overflow: auto; font-size: 14px; line-height: 1.45; z-index: 50; display: none; }
+.notas.aberto { display: block; }
+.notas h2 { font-size: 18px; margin: 0 0 8px; }
+.notas h3 { font-size: 15px; margin: 16px 0 6px; color: var(--brand-area-name); }
+.notas .pend { border-left: 4px solid #8A5A00; background: #F5EBD9; padding: 6px 10px; margin: 6px 0; border-radius: var(--raio-selo); }
+.notas .pend b { color: #8A5A00; }
+.notas ul { padding-left: 18px; margin: 4px 0; }
+
+/* ---------- Palco 1600 × 900 ---------- */
+.palco {
+  position: absolute; left: 0; top: 0; width: 1600px; height: 900px;
+  background: var(--surface-page); transform-origin: top left; transform: translate(var(--dx, 0px), 0) scale(var(--escala, 1));
+  font-size: 16px;
+}
+.abs { position: absolute; }
+
+/* Topo: assinatura 114 × 77, traço, nome da área; menu à direita */
+.topo-marca { left: 24px; top: 24px; height: 77px; display: flex; align-items: center; }
+.topo-marca img { width: 114px; height: 77px; display: block; }
+.topo-marca .traco { width: 1px; height: 66px; background: var(--brand-divider); margin: 0 14px 0 10px; }
+.topo-marca .descritor { font-size: 20px; font-weight: bold; color: var(--brand-area-name); line-height: 1.2; }
+.menu { right: 24px; top: 42px; display: flex; gap: 8px; }
+.menu button { font: inherit; font-size: 16px; height: 40px; padding: 0 18px; border-radius: var(--raio-botao); border: 1px solid var(--brand-primary); background: #fff; color: var(--brand-primary); cursor: pointer; }
+.menu button:hover { background: var(--surface-accent); }
+.menu button[aria-current="page"] { background: var(--brand-primary); color: #fff; font-weight: bold; }
+
+/* Filtros (segmentadores nativos) */
+.filtros { left: 24px; right: 24px; top: 120px; height: 44px; display: flex; align-items: center; gap: 12px; }
+.seg { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-secondary); }
+.seg select { font: inherit; font-size: 16px; color: var(--text-primary); height: 36px; border: 1px solid var(--input); border-radius: 0; background: #fff; padding: 0 8px; min-width: 120px; cursor: pointer; }
+.seg .botoes { display: flex; }
+.seg .botoes button { font: inherit; font-size: 16px; height: 36px; padding: 0 14px; border: 1px solid var(--input); background: #fff; color: var(--text-primary); cursor: pointer; margin-left: -1px; }
+.seg .botoes button:first-child { margin-left: 0; }
+.seg .botoes button[aria-pressed="true"] { background: var(--brand-primary); border-color: var(--brand-primary); color: #fff; font-weight: bold; position: relative; }
+.btn-limpar { font: inherit; font-size: 16px; height: 36px; padding: 0 14px; border-radius: var(--raio-botao); border: 1px solid var(--input); background: #fff; color: var(--text-primary); cursor: pointer; }
+.btn-limpar:hover, .seg .botoes button:hover:not([aria-pressed="true"]) { background: var(--surface-accent); }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 6px 0 10px; border-radius: var(--raio-botao); background: var(--surface-accent); color: var(--brand-primary); font-size: 14px; font-weight: bold; border: 1px solid #A9C6E8; }
+.chip button { font: inherit; font-size: 14px; width: 24px; height: 24px; border: 0; background: transparent; color: var(--brand-primary); cursor: pointer; border-radius: var(--raio-selo); }
+.chip button:hover { background: #fff; }
+.meta-corte { margin-left: auto; font-size: 14px; color: var(--text-secondary); text-align: right; line-height: 1.3; }
+
+/* Linha-resumo (cartão nativo com medida de texto) */
+.resumo { left: 24px; right: 24px; top: 176px; height: 44px; background: var(--surface-card); border: 1px solid var(--border-subtle); border-left: 4px solid var(--brand-primary); border-radius: var(--raio-cartao); padding: 0 16px; display: flex; align-items: center; font-size: 16px; white-space: nowrap; overflow: hidden; }
+.resumo b { font-weight: bold; }
+
+/* Contêiner de visual */
+.vis { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--raio-cartao); padding: 12px 16px; overflow: hidden; }
+.vis h2 { margin: 0; font-size: 20px; font-weight: bold; color: var(--text-primary); }
+.vis .sub { font-size: 14px; color: var(--text-secondary); margin-top: 2px; }
+.vis svg { display: block; overflow: visible; }
+.vis svg text { font-family: var(--fonte); }
+body.etiquetas [data-vira]::after {
+  content: attr(data-vira); position: absolute; right: 6px; top: 6px; font-size: 14px; font-weight: bold;
+  background: #FFF; color: var(--brand-primary); border: 1px dashed var(--brand-primary); border-radius: var(--raio-selo); padding: 1px 6px; z-index: 5;
+}
+body.etiquetas [data-vira^="Nativo"]::after { color: var(--text-primary); border-color: var(--text-primary); }
+
+/* KPIs */
+.kpi { cursor: default; }
+.kpi .t { font-size: 16px; font-weight: bold; }
+.kpi .v { font-size: 40px; font-weight: bold; line-height: 1.1; margin: 2px 0 4px; white-space: nowrap; }
+.kpi .v small { font-size: 16px; font-weight: normal; color: var(--text-secondary); margin-left: 6px; }
+.kpi .l { font-size: 14px; color: var(--text-primary); line-height: 1.4; white-space: nowrap; }
+.kpi .l.s { color: var(--text-secondary); }
+.kpi .spark { position: absolute; right: 14px; top: 14px; }
+.aviso-medida { display: inline-block; font-size: 14px; font-weight: bold; color: #8A5A00; background: #F5EBD9; border-radius: var(--raio-selo); padding: 1px 6px; }
+
+/* Tabela nativa (estilo do Power BI) */
+table.pbi { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.pbi th { text-align: left; font-weight: bold; color: var(--text-secondary); padding: 6px 8px; border-bottom: 1px solid var(--text-secondary); white-space: nowrap; }
+table.pbi td { padding: 0 8px; height: 31px; border-bottom: 1px solid var(--border-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 0; }
+table.pbi td.n, table.pbi th.n { text-align: right; }
+table.pbi tbody tr { cursor: pointer; }
+table.pbi tbody tr:hover { background: var(--surface-accent); }
+table.pbi tbody tr.sel { background: var(--surface-accent); box-shadow: inset 3px 0 0 var(--brand-primary); font-weight: bold; }
+table.pbi tbody tr.esm { opacity: .45; }
+.barra-celula { position: relative; height: 22px; }
+.barra-celula i { position: absolute; left: 0; top: 3px; bottom: 3px; background: #A9C6E8; }
+.barra-celula span { position: relative; padding-left: 4px; line-height: 22px; }
+
+/* Clicáveis no SVG */
+.clic { cursor: pointer; }
+.clic:hover .realce { stroke: var(--text-primary); stroke-width: 1.5; }
+.mes-rot:hover { text-decoration: underline; }
+
+/* Dica (tooltip do Power BI) */
+#dica { position: fixed; z-index: 100; pointer-events: none; background: #fff; border: 1px solid var(--input); border-radius: var(--raio-botao); padding: 8px 10px; font-size: 14px; line-height: 1.4; color: var(--text-primary); box-shadow: 0 4px 10px rgb(22 50 71 / .15); display: none; max-width: 380px; }
+#dica .dt { font-weight: bold; margin-bottom: 2px; }
+#dica table { border-collapse: collapse; }
+#dica td { padding: 0 10px 0 0; white-space: nowrap; }
+#dica td.n { text-align: right; padding-right: 0; }
+
+/* Documentação */
+.doc-abas { left: 24px; top: 176px; display: flex; gap: 0; }
+.doc-abas button { font: inherit; font-size: 16px; height: 40px; padding: 0 18px; border: 1px solid var(--input); background: #fff; color: var(--text-primary); cursor: pointer; margin-left: -1px; }
+.doc-abas button[aria-pressed="true"] { background: var(--brand-primary); color: #fff; border-color: var(--brand-primary); font-weight: bold; }
+.doc-abas button:hover:not([aria-pressed="true"]) { background: var(--surface-accent); }
+.doc { font-size: 14px; line-height: 1.45; }
+.doc h2 { font-size: 20px; margin: 0 0 8px; }
+.doc h3 { font-size: 16px; margin: 0 0 6px; color: var(--text-primary); }
+.doc p { margin: 0 0 6px; }
+.doc ul { margin: 0 0 6px; padding-left: 18px; }
+.doc li { margin-bottom: 3px; }
+.doc table.pbi td { height: auto; padding: 4px 8px; white-space: normal; max-width: none; overflow: visible; }
+.doc table.pbi tbody tr { cursor: default; }
+.doc table.pbi tbody tr:hover { background: transparent; }
+.selo { display: inline-block; font-size: 14px; font-weight: bold; border-radius: var(--raio-selo); padding: 0 6px; }
+.selo.conf { color: #8A5A00; background: #F5EBD9; }
+.selo.ok { color: #17694F; background: #DCEFE9; }
+.sw { display: inline-block; width: 12px; height: 12px; vertical-align: -1px; margin-right: 6px; }

@@ -1,0 +1,55 @@
+relationship 897db75d-6484-49a7-8b9f-998040d0b565
+	fromColumn: fRegistroRotina.ChavePessoa
+	toColumn: dPessoa.ChavePessoa
+
+relationship 947af774-dccc-49b9-853e-16a0a22d4657
+	fromColumn: fRegistroRotina.Data
+	toColumn: dCalendario.Data
+
+relationship 6b8a6c27-6fd5-4d66-b7c8-4cc733db37b0
+	fromColumn: fRegistroRotina.Indicador
+	toColumn: dIndicador.Indicador
+
+relationship 09ac2318-401c-46b4-9e30-d0f7b01ceff8
+	fromColumn: fMetaDia.ChavePessoa
+	toColumn: dPessoa.ChavePessoa
+
+relationship c2c9e5e2-586d-4bcb-8a94-2e7cf32db64f
+	fromColumn: fMetaDia.Data
+	toColumn: dCalendario.Data
+
+relationship 1c563c3b-7229-4832-b0d3-8b127d3882cb
+	fromColumn: fMetaDia.Indicador
+	toColumn: dIndicador.Indicador
+
+relationship 51bcdcf6-a9bb-47c4-af15-759a4b0a8616
+	fromColumn: fJustificativa.ChavePessoa
+	toColumn: dPessoa.ChavePessoa
+
+relationship fe05db88-ecdf-4010-969d-421de010ece9
+	fromColumn: fJustificativa.Data
+	toColumn: dCalendario.Data
+
+relationship d9118b42-7f06-416a-9ab8-8e190ed85c3d
+	fromColumn: fJustificativa.CodMotivo
+	toColumn: dMotivoJustificativa.CodMotivo
+
+relationship bd6ca9a1-4ca0-4c3c-a570-7ace868b4d42
+	fromColumn: fTreinamentoFoto.ChavePessoa
+	toColumn: dPessoa.ChavePessoa
+
+relationship 8540c09f-e970-4bf5-bea3-9c8fead20bb1
+	fromColumn: fTreinamentoFoto.DataFoto
+	toColumn: dCalendario.Data
+
+relationship 1005aff3-8d9e-4a53-8019-b05c68bc1010
+	fromColumn: fFeriasFoto.ChavePessoa
+	toColumn: dPessoa.ChavePessoa
+
+relationship f4dda6b0-ad98-4d2b-9aea-ac0ff7884ed2
+	fromColumn: fFeriasFoto.DataFoto
+	toColumn: dCalendario.Data
+
+relationship df7c96f1-bdf4-42b5-a713-a4c1c94ef510
+	fromColumn: Metas.Indicador
+	toColumn: dIndicador.Indicador

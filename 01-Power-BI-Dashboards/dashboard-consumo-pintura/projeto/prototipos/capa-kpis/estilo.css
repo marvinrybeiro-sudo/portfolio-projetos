@@ -1,0 +1,46 @@
+/* Tokens de templates/design-system.md. Capa com KPIs: título 72 px mantido (abertura; só 1 título por página). */
+:root {
+  --brand-primary: #0057A5; --brand-area-name: #135B93; --brand-divider: #C5D8EA;
+  --surface-page: #F3F7F9; --surface-card: #FFFFFF; --text-primary: #163247; --text-secondary: #566978; --border-subtle: #E3EBF0;
+  --raio-botao: 4px; --raio-cartao: 6px; --fonte: Arial, Helvetica, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #DDE5EB; font-family: var(--fonte); color: var(--text-primary); }
+body { display: flex; flex-direction: column; }
+.barra-prototipo { padding: 6px 16px; font-size: 14px; background: #fff; border-bottom: 1px solid var(--border-subtle); }
+.rodape { padding: 4px 16px; font-size: 13px; line-height: 1.35; background: #fff; border-top: 1px solid var(--border-subtle); }
+.rodape p { margin: 3px 0; }
+.area { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.palco { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; background: var(--surface-page); transform-origin: top left; transform: scale(var(--escala, 1)); }
+
+.marca { position: absolute; left: 96px; top: 64px; width: 171px; height: 115px; }
+.texto { position: absolute; left: 96px; top: 226px; }
+.descritor { margin: 0 0 6px; font-size: 20px; font-weight: bold; color: var(--brand-area-name); }
+h1 { margin: 0; font-size: 72px; line-height: 80px; font-weight: bold; }
+.periodo { margin: 14px 0 0; font-size: 20px; line-height: 28px; color: var(--text-secondary); }
+
+.kpis { position: absolute; left: 96px; top: 440px; width: 1408px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.kpi { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--raio-cartao); padding: 14px 20px 16px; display: flex; flex-direction: column; height: 156px; }
+.kpi .t { font-size: 16px; font-weight: bold; line-height: 22px; }
+.kpi .n { margin-top: 12px; font-size: 40px; font-weight: bold; line-height: 46px; white-space: nowrap; }
+.kpi .l { margin-top: 8px; font-size: 14px; line-height: 18px; color: var(--text-secondary); }
+.kpi .l + .l { margin-top: 2px; }
+.kpi .l.d { color: var(--text-primary); font-weight: bold; }
+
+.botao { position: absolute; left: 96px; top: 640px; display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 28px; font-size: 20px; font-weight: bold; text-decoration: none; color: #fff; background: var(--brand-primary); border: 1px solid var(--brand-primary); border-radius: var(--raio-botao); }
+.botao:hover { background: #004A8C; border-color: #004A8C; }
+.botao:focus-visible, .pausa:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 3px; }
+
+/* detalhe: pintor pequeno no canto inferior direito */
+.ilustra { position: absolute; left: 1320px; top: 664px; width: 184px; height: 184px; }
+.pausa { position: absolute; left: 1176px; top: 812px; width: 132px; height: 36px; padding: 0 8px; font: 14px var(--fonte); color: var(--text-secondary); background: transparent; border: 1px solid var(--brand-divider); border-radius: var(--raio-botao); cursor: pointer; }
+.pausa:hover { color: var(--text-primary); border-color: var(--text-secondary); }
+.fonte { position: absolute; left: 96px; bottom: 40px; width: 1070px; font-size: 14px; line-height: 18px; color: var(--text-secondary); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .pausa { display: none; } }
+
+/* Menu de navegação entre páginas (canto superior direito): ativo = azul de marca com texto branco; demais = branco, borda azul-clara, texto azul em negrito */
+.menu { position: absolute; right: 96px; top: 64px; display: flex; gap: 8px; }
+.menu a { display: inline-flex; align-items: center; justify-content: center; height: 36px; min-width: 96px; padding: 0 20px; font-size: 16px; font-weight: bold; text-decoration: none; white-space: nowrap; color: var(--brand-primary); background: var(--surface-card); border: 1px solid var(--brand-divider); border-radius: var(--raio-botao); }
+.menu a:hover { background: #E6EEF6; border-color: var(--brand-primary); }
+.menu a[aria-current="page"] { color: #fff; background: var(--brand-primary); border-color: var(--brand-primary); }
+.menu a:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }

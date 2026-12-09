@@ -1,0 +1,218 @@
+/// Ponte certificado → ativo (tabela calculada): uma linha por arquivo e ativo. TAG de balança = a balança; TAG de ROTA (certificados de pesos, decisão de 03/12/2026) = todos os pesos ativos da rota, uma linha por peso (ViaRota = Sim); reserva: Asset Number do peso.
+/// TAG sem ativo fica com ChaveAtivo vazia ("Fora do cadastro" ou "Peso desativado"): lista de conferência, fora das contagens. Liga Fato_Certificado (IdCertificado) a Hierarquia_Ativos (ChaveAtivo).
+table Certificado_Ativo
+	lineageTag: a2626142-cf59-4967-a58b-9a0291e3029d
+
+	/// Arquivo do certificado (Fato_Certificado[IdCertificado]).
+	column IdCertificado
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 08dcfa30-3ab2-4737-bbff-1c248ff17b40
+		summarizeBy: none
+		sourceColumn: [IdCertificado]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// TAG como digitada na coluna TAGs (aparada): Asset Number da balança, TAG da rota de pesos ou Asset Number do peso.
+	column Tag
+		dataType: string
+		lineageTag: fbc2e49c-ae62-4da5-b33e-30cf37642d5f
+		summarizeBy: none
+		sourceColumn: [Tag]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Rota de origem quando o peso entrou pela TAG da rota (= Hierarquia_Ativos[Rota] do peso); vazia nas balanças e no peso pelo Asset Number.
+	column Rota
+		dataType: string
+		lineageTag: d0ecbba0-5b69-4f2e-a319-d1dd62f05f9c
+		summarizeBy: none
+		sourceColumn: [Rota]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// "Sim" quando a linha veio da expansão da rota; "Não" nos demais casos.
+	column ViaRota
+		dataType: string
+		lineageTag: 36a1edde-4c24-475f-8438-86d14fda8087
+		summarizeBy: none
+		sourceColumn: [ViaRota]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Ativo do cadastro manutenível (balança ou peso ativo); vazia = fora do cadastro.
+	column ChaveAtivo
+		dataType: string
+		isHidden
+		lineageTag: 739e4e46-3c6f-4838-9b82-40b95e3f3ba0
+		summarizeBy: none
+		sourceColumn: [ChaveAtivo]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Balança, Peso, Peso desativado ou Fora do cadastro (inclui ativos com Manutenível = 0, rota sem peso ativo e TAG digitada errada).
+	column SituacaoTag
+		dataType: string
+		lineageTag: 76240c1e-1001-4a98-a0f2-1639698b6986
+		summarizeBy: none
+		sourceColumn: [SituacaoTag]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Data da calibração do arquivo (cópia, para o último certificado por ativo sem relação bidirecional).
+	column DataCalibracao
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 80c6d9af-2fda-4344-8ee4-67f274b8bcea
+		summarizeBy: none
+		sourceColumn: [DataCalibracao]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Modificado do arquivo (cópia; desempate do último certificado).
+	column Modificado
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: ce74ae54-58b8-4f17-b950-20cb455e7ef9
+		summarizeBy: none
+		sourceColumn: [Modificado]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Link do PDF (cópia de Fato_Certificado[Url]); alimenta [Link do Último Certificado].
+	column Url
+		dataType: string
+		isHidden
+		lineageTag: 77c78992-e400-4323-bc95-864b33db11fb
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: [Url]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nº do documento (cópia de Fato_Certificado).
+	column NumeroCertificado
+		dataType: string
+		isHidden
+		lineageTag: ca32d78c-691c-46ab-b0de-aa472c18374d
+		summarizeBy: none
+		sourceColumn: [NumeroCertificado]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// "Sim" no último documento do ATIVO: maior DataCalibracao; desempate Modificado e depois o ID (P8). Sem data não concorre.
+	column Ultimo
+		dataType: string
+		lineageTag: b6581474-8ae7-427e-890e-d4b0cd702978
+		summarizeBy: none
+		sourceColumn: [Ultimo]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Certificado_Ativo = calculated
+		mode: import
+		source =
+				VAR Tags =
+				    SELECTCOLUMNS(
+				        Certificado_Tag,
+				        "cId", Certificado_Tag[IdCertificado],
+				        "cTag", Certificado_Tag[Tag],
+				        "cData", Certificado_Tag[DataCalibracao],
+				        "cModificado", Certificado_Tag[Modificado],
+				        "cUrl", Certificado_Tag[Url],
+				        "cNumero", Certificado_Tag[NumeroCertificado]
+				    )
+				// Cada TAG: (1) balança por Asset Number; senão (2) rota -> todos os pesos ativos da rota (a rota é calibrada junta,
+				// mesmo que o certificado cubra só parte dela); senão (3) peso ativo pela Tag (reserva); senão fora do cadastro.
+				VAR Resolvidas =
+				    GENERATE(
+				        Tags,
+				        VAR TagCertificado = [cTag]
+				        VAR Balanca =
+				            LOOKUPVALUE(
+				                Fato_Balanca_Calibracao[ChaveAtivo],
+				                Fato_Balanca_Calibracao[Tag_eAM], TagCertificado,
+				                BLANK()
+				            )
+				        VAR PesosDaRota =
+				            FILTER(
+				                Fato_Peso_Calibracao,
+				                Fato_Peso_Calibracao[AssetRoute] = TagCertificado
+				                    && Fato_Peso_Calibracao[StatusCadastro] = "Ativo"
+				            )
+				        VAR ViaRota = ISBLANK(Balanca) && NOT ISEMPTY(PesosDaRota)
+				        VAR Peso =
+				            LOOKUPVALUE(
+				                Fato_Peso_Calibracao[ChaveAtivo],
+				                Fato_Peso_Calibracao[Tag], TagCertificado,
+				                Fato_Peso_Calibracao[StatusCadastro], "Ativo",
+				                BLANK()
+				            )
+				        VAR PesoDesativado =
+				            LOOKUPVALUE(
+				                Fato_Peso_Calibracao[ChaveAtivo],
+				                Fato_Peso_Calibracao[Tag], TagCertificado,
+				                Fato_Peso_Calibracao[StatusCadastro], "Desativado",
+				                BLANK()
+				            )
+				        VAR Situacao =
+				            IF(
+				                NOT ISBLANK(Balanca), "Balança",
+				                IF(NOT ISBLANK(Peso), "Peso", IF(NOT ISBLANK(PesoDesativado), "Peso desativado", "Fora do cadastro"))
+				            )
+				        RETURN
+				            UNION(
+				                FILTER(
+				                    ROW("ChaveAtivo", COALESCE(Balanca, Peso), "Situacao", Situacao, "ViaRota", "Não"),
+				                    NOT ViaRota
+				                ),
+				                SELECTCOLUMNS(
+				                    FILTER(PesosDaRota, ViaRota),
+				                    "ChaveAtivo", Fato_Peso_Calibracao[ChaveAtivo],
+				                    "Situacao", "Peso",
+				                    "ViaRota", "Sim"
+				                )
+				            )
+				    )
+				VAR Base =
+				    SELECTCOLUMNS(
+				        Resolvidas,
+				        "IdCertificado", [cId],
+				        "Tag", [cTag],
+				        "Rota", IF([ViaRota] = "Sim", [cTag]),
+				        "ViaRota", [ViaRota],
+				        "ChaveAtivo", [ChaveAtivo],
+				        "SituacaoTag", [Situacao],
+				        "DataCalibracao", [cData],
+				        "Modificado", [cModificado],
+				        "Url", [cUrl],
+				        "NumeroCertificado", [cNumero]
+				    )
+				// Último documento de cada ATIVO (P8): maior DataCalibracao; desempate Modificado e depois o ID. Sem data não concorre.
+				RETURN
+				    ADDCOLUMNS(
+				        Base,
+				        "Ultimo",
+				            VAR vChave = [ChaveAtivo]
+				            VAR vData = [DataCalibracao]
+				            VAR vModif = [Modificado]
+				            VAR vId = [IdCertificado]
+				            VAR MaisNovos =
+				                FILTER(
+				                    Base,
+				                    [ChaveAtivo] = vChave
+				                        && NOT ISBLANK([DataCalibracao])
+				                        && (
+				                            [DataCalibracao] > vData
+				                                || ([DataCalibracao] = vData && ([Modificado] > vModif || ([Modificado] = vModif && [IdCertificado] > vId)))
+				                        )
+				                )
+				            RETURN
+				                IF(NOT ISBLANK(vChave) && NOT ISBLANK(vData) && ISEMPTY(MaisNovos), "Sim", "Não")
+				    )
+

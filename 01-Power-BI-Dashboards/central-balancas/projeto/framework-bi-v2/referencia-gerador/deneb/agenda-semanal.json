@@ -1,0 +1,1065 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Agenda por semana ISO, horizonte completo, com coluna de atrasadas e rolagem lateral. Semanas sem calibração não viram coluna: um tracejado '+N sem.' marca o salto. Escala: 14 px rótulos, 20 px título. Campos: Semana (Dim_Calendario[AnoSemanaISO]), Ordem (AnoSemanaISOOrdem), Balancas, Pesos ('na Agenda'), BalancasAtraso, PesosAtraso ('Atrasadas na Agenda'). Selecionado (via __selected__ ou clique): coluna com contorno azul, demais barras esmaecidas; segundo clique limpa. Entrada ao carregar: barras crescem da base, coluna a coluna (passoEntrada por coluna, até 12). duracaoEntrada = 0 desliga.",
+  "width": {
+    "signal": "pbiContainerWidth"
+  },
+  "height": {
+    "signal": "pbiContainerHeight"
+  },
+  "autosize": {
+    "type": "none"
+  },
+  "padding": 0,
+  "background": "#FFFFFF",
+  "signals": [
+    {
+      "name": "duracaoEntrada",
+      "value": 600
+    },
+    {
+      "name": "passoEntrada",
+      "value": 25
+    },
+    {
+      "name": "t0",
+      "init": "now()"
+    },
+    {
+      "name": "t",
+      "init": "now()",
+      "on": [
+        {
+          "events": {
+            "type": "timer",
+            "throttle": 40
+          },
+          "update": "t - t0 < duracaoEntrada + 80 ? now() : t"
+        }
+      ]
+    },
+    {
+      "name": "entrada",
+      "update": "duracaoEntrada > 0 ? t - t0 : 1e9"
+    },
+    {
+      "name": "duracaoLinha",
+      "update": "max(1, duracaoEntrada - 12 * passoEntrada)"
+    },
+    {
+      "name": "pEntrada",
+      "update": "(1 - pow(1 - clamp(entrada / duracaoEntrada, 0, 1), 3))"
+    },
+    {
+      "name": "topo",
+      "value": 52
+    },
+    {
+      "name": "esquerda",
+      "value": 12
+    },
+    {
+      "name": "passo",
+      "value": 64
+    },
+    {
+      "name": "larguraBarra",
+      "value": 22
+    },
+    {
+      "name": "larguraPlot",
+      "update": "max(10, width - esquerda - 12)"
+    },
+    {
+      "name": "alturaPlot",
+      "update": "max(10, height - topo - 50)"
+    },
+    {
+      "name": "totalAtraso",
+      "update": "length(data('atrasoTotal')) ? data('atrasoTotal')[0].soma : 0"
+    },
+    {
+      "name": "totalProgramado",
+      "update": "length(data('programadoTotal')) ? data('programadoTotal')[0].soma : 0"
+    },
+    {
+      "name": "totalColunas",
+      "update": "length(data('colunas'))"
+    },
+    {
+      "name": "folga",
+      "value": 40
+    },
+    {
+      "name": "totalSaltos",
+      "update": "length(data('saltos'))"
+    },
+    {
+      "name": "larguraConteudo",
+      "update": "totalColunas * passo + totalSaltos * folga"
+    },
+    {
+      "name": "rolagemMax",
+      "update": "max(0, larguraConteudo - larguraPlot)"
+    },
+    {
+      "name": "rolagem",
+      "value": 0,
+      "on": [
+        {
+          "events": "wheel!",
+          "force": true,
+          "update": "clamp(rolagem + (abs(event.deltaX) > abs(event.deltaY) ? event.deltaX : event.deltaY), 0, rolagemMax)"
+        },
+        {
+          "events": {
+            "signal": "rolagemMax"
+          },
+          "update": "clamp(rolagem, 0, rolagemMax)"
+        }
+      ]
+    },
+    {
+      "name": "colunaSelecionada",
+      "value": "",
+      "on": [
+        {
+          "events": "@barra:click, @faixa:click",
+          "update": "datum.sel ? '' : datum.coluna"
+        },
+        {
+          "events": "@fundo:click",
+          "update": "''"
+        }
+      ]
+    },
+    {
+      "name": "filtroPbi",
+      "on": [
+        {
+          "events": "@barra:click, @faixa:click",
+          "update": "datum.sel ? pbiCrossFilterClear() : pbiCrossFilterApply(event, datum.filtro, {limit: 2500})"
+        },
+        {
+          "events": "@fundo:click",
+          "update": "pbiCrossFilterClear()"
+        }
+      ]
+    },
+    {
+      "name": "algumSel",
+      "update": "length(data('colunasSel')) > 0"
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "atrasoTotal",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "b",
+          "expr": "isValid(datum.BalancasAtraso) ? datum.BalancasAtraso : 0"
+        },
+        {
+          "type": "formula",
+          "as": "p",
+          "expr": "isValid(datum.PesosAtraso) ? datum.PesosAtraso : 0"
+        },
+        {
+          "type": "formula",
+          "as": "temAtraso",
+          "expr": "datum.b + datum.p > 0 ? 1 : 0"
+        },
+        {
+          "type": "formula",
+          "as": "selAtraso",
+          "expr": "datum.temAtraso && datum.__selected__ == 'on' ? 1 : 0"
+        },
+        {
+          "type": "aggregate",
+          "fields": [
+            "b",
+            "p",
+            "temAtraso",
+            "selAtraso"
+          ],
+          "ops": [
+            "sum",
+            "sum",
+            "sum",
+            "sum"
+          ],
+          "as": [
+            "Balancas",
+            "Pesos",
+            "nAtraso",
+            "nSelAtraso"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "soma",
+          "expr": "datum.Balancas + datum.Pesos"
+        },
+        {
+          "type": "filter",
+          "expr": "datum.soma > 0"
+        },
+        {
+          "type": "formula",
+          "as": "coluna",
+          "expr": "'ATRASADAS'"
+        },
+        {
+          "type": "formula",
+          "as": "indice",
+          "expr": "0"
+        },
+        {
+          "type": "formula",
+          "as": "ehAtraso",
+          "expr": "true"
+        },
+        {
+          "type": "formula",
+          "as": "rotulo",
+          "expr": "'Atraso'"
+        },
+        {
+          "type": "formula",
+          "as": "ano",
+          "expr": "''"
+        },
+        {
+          "type": "formula",
+          "as": "filtro",
+          "expr": "'datum.BalancasAtraso > 0 || datum.PesosAtraso > 0'"
+        },
+        {
+          "type": "formula",
+          "as": "sel",
+          "expr": "colunaSelecionada == 'ATRASADAS' || (datum.nSelAtraso > 0 && datum.nSelAtraso == datum.nAtraso)"
+        }
+      ]
+    },
+    {
+      "name": "semanas",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "Balancas",
+          "expr": "isValid(datum.Balancas) ? datum.Balancas : 0"
+        },
+        {
+          "type": "formula",
+          "as": "Pesos",
+          "expr": "isValid(datum.Pesos) ? datum.Pesos : 0"
+        },
+        {
+          "type": "filter",
+          "expr": "datum.Balancas + datum.Pesos > 0"
+        },
+        {
+          "type": "formula",
+          "as": "semIdx",
+          "expr": "round((time(datetime(floor(datum.Ordem / 100), 0, 4)) - ((day(datetime(floor(datum.Ordem / 100), 0, 4)) + 6) % 7) * 86400000 + (datum.Ordem % 100 - 1) * 604800000) / 604800000)"
+        },
+        {
+          "type": "window",
+          "sort": {
+            "field": "Ordem",
+            "order": "ascending"
+          },
+          "ops": [
+            "row_number",
+            "lag"
+          ],
+          "fields": [
+            null,
+            "semIdx"
+          ],
+          "as": [
+            "n",
+            "semIdxAnterior"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "salto",
+          "expr": "isValid(datum.semIdxAnterior) ? datum.semIdx - datum.semIdxAnterior - 1 : 0"
+        },
+        {
+          "type": "formula",
+          "as": "coluna",
+          "expr": "datum.Semana"
+        },
+        {
+          "type": "formula",
+          "as": "sel",
+          "expr": "datum.__selected__ == 'on' || colunaSelecionada == datum.coluna"
+        },
+        {
+          "type": "formula",
+          "as": "indice",
+          "expr": "datum.n - 1 + (totalAtraso > 0 ? 1 : 0)"
+        },
+        {
+          "type": "formula",
+          "as": "ehAtraso",
+          "expr": "false"
+        },
+        {
+          "type": "formula",
+          "as": "rotulo",
+          "expr": "'S' + slice(datum.Semana, -2)"
+        },
+        {
+          "type": "formula",
+          "as": "ano",
+          "expr": "slice(datum.Semana, 0, 4)"
+        },
+        {
+          "type": "formula",
+          "as": "filtro",
+          "expr": "'datum.Semana == _{Semana}_'"
+        }
+      ]
+    },
+    {
+      "name": "programadoTotal",
+      "source": "semanas",
+      "transform": [
+        {
+          "type": "aggregate",
+          "fields": [
+            "Balancas",
+            "Pesos"
+          ],
+          "ops": [
+            "sum",
+            "sum"
+          ],
+          "as": [
+            "b",
+            "p"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "soma",
+          "expr": "datum.b + datum.p"
+        }
+      ]
+    },
+    {
+      "name": "colunas",
+      "source": [
+        "atrasoTotal",
+        "semanas"
+      ],
+      "transform": [
+        {
+          "type": "formula",
+          "as": "temSalto",
+          "expr": "datum.salto > 0 ? 1 : 0"
+        },
+        {
+          "type": "window",
+          "sort": {
+            "field": "indice",
+            "order": "ascending"
+          },
+          "ops": [
+            "lag",
+            "sum"
+          ],
+          "fields": [
+            "ano",
+            "temSalto"
+          ],
+          "as": [
+            "anoAnterior",
+            "saltosAcum"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "mostraAno",
+          "expr": "!datum.ehAtraso && datum.ano != datum.anoAnterior"
+        },
+        {
+          "type": "formula",
+          "as": "x0",
+          "expr": "datum.indice * passo + datum.saltosAcum * folga"
+        }
+      ]
+    },
+    {
+      "name": "colunasSel",
+      "source": "colunas",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.sel"
+        }
+      ]
+    },
+    {
+      "name": "saltos",
+      "source": "colunas",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.temSalto == 1"
+        }
+      ]
+    },
+    {
+      "name": "barras",
+      "source": "colunas",
+      "transform": [
+        {
+          "type": "fold",
+          "fields": [
+            "Balancas",
+            "Pesos"
+          ],
+          "as": [
+            "tipo",
+            "qtd"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "tipoRotulo",
+          "expr": "datum.tipo == 'Balancas' ? 'Balanças' : 'Pesos'"
+        },
+        {
+          "type": "formula",
+          "as": "xb",
+          "expr": "datum.x0 + passo / 2 - larguraBarra - 1 + (datum.tipo == 'Pesos' ? larguraBarra + 2 : 0)"
+        }
+      ]
+    },
+    {
+      "name": "legenda",
+      "values": [
+        {
+          "ordem": 0,
+          "texto": "Balanças",
+          "tipo": "Balancas"
+        },
+        {
+          "ordem": 1,
+          "texto": "Pesos",
+          "tipo": "Pesos"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "y",
+      "type": "linear",
+      "domain": {
+        "data": "barras",
+        "field": "qtd"
+      },
+      "domainMin": 0,
+      "nice": true,
+      "zero": true,
+      "range": [
+        {
+          "signal": "alturaPlot"
+        },
+        20
+      ]
+    },
+    {
+      "name": "cor",
+      "type": "ordinal",
+      "domain": [
+        "Balancas",
+        "Pesos"
+      ],
+      "range": [
+        "#0057A5",
+        "#9A7CC9"
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "name": "fundo",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "width": {
+            "signal": "width"
+          },
+          "height": {
+            "signal": "height"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 36
+          },
+          "text": {
+            "value": "Agenda por semana"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 20
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#123E60"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 14"
+          },
+          "y": {
+            "value": 36
+          },
+          "align": {
+            "value": "right"
+          },
+          "text": {
+            "signal": "(totalAtraso > 0 ? totalAtraso + ' atrasadas · ' : '') + totalProgramado + ' programadas'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#0057A5"
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "from": {
+        "data": "legenda"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "228 + datum.ordem * 86"
+          },
+          "y": {
+            "value": 30
+          },
+          "shape": {
+            "value": "square"
+          },
+          "size": {
+            "value": 100
+          },
+          "fill": {
+            "scale": "cor",
+            "field": "tipo"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "legenda"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "238 + datum.ordem * 86"
+          },
+          "y": {
+            "value": 30
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "field": "texto"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fill": {
+            "value": "#566978"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width / 2"
+          },
+          "y": {
+            "signal": "topo + alturaPlot / 2"
+          },
+          "align": {
+            "value": "center"
+          },
+          "text": {
+            "signal": "totalColunas == 0 ? 'Nenhuma calibração para os filtros selecionados' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fill": {
+            "value": "#566978"
+          }
+        }
+      }
+    },
+    {
+      "type": "group",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "esquerda"
+          },
+          "y": {
+            "signal": "topo"
+          },
+          "width": {
+            "signal": "larguraPlot"
+          },
+          "height": {
+            "signal": "alturaPlot + 46"
+          },
+          "clip": {
+            "value": true
+          }
+        }
+      },
+      "marks": [
+        {
+          "type": "rect",
+          "name": "faixa",
+          "from": {
+            "data": "colunas"
+          },
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "datum.x0 - rolagem + 3"
+              },
+              "width": {
+                "signal": "passo - 6"
+              },
+              "y": {
+                "value": -4
+              },
+              "y2": {
+                "signal": "alturaPlot + 44"
+              },
+              "cornerRadius": {
+                "value": 6
+              },
+              "fill": {
+                "signal": "datum.sel ? '#0057A5' : datum.ehAtraso ? '#D84A52' : '#0057A5'"
+              },
+              "fillOpacity": {
+                "signal": "datum.sel ? 0.12 : datum.ehAtraso ? 0.06 : 0"
+              },
+              "cursor": {
+                "value": "pointer"
+              },
+              "tooltip": {
+                "signal": "{'Coluna': datum.ehAtraso ? 'Atrasadas' : datum.Semana, 'Balanças': datum.Balancas, 'Pesos': datum.Pesos}"
+              },
+              "stroke": {
+                "value": "#0057A5"
+              },
+              "strokeWidth": {
+                "signal": "datum.sel ? 2 : 0"
+              }
+            },
+            "hover": {
+              "fillOpacity": {
+                "signal": "datum.sel ? 0.12 : 0.09"
+              }
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 0
+              },
+              "x2": {
+                "signal": "larguraPlot"
+              },
+              "y": {
+                "signal": "alturaPlot + 0.5"
+              },
+              "stroke": {
+                "value": "#E3EBF0"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "name": "barra",
+          "from": {
+            "data": "barras"
+          },
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "datum.xb - rolagem"
+              },
+              "width": {
+                "signal": "larguraBarra"
+              },
+              "y": {
+                "signal": "scale('y', datum.qtd * (1 - pow(1 - clamp((entrada - min(max(0, datum.x0) / passo, 12) * passoEntrada) / duracaoLinha, 0, 1), 3)))"
+              },
+              "y2": {
+                "scale": "y",
+                "value": 0
+              },
+              "cornerRadiusTopLeft": {
+                "value": 3
+              },
+              "cornerRadiusTopRight": {
+                "value": 3
+              },
+              "fill": {
+                "scale": "cor",
+                "field": "tipo"
+              },
+              "fillOpacity": {
+                "signal": "!algumSel || datum.sel ? 1 : 0.25"
+              },
+              "cursor": {
+                "value": "pointer"
+              },
+              "tooltip": {
+                "signal": "{'Coluna': datum.ehAtraso ? 'Atrasadas' : datum.Semana, 'Tipo': datum.tipoRotulo, 'Calibrações': datum.qtd}"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "from": {
+            "data": "barras"
+          },
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "datum.xb - rolagem + larguraBarra / 2"
+              },
+              "y": {
+                "signal": "scale('y', datum.qtd * (1 - pow(1 - clamp((entrada - min(max(0, datum.x0) / passo, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) - 5"
+              },
+              "align": {
+                "value": "center"
+              },
+              "text": {
+                "signal": "datum.qtd > 0 ? datum.qtd : ''"
+              },
+              "font": {
+                "value": "Arial"
+              },
+              "fontSize": {
+                "value": 14
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "fill": {
+                "value": "#163247"
+              },
+              "opacity": {
+                "signal": "(1 - pow(1 - clamp((entrada - min(max(0, datum.x0) / passo, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "from": {
+            "data": "colunas"
+          },
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "datum.x0 - rolagem + passo / 2"
+              },
+              "y": {
+                "signal": "alturaPlot + 19"
+              },
+              "align": {
+                "value": "center"
+              },
+              "text": {
+                "field": "rotulo"
+              },
+              "font": {
+                "value": "Arial"
+              },
+              "fontSize": {
+                "value": 14
+              },
+              "fontWeight": {
+                "signal": "datum.ehAtraso || datum.sel ? 'bold' : 'normal'"
+              },
+              "fill": {
+                "signal": "datum.ehAtraso ? '#B83740' : '#566978'"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "from": {
+            "data": "colunas"
+          },
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "datum.x0 - rolagem + passo / 2"
+              },
+              "y": {
+                "signal": "alturaPlot + 37"
+              },
+              "align": {
+                "value": "center"
+              },
+              "text": {
+                "signal": "datum.mostraAno ? datum.ano : ''"
+              },
+              "font": {
+                "value": "Arial"
+              },
+              "fontSize": {
+                "value": 14
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "fill": {
+                "value": "#0057A5"
+              }
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "from": {
+            "data": "saltos"
+          },
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "datum.x0 - folga / 2 - rolagem"
+              },
+              "y": {
+                "value": 6
+              },
+              "y2": {
+                "signal": "alturaPlot"
+              },
+              "stroke": {
+                "value": "#7D8D99"
+              },
+              "strokeDash": {
+                "value": [
+                  3,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "from": {
+            "data": "saltos"
+          },
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "datum.x0 - folga / 2 - rolagem"
+              },
+              "y": {
+                "signal": "alturaPlot + 19"
+              },
+              "align": {
+                "value": "center"
+              },
+              "text": {
+                "signal": "'+' + datum.salto"
+              },
+              "font": {
+                "value": "Arial"
+              },
+              "fontSize": {
+                "value": 14
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "fill": {
+                "value": "#56697A"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "from": {
+            "data": "saltos"
+          },
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "datum.x0 - folga / 2 - rolagem"
+              },
+              "y": {
+                "signal": "alturaPlot + 37"
+              },
+              "align": {
+                "value": "center"
+              },
+              "text": {
+                "value": "sem."
+              },
+              "font": {
+                "value": "Arial"
+              },
+              "fontSize": {
+                "value": 14
+              },
+              "fill": {
+                "value": "#56697A"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "esquerda"
+          },
+          "width": {
+            "signal": "larguraPlot"
+          },
+          "y": {
+            "signal": "height - 6"
+          },
+          "height": {
+            "value": 4
+          },
+          "cornerRadius": {
+            "value": 2
+          },
+          "fill": {
+            "value": "#E3EBF0"
+          },
+          "opacity": {
+            "signal": "rolagemMax > 0 ? 1 : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "esquerda + (rolagemMax > 0 ? rolagem / larguraConteudo * larguraPlot : 0)"
+          },
+          "width": {
+            "signal": "rolagemMax > 0 ? larguraPlot * larguraPlot / larguraConteudo : 0"
+          },
+          "y": {
+            "signal": "height - 6"
+          },
+          "height": {
+            "value": 4
+          },
+          "cornerRadius": {
+            "value": 2
+          },
+          "fill": {
+            "value": "#0057A5"
+          }
+        }
+      }
+    }
+  ]
+}

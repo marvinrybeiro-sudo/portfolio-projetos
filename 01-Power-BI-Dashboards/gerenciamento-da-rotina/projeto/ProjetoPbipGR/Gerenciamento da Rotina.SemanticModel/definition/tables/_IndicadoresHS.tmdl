@@ -1,0 +1,62 @@
+table _IndicadoresHS
+	isHidden
+	lineageTag: 7384ab9d-1af3-48db-ab9b-3322edac25e6
+
+	column Parâmetro
+		isHidden
+		lineageTag: 3c5c8993-39f0-4e81-a3d7-77184b452df9
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parâmetro Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'Parâmetro Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parâmetro Campos'
+		isHidden
+		lineageTag: 69218390-2e9f-4aaf-8a38-186e0e32753d
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parâmetro Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parâmetro Pedido'
+		isHidden
+		formatString: 0
+		lineageTag: c7a61114-36d4-45ee-979c-430148975875
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome = '_IndicadoresHS'[Parâmetro]
+		isHidden
+		lineageTag: b02297d1-42fc-40f2-b257-689eb124dd44
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _IndicadoresHS = calculated
+		mode: import
+		source =
+				{
+				    ("ATP", NAMEOF('_Medidas'[ATP]), 0),
+				    ("DDS", NAMEOF('_Medidas'[TotalDDS]), 1),
+				    ("AST", NAMEOF('_Medidas'[InspecaoAST]), 2),
+				    ("Riscos Críticos", NAMEOF('_Medidas'[InspecaoRiscosCriticos]), 3),
+				    ("Insp. Atividade", NAMEOF('_Medidas'[InspecaoAtividade]), 4),
+				    ("Tempos e Mov.", NAMEOF('_Medidas'[TemposeMovimentos]), 5),
+				    ("InovEmpresaX/Atitude", NAMEOF('_Medidas'[InoEmpresaX]), 6)
+				}
+
+	annotation PBI_Id = 87a684525e8b439a8185c8500eed287f
+

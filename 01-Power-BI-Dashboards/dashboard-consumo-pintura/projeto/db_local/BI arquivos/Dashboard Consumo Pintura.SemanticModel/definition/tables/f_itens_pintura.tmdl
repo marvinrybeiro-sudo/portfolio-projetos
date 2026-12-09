@@ -1,0 +1,110 @@
+table f_itens_pintura
+	lineageTag: d41c4f58-a625-44cf-9961-8548dcec50f7
+
+	column OS
+		dataType: string
+		lineageTag: 9a6fd7dc-6dea-496d-804d-95961b203fee
+		summarizeBy: none
+		sourceColumn: OS
+
+	column ChaveOSMes
+		dataType: string
+		lineageTag: eed64814-f995-4389-89da-6b3c49500e75
+		summarizeBy: none
+		sourceColumn: ChaveOSMes
+
+	column DataFechamento
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 36b49e06-5232-40d7-8607-497a6c74cc7f
+		summarizeBy: none
+		sourceColumn: DataFechamento
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Area
+		dataType: string
+		lineageTag: d1f48db9-af98-4c65-859c-2d536e77c4d8
+		summarizeBy: none
+		sourceColumn: Area
+
+	column AreaBase
+		dataType: string
+		lineageTag: de28df87-cee7-4233-a6f6-c448b4ac23ac
+		summarizeBy: none
+		sourceColumn: AreaBase
+
+	column Servico
+		dataType: string
+		lineageTag: 1af6bf07-5af7-46e4-885c-60e543c65d1e
+		summarizeBy: none
+		sourceColumn: Servico
+
+	column Trabalho
+		dataType: string
+		lineageTag: 3a33d709-73b2-4d99-b926-69e4c5da94dc
+		summarizeBy: none
+		sourceColumn: Trabalho
+
+	column LinhaExcel
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 9291ffde-b02f-4b01-9f08-9923927798fe
+		summarizeBy: none
+		sourceColumn: LinhaExcel
+
+	column ValorItem
+		dataType: double
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		lineageTag: 1cfa9d40-68fa-44b4-a50b-f7344b3354f4
+		summarizeBy: none
+		sourceColumn: ValorItem
+
+	column MetragemItem
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: f7c8e07d-4c3c-40d6-8ee6-f60a73d5266f
+		summarizeBy: none
+		sourceColumn: MetragemItem
+
+	column ExecutadoLinha
+		dataType: double
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		lineageTag: a1e7c221-1157-4ecf-90a5-a3f288169d70
+		summarizeBy: none
+		sourceColumn: ExecutadoLinha
+
+	column TotalLinha
+		dataType: double
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		lineageTag: 0b22baff-e937-494d-a018-d61aed62c478
+		summarizeBy: none
+		sourceColumn: TotalLinha
+
+	column AreaDivergente
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 00b6aee4-627d-40b0-a277-94c70bf65c42
+		summarizeBy: none
+		sourceColumn: AreaDivergente
+
+	partition f_itens_pintura = m
+		mode: import
+		source =
+				let
+				 Fonte = stg_pintura,
+				 Renomeada = Table.RenameColumns(Fonte, {
+				 {"N° OS","OS"},{"FECHAMENTO","DataFechamento"},{"ÁREA","Area"},{"ÁREA BASE","AreaBase"},
+				 {"TOTAL GERAL","ValorItem"},{"M° ² TOTAL","MetragemItem"},
+				 {"VALOR EXECUTADO (R$)","ExecutadoLinha"},{"VALOR TOTAL (R$)","TotalLinha"},
+				 {"DESCRIÇÃO DO ITEM DE FORNECIMENTO / SERVIÇO","Servico"},{"DESCRIÇÃO DO TRABALHO","Trabalho"}}),
+				 Divergencia = Table.AddColumn(Renomeada,"AreaDivergente",each if [Area]=[AreaBase] then 0 else 1,Int64.Type),
+				 ColunasFinais = Table.SelectColumns(Divergencia, {
+				 "OS","ChaveOSMes","DataFechamento","Area","AreaBase","Servico","Trabalho","LinhaExcel",
+				 "ValorItem","MetragemItem","ExecutadoLinha","TotalLinha","AreaDivergente"})
+				in ColunasFinais
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,113 @@
+/// Dimensão de tags (grão: 1 linha = 1 tag ou bancada). Fonte: tabela Tags. Cada tag pertence a uma área. Filtra Fato_Execucao (tag da programação, TV) e Fato_TT (TT): base da visão por tag (lista → detalhe). Tags de frentes em Frentes_Fora não entram. Não filtra Medição/OC/saldo (são por contrato).
+table Dim_Tag
+	lineageTag: afc2ad01-fe9c-4169-ae78-8810ab872e1f
+
+	/// Chave da tag (texto aparado, maiúsculas). Relaciona com as fatos.
+	column Tag_Chave
+		dataType: string
+		isHidden
+		lineageTag: bbba2c7b-a70f-41f7-a3da-44107d43aed1
+		summarizeBy: none
+		sourceColumn: Tag_Chave
+
+		annotation SummarizationSetBy = User
+
+	/// Tag como cadastrada (ex.: Z07-PI-001; bancada: tag da bancada).
+	column Tag
+		dataType: string
+		lineageTag: bdaf83cf-8c30-4ec4-b588-3dbfd652e73d
+		summarizeBy: none
+		sourceColumn: Tag
+
+		annotation SummarizationSetBy = User
+
+	/// Descrição da tag.
+	column Descricao
+		dataType: string
+		lineageTag: f4fbcb2e-af4f-4de4-a912-b03d8c857565
+		summarizeBy: none
+		sourceColumn: Descricao
+
+		annotation SummarizationSetBy = User
+
+	/// Frente da tag no cadastro.
+	column Frente
+		dataType: string
+		lineageTag: 1ab54b92-4a5f-485d-ba29-1bb74fe86f9c
+		summarizeBy: none
+		sourceColumn: Frente
+
+		annotation SummarizationSetBy = User
+
+	/// Área da tag (ex.: Digestão, Clarificação).
+	column Area
+		dataType: string
+		lineageTag: ddb8bc44-08c3-488f-9a70-ab1cc6f934a5
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = User
+
+	/// Equipamento ou Bancada.
+	column Tipo_Tag
+		dataType: string
+		lineageTag: ceca52ca-fb33-4bfa-86cf-fd8dd50b3313
+		summarizeBy: none
+		sourceColumn: Tipo_Tag
+
+		annotation SummarizationSetBy = User
+
+	/// Tag da bancada à qual a tag pertence (vazio = sem pai).
+	column Tag_Pai
+		dataType: string
+		lineageTag: 821864f8-616e-4892-993a-405d21f551a8
+		summarizeBy: none
+		sourceColumn: Tag_Pai
+
+		annotation SummarizationSetBy = User
+
+	/// S/N.
+	column Ativa
+		dataType: string
+		lineageTag: 7a6afb16-8086-4bf3-a348-8887a4ce3b5a
+		summarizeBy: none
+		sourceColumn: Ativa
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Área e Tag'
+		lineageTag: e2dd83a0-7c4c-45db-8487-57205c6e4195
+
+		level Area
+			lineageTag: a84fc297-1a2a-4f83-a585-4f5b7b49cbda
+			column: Area
+
+		level Tag
+			lineageTag: dd2a0144-b77f-4428-bd34-377e64d4a723
+			column: Tag
+
+	partition Dim_Tag = m
+		mode: import
+		source =
+				let
+				    Tabela = fnTabela("Tags", {"Tag", "Frente", "Area", "Tipo_Tag"}, {"Descricao", "Tag_Pai", "Ativa"}),
+				    FrentesFora = List.Buffer(List.Transform(Frentes_Fora, fnChave)),
+				    NoPainel = Table.SelectRows(Tabela, each not List.Contains(FrentesFora, fnChave([Frente]))),
+				    ComChave = Table.AddColumn(NoPainel, "Tag_Chave", each fnChave([Tag]), type nullable text),
+				    Tratada = Table.TransformColumns(ComChave, {
+				        {"Tag", fnTexto, type nullable text},
+				        {"Frente", fnTexto, type nullable text},
+				        {"Area", fnTexto, type nullable text},
+				        {"Tipo_Tag", fnTexto, type nullable text},
+				        {"Descricao", fnTexto, type nullable text},
+				        {"Tag_Pai", fnTexto, type nullable text},
+				        {"Ativa", fnChave, type nullable text}
+				    }),
+				    Validas = Table.SelectRows(Tratada, each [Tag_Chave] <> null),
+				    Checada = fnUnica(Validas, "Tag_Chave", "Tags"),
+				    Saida = Table.SelectColumns(Checada, {"Tag_Chave", "Tag", "Descricao", "Frente", "Area", "Tipo_Tag", "Tag_Pai", "Ativa"})
+				in
+				    Saida
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo — Central Contratada-A · Tanques e Vasos</title>
+<link rel="stylesheet" href="../_comum/estilo.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra-prototipo">
+  <strong>Protótipo para aprovação · Tanques e Vasos</strong>
+  <span>Justificativas:</span>
+  <button data-var="A">A · Barras de termos (recomendada)</button>
+  <button data-var="B">B · Nuvem de palavras</button>
+  <span class="esp"></span>
+  <button data-painel="p-notas">Notas e perguntas</button>
+  <button data-painel="p-mapa">Deneb × nativo</button>
+</header>
+<main class="area">
+  <div class="palco" id="palco">
+    <div class="topo" id="topo"></div>
+    <section class="faixa" id="faixa"></section>
+    <section class="corpo-tv">
+      <article class="bloco" id="b-itens">
+        <h2 id="t-itens">Serviços do fechamento</h2>
+        <div class="sub" id="s-itens"></div>
+        <div class="grafico" id="g-itens"></div>
+      </article>
+      <div class="coluna-dir">
+        <article class="bloco" id="b-mensal">
+          <h2>Custo por fechamento</h2>
+          <div class="sub" id="s-mensal"></div>
+          <div class="grafico" id="g-mensal"></div>
+        </article>
+        <article class="bloco" id="b-termos">
+          <h2>O que as justificativas mais citam</h2>
+          <div class="sub" id="s-termos"></div>
+          <div class="grafico" id="g-termos"></div>
+        </article>
+      </div>
+    </section>
+    <div class="meta-linha" id="meta"></div>
+  </div>
+
+  <aside class="painel-lateral" id="p-notas">
+    <button class="fechar">Fechar</button>
+    <h2>Notas do protótipo — Tanques e Vasos</h2>
+    <p><b>Perguntas que a página responde</b> (brief e áudio 05:15–06:05): no fechamento, quais serviços foram feitos, quanto custou cada um contra o previsto, quanto foi adicional, quais atrasaram, quanto de impacto em horas (Contratada-A × EmpresaX) e por quê (justificativas).</p>
+    <h3>Variações (só no bloco de justificativas)</h3>
+    <ul>
+      <li><b>A · Barras de termos (recomendada).</b> Termo + barra + número de serviços que citam. Leitura por posição/comprimento (a mais precisa, Cleveland &amp; McGill); dá para comparar "chuva 4 × andaime 10". Clique no termo destaca os serviços na tabela.</li>
+      <li><b>B · Nuvem de palavras.</b> Pedido do gestor no áudio. Lê por tamanho de fonte (área), que engana: palavra longa parece mais citada. Bom para "impressão geral", ruim para comparar. No Vega existe (<code>wordcloud</code>), mas <b>não deu para testar offline</b> (o vl-convert não tem canvas); só no Desktop.</li>
+    </ul>
+    <h3>Como os termos são contados (igual no Python e na spec Vega)</h3>
+    <ul>
+      <li>Tira os rótulos da carga inicial ("Prazo:", "Impacto Contratada-A:", "Impacto EmpresaX:", "Custo:"), passa para minúsculas, separa palavras, fica com ≥ 4 letras.</li>
+      <li>Remove palavras sem conteúdo (de, para, devido, impacto…) e <b>"atraso(s)/antecipação"</b>, que só repetem o sinal da coluna Término (redundância).</li>
+      <li>Conta <b>serviços que citam</b> o termo (não repetições dentro do mesmo texto).</li>
+      <li>Grafias diferentes contam separado ("inicio" × "início"). Some quando vier a lista fechada de motivos (fase 2).</li>
+      <li>Provado em Vega puro com <code>vl-convert</code>: top 10 do Vega = top 10 do Python (10/10). Script: <code>tanques-vasos/vega_termos.py</code>.</li>
+    </ul>
+    <h3>Decisões de design</h3>
+    <ul>
+      <li>Mesma codificação de custo nos dois gráficos: <b>barra = real</b>, <b>traço = previsto</b>, <b>trecho vermelho = acima do previsto</b> (adicional). Legenda dita uma vez, no subtítulo.</li>
+      <li>Adicional por serviço = MAX(0, real − previsto) (regra do usuário). O cartão mostra também o líquido (real − previsto), porque serviços abaixo do previsto compensam: no ano, adicional R$ 1,52 Mi × líquido R$ 1,30 Mi (o "3 milhões" do áudio).</li>
+      <li>Variação em dias = <b>término</b> realizado − término previsto. Início previsto não existe na carga inicial (era sobrescrito). &gt; 0 = atraso (A4).</li>
+      <li>Impacto em horas: negativo = ganho. Números sem cor (é responsabilidade, não status).</li>
+      <li>Lista ordenada por adicional; clique no cabeçalho "Término" ou "Impacto EmpresaX" reordena. Com mais linhas que a altura, rola com a roda do mouse (sinal Vega, como a agenda da referência).</li>
+      <li>"Custo por fechamento" ignora o segmentador de fechamento (mostra todos) e destaca o selecionado; respeita Área.</li>
+    </ul>
+    <h3>Cortado por redundância</h3>
+    <ul>
+      <li>Coluna Área (está no segmentador e na dica).</li>
+      <li>Custo previsto e real como números na tabela (a barra mostra; valores na dica). Fica só o Adicional em número.</li>
+      <li>Datas de início/término (na dica; a coluna Término mostra a diferença).</li>
+      <li>Justificativa completa na tabela (na dica; os termos resumem).</li>
+      <li>Total "real × previsto" repetido no gráfico mensal (está no cartão).</li>
+      <li>Termos "atraso(s)/antecipação" (repetem o sinal do Término).</li>
+    </ul>
+    <h3>Perguntas para aprovação</h3>
+    <ol>
+      <li>Justificativas: A (barras) ou B (nuvem)?</li>
+      <li>"Adicional" = soma dos excessos por serviço (R$ 1,52 Mi no ano) ou o líquido real − previsto (R$ 1,30 Mi)? Hoje mostro o primeiro em destaque e o segundo na linha de baixo.</li>
+      <li>Os saldos de TV-MON e TV-FER se repetem aqui (já estão na Visão geral) como contexto da frente. Ficam ou saem?</li>
+      <li>Variação em dias por término (o início previsto não existe na carga inicial). Ok?</li>
+      <li>PAS de Tanques e Vasos: o cartão fica reservado até lançarem (Hist_Medicao sem PAS).</li>
+      <li>Termos removidos (lista de palavras sem conteúdo, inclui "contratada-a" e "empresax"): ok tirar os nomes das empresas?</li>
+      <li>Com poucos serviços no mês (2026-10: 2 justificativas) todos os termos empatam. Os termos devem seguir o fechamento (como hoje) ou mostrar sempre o <b>acumulado do ano</b>, destacando os do fechamento? Recomendo o acumulado do ano.</li>
+    </ol>
+  </aside>
+
+  <aside class="painel-lateral" id="p-mapa">
+    <button class="fechar">Fechar</button>
+    <h2>O que vira Deneb e o que vira nativo</h2>
+    <table>
+      <tr><th>Elemento</th><th>Vira</th><th>Medidas / campos (pedir ao especialista-dados)</th></tr>
+      <tr><td>Topo, navegação, Fechamento, Área, Limpar</td><td>Nativo (botões, 2 segmentadores suspensos sincronizados, botão → indicador)</td><td>Fechamento[ID]; Tags[Area]</td></tr>
+      <tr><td>Saldo das OCs (TV-MON, TV-FER)</td><td><b>Deneb</b> (mesmo componente da Visão geral)</td><td>[Consumo %], [Vigência decorrida %], [Saldo R$] por Contratos[ID_Contrato]</td></tr>
+      <tr><td>Adicional · Prazo · Impacto em horas</td><td>Nativo: cartão (novo) com rótulos de referência; ícone ▲/✓ por formatação condicional</td><td>[Adicional R$], [Custo real], [Custo previsto], [Real − previsto], [Serviços acima do previsto], [Serviços], [Serviços com atraso], [Maior atraso (dias)], [Impacto Contratada-A h], [Impacto EmpresaX h]</td></tr>
+      <tr><td>PAS (reservado)</td><td>Nativo: cartão</td><td>[PAS] (sem dado)</td></tr>
+      <tr><td>Serviços do fechamento</td><td><b>Deneb</b> (Vega): linhas com barra real/traço previsto, adicional, término divergente, impactos; ordenação por clique no cabeçalho; rolagem por roda; filtro cruzado por linha (ID_Programacao)</td><td>Execucao[ID_Programacao], Programacao[Tag, Servico, Tipo], Tags[Area]; [Custo previsto], [Custo real], [Adicional R$], [Variação término (dias)], [Impacto Contratada-A h], [Impacto EmpresaX h], datas e Justificativa (dica)</td></tr>
+      <tr><td>Custo por fechamento</td><td><b>Deneb</b> (Vega): barras real + traço previsto por fechamento; interação "Nenhum" com o segmentador de fechamento; destaque do selecionado por medida</td><td>Fechamento[ID] (eixo), [Custo real], [Custo previsto], [É o fechamento selecionado] (eixo desconectado + TREATAS: pedir)</td></tr>
+      <tr><td>Termos das justificativas (A ou B)</td><td><b>Deneb</b> (Vega): <code>formula</code> + <code>split</code> + <code>flatten</code> + <code>aggregate</code> (A) ou <code>wordcloud</code> (B); clique = filtro cruzado nos serviços que citam o termo (expressão sobre o texto: <b>spike</b>)</td><td>Execucao[ID_Programacao], Execucao[Justificativa] (texto, 1 linha por serviço)</td></tr>
+    </table>
+    <p><b>A provar no spike (etapa 4):</b> filtro cruzado a partir de um termo (a expressão roda sobre o texto do serviço: <code>indexof(lower(datum.Justificativa), _{termo}_) &gt;= 0</code>); rolagem vertical por roda.</p>
+  </aside>
+</main>
+<footer class="rodape">
+  <strong>Vira Deneb:</strong> saldo das OCs, serviços do fechamento, custo por fechamento, termos (A ou B) ·
+  <strong>Vira nativo:</strong> navegação, Fechamento, Área, Limpar, 3 cartões (adicional, prazo, horas), PAS ·
+  <strong>Cortado:</strong> coluna Área, custos em número, datas, justificativa por extenso (ver Notas)
+</footer>
+<script src="../_comum/dados.js"></script>
+<script src="../_comum/comum.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

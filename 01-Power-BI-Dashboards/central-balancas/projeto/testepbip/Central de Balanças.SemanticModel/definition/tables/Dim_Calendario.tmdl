@@ -1,0 +1,191 @@
+table Dim_Calendario
+	lineageTag: 1479ddb5-43e3-4449-8c17-0a143c1a4ab8
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 6e493e8c-7c41-4080-be9c-6e482454fca2
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 0aca11b0-2bcd-48a6-9e45-2f450111406b
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: string
+		lineageTag: d3bc889d-e3c7-46d9-b5fc-d4edc3d55dbd
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNumero
+		dataType: int64
+		formatString: 0
+		lineageTag: 43264213-3676-45f7-94ea-df4c624fc5dd
+		summarizeBy: sum
+		sourceColumn: MesNumero
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: string
+		lineageTag: 78bc3b3d-c801-4e4d-9b52-144c25af7b20
+		summarizeBy: none
+		sourceColumn: Mes
+		sortByColumn: MesNumero
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		dataType: int64
+		formatString: 0
+		lineageTag: 46ffc5cf-8cb6-4180-bd20-2f51136aef47
+		summarizeBy: sum
+		sourceColumn: Dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoISO
+		dataType: int64
+		formatString: 0
+		lineageTag: ed307db6-87c1-489c-a420-916bba611595
+		summarizeBy: sum
+		sourceColumn: AnoISO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SemanaISO
+		dataType: int64
+		formatString: 0
+		lineageTag: bc585632-e020-4430-bfd1-b468f2172e09
+		summarizeBy: sum
+		sourceColumn: SemanaISO
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoSemanaISO
+		dataType: string
+		lineageTag: 36cc1f5b-82c9-452f-9c62-a6a9959262b7
+		summarizeBy: none
+		sourceColumn: AnoSemanaISO
+		sortByColumn: AnoSemanaISOOrdem
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoSemanaISOOrdem
+		dataType: int64
+		formatString: 0
+		lineageTag: 3339f827-7786-4d56-b841-ca4e38b910fd
+		summarizeBy: sum
+		sourceColumn: AnoSemanaISOOrdem
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Calendario
+		lineageTag: 04f3adce-f73e-4ebc-bf5c-84b544a59d4c
+
+		level Ano
+			lineageTag: 46757540-4f17-4774-b423-8894c2b628ae
+			column: Ano
+
+		level Trimestre
+			lineageTag: 4c80ac8f-9d96-4e80-9fd5-047612945a3f
+			column: Trimestre
+
+		level Mes
+			lineageTag: 1809ffe9-aa86-484a-9739-9908e28ec699
+			column: Mes
+
+		level Dia
+			lineageTag: 2aa9fff5-6ed3-4404-ba52-f9fdf170707a
+			column: Dia
+
+	hierarchy 'Calendario ISO'
+		lineageTag: ad44a737-4c64-4255-87ac-3a228c67d03d
+
+		level AnoISO
+			lineageTag: 6da03222-3fc4-4de7-abde-2f4128f56334
+			column: AnoISO
+
+		level AnoSemanaISO
+			lineageTag: 97e4b8ad-edf8-451b-88b0-10bfa9eacbd8
+			column: AnoSemanaISO
+
+	partition Dim_Calendario = m
+		mode: import
+		source =
+				let
+				    // Intervalo dinâmico (20/10/2026): da última calibração mais antiga até a próxima calibração
+				    // mais distante (balanças e pesos ativos). Hoje entra sempre, para a data de referência padrão existir.
+				    PesosAtivos = Table.SelectRows(Fato_Peso_Calibracao, each [StatusCadastro] = "Ativo"),
+				    Ultimas = List.RemoveNulls(Fato_Balanca_Calibracao[UltimaCalibracao] & PesosAtivos[UltimaCalibracao]),
+				    // Pesos: a data que importa é a validade do certificado (a relação ativa dos pesos com o calendário usa essa coluna).
+				    Proximas = List.RemoveNulls(Fato_Balanca_Calibracao[ProximaCalibracao] & PesosAtivos[ValidadeCertificado]),
+				    Hoje = Date.From(DateTime.LocalNow()),
+				    DataInicio = List.Min(Ultimas & Proximas & {Hoje}),
+				    DataFim = List.Max(Proximas & {Hoje}),
+				    Datas = List.Dates(
+				        DataInicio,
+				        Duration.Days(DataFim - DataInicio) + 1,
+				        #duration(1, 0, 0, 0)
+				    ),
+				    TabelaDatas = Table.FromList(Datas, Splitter.SplitByNothing(), {"Data"}),
+				    TipoData = Table.TransformColumnTypes(TabelaDatas, {{"Data", type date}}),
+				    ComAno = Table.AddColumn(TipoData, "Ano", each Date.Year([Data]), Int64.Type),
+				    ComTrimestre = Table.AddColumn(ComAno, "Trimestre", each "T" & Number.ToText(Date.QuarterOfYear([Data])), type text),
+				    ComMesNumero = Table.AddColumn(ComTrimestre, "MesNumero", each Date.Month([Data]), Int64.Type),
+				    ComMes = Table.AddColumn(ComMesNumero, "Mes", each Date.ToText([Data], "MMMM", "pt-BR"), type text),
+				    ComDia = Table.AddColumn(ComMes, "Dia", each Date.Day([Data]), Int64.Type),
+				
+				    ComAnoISO = Table.AddColumn(
+				        ComDia,
+				        "AnoISO",
+				        each Date.Year(Date.AddDays(Date.StartOfWeek([Data], Day.Monday), 3)),
+				        Int64.Type
+				    ),
+				    ComSemanaISO = Table.AddColumn(
+				        ComAnoISO,
+				        "SemanaISO",
+				        each
+				            let
+				                InicioSemana = Date.StartOfWeek([Data], Day.Monday),
+				                PrimeiroQuatroJaneiro = #date([AnoISO], 1, 4),
+				                InicioSemanaUm = Date.StartOfWeek(PrimeiroQuatroJaneiro, Day.Monday)
+				            in
+				                Number.IntegerDivide(Duration.Days(InicioSemana - InicioSemanaUm), 7) + 1,
+				        Int64.Type
+				    ),
+				    ComAnoSemanaISO = Table.AddColumn(
+				        ComSemanaISO,
+				        "AnoSemanaISO",
+				        each Text.From([AnoISO]) & "-S" & Text.PadStart(Text.From([SemanaISO]), 2, "0"),
+				        type text
+				    ),
+				    ComOrdemAnoSemanaISO = Table.AddColumn(
+				        ComAnoSemanaISO,
+				        "AnoSemanaISOOrdem",
+				        each [AnoISO] * 100 + [SemanaISO],
+				        Int64.Type
+				    )
+				in
+				    ComOrdemAnoSemanaISO
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_IsDateTable = true
+

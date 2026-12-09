@@ -1,0 +1,57 @@
+table ParametrosPessoas
+	isHidden
+	lineageTag: fcbd2380-cbf9-47d9-a66f-d7cc1aae22b1
+
+	column ParametrosPessoas
+		isHidden
+		lineageTag: bff8de4a-fd1e-4084-912a-d9deb2500bbf
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'ParametrosPessoas Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'ParametrosPessoas Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ParametrosPessoas Campos'
+		isHidden
+		lineageTag: 3ac739a9-6b68-4d08-b686-17bbab59a91b
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'ParametrosPessoas Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ParametrosPessoas Pedido'
+		isHidden
+		formatString: 0
+		lineageTag: 4c1ee117-77cc-4861-865b-43c9ea9def2a
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome = ParametrosPessoas[ParametrosPessoas]
+		isHidden
+		lineageTag: c6dcd89c-bf9b-4e4d-aa29-d93e6d18c424
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ParametrosPessoas = calculated
+		mode: import
+		source =
+				{
+				    ("InovEmpresaX", NAMEOF('_Medidas'[InoEmpresaX]), 0),
+				    ("Ideias Implementadas", NAMEOF('_Medidas'[Ideia Implementada]), 1)
+				}
+
+	annotation PBI_Id = f8fb5e709fd5425788b07b41e91c5ed7
+

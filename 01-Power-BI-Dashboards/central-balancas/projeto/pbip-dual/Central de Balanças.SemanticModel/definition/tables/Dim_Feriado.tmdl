@@ -1,0 +1,98 @@
+/// Calendário EMPRESAX para a capacidade (tabela desconectada, sem relacionamento): feriados nacionais, do Maranhão e de São Luís, pontes ("Compensação" no calendário) e meio expediente. Uma linha por dia sem expediente total ou parcial; dia fora da tabela = expediente normal (fator 1). Fonte: basesorbit/Calendario_EmpresaX_2027.pdf (transcrito em 03/12/2026) + decisões do usuário de 03/12/2026 (24/12 e 31/12 sem expediente, Carnaval seg/ter, Quarta-feira de Cinzas sem expediente, como no PDF) e dez/2026 (08/12 feriado e 07/12 ponte). Estática no M: para trocar por uma aba da planilha de controle, mudar só o passo Origem (mesmas 4 colunas). Não usar como segmentador.
+table Dim_Feriado
+	lineageTag: 28e89d74-46b0-465a-8bdf-dba0ccfa49d8
+
+	/// Dia sem expediente total ou parcial (chave única).
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 622162f3-42ff-459f-9284-91854fa006a2
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Motivo como no calendário EMPRESAX (ex.: Natal, Compensação do Carnaval).
+	column Descricao
+		dataType: string
+		lineageTag: 0ebc819f-79f2-42bf-9c60-47f3a63a3dc5
+		summarizeBy: none
+		sourceColumn: Descricao
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Feriado, Ponte (dia de compensação/véspera sem expediente) ou Meio expediente.
+	column Tipo
+		dataType: string
+		lineageTag: 8e1f5e0a-ca2d-4e0a-8390-fd0542222259
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fração da capacidade normal do dia: 0 = sem expediente; 0,5 = meio expediente.
+	column FatorCapacidade
+		dataType: double
+		formatString: 0.0
+		lineageTag: 38b59eda-909e-4981-886f-85269517e276
+		summarizeBy: none
+		sourceColumn: FatorCapacidade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Feriado = m
+		mode: import
+		source =
+				let
+				    // Calendário EMPRESAX (03/12/2026). Fonte: basesorbit/Calendario_EmpresaX_2027.pdf (imagem, transcrita) + decisões do usuário.
+				    // Sem leitura de arquivo: tabela estática. Para ler de uma aba da planilha, trocar só Origem (colunas Data, Descricao, Tipo, FatorCapacidade).
+				    // FatorCapacidade: 0 = sem expediente; 0,5 = meio expediente. Dia fora da tabela = 1 (nas medidas).
+				    Origem = #table(
+				        type table [Data = date, Descricao = text, Tipo = text, FatorCapacidade = number],
+				        {
+				            {#date(2026, 12, 7), "Compensação de N. Sra. da Conceição", "Ponte", 0},
+				            {#date(2026, 12, 8), "Nossa Senhora da Conceição", "Feriado", 0},
+				            {#date(2026, 12, 24), "Véspera de Natal", "Ponte", 0},
+				            {#date(2026, 12, 25), "Natal", "Feriado", 0},
+				            {#date(2026, 12, 31), "Véspera de Ano-Novo", "Ponte", 0},
+				            {#date(2027, 1, 1), "Ano-Novo - Confraternização Universal", "Feriado", 0},
+				            {#date(2027, 2, 8), "Compensação do Carnaval", "Ponte", 0},
+				            {#date(2027, 2, 9), "Compensação do Carnaval", "Ponte", 0},
+				            {#date(2027, 2, 10), "Quarta-feira de Cinzas", "Ponte", 0},
+				            {#date(2027, 3, 8), "Dia Internacional da Mulher", "Feriado", 0},
+				            {#date(2027, 3, 26), "Sexta-feira Santa", "Feriado", 0},
+				            {#date(2027, 4, 21), "Tiradentes", "Feriado", 0},
+				            {#date(2027, 5, 1), "Dia do Trabalho", "Feriado", 0},
+				            {#date(2027, 5, 27), "Corpus Christi", "Feriado", 0},
+				            {#date(2027, 5, 28), "Compensação de Corpus Christi", "Ponte", 0},
+				            {#date(2027, 6, 28), "Compensação de São Pedro", "Ponte", 0},
+				            {#date(2027, 6, 29), "São Pedro", "Feriado", 0},
+				            {#date(2027, 7, 28), "Adesão do Maranhão à Independência", "Feriado", 0},
+				            {#date(2027, 9, 6), "Compensação da Independência do Brasil", "Ponte", 0},
+				            {#date(2027, 9, 7), "Independência do Brasil", "Feriado", 0},
+				            {#date(2027, 9, 8), "Aniversário de São Luís", "Feriado", 0},
+				            {#date(2027, 10, 11), "Compensação de N. Sra. Aparecida", "Ponte", 0},
+				            {#date(2027, 10, 12), "N. Sra. Aparecida", "Feriado", 0},
+				            {#date(2027, 11, 1), "Compensação de Finados", "Ponte", 0},
+				            {#date(2027, 11, 2), "Finados", "Feriado", 0},
+				            {#date(2027, 11, 15), "Proclamação da República", "Feriado", 0},
+				            {#date(2027, 11, 20), "Consciência Negra", "Feriado", 0},
+				            {#date(2027, 12, 8), "N. Sra. da Conceição", "Feriado", 0},
+				            {#date(2027, 12, 24), "Compensação de Natal", "Ponte", 0},
+				            {#date(2027, 12, 25), "Natal", "Feriado", 0},
+				            {#date(2027, 12, 31), "Compensação de Ano-Novo", "Ponte", 0}
+				        }
+				    ),
+				    // Trava: data repetida quebraria a busca do fator nas medidas.
+				    Validado =
+				        if List.IsDistinct(Origem[Data]) then Origem
+				        else error Error.Record("FeriadoRepetido", "Dim_Feriado: a mesma data aparece mais de uma vez")
+				in
+				    Validado
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

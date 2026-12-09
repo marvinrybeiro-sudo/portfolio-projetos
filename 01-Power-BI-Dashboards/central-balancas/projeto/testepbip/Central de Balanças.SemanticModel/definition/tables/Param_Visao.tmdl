@@ -1,0 +1,27 @@
+/// Visão da Simulação (tabela desconectada, segmentador nativo): Ideal = grade pura da Quasar; Planejado = WOs do eAM + a lançar. Sem seleção, [Visão Selecionada] = Planejado.
+table Param_Visao
+	lineageTag: a1bae23a-5f73-416d-8b56-8e79a419fff0
+
+	column Visao
+		dataType: string
+		lineageTag: f172c638-8206-4e0e-9d32-5af73ea0eebd
+		summarizeBy: none
+		sourceColumn: [Visao]
+		sortByColumn: VisaoOrdem
+
+		annotation SummarizationSetBy = Automatic
+
+	column VisaoOrdem
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 292cb996-7f53-45d4-8471-77a1cf894f54
+		summarizeBy: none
+		sourceColumn: [VisaoOrdem]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Param_Visao = calculated
+		mode: import
+		source = DATATABLE("Visao", STRING, "VisaoOrdem", INTEGER, {{"Ideal", 1}, {"Planejado", 2}})
+

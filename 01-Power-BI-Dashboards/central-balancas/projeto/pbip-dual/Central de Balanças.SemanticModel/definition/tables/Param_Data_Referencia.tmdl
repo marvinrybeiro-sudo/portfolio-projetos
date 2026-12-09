@@ -1,0 +1,22 @@
+table Param_Data_Referencia
+	lineageTag: f8e503dc-00db-40b7-8163-cd579c9e4300
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 0855f7a2-d1d9-48d2-a36f-af806694bf58
+		summarizeBy: none
+		sourceColumn: [Data]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Param_Data_Referencia = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS(
+				    CALENDAR(MIN(Dim_Calendario[Data]), MAX(Dim_Calendario[Data])),
+				    "Data", [Date]
+				)
+

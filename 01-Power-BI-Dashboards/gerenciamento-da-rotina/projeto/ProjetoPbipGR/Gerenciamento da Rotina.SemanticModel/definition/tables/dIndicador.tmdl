@@ -1,0 +1,89 @@
+table dIndicador
+	lineageTag: fa543722-86c3-4cfd-b45b-283827e12865
+
+	column Indicador
+		dataType: string
+		lineageTag: 7dfec3b3-eac7-4ccc-b988-7bc97fde06ec
+		summarizeBy: none
+		sourceColumn: Indicador
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Diário
+		dataType: int64
+		formatString: 0
+		lineageTag: 169d77aa-1762-4aad-9a13-7c27f38890d9
+		summarizeBy: sum
+		sourceColumn: Diário
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semanal
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e3dfe32-65bf-4efc-802d-b93884b511e4
+		summarizeBy: sum
+		sourceColumn: Semanal
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mensal
+		dataType: int64
+		formatString: 0
+		lineageTag: 2260757a-6cd8-4f24-a574-9c1f0dfa6dab
+		summarizeBy: sum
+		sourceColumn: Mensal
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: f427383c-c168-40ea-9e61-58d1ace619d9
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grupo
+		dataType: string
+		lineageTag: 503ff4a1-be45-4cbf-b75f-803ac829a196
+		summarizeBy: none
+		sourceColumn: Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Peso
+		dataType: double
+		lineageTag: d97d7aec-1d8d-4ec0-9779-672a8beba783
+		summarizeBy: sum
+		sourceColumn: Peso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dIndicador = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8ghW0lFycQGRwam5iXmJOUAWEBkDsaERiDBQitWBqnMMCQCpzjy8sCgzHyQHxKZAbGSArjA4hDiFQZ7Bzv4KzkGHe0M8nf0J6gkI8ncJDfEM83RxdHEFCoe4+gb4Byu4Kvj6h+mhewFkgAmSXtfgYH9HkKWeeflliQr6Co4lmSWlKalAEd/UvGKYNpCVaK708w/xdHN2PNx+uNkfU7UhmuoAxyBXwqqcnd3C8Ps3FgA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Grupo = _t, Indicador = _t, Categoria = _t, Diário = _t, Semanal = _t, Mensal = _t, Peso = _t]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(Fonte,{{"Diário", Int64.Type}, {"Semanal", Int64.Type}, {"Mensal", Int64.Type}, {"Peso", type number}}),
+				    #"Coluna dividida" = Table.TransformColumns(#"Tipo Alterado1", {{"Peso", each _ / 100, type number}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna dividida",{{"Peso", Percentage.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

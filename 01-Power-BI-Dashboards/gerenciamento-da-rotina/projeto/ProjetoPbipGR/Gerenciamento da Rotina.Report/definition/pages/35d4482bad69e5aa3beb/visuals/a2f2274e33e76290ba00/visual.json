@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "a2f2274e33e76290ba00",
+  "position": {
+    "x": 1088,
+    "y": 416,
+    "z": 5000,
+    "height": 288,
+    "width": 176,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "JustificativaGerenciamento"
+                    }
+                  },
+                  "Property": "Comments"
+                }
+              },
+              "queryRef": "JustificativaGerenciamento.Comments",
+              "nativeQueryRef": "Comments"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

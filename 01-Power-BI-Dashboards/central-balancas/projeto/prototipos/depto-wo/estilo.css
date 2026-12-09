@@ -1,0 +1,35 @@
+/* Protótipo depto-wo: página de apresentação (barra + duas páginas do relatório em iframe + notas).
+   Tokens do design system EMPRESAX (templates/design-system-empresax.md). */
+:root {
+  --azul: #0057A5; --azul-hover: #004A8C;
+  --surface-page: #F3F7F9; --surface-card: #FFFFFF; --surface-bloco: #E6EFF8;
+  --text-primary: #163247; --text-title: #123E60; --text-secondary: #566978;
+  --border-subtle: #E3EBF0; --border-azul: #C5D8EA;
+  --raio-botao: 4px; --fonte: Arial, Helvetica, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #DDE5EB; font-family: var(--fonte); color: var(--text-primary); }
+
+.barra-prototipo { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
+  padding: 8px 16px; font-size: 14px; background: #FFFFFF; border-bottom: 1px solid var(--border-subtle); }
+.barra-prototipo a { color: var(--azul); font-weight: bold; }
+.grupo { display: inline-flex; align-items: center; gap: 8px; }
+.grupo > span { color: var(--text-secondary); }
+.alterna { display: inline-flex; border: 1px solid var(--azul); border-radius: var(--raio-botao); overflow: hidden; }
+.alterna button { font: bold 14px var(--fonte); color: var(--azul); background: #FFFFFF; border: 0; padding: 6px 14px; min-height: 32px; cursor: pointer; }
+.alterna button + button { border-left: 1px solid var(--azul); }
+.alterna button:hover { background: var(--surface-bloco); }
+.alterna button[aria-pressed="true"] { background: var(--azul); color: #FFFFFF; }
+
+.quadro { display: block; width: 100%; height: calc(100vh - 50px); border: 0; background: #DDE5EB; }
+
+.rodape { max-width: 1280px; margin: 8px auto 40px; padding: 0 16px; font-size: 14px; line-height: 1.5; }
+.rodape h2 { font-size: 20px; color: var(--text-title); margin: 24px 0 8px; }
+.rodape table { border-collapse: collapse; background: #FFFFFF; width: 100%; }
+.rodape th, .rodape td { text-align: left; vertical-align: top; padding: 6px 10px; border: 1px solid var(--border-subtle); }
+.rodape th { background: var(--surface-bloco); color: var(--text-title); }
+.rodape td.n, .rodape th.n { text-align: right; }
+.rodape code { font-size: 14px; background: var(--surface-page); padding: 0 3px; border-radius: 3px; }
+.rodape pre { font-size: 14px; background: #FFFFFF; border: 1px solid var(--border-subtle); padding: 10px; overflow-x: auto; }
+.rodape .nota { color: var(--text-secondary); }
+.rodape .ok { color: #17694F; font-weight: bold; }

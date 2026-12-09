@@ -1,0 +1,57 @@
+{
+  "_leia": [
+    "Contrato da importação da planilha mensal da Contratada-C, layout v1.0 de 09/11/2026 (ver LAYOUT.md). Formato do ferramentas/contrato.py do projeto do fluxo.",
+    "Uso: python -I ferramentas/contrato.py verificar <este arquivo> <CONTRATADA_ANDAIMES_AAAA-MM.xlsx> --relatorio <relatório fora do Git>. Saída 0 = OK; 1 = só avisos; 2 = rejeita.",
+    "Fonte Contratada-C = aba DADOS, cabeçalho na linha 1, tabela CONTRATADA_DADOS. Chave = ID ANDAIME: o arquivo tem uma linha por andaime por fechamento, então o ID não pode repetir dentro do arquivo.",
+    "Fonte Listas = aba LISTAS do mesmo arquivo. A cobertura confere que CLASSIFICAÇÃO, STATUS, DIRETORIA e AREA de cada linha existem na lista. ATENÇÃO: contrato.py lê um arquivo só, então as listas usadas são as do arquivo recebido; antes de verificar, confira que a aba LISTAS é igual à do modelo vigente (ou substitua pela do modelo).",
+    "Não verificado por contrato.py (fica na checagem da importação, LAYOUT.md seção 7): FECHAMENTO no dia 1 e igual em todas as linhas; FECHAMENTO = mês esperado; par DIRETORIA+AREA; VALOR = METRAGEM x PREÇO; formato do ID; datas coerentes; DATA DESMONTAGEM REAL x STATUS; nome do arquivo.",
+    "'valores' é informativo: contrato.py não confere listas de valores; quem confere é a 'cobertura'."
+  ],
+  "fontes": {
+    "Contratada-C": {
+      "aba": "DADOS",
+      "tabela_excel": "CONTRATADA_DADOS",
+      "linha_cabecalho": 1,
+      "chave": "ID ANDAIME",
+      "dono": "Contratada-C preenche; a empresa define o layout",
+      "colunas": {
+        "FECHAMENTO": {"tipo": "data", "obrigatoria": true, "formato": "data real, dia 1 do mês de referência"},
+        "N° OS": {"tipo": "texto", "obrigatoria": true},
+        "TAG": {"tipo": "texto", "obrigatoria": true},
+        "TIPO DE ANDAIME": {"tipo": "texto", "obrigatoria": true},
+        "CLASSIFICAÇÃO": {"tipo": "texto", "obrigatoria": true, "valores": ["FIXO", "HH", "HR NORMAL", "HR EXTRA", "PER.NOTURNO EX", "RECOBRANÇA"]},
+        "DATA DE MONTAGEM": {"tipo": "data", "obrigatoria": true},
+        "SOLICITANTE": {"tipo": "texto", "obrigatoria": true},
+        "STATUS": {"tipo": "texto", "obrigatoria": true, "valores": ["Montado", "Desmontado"]},
+        "DIRETORIA": {"tipo": "texto", "obrigatoria": true},
+        "AREA": {"tipo": "texto", "obrigatoria": true},
+        "DESCRIÇÃO": {"tipo": "texto", "obrigatoria": true},
+        "METRAGEM (ml)": {"tipo": "numero", "obrigatoria": true},
+        "PREÇO (R$/ml)": {"tipo": "numero", "obrigatoria": true},
+        "VALOR (R$)": {"tipo": "numero", "obrigatoria": true},
+        "OBSERVAÇÕES": {"tipo": "texto", "obrigatoria": false},
+        "ID ANDAIME": {"tipo": "texto", "obrigatoria": true, "formato": "CTC-AAAA-NNNNN"},
+        "DATA DESMONTAGEM REAL": {"tipo": "data", "obrigatoria": false, "formato": "obrigatória quando STATUS = Desmontado (checagem da importação)"}
+      }
+    },
+    "Listas": {
+      "aba": "LISTAS",
+      "linha_cabecalho": 1,
+      "chave": null,
+      "dono": "empresa (coordenação de contratos); áreas e diretorias da tabela tb_areaatual",
+      "colunas": {
+        "CLASSIFICAÇÃO": {"tipo": "texto", "obrigatoria": false},
+        "STATUS": {"tipo": "texto", "obrigatoria": false},
+        "DIRETORIA": {"tipo": "texto", "obrigatoria": false},
+        "AREA": {"tipo": "texto", "obrigatoria": false},
+        "DIRETORIA DA AREA": {"tipo": "texto", "obrigatoria": false}
+      }
+    }
+  },
+  "cobertura": [
+    {"de": {"fonte": "Contratada-C", "coluna": "CLASSIFICAÇÃO"}, "em": {"fonte": "Listas", "coluna": "CLASSIFICAÇÃO"}},
+    {"de": {"fonte": "Contratada-C", "coluna": "STATUS"}, "em": {"fonte": "Listas", "coluna": "STATUS"}},
+    {"de": {"fonte": "Contratada-C", "coluna": "DIRETORIA"}, "em": {"fonte": "Listas", "coluna": "DIRETORIA"}},
+    {"de": {"fonte": "Contratada-C", "coluna": "AREA"}, "em": {"fonte": "Listas", "coluna": "AREA"}}
+  ]
+}

@@ -1,0 +1,925 @@
+{
+ "$schema": "https://vega.github.io/schema/vega/v6.json",
+ "description": "Rascunho da ilustração do herói da Início: balança integradora de correia transportadora. Sinais iguais aos da home.json.",
+ "width": 1552,
+ "height": 320,
+ "autosize": "none",
+ "padding": 0,
+ "signals": [
+  {
+   "name": "heroAltura",
+   "value": 320
+  },
+  {
+   "name": "animarIlustracao",
+   "value": true
+  },
+  {
+   "name": "cicloIlustracao",
+   "value": 5000
+  },
+  {
+   "name": "t0",
+   "init": "now()"
+  },
+  {
+   "name": "t",
+   "init": "now()",
+   "on": [
+    {
+     "events": {
+      "type": "timer",
+      "throttle": 40
+     },
+     "update": "animarIlustracao ? now() : t"
+    }
+   ]
+  },
+  {
+   "name": "pHero",
+   "value": 1
+  },
+  {
+   "name": "secs",
+   "update": "animarIlustracao ? ((t - t0) % 3600000) / 1000 : 0"
+  },
+  {
+   "name": "cx",
+   "update": "width - 300"
+  },
+  {
+   "name": "yb",
+   "update": "heroAltura - 40"
+  },
+  {
+   "name": "beltY",
+   "update": "yb - 110"
+  },
+  {
+   "name": "vel",
+   "value": 48
+  },
+  {
+   "name": "totalNum",
+   "update": "12480 + 1.8 * secs"
+  },
+  {
+   "name": "totalTxt",
+   "update": "replace(replace(replace(format(totalNum, ',.1f'), ',', '#'), '.', ','), '#', '.')"
+  }
+ ],
+ "data": [
+  {
+   "name": "xs",
+   "transform": [
+    {
+     "type": "sequence",
+     "start": 0,
+     "stop": 361,
+     "step": 4,
+     "as": "i"
+    }
+   ]
+  },
+  {
+   "name": "travessas",
+   "transform": [
+    {
+     "type": "sequence",
+     "start": 0,
+     "stop": 12,
+     "as": "k"
+    }
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "type": "rect",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "0"
+     },
+     "y": {
+      "signal": "0"
+     },
+     "width": {
+      "signal": "width"
+     },
+     "height": {
+      "signal": "heroAltura"
+     },
+     "fill": {
+      "value": "#0057A5"
+     },
+     "cornerRadius": {
+      "value": 10
+     },
+     "opacity": {
+      "signal": "pHero * (1)"
+     }
+    }
+   }
+  },
+  {
+   "type": "rect",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx - 180"
+     },
+     "y": {
+      "signal": "yb"
+     },
+     "width": {
+      "signal": "360"
+     },
+     "height": {
+      "signal": "3"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "cornerRadius": {
+      "value": 0
+     },
+     "opacity": {
+      "signal": "pHero * (0.32)"
+     }
+    }
+   }
+  },
+  {
+   "type": "path",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "path": {
+      "signal": "'M' + (cx-185) + ',' + (beltY-128) + 'L' + (cx-105) + ',' + (beltY-128) + 'L' + (cx-125) + ',' + (beltY-38) + 'L' + (cx-165) + ',' + (beltY-38) + 'Z'"
+     },
+     "fill": {
+      "value": "rgba(255,255,255,0.18)"
+     },
+     "stroke": {
+      "value": "#FFFFFF"
+     },
+     "strokeWidth": {
+      "value": 2
+     },
+     "strokeJoin": {
+      "value": "round"
+     },
+     "opacity": {
+      "signal": "pHero * (1)"
+     }
+    }
+   }
+  },
+  {
+   "type": "symbol",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx - 145 + -6"
+     },
+     "y": {
+      "signal": "beltY - 36 + 24 * ((secs * 2.5 + 0.0) % 1)"
+     },
+     "shape": {
+      "value": "circle"
+     },
+     "size": {
+      "value": "40"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "opacity": {
+      "signal": "pHero * (1 - pow(((secs * 2.5 + 0.0) % 1), 3))"
+     }
+    }
+   }
+  },
+  {
+   "type": "symbol",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx - 145 + 5"
+     },
+     "y": {
+      "signal": "beltY - 36 + 24 * ((secs * 2.5 + 0.25) % 1)"
+     },
+     "shape": {
+      "value": "circle"
+     },
+     "size": {
+      "value": "40"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "opacity": {
+      "signal": "pHero * (1 - pow(((secs * 2.5 + 0.25) % 1), 3))"
+     }
+    }
+   }
+  },
+  {
+   "type": "symbol",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx - 145 + -2"
+     },
+     "y": {
+      "signal": "beltY - 36 + 24 * ((secs * 2.5 + 0.5) % 1)"
+     },
+     "shape": {
+      "value": "circle"
+     },
+     "size": {
+      "value": "40"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "opacity": {
+      "signal": "pHero * (1 - pow(((secs * 2.5 + 0.5) % 1), 3))"
+     }
+    }
+   }
+  },
+  {
+   "type": "symbol",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx - 145 + 7"
+     },
+     "y": {
+      "signal": "beltY - 36 + 24 * ((secs * 2.5 + 0.75) % 1)"
+     },
+     "shape": {
+      "value": "circle"
+     },
+     "size": {
+      "value": "40"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "opacity": {
+      "signal": "pHero * (1 - pow(((secs * 2.5 + 0.75) % 1), 3))"
+     }
+    }
+   }
+  },
+  {
+   "type": "rect",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx + -150 - 1"
+     },
+     "y": {
+      "signal": "beltY + 22"
+     },
+     "width": {
+      "signal": "2"
+     },
+     "height": {
+      "signal": "yb - beltY - 22"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "cornerRadius": {
+      "value": 0
+     },
+     "opacity": {
+      "signal": "pHero * (0.55)"
+     }
+    }
+   }
+  },
+  {
+   "type": "rect",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx + -90 - 1"
+     },
+     "y": {
+      "signal": "beltY + 22"
+     },
+     "width": {
+      "signal": "2"
+     },
+     "height": {
+      "signal": "yb - beltY - 22"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "cornerRadius": {
+      "value": 0
+     },
+     "opacity": {
+      "signal": "pHero * (0.55)"
+     }
+    }
+   }
+  },
+  {
+   "type": "symbol",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx + -150"
+     },
+     "y": {
+      "signal": "beltY + 16"
+     },
+     "shape": {
+      "value": "circle"
+     },
+     "size": {
+      "value": "150"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "opacity": {
+      "signal": "pHero * (0.9)"
+     }
+    }
+   }
+  },
+  {
+   "type": "symbol",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx + -90"
+     },
+     "y": {
+      "signal": "beltY + 16"
+     },
+     "shape": {
+      "value": "circle"
+     },
+     "size": {
+      "value": "150"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "opacity": {
+      "signal": "pHero * (0.9)"
+     }
+    }
+   }
+  },
+  {
+   "type": "symbol",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx + 30"
+     },
+     "y": {
+      "signal": "beltY + 16"
+     },
+     "shape": {
+      "value": "circle"
+     },
+     "size": {
+      "value": "150"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "opacity": {
+      "signal": "pHero * (0.9)"
+     }
+    }
+   }
+  },
+  {
+   "type": "symbol",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx + 90"
+     },
+     "y": {
+      "signal": "beltY + 16"
+     },
+     "shape": {
+      "value": "circle"
+     },
+     "size": {
+      "value": "150"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "opacity": {
+      "signal": "pHero * (0.9)"
+     }
+    }
+   }
+  },
+  {
+   "type": "symbol",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx + 150"
+     },
+     "y": {
+      "signal": "beltY + 16"
+     },
+     "shape": {
+      "value": "circle"
+     },
+     "size": {
+      "value": "150"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "opacity": {
+      "signal": "pHero * (0.9)"
+     }
+    }
+   }
+  },
+  {
+   "type": "rect",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx + -50 - 2"
+     },
+     "y": {
+      "signal": "beltY + 30"
+     },
+     "width": {
+      "signal": "4"
+     },
+     "height": {
+      "signal": "yb - beltY - 30"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "cornerRadius": {
+      "value": 0
+     },
+     "opacity": {
+      "signal": "pHero * (0.55)"
+     }
+    }
+   }
+  },
+  {
+   "type": "rect",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx + -12 - 2"
+     },
+     "y": {
+      "signal": "beltY + 30"
+     },
+     "width": {
+      "signal": "4"
+     },
+     "height": {
+      "signal": "yb - beltY - 30"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "cornerRadius": {
+      "value": 0
+     },
+     "opacity": {
+      "signal": "pHero * (0.55)"
+     }
+    }
+   }
+  },
+  {
+   "type": "rect",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx - 180"
+     },
+     "y": {
+      "signal": "beltY"
+     },
+     "width": {
+      "signal": "360"
+     },
+     "height": {
+      "signal": "10"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "cornerRadius": {
+      "value": 5
+     },
+     "opacity": {
+      "signal": "pHero * (0.95)"
+     }
+    }
+   }
+  },
+  {
+   "type": "rect",
+   "interactive": false,
+   "from": {
+    "data": "travessas"
+   },
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx - 180 + ((datum.k * 30 + vel * secs) % 360)"
+     },
+     "y": {
+      "signal": "beltY + 1"
+     },
+     "width": {
+      "value": 3
+     },
+     "height": {
+      "value": 8
+     },
+     "fill": {
+      "value": "#0057A5"
+     },
+     "opacity": {
+      "signal": "pHero * (0.55)"
+     }
+    }
+   }
+  },
+  {
+   "type": "area",
+   "interactive": false,
+   "from": {
+    "data": "xs"
+   },
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx - 180 + datum.i"
+     },
+     "y": {
+      "signal": "beltY - min(1, datum.i / 24) * min(1, (360 - datum.i) / 40) * (16 + 10 * sin((datum.i - vel * secs) * 6.2832 / 120))"
+     },
+     "y2": {
+      "signal": "beltY"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "opacity": {
+      "signal": "pHero * (0.88)"
+     },
+     "interpolate": {
+      "value": "monotone"
+     }
+    }
+   }
+  },
+  {
+   "type": "rect",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx - 62"
+     },
+     "y": {
+      "signal": "beltY + 11"
+     },
+     "width": {
+      "signal": "64"
+     },
+     "height": {
+      "signal": "6"
+     },
+     "fill": {
+      "value": "#CFE0F1"
+     },
+     "cornerRadius": {
+      "value": 2
+     },
+     "opacity": {
+      "signal": "pHero * (1)"
+     }
+    }
+   }
+  },
+  {
+   "type": "rect",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx + -56"
+     },
+     "y": {
+      "signal": "beltY + 17"
+     },
+     "width": {
+      "signal": "12"
+     },
+     "height": {
+      "signal": "14"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "cornerRadius": {
+      "value": 2
+     },
+     "opacity": {
+      "signal": "pHero * (0.7 + 0.3 * sin(secs * 6.2832 * 1.2))"
+     }
+    }
+   }
+  },
+  {
+   "type": "rect",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx + -18"
+     },
+     "y": {
+      "signal": "beltY + 17"
+     },
+     "width": {
+      "signal": "12"
+     },
+     "height": {
+      "signal": "14"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "cornerRadius": {
+      "value": 2
+     },
+     "opacity": {
+      "signal": "pHero * (0.7 + 0.3 * sin(secs * 6.2832 * 1.2))"
+     }
+    }
+   }
+  },
+  {
+   "type": "rule",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx - 30"
+     },
+     "y": {
+      "signal": "beltY + 31"
+     },
+     "x2": {
+      "signal": "cx - 30"
+     },
+     "y2": {
+      "signal": "yb - 36"
+     },
+     "stroke": {
+      "value": "#CFE0F1"
+     },
+     "strokeWidth": {
+      "value": 2
+     },
+     "opacity": {
+      "signal": "pHero * (1)"
+     },
+     "strokeDash": {
+      "value": [
+       6,
+       6
+      ]
+     },
+     "strokeDashOffset": {
+      "signal": "-secs * 40"
+     }
+    }
+   }
+  },
+  {
+   "type": "rule",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx - 30"
+     },
+     "y": {
+      "signal": "yb - 36"
+     },
+     "x2": {
+      "signal": "cx + 16"
+     },
+     "y2": {
+      "signal": "yb - 36"
+     },
+     "stroke": {
+      "value": "#CFE0F1"
+     },
+     "strokeWidth": {
+      "value": 2
+     },
+     "opacity": {
+      "signal": "pHero * (1)"
+     },
+     "strokeDash": {
+      "value": [
+       6,
+       6
+      ]
+     },
+     "strokeDashOffset": {
+      "signal": "-secs * 40"
+     }
+    }
+   }
+  },
+  {
+   "type": "text",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx - 30"
+     },
+     "y": {
+      "signal": "yb + 20"
+     },
+     "text": {
+      "signal": "'célula de carga'"
+     },
+     "font": {
+      "value": "Arial"
+     },
+     "fontSize": {
+      "value": 14
+     },
+     "fontWeight": {
+      "value": "normal"
+     },
+     "fill": {
+      "value": "#CFE0F1"
+     },
+     "align": {
+      "value": "center"
+     },
+     "baseline": {
+      "value": "middle"
+     },
+     "opacity": {
+      "signal": "pHero * (1)"
+     }
+    }
+   }
+  },
+  {
+   "type": "rect",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx + 16"
+     },
+     "y": {
+      "signal": "yb - 76"
+     },
+     "width": {
+      "signal": "164"
+     },
+     "height": {
+      "signal": "70"
+     },
+     "fill": {
+      "value": "#00315E"
+     },
+     "cornerRadius": {
+      "value": 4
+     },
+     "opacity": {
+      "signal": "pHero * (1)"
+     }
+    }
+   }
+  },
+  {
+   "type": "text",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx + 30"
+     },
+     "y": {
+      "signal": "yb - 58"
+     },
+     "text": {
+      "signal": "'TOTAL ACUMULADO'"
+     },
+     "font": {
+      "value": "Arial"
+     },
+     "fontSize": {
+      "value": 14
+     },
+     "fontWeight": {
+      "value": "bold"
+     },
+     "fill": {
+      "value": "#CFE0F1"
+     },
+     "align": {
+      "value": "left"
+     },
+     "baseline": {
+      "value": "middle"
+     },
+     "opacity": {
+      "signal": "pHero * (1)"
+     }
+    }
+   }
+  },
+  {
+   "type": "text",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "cx + 30"
+     },
+     "y": {
+      "signal": "yb - 30"
+     },
+     "text": {
+      "signal": "totalTxt + ' t'"
+     },
+     "font": {
+      "value": "Arial"
+     },
+     "fontSize": {
+      "value": 20
+     },
+     "fontWeight": {
+      "value": "bold"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     },
+     "align": {
+      "value": "left"
+     },
+     "baseline": {
+      "value": "middle"
+     },
+     "opacity": {
+      "signal": "pHero * (1)"
+     }
+    }
+   }
+  }
+ ]
+}

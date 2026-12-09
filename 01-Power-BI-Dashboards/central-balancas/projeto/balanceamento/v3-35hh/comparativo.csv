@@ -1,0 +1,21 @@
+﻿Medida;A - mínimo movimento com as preferências (recomendado);Z - atrasadas mais cedo;A0 - igual a A, sem as preferências (só referência)
+Erros do verificador;0;0;0
+Semanas acima de 35 HH (52 sem. / 3 ciclos);0 / 0;0 / 0;0 / 0
+Dias acima de 7 HH (52 sem. / 3 ciclos);0 / 0;0 / 0;0 / 0
+Pico semanal / maior dia (HH);35.0 / 7.0;35.0 / 7.0;35.0 / 7.0
+HH em 52 semanas;1690.5;1690.0;1690.5
+Futuras movidas (de 53);31;42;31
+Só trocam o dia na mesma semana;3;4;8
+Adiadas;0;0;0
+Deslocamento médio / máximo (sem.);6.1 / 21.0;5.67 / 21.0;4.5 / 19.0
+Dia de parada atendido;33/33;33/33;33/33
+Violações de validade (52 sem. / 3 ciclos);0 / 0;0 / 0;0 / 0
+Passam da Próx. Serviço / de PRÓX. CALIBRAÇÃO;0 / 0;0 / 0;0 / 0
+Atrasadas zeram em;2027-S17;2027-S13;2027-S16
+Espera média das atrasadas (sem. desde 09/11);9.7;9.0;10.1
+Última balança vencida atendida;2026-12-29;2026-12-29;2026-12-16
+Preferência 10 dias: pares que atendem (de 23);13;11;3
+Calibrações nos 10 dias depois da rota;0;1;1
+Maior concentração em 4 semanas (ter / qui);4 / 4;4 / 4;4 / 4
+1ª data em feriado / ocorrências em feriado;0 / 3;1 / 5;0 / 2
+HH em sábado/domingo;0;0;0

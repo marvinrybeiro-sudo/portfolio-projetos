@@ -1,0 +1,6 @@
+- [Otimizar carga de dados](otimizar-carga-dados.md) — sempre otimizar Power Query/modelo ao criar ou alterar consultas
+- [Usar agentes](usar-agentes.md) — sempre delegar as tarefas pedidas a agentes (Agent tool), pelo tipo de tarefa
+- [Protótipo antes do visual](prototipo-antes-do-visual.md) — todo visual: protótipo HTML/CSS/JS para aprovação antes de criar no Power BI
+- [Design system sempre](design-system-sempre.md) — protótipos/visuais seguem templates/design-system.md, limpos e sem redundância
+- [Sem inventar números](sem-inventar-numeros.md) — nunca inventar KPI/meta/número; falta vira pergunta com recomendação
+- [Orquestrar squads](orquestrar-squads.md) — acionar o squad inteiro na ordem do fluxo, revisor por último

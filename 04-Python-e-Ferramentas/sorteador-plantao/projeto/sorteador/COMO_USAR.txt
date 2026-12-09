@@ -1,0 +1,35 @@
+SORTEADOR DE PLANTÃO PC&S 2027
+================================
+
+ABRIR
+  Dê dois cliques em Sorteador_Plantao_PCS_2027.html. Ele abre no Edge ou no Chrome.
+  Não precisa instalar nada nem de internet. Pode copiar o arquivo para qualquer PC,
+  pendrive, pasta de rede ou SharePoint.
+  O que você muda fica salvo naquele navegador, naquele PC.
+
+SORTEAR
+  1. Confira as abas "Equipe e férias", "Calendário" e "Regras".
+  2. Na aba "Escala", clique em "Sortear escala 2027".
+  3. Para outro resultado, clique em "Sortear de novo". Para repetir um resultado,
+     digite o nº do sorteio e clique em "Refazer com este nº".
+
+VER O ANO
+  Aba "Calendário": os 13 meses com quem fica em cada dia. Clique num nome para
+  destacar os plantões e as férias da pessoa. "Imprimir" nessa aba imprime o calendário.
+
+TROCAS (duas formas)
+  Na tela: escolha outra pessoa na lista do plantão. O ⛔ marca quem não pode
+  (por exemplo, está de férias) e o ⚠ marca quem pode, mas não é o ideal.
+  "Próximos sugeridos" mostra quem melhor assume.
+
+  No Excel: clique em "Baixar Excel" e edite como em 2026. Apague o x de quem sai
+  e pinte a célula de vermelho. Escreva x em quem entra e pinte de verde.
+  Depois clique em "Importar Excel editado": o sorteador confere as regras e
+  mostra os alertas.
+
+NOVA PLANILHA DE FÉRIAS
+  Aba "Equipe e férias" > "Carregar planilha de férias" (mesmo formato da atual).
+
+PARA QUEM MANTÉM (opcional)
+  Os arquivos-fonte ficam em sorteador/fonte. Para gerar o .html de novo:
+  python sorteador/fonte/build.py

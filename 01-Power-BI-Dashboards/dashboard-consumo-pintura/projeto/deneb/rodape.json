@@ -1,0 +1,160 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Rodapé (14 px): linha 1 = [Texto Rodape Dados] (último mês com fechamento e fonte); linha 2 = regra do consumo e média do contrato (texto fixo + [Media Mensal Contrato] formatada). Campos: Linha1 ([Texto Rodape Dados]), Media ([Media Mensal Contrato]). Sem interação. Altura do visual: 40.",
+  "width": {
+    "signal": "pbiContainerWidth"
+  },
+  "height": {
+    "signal": "pbiContainerHeight"
+  },
+  "autosize": {
+    "type": "none"
+  },
+  "padding": 0,
+  "signals": [
+    {
+      "name": "duracaoEntrada",
+      "value": 600
+    },
+    {
+      "name": "t0",
+      "init": "now()"
+    },
+    {
+      "name": "t",
+      "init": "now()",
+      "on": [
+        {
+          "events": {
+            "type": "timer",
+            "throttle": 40
+          },
+          "update": "t - t0 < duracaoEntrada + 600 ? now() : t"
+        }
+      ]
+    },
+    {
+      "name": "entrada",
+      "update": "duracaoEntrada > 0 ? t - t0 : 1e9"
+    },
+    {
+      "name": "opac",
+      "update": "(1 - pow(1 - clamp((entrada - 200) / 350, 0, 1), 3))"
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "rod",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "isValid(datum.Linha1)"
+        },
+        {
+          "type": "formula",
+          "as": "media_t_c",
+          "expr": "round(abs(datum.Media) * 100)"
+        },
+        {
+          "type": "formula",
+          "as": "media_t",
+          "expr": "((datum.Media) < 0 ? '-' : '') + (floor(datum.media_t_c / 100) >= 1e6 ? floor(floor(datum.media_t_c / 100) / 1e6) + '.' + pad('' + (floor(floor(datum.media_t_c / 100) / 1e3) % 1000), 3, '0', 'left') + '.' + pad('' + (floor(datum.media_t_c / 100) % 1000), 3, '0', 'left') : floor(datum.media_t_c / 100) >= 1e3 ? floor(floor(datum.media_t_c / 100) / 1e3) + '.' + pad('' + (floor(datum.media_t_c / 100) % 1000), 3, '0', 'left') : '' + floor(datum.media_t_c / 100)) + ',' + pad('' + (datum.media_t_c % 100), 2, '0', 'left')"
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "text",
+      "from": {
+        "data": "rod"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 14
+          },
+          "text": {
+            "field": "Linha1"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "signal": "width"
+          },
+          "opacity": {
+            "signal": "opac"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "rod"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 32
+          },
+          "text": {
+            "signal": "'Consumo = valor executado dos cabeçalhos de OS, por mês de fechamento · média mensal do contrato = R$ 24 mi ÷ 60 meses (valor fixo, R$ ' + datum.media_t + '); início do contrato a confirmar'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "signal": "width"
+          },
+          "opacity": {
+            "signal": "opac"
+          }
+        }
+      }
+    }
+  ]
+}

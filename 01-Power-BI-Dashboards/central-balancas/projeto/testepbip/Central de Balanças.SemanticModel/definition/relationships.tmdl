@@ -1,0 +1,43 @@
+relationship 91203102-78f0-4337-bef5-aea97353500e
+	fromColumn: Fato_Balanca_Calibracao.ProximaCalibracao
+	toColumn: Dim_Calendario.Data
+
+relationship a17c1e6b-6a07-4e3c-9311-3b5421beef89
+	isActive: false
+	fromColumn: Fato_Balanca_Calibracao.UltimaCalibracao
+	toColumn: Dim_Calendario.Data
+
+relationship 9f31c48b-0392-437b-aa96-a18911ec2a55
+	fromColumn: Fato_Peso_Calibracao.ValidadeCertificado
+	toColumn: Dim_Calendario.Data
+
+relationship 31aab8b0-a735-44c7-9c3d-68be03a208b3
+	isActive: false
+	fromColumn: Fato_Peso_Calibracao.UltimaCalibracao
+	toColumn: Dim_Calendario.Data
+
+relationship ca56032d-10bd-4181-b4c8-088d10791091
+	fromColumn: Fato_Balanca_Calibracao.ChaveAtivo
+	toColumn: Hierarquia_Ativos.ChaveAtivo
+
+relationship e64bd25f-db8d-4ad3-8cc4-385285d4f910
+	fromColumn: Fato_Peso_Calibracao.ChaveAtivo
+	toColumn: Hierarquia_Ativos.ChaveAtivo
+
+relationship 6889f499-4c08-447b-8217-d7183bbaf6be
+	fromColumn: Hierarquia_Ativos.Area
+	toColumn: Dim_Area_Diretoria.Area
+
+relationship 3f6a9d2c-8e1b-4c75-a4f0-6b2e9d7c1a58
+	crossFilteringBehavior: bothDirections
+	fromColumn: Busca_Tag.ChaveAtivo
+	toColumn: Hierarquia_Ativos.ChaveAtivo
+
+relationship 03322674-8e67-44fa-aea1-746e8ca59166
+	fromColumn: Dim_Atividade_eAM.Area
+	toColumn: Dim_Area_Diretoria.Area
+
+relationship 92262cf5-91b9-417c-984c-ed51681a1f14
+	fromColumn: Atividade_Ocorrencia.Atividade
+	toColumn: Dim_Atividade_eAM.Atividade
+

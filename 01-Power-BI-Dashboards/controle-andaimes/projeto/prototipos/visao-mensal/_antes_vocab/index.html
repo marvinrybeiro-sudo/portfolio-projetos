@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo — Controle de Andaimes (Visão Mensal, Permanência, Áreas e C.C, Documentação)</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra-prototipo">
+  <strong>Protótipo para aprovação — nada foi gravado no Power BI</strong>
+  <span>1600 × 900 ajustado à janela · dados fictícios (réplica das regras, <span id="geradoEm"></span>)</span>
+  <span class="esp"></span>
+  <label><input type="checkbox" id="chkEtiquetas"> Mostrar "vira Deneb / nativo" nos visuais</label>
+  <button type="button" id="btnNotas" aria-expanded="false">Notas do protótipo</button>
+</header>
+
+<main class="area" id="area">
+  <div class="palco" id="palco" aria-live="polite"></div>
+</main>
+
+<footer class="rodape">
+  <details open>
+    <summary id="rodapeTitulo">O que vira Deneb e o que vira nativo</summary>
+    <div id="rodapeConteudo"></div>
+  </details>
+</footer>
+
+<aside class="notas" id="notas" aria-label="Notas do protótipo"></aside>
+<div id="dica" role="tooltip"></div>
+
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

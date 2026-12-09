@@ -1,0 +1,90 @@
+table CCFV
+	lineageTag: f6815c5a-ed58-4c6c-bdb6-d0bb2129676f
+
+	column Entity
+		dataType: string
+		lineageTag: c3644ee8-598b-44fb-ba4f-cf49afb7642f
+		summarizeBy: none
+		sourceColumn: Entity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Description of Activity'
+		dataType: string
+		lineageTag: 90856e69-a634-4d09-bc59-8a2b973b1141
+		summarizeBy: none
+		sourceColumn: Description of Activity
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedBy
+		dataType: string
+		lineageTag: e7fdb097-853f-4af0-803f-a00e1dea5d65
+		summarizeBy: none
+		sourceColumn: CreatedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateOccurred
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 82ca06c8-0eef-4937-af20-009075108151
+		summarizeBy: none
+		sourceColumn: DateOccurred
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Event Report Type'
+		dataType: string
+		lineageTag: d1a9a8df-1f78-4ad0-a3fb-51233f93711b
+		summarizeBy: none
+		sourceColumn: Event Report Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: a7c1d760-8bb0-4e35-a1c0-fd153c780329
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 92768628-af4e-4460-b940-fb8c616d6493
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CCFV = m
+		mode: import
+		queryGroup: 'GerenciamentoRotina [HS]'
+		source =
+				let
+				    Fonte = Arquivos_PCI,
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each Text.Contains([Name], "safetyincidentselfreport") and not Text.StartsWith([Name], "~$")),
+				    #"Arquivo Mais Recente" = Table.FirstN(Table.Sort(#"Linhas Filtradas", {{"Date modified", Order.Descending}}), 1),
+				    Livro = Excel.Workbook(#"Arquivo Mais Recente"{0}[Content]),
+				    Data = Livro{[Item = "Sheet1", Kind = "Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    #"Colunas Selecionadas" = Table.SelectColumns(#"Cabeçalhos Promovidos", {"Entity", "Description of Activity", "CreatedBy", "DateOccurred", "Event Report Type"}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Colunas Selecionadas", each ([Event Report Type] = "CCFV - Critical Control Field Verification")),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Linhas Filtradas1",{{"Entity", type text}, {"Description of Activity", type text}, {"CreatedBy", type text}, {"DateOccurred", type date}, {"Event Report Type", type text}}),
+				    #"Texto em Minúscula" = Table.TransformColumns(#"Tipo Alterado",{{"CreatedBy", Text.Lower, type text}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Texto em Minúscula", {"CreatedBy"}, dResponsavel, {"Email"}, "dResponsavel", JoinKind.LeftOuter),
+				    #"dResponsavel Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "dResponsavel", {"Email"}, {"Email"}),
+				    #"Linhas Filtradas2" = Table.SelectRows(#"dResponsavel Expandido", each ([Email] <> null)),
+				    #"Ano Inserido" = Table.AddColumn(#"Linhas Filtradas2", "Ano", each Date.Year([DateOccurred]), Int64.Type),
+				    #"Linhas Filtradas3" = Table.SelectRows(#"Ano Inserido", each ([Ano] = AnoAnalise))
+				in
+				    #"Linhas Filtradas3"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

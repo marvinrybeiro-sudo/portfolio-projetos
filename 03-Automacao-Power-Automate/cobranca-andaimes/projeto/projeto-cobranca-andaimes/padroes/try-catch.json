@@ -1,0 +1,63 @@
+{
+  "_leia": "Coloque as ações do processo em Executar_processo. Trate_falha roda se o Try falhar ou expirar, avisa o dono e termina como Failed, para a execução não aparecer como sucesso. Troque <EMAIL_DONO>. A expressão result() lista as ações que falharam.",
+  "actions": {
+    "Executar_processo": {
+      "type": "Scope",
+      "runAfter": {},
+      "actions": {
+        "Marcar_inicio": {
+          "type": "Compose",
+          "runAfter": {},
+          "inputs": "@utcNow()"
+        }
+      }
+    },
+    "Tratar_falha": {
+      "type": "Scope",
+      "runAfter": {
+        "Executar_processo": ["Failed", "TimedOut"]
+      },
+      "actions": {
+        "Listar_acoes_com_falha": {
+          "type": "Query",
+          "runAfter": {},
+          "inputs": {
+            "from": "@result('Executar_processo')",
+            "where": "@equals(item()?['status'], 'Failed')"
+          }
+        },
+        "Avisar_dono_da_falha": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "Listar_acoes_com_falha": ["Succeeded"]
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+              "connectionName": "shared_office365",
+              "operationId": "SendEmailV2"
+            },
+            "parameters": {
+              "emailMessage/To": "<EMAIL_DONO>",
+              "emailMessage/Subject": "[FALHA] @{workflow()?['tags']?['flowDisplayName']}",
+              "emailMessage/Body": "<p>Execução @{workflow()?['run']?['name']} falhou em @{utcNow()} (UTC).</p><p>Ações: @{string(body('Listar_acoes_com_falha'))}</p>"
+            }
+          }
+        },
+        "Encerrar_como_falha": {
+          "type": "Terminate",
+          "runAfter": {
+            "Avisar_dono_da_falha": ["Succeeded", "Failed"]
+          },
+          "inputs": {
+            "runStatus": "Failed",
+            "runError": {
+              "code": "ProcessoFalhou",
+              "message": "Ver o e-mail de falha e o histórico da execução."
+            }
+          }
+        }
+      }
+    }
+  }
+}

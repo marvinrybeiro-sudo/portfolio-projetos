@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programação semanal v3 — protótipo</title>
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="gantt.css">
+<link rel="stylesheet" href="lateral.css">
+</head>
+<body>
+<script>if (new URLSearchParams(location.search).get('embed')) document.body.classList.add('embutido');</script>
+<header class="barra-prototipo">
+  <span><strong>Protótipo para aprovação</strong> · v3 · Programação semanal com segmentador de semana (opção A) · 1600 × 900, ajustada à janela</span>
+  <label><input type="checkbox" id="mostrarVisuais"> Destacar os visuais (nativo / Deneb)</label>
+  <label title="Dados FICTÍCIOS: move 6 WOs do 1º ciclo para dias úteis antes de hoje, para ver a barra vermelha de atrasada e o aviso de atrasadas em outras semanas"><input type="checkbox" id="exemploWO"> Exemplo fictício: WOs atrasadas</label>
+  <a href="#rodape">Notas do protótipo ↓</a>
+</header>
+
+<main class="palco-externo" id="palcoExterno">
+  <div class="palco" id="palco" aria-label="Página Programação semanal, 1600 por 900">
+
+    <!-- MENU LATERAL (v3): fundo azul desenhado em SVG; o item ativo "vaza" para o painel claro -->
+    <svg class="lateral-fundo visual-grupo" id="lateralFundo" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true"><path id="lateralPath" fill="#0057A5"/></svg>
+    <nav class="lateral" id="lateral" aria-label="Menu do relatório" data-tipo="Nativo · 5 botões">
+      <button type="button" class="recolher" id="recolher" aria-expanded="true" aria-label="Recolher o menu" title="Recolher / expandir o menu">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+      </button>
+      <ul id="itens"></ul>
+    </nav>
+
+    <!-- conteúdo: tudo parte de --cx = largura da lateral + 24 -->
+    <div class="conteudo" id="conteudo">
+      <!-- cabeçalho EMPRESAX (variação A aprovada em 27/10) no topo do painel -->
+      <div class="visual nativo" style="left:0;top:24px;width:114px;height:77px" data-tipo="Nativo · Imagem">
+        <a href="#" class="logo-link" title="No Power BI: volta para a Início"><img src="img/empresax-assinatura-cor-456.png" alt="Assinatura EMPRESAX — voltar ao início" class="logo"></a>
+      </div>
+      <div class="visual nativo traco" style="left:124px;top:30px;width:1px;height:66px" data-tipo="Nativo · Caixa"></div>
+      <div class="visual nativo descritor" style="left:135px;top:24px;width:124px;height:77px" data-tipo="Nativo · Caixa de texto"><span>Central de</span><span>Balanças</span></div>
+      <div class="visual nativo nome-pagina" style="left:290px;top:24px;width:420px;height:77px" data-tipo="Nativo · Caixa de texto"><span>Programação semanal</span></div>
+
+      <!-- controles: uma linha de 76 px -->
+      <div class="linha-controles" id="linhaControles">
+        <div class="visual nativo segmentador ctl-semana" data-tipo="Nativo · Segmentador (Param_Semana[SemanaISO])" title="Sem escolha: semana de hoje">
+          <span class="seg-titulo" id="rotSemana">Semana ISO</span><div class="lista-suspensa" id="segSemana"></div>
+        </div>
+        <div class="visual nativo ctl-hoje" data-tipo="Nativo · Botão">
+          <button type="button" id="btnHoje" title="Limpa a semana escolhida e volta para a semana de hoje">Hoje</button>
+        </div>
+        <div class="visual nativo segmentador ctl-visao" data-tipo="Nativo · Segmentador de 2 valores (Param_Visao)" title="Ideal: grade da Quasar. Planejado: WOs do eAM + o que falta lançar.">
+          <span class="seg-titulo" id="rotVisao">Visão</span>
+          <div class="alterna" role="radiogroup" aria-labelledby="rotVisao">
+            <button type="button" role="radio" data-visao="ideal" aria-checked="false">Ideal</button>
+            <button type="button" role="radio" data-visao="planejado" aria-checked="true">Planejado</button>
+          </div>
+        </div>
+        <div class="visual nativo segmentador ctl-filtro" data-tipo="Nativo · Segmentador">
+          <span class="seg-titulo" id="rotDiretoria">Diretoria</span><div class="lista-suspensa" id="segDiretoria"></div>
+        </div>
+        <div class="visual nativo segmentador ctl-filtro" data-tipo="Nativo · Segmentador">
+          <span class="seg-titulo" id="rotArea">Área</span><div class="lista-suspensa" id="segArea"></div>
+        </div>
+        <div class="visual nativo bloco-export" data-tipo="Nativo · 2 botões (indicadores) + cartão">
+          <button type="button" id="btnExportar" class="exportar" title="Mostra a tabela da semana para exportar">Exportar</button>
+          <button type="button" id="btnVoltar" class="secundario" hidden>Voltar à grade</button>
+          <div class="export-texto" id="exportTexto" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Deneb: grade com barras -->
+      <div class="visual deneb conteiner-borda" id="gradeBox" style="left:0;top:208px;width:1332px;height:668px" data-tipo="Deneb · programacao-semanal.json">
+        <svg id="grade" width="1332" height="668" role="img" aria-label="Programação da semana: uma linha por atividade, em ordem crescente de data, com WO, número do ativo, área, recurso, descrição e data; uma barra no dia do serviço com as horas dentro; total de horas por dia e capacidade no rodapé."></svg>
+      </div>
+      <!-- tabela nativa, alternada com a grade -->
+      <div class="visual nativo painel-exp" id="painelExp" style="left:0;top:208px;width:1332px;height:668px" data-tipo="Nativo · Tabela + caixa de texto" hidden>
+        <div class="instrucao">Passe o mouse sobre a tabela e use <strong>… › Exportar dados</strong> (.xlsx). Depois, <strong>Voltar à grade</strong></div>
+        <div class="tabela-exp" id="tabelaExp"></div>
+      </div>
+    </div>
+
+    <div class="dica" id="dica" role="tooltip" hidden></div>
+
+  </div>
+</main>
+
+<footer class="rodape" id="rodape">
+  <section>
+    <h2>O que muda em relação à página já gerada</h2>
+    <p>Clicar numa linha da tabela de exportação desfazia a seleção do navegador (seleção cruzada de um visual) e a página voltava à semana de hoje. A semana passa a vir de um <strong>segmentador nativo</strong>, que clique em visual não desfaz.</p>
+    <table>
+      <thead><tr><th>Parte da página</th><th>No Power BI</th></tr></thead>
+      <tbody>
+        <tr><td>Semana ISO (lista suspensa com pesquisa)</td><td><strong>Nativo</strong>: segmentador sobre <code>Param_Semana[SemanaISO]</code>, 220 × 76 px. Sem escolha, o campo nativo mostra <strong>"Todos"</strong>, e a página mostra a semana de hoje; por isso o título da grade diz a semana. <strong>Não ligar "Seleção única"</strong> (<code>strictSingleSelect</code>): ela obriga uma semana marcada e impede o estado "sem escolha". Usar "Seleção múltipla com Ctrl" (<code>singleSelect</code> verdadeiro): clique simples troca de semana, clicar na marcada limpa. Com Ctrl e duas semanas marcadas, o modelo volta à semana de hoje. Rótulo "2026-S51 · 14/12 a 19/12" <strong>exigiria coluna nova</strong> em Param_Semana (não existe hoje).</td></tr>
+        <tr><td>Hoje</td><td><strong>Nativo</strong>: botão com <strong>indicador de dados</strong> restrito a um visual só, o segmentador de semana (sem exibição, sem página atual), gravado sem seleção. Limpa só a semana. <em>ClearAllSlicers</em> limparia também Diretoria, Área e Visão: não usar.</td></tr>
+        <tr><td>Visão, Diretoria, Área</td><td><strong>Nativo</strong>, como hoje.</td></tr>
+        <tr><td>Título "Semana … · datas", linhas, barras, totais, semana vazia, aviso de atrasadas</td><td><strong>Deneb</strong> (<code>programacao-semanal.json</code>), sem clique. Semana vazia e atrasadas são só texto e dizem a semana a escolher. "Semana de hoje" compara com a data do computador, como já faz o destaque do dia. <strong>Ajuste no aviso de atrasadas:</strong> <code>[Semana da Atrasada Mais Antiga]</code> volta à consulta da grade (já tem guarda).</td></tr>
+        <tr><td>Exportar / Voltar à grade, instrução, tabela, "Exportará"</td><td><strong>Nativo</strong>: os mesmos dois indicadores só de visibilidade. O botão nativo não desabilita: na semana vazia a tabela abre vazia.</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Para gerar (nada foi alterado)</h2>
+    <ul>
+      <li><strong>Sai:</strong> o visual <code>…6020</code> e <code>programacao-navegador.json</code> (com a função em <code>construir_programacao.py</code>). <strong>Entram:</strong> o segmentador de semana e o botão Hoje.</li>
+      <li><strong>Gerador:</strong> nova largura dos controles; segmentador sem filtro salvo, com pesquisa (<code>selfFilterEnabled</code>); indicador "Programação: semana de hoje" (só dados); rótulo "Exportar"; grade com 44 px a mais no cabeçalho (11 linhas sem rolar).</li>
+      <li><strong>visualInteractions:</strong> o segmentador filtra por padrão a grade, a tabela e o cartão; não precisa de entrada. Continuam necessárias as de <strong>tabela → grade, cartão, Diretoria, Área</strong>: sem elas, uma linha clicada filtraria a grade (mesmo oculta) e o "Exportará". Tabela → Semana e Visão não têm relação no modelo, mas ficam por segurança. As que partem da grade podem sair (a grade não seleciona).</li>
+      <li><strong>Indicadores:</strong> os dois de exportação ficam (guardam só visibilidade; não tocam no segmentador). O "Estado Inicial" é da Visão Operacional e não muda.</li>
+      <li><strong>Publicação:</strong> a seleção do segmentador é salva com o arquivo. Antes de salvar e publicar, clicar em <strong>Hoje</strong>; o gerador também grava sem seleção. No serviço, cada leitor mantém a própria última escolha (filtros persistentes); "Hoje" ou "Redefinir" a desfaz.</li>
+    </ul>
+    <h2>Redundâncias cortadas</h2>
+    <ul><li>Setas e atalhos clicáveis (o segmentador os substitui); datas repetidas no texto "Exportará"; botão recolher da lateral (decisão: só expandida).</li></ul>
+  </section>
+  <section>
+    <h2>Conferência com a referência de 23/11/2026 (calculada ao abrir)</h2>
+    <div id="conferencia"></div>
+    <p class="nota" id="notaDados"></p>
+    <p class="nota">Extração usada: <span id="notaExtr"></span>. A S51 soma 31,5 HH aqui; o modelo atualizado já mostra 35 HH (dados mais novos, não usados neste protótipo).</p>
+  </section>
+  <section>
+    <h2>Dúvidas em aberto</h2>
+    <ol>
+      <li>Aceitar "Todos" no campo quando não há escolha? Trocar o texto exigiria outra solução (por exemplo, uma linha "Hoje" na tabela de semanas, com mudança no modelo).</li>
+      <li>Rótulo só "2026-S51" basta (datas no título da grade), ou vale criar a coluna com as datas?</li>
+      <li>A lista começa nas semanas passadas (8 semanas ou a mais antiga atrasável); a pesquisa ("S51") resolve o salto. Basta?</li>
+    </ol>
+  </section>
+</footer>
+<script src="../dados.js"></script>
+<script src="../dica.js"></script>
+<script src="app.js"></script>
+<script src="lateral.js"></script>
+</body>
+</html>

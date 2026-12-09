@@ -1,0 +1,190 @@
+{
+  "_leia": [
+    "Contrato da versão 2 (ADR-001 revisada em 09/11/2026 com a correção do dono, ADR-002 e regras R01 a R05). Conferido com a cópia de 09/11/2026 em dados-locais/.",
+    "Andaimes = tabela do Excel 'REPORT_EMAIL' (aba 'REPORT EMAIL', hoje B6:V624, cabeçalho na linha 6, sem linha de totais), a mesma que o fluxo atual lê pelo ID {DDAF9660-65B0-4D91-C279-88483FEE8C74}. Todo mês o fechamento é copiado para ela, e a coordenação marca o STATUS COORDENAÇÃO ali (ADR-001).",
+    "Origem da cópia (não lida pelo fluxo): tabela 'Financeira_Redução' (aba 'CONTROLE DE ANDAIME', B6:X2331), onde a Contratada-C lança cada andaime como linha nova a cada fechamento. Os cabeçalhos da REPORT_EMAIL são iguais aos dela nas colunas B:V (conferido em 09/11/2026).",
+    "Colunas A CRIAR na REPORT_EMAIL (dono): 'EMAIL DO ENVIO' e 'STATUS COORDENAÇÃO'. Enquanto não existirem, o verificar acusa EMAIL DO ENVIO como ausente (esperado). STATUS COORDENAÇÃO está como não obrigatória porque vazio é válido ('sem análise'); por isso a ausência dela não é acusada pela ferramenta e é conferida no relatório.",
+    "Responsaveis = tabela do Excel 'RED' (aba 'LISTS EMAILS', A1:F92), carregada por Power Query da lista do SharePoint de responsáveis; só muda quando alguém atualiza a consulta.",
+    "Nomes de coluna: contrato.py tira os espaços das bordas do cabeçalho antes de comparar. Por isso a chave de cada coluna aqui está sem o espaço final, e 'nome_exato' guarda o nome que o conector do Excel devolve e que o fluxo deve usar em item()?['...'].",
+    "Chave: a v2 NÃO depende de chave de linha. A TAG repete (94 TAGs na REPORT_EMAIL; 497 na tabela principal). A proteção contra reenvio usa 'AAAA-MM | ÁREA | EMAIL' na lista 'Registro de envios' (ADR-002). Por isso 'chave' é null; contrato.py aceita só uma coluna em 'chave'.",
+    "DATA ANÁLISE descartada: a cópia de cada mês substitui o conteúdo da REPORT_EMAIL, então o status vale só para aquele fechamento (dono, 09/11/2026).",
+    "Filtro do envio (ADR-001): FECHAMENTO = mês anterior, como trava (R05) + CLASSIFICAÇÃO aceita, como proteção mesmo que a cópia já filtre (R03) + STATUS COORDENAÇÃO = ENVIAR (R01) + EMAIL DO ENVIO válido (R04). STATUS (Montado/Desmontado) NÃO filtra: é só informativo, mostrado na tabela do e-mail. Destinatário: só o GR JR; 'E- MAIL GR SR' da RED não é usada.",
+    "'valores', 'equivalencias' e 'valores_fora' são informativos: contrato.py não confere listas de valores. Essas regras estão em qualidade/regras/regras.md e test_regras.py.",
+    "Cobertura conferida por AREA, sem DIRETORIA (contrato.py compara uma coluna). A fórmula do EMAIL DO ENVIO também usa a DIRETORIA, que na REPORT_EMAIL está preenchida em todas as linhas: a divergência de diretoria é medida no relatório de perfil."
+  ],
+  "fontes": {
+    "Andaimes": {
+      "aba": "REPORT EMAIL",
+      "tabela_excel": "REPORT_EMAIL",
+      "intervalo": "B6:V624 (hoje; cresce para a direita com as 2 colunas novas e muda de tamanho a cada cópia)",
+      "linha_cabecalho": 6,
+      "chave": null,
+      "dono": "dono do processo copia o fechamento do mês da tabela principal (Contratada-C); a coordenação preenche STATUS COORDENAÇÃO",
+      "colunas": {
+        "FECHAMENTO": {
+          "tipo": "data",
+          "obrigatoria": true,
+          "nova_no_fluxo": true,
+          "origem": "copiada da tabela principal; número de série do Excel, dia 1 do mês (46235 = 01/08/2026). Trava R05: só o mês anterior ao da execução; nenhuma linha desse mês = cópia não feita: não envia e avisa o dono; linhas de outro fechamento são ignoradas e reportadas"
+        },
+        "AREA": {
+          "tipo": "texto",
+          "obrigatoria": true,
+          "origem": "copiada da tabela principal; lista suspensa da tabela tb_areaatual (aba AREAS)"
+        },
+        "DIRETORIA": {
+          "tipo": "texto",
+          "obrigatoria": false,
+          "nova_no_fluxo": true,
+          "origem": "copiada da tabela principal; usada pela fórmula do EMAIL DO ENVIO quando preenchida (hoje preenchida nas 618 linhas)"
+        },
+        "N° OS": {
+          "tipo": "texto",
+          "obrigatoria": false,
+          "nova_no_fluxo": true,
+          "origem": "copiada da tabela principal"
+        },
+        "TAG": {
+          "tipo": "texto",
+          "obrigatoria": true,
+          "origem": "copiada da tabela principal; não é única"
+        },
+        "TIPO DE ANDAIME": {
+          "tipo": "texto",
+          "obrigatoria": false
+        },
+        "CLASSIFICAÇÃO": {
+          "tipo": "texto",
+          "obrigatoria": true,
+          "nova_no_fluxo": true,
+          "lista_oficial": [
+            "FIXO",
+            "HH",
+            "HR NORMAL",
+            "HR EXTRA",
+            "PER.NOTURNO EX",
+            "RECOBRANÇA"
+          ],
+          "valores": [
+            "HR NORMAL",
+            "HR EXTRA",
+            "PER.NOTURNO EX",
+            "RECOBRANÇA"
+          ],
+          "equivalencias": {
+            "HORA NORMAL": "HR NORMAL",
+            "HORA EXTRA": "HR EXTRA",
+            "NOTURNO": "PER.NOTURNO EX",
+            "NOTURNO EX": "PER.NOTURNO EX"
+          },
+          "valores_fora": [
+            "FIXO",
+            "HH",
+            "(vazio)"
+          ],
+          "valor_desconhecido": "não é enviado e vai para o resumo",
+          "origem": "regra do dono, 09/11/2026 (R03): entram hora extra, hora normal, noturno e recobrança; lista oficial pelo print do dono. Equivalências cobrem grafias digitadas ou coladas fora da validação; a do noturno (NOTURNO e NOTURNO EX = PER.NOTURNO EX) é inferência da regra 'noturno' e o dono pode corrigir. Comparar sem maiúsculas e sem espaços extras. Vale como proteção mesmo que a cópia já filtre (a cópia de 08/2026 não tem FIXO)"
+        },
+        "DATA DE MONTAGEM 2": {
+          "tipo": "data",
+          "obrigatoria": false,
+          "origem": "texto dd/mm/aaaa calculado a partir de 'DATA DE MONTAGEM '"
+        },
+        "VIGÊNCIA": {
+          "tipo": "numero",
+          "obrigatoria": false,
+          "origem": "fórmula TODAY()-montagem: muda a cada recálculo e pode ser negativa"
+        },
+        "RECORRÊNCIA": {
+          "tipo": "numero",
+          "obrigatoria": false
+        },
+        "SOLICITANTE": {
+          "tipo": "texto",
+          "obrigatoria": false
+        },
+        "DESCRIÇÃO": {
+          "tipo": "texto",
+          "obrigatoria": false
+        },
+        "STATUS": {
+          "tipo": "texto",
+          "obrigatoria": false,
+          "informativa": true,
+          "origem": "Contratada-C; só informativa, mostrada na tabela do e-mail. NÃO filtra o envio (ADR-001: quem decide é a coordenação)"
+        },
+        "METRAGEM (ml)": {
+          "tipo": "numero",
+          "obrigatoria": false
+        },
+        "VALOR (R$)": {
+          "tipo": "numero",
+          "obrigatoria": false
+        },
+        "EMAIL DO ENVIO": {
+          "nome_exato": "EMAIL DO ENVIO ",
+          "tipo": "texto",
+          "obrigatoria": true,
+          "nova": true,
+          "formato": "um ou mais e-mails separados por '; ', ou um dos textos 'Área/diretoria não cadastrada', 'Informe a diretoria', 'GR JR sem e-mail cadastrado'",
+          "origem": "A CRIAR (dono): coluna calculada da própria REPORT_EMAIL, com a mesma fórmula da tabela principal (LET/FILTER/TEXTJOIN sobre a tabela RED) apontando para as colunas AREA e DIRETORIA da REPORT_EMAIL; não colar valores. Nome previsto no ADR-001 com espaço no fim, igual ao da tabela principal: confirmar 'nome_exato' quando a coluna for criada. Tipo texto porque contrato.py não aceita lista de e-mails; a validação de cada e-mail fica na regra R04",
+          "a_criar": true
+        },
+        "STATUS COORDENAÇÃO": {
+          "tipo": "texto",
+          "obrigatoria": false,
+          "nova": true,
+          "valores": [
+            "ENVIAR",
+            "NAO ENVIAR"
+          ],
+          "origem": "A CRIAR (dono) na REPORT_EMAIL; coordenação; filtro R01; lista suspensa ENVIAR / NAO ENVIAR em toda a coluna. Não obrigatória porque vazio é válido ('sem análise')",
+          "a_criar": true
+        }
+      },
+      "id_tabela": "{DDAF9660-65B0-4D91-C279-88483FEE8C74}"
+    },
+    "Responsaveis": {
+      "aba": "LISTS EMAILS",
+      "tabela_excel": "RED",
+      "intervalo": "A1:F92",
+      "linha_cabecalho": 1,
+      "chave": "ID",
+      "dono": "lista de responsáveis do SharePoint (mesma do fluxo atual); dono a confirmar; a cópia no Excel depende de atualizar a consulta Power Query. O fluxo v2 usa só E-MAIL GR JR, via fórmula EMAIL DO ENVIO",
+      "colunas": {
+        "ID": {
+          "tipo": "numero",
+          "obrigatoria": true,
+          "origem": "ID do item na lista do SharePoint"
+        },
+        "DIRETORIA": {
+          "tipo": "texto",
+          "obrigatoria": true
+        },
+        "AREA": {
+          "tipo": "texto",
+          "obrigatoria": true,
+          "origem": "par DIRETORIA+AREA não repete; a mesma AREA pode existir em duas diretorias"
+        },
+        "E-MAIL GR JR": {
+          "tipo": "texto",
+          "obrigatoria": true,
+          "formato": "um ou mais e-mails separados por ';'",
+          "origem": "único destinatário usado pela fórmula EMAIL DO ENVIO"
+        }
+      }
+    }
+  },
+  "cobertura": [
+    {
+      "de": {
+        "fonte": "Andaimes",
+        "coluna": "AREA"
+      },
+      "em": {
+        "fonte": "Responsaveis",
+        "coluna": "AREA"
+      }
+    }
+  ]
+}

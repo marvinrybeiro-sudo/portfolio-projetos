@@ -1,0 +1,186 @@
+table Dcalendario
+	lineageTag: 2920a5fd-332e-48c0-a19d-8b64ee9c7408
+
+	column Date
+		formatString: Short Date
+		lineageTag: 0b3c82c7-40f9-4790-bc7a-3dd71bcb4d94
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 14cf9054-1c3d-4590-93d4-0ca00753c950
+			defaultHierarchy: LocalDateTable_030aaa6f-e310-4be2-835d-9f32a316d07f.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano = YEAR(dCalendario[Date])
+		formatString: 0
+		lineageTag: 7ca57df8-81c0-44e9-9c83-c23d740ae535
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Mês' = FORMAT(dCalendario[Date], "Mmm")
+		lineageTag: f355b32c-bece-4b84-b2d6-782b1e2af5e3
+		summarizeBy: none
+		sortByColumn: MesNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNo = MONTH(Dcalendario[Date])
+		formatString: 0
+		lineageTag: 896261aa-adcb-46c4-b812-a590287da0f5
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia = DAY(dCalendario[Date])
+		formatString: 0
+		lineageTag: ee8e7316-9c75-472d-81d8-2837c38dd2ba
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da Semana' = FORMAT(dCalendario[Date], "ddd")
+		lineageTag: 38d78bec-dbba-4e14-a2a3-bf85b5b1875f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da Semana No' = WEEKDAY(Dcalendario[Date])
+		formatString: 0
+		lineageTag: 53eed7fd-38a5-4cb7-bc23-a42d88dbe56d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Feriado = RELATED(Feriados[Data])
+		formatString: Short Date
+		lineageTag: 15675a5c-c570-4b8d-bbef-b28f5b4e96c4
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 6ea38575-b918-4741-b2b6-3dba09c6fa49
+			defaultHierarchy: LocalDateTable_d610c176-aaba-45dc-ba51-8a0d7e667d02.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiaUtil = ```
+			
+			IF(
+			    WEEKDAY(Dcalendario[Date],2) <= 5 
+			    || NOT(ISBLANK(Dcalendario[Feriado])),
+			    1,
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 489ebb05-9c07-458a-a8f5-12d0e5e9d190
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Até a Data de Hoje' =
+			
+			Dcalendario[Date]<=TODAY()
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d3674041-b1cd-467a-adc2-619da3a971f9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana do Mês' = ```
+			
+			VAR DataAtual = Dcalendario[Date]
+			VAR InicioMes = EOMONTH(DataAtual, -1) + 1
+			-- Semana começando na segunda (WEEKDAY(...,2) => segunda=1 ... domingo=7)
+			VAR Deslocamento = WEEKDAY(InicioMes, 2) - 1
+			RETURN "S"&
+			INT( ( DAY(DataAtual) + Deslocamento - 1 ) / 7 ) + 1
+			
+			```
+		lineageTag: c31f52ce-d0a8-4ebb-a21d-02e39044e865
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes Ano' = Dcalendario[Ano] & " " & Dcalendario[Nome do Mês]
+		lineageTag: dca7fc31-1c1e-4bbd-8657-956c6d4666c3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column NºSemanaDoMes =
+			
+			VAR DataAtual  = Dcalendario[Date]
+			VAR PrimeiroDoMes = DATE(YEAR(DataAtual), MONTH(DataAtual), 1)
+			VAR OffsetSegunda = WEEKDAY(PrimeiroDoMes, 2) - 1   -- 2 => segunda=1 ... domingo=7
+			VAR Dia = DAY(DataAtual)
+			RETURN
+			    INT( (Dia + OffsetSegunda - 1) / 7 ) + 1
+		formatString: 0
+		lineageTag: 4c4917cd-524d-4ce7-b23e-7287b7388bd7
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoMes_SemanaMes =
+			
+			FORMAT(Dcalendario[Date], "yyyy-MM") & " - S" & [NºSemanaDoMes]
+		lineageTag: ba79ba5c-ef19-4e0c-8f27-977ac8c100cf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes_SemanaMes = ```
+			
+			FORMAT(Dcalendario[Date], "MMM/yyyy") & " - S" & [NºSemanaDoMes]
+			
+			```
+		lineageTag: cf0bacb2-2714-4218-8aab-99c948e3db31
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem_MesSemana = ```
+			
+			YEAR(Dcalendario[Date]) * 1000
+			+ MONTH(Dcalendario[Date]) * 10
+			+ [NºSemanaDoMes]
+			
+			```
+		lineageTag: aff256d9-89dd-4182-aa95-2744885c9c50
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SemanaDoMes =
+			
+			VAR DataAtual  = Dcalendario[Date]
+			VAR PrimeiroDoMes = DATE(YEAR(DataAtual), MONTH(DataAtual), 1)
+			VAR OffsetSegunda = WEEKDAY(PrimeiroDoMes, 2) - 1   -- 2 => segunda=1 ... domingo=7
+			VAR Dia = DAY(DataAtual)
+			RETURN
+			    "S"&INT( (Dia + OffsetSegunda - 1) / 7 ) + 1
+		lineageTag: d5e477c1-e4be-4d43-ab8d-c85f5e891701
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dcalendario = calculated
+		mode: import
+		source =
+				
+				VAR vDataMin = DATE(YEAR(MIN(ATP[Created])), 01, 01)
+				VAR vDataMax = DATE(YEAR(MAX(ATP[Created])), 12, 31)
+				
+				RETURN CALENDAR(vDataMin, vDataMax)
+
+	annotation PBI_Id = ca6024806980412293163f399efd366b
+

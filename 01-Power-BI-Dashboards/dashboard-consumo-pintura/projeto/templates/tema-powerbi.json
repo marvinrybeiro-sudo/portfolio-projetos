@@ -1,0 +1,41 @@
+{
+  "name": "Dashboard Consumo Pintura - EMPRESAX",
+  "dataColors": [
+    "#0057A5",
+    "#2D8EC4",
+    "#239874",
+    "#C2820F",
+    "#D84A52",
+    "#7D8D99",
+    "#123E60",
+    "#566978"
+  ],
+  "background": "#F3F7F9",
+  "foreground": "#163247",
+  "tableAccent": "#0057A5",
+  "good": "#239874",
+  "neutral": "#C2820F",
+  "bad": "#D84A52",
+  "maximum": "#0057A5",
+  "center": "#C2820F",
+  "minimum": "#7D8D99",
+  "null": "#7D8D99",
+  "textClasses": {
+    "label": {
+      "fontFace": "Arial",
+      "color": "#163247"
+    },
+    "callout": {
+      "fontFace": "Arial",
+      "color": "#123E60"
+    },
+    "title": {
+      "fontFace": "Arial",
+      "color": "#123E60"
+    },
+    "header": {
+      "fontFace": "Arial",
+      "color": "#0057A5"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+/// Metas com vigência (config/Metas.xlsx, aba Metas — D-1). Grão: 1 indicador × período de vigência. Referência para a página 'Sobre os dados'; o cálculo usa fMetaDia.
+table Metas
+	lineageTag: 05575a7d-bce7-41f1-b971-28fcd74fa5eb
+
+	column Indicador
+		dataType: string
+		isHidden
+		lineageTag: 27478d4d-6102-4dea-b1f4-6662eccb46c7
+		summarizeBy: none
+		sourceColumn: Indicador
+
+		annotation SummarizationSetBy = User
+
+	column Quantidade
+		dataType: double
+		formatString: #,0.##
+		lineageTag: 898f9969-757d-4902-a2fb-b66139ce2009
+		summarizeBy: none
+		sourceColumn: Quantidade
+
+		annotation SummarizationSetBy = User
+
+	column Cadencia
+		dataType: string
+		lineageTag: ddc885bd-124e-4080-b8bd-4aab3a8d9654
+		summarizeBy: none
+		sourceColumn: Cadencia
+
+		annotation SummarizationSetBy = User
+
+	column Publico
+		dataType: string
+		lineageTag: 7e99ab66-6fdf-40d8-9491-270004ef17b6
+		summarizeBy: none
+		sourceColumn: Publico
+
+		annotation SummarizationSetBy = User
+
+	column VigenciaInicio
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a0f54511-4e91-4a94-9f40-e62b84335a3a
+		summarizeBy: none
+		sourceColumn: VigenciaInicio
+
+		annotation SummarizationSetBy = User
+
+	column VigenciaFim
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ca096a9f-531d-44eb-9830-1f812c77d08e
+		summarizeBy: none
+		sourceColumn: VigenciaFim
+
+		annotation SummarizationSetBy = User
+
+	column Fonte
+		dataType: string
+		lineageTag: 21365390-2fce-478b-8964-1dfb30aed0cd
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = User
+
+	column Observacao
+		dataType: string
+		lineageTag: a0fa6d8f-cc38-422a-b011-afe90674a6ae
+		summarizeBy: none
+		sourceColumn: Observacao
+
+		annotation SummarizationSetBy = User
+
+	partition Metas = m
+		mode: import
+		queryGroup: Modelo
+		source =
+				let
+				    Fonte = stgMetas,
+				    Final = Table.TransformColumnTypes(Table.SelectColumns(Fonte, {"Indicador", "Quantidade", "Cadencia", "Publico", "VigenciaInicio", "VigenciaFim", "Fonte", "Observacao"}), {{"Indicador", type text}, {"Quantidade", type number}, {"Cadencia", type text}, {"Publico", type text}, {"VigenciaInicio", type date}, {"VigenciaFim", type date}, {"Fonte", type text}, {"Observacao", type text}})
+				in
+				    Final
+
+	annotation PBI_ResultType = Table

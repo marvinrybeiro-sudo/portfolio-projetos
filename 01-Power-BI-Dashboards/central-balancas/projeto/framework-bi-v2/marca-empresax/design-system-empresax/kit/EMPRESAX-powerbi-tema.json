@@ -1,0 +1,195 @@
+{
+  "name": "EMPRESAX v0.3",
+  "dataColors": [
+    "#0057A5",
+    "#3795BE",
+    "#A98C70",
+    "#B36A8F",
+    "#1F3A4D",
+    "#4A3B2A"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#163247",
+  "tableAccent": "#0057A5",
+  "good": "#239874",
+  "neutral": "#C2820F",
+  "bad": "#D84A52",
+  "maximum": "#0057A5",
+  "center": "#5590CC",
+  "minimum": "#A9C6E8",
+  "null": "#808284",
+  "hyperlink": "#0057A5",
+  "visitedHyperlink": "#135B93",
+  "textClasses": {
+    "label": {
+      "fontFace": "Arial",
+      "fontSize": 10.5,
+      "color": "#566978"
+    },
+    "header": {
+      "fontFace": "Arial",
+      "fontSize": 12,
+      "color": "#163247"
+    },
+    "title": {
+      "fontFace": "Arial",
+      "fontSize": 15,
+      "color": "#163247"
+    },
+    "callout": {
+      "fontFace": "Arial",
+      "fontSize": 30,
+      "color": "#163247"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontFamily": "Arial",
+            "fontSize": 15,
+            "fontColor": {
+              "solid": {
+                "color": "#163247"
+              }
+            },
+            "bold": true
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E3EBF0"
+              }
+            },
+            "radius": 6
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F3F7F9"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F3F7F9"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "value": [
+          {
+            "fontFamily": "Arial",
+            "fontSize": 30,
+            "bold": true,
+            "fontColor": {
+              "solid": {
+                "color": "#163247"
+              }
+            }
+          }
+        ],
+        "label": [
+          {
+            "fontFamily": "Arial",
+            "fontSize": 10.5,
+            "fontColor": {
+              "solid": {
+                "color": "#566978"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "fontFamily": "Arial",
+            "fontSize": 30,
+            "color": {
+              "solid": {
+                "color": "#163247"
+              }
+            }
+          }
+        ],
+        "categoryLabels": [
+          {
+            "fontFamily": "Arial",
+            "fontSize": 10.5,
+            "color": {
+              "solid": {
+                "color": "#566978"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [
+          {
+            "fontFamily": "Arial",
+            "textSize": 12,
+            "fontColor": {
+              "solid": {
+                "color": "#163247"
+              }
+            },
+            "bold": true
+          }
+        ],
+        "items": [
+          {
+            "fontFamily": "Arial",
+            "textSize": 12,
+            "fontColor": {
+              "solid": {
+                "color": "#163247"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

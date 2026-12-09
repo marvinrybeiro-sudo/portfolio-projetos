@@ -1,0 +1,31 @@
+{
+  "_exemplo": true,
+  "_leia": "Valores de EXEMPLO. Troque pelas abas, colunas e regras reais do projeto (e apague a linha _exemplo). A lista 'obrigatorias' deve ser igual à trava ColunasObrigatorias do modelo. Use 'A|B' para sinônimos de cabeçalho.",
+  "abas": {
+    "Ativos": {
+      "linha_cabecalho": 1,
+      "chave": "Codigo",
+      "obrigatorias": ["Codigo", "Area", "Ultima Calibracao", "Proxima Calibracao"],
+      "opcionais": ["Observacao", "Mantenivel"],
+      "coluna_ultima": "Ultima Calibracao",
+      "coluna_proxima": "Proxima Calibracao",
+      "flag_exclusao": "Mantenivel",
+      "dominios": {"Mantenivel": ["0", "1", ""]},
+      "quebra": "Area"
+    },
+    "Itens": {
+      "linha_cabecalho": 1,
+      "chave": "Codigo",
+      "obrigatorias": ["Codigo", "Ativo Pai", "Proxima Calibracao"],
+      "opcionais": [],
+      "coluna_proxima": "Proxima Calibracao"
+    }
+  },
+  "pai_filho": [
+    {"aba_filho": "Itens", "coluna": "Ativo Pai", "aba_pai": "Ativos", "chave_pai": "Codigo", "separadores": [";", " e ", "/"]}
+  ],
+  "dias_atencao": 30,
+  "ano_min": 2000,
+  "anos_a_frente": 5,
+  "volume_variacao_pct": 10
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "a1c0b2a1ad0e5e1a0006",
+  "displayName": "Programação semanal",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F7F9'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Menu-programacao.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Menu-programacao.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "a1c0b2a1ad0e5e1a6034",
+      "target": "a1c0b2a1ad0e5e1a6025",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a1c0b2a1ad0e5e1a6034",
+      "target": "a1c0b2a1ad0e5e1a6021",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a1c0b2a1ad0e5e1a6034",
+      "target": "a1c0b2a1ad0e5e1a6022",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a1c0b2a1ad0e5e1a6034",
+      "target": "a1c0b2a1ad0e5e1a6023",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a1c0b2a1ad0e5e1a6034",
+      "target": "a1c0b2a1ad0e5e1a6024",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a1c0b2a1ad0e5e1a6034",
+      "target": "a1c0b2a1ad0e5e1a6030",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atividades eAM — protótipo</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra-prototipo">
+  <span><strong>Protótipo para aprovação</strong> · página Atividades eAM · 1600 × 900, ajustada à janela</span>
+  <label><input type="checkbox" id="mostrarVisuais"> Destacar os visuais (nativo / Deneb)</label>
+  <a href="#rodape">Notas do protótipo ↓</a>
+</header>
+
+<main class="palco-externo" id="palcoExterno">
+  <div class="palco" id="palco" aria-label="Página Atividades eAM, 1600 por 900">
+
+    <!-- ===== cabeçalho EMPRESAX (6f, variação A): assinatura 114 x 77, traço, "Central de / Balanças", menu ===== -->
+    <div class="visual nativo" style="left:24px;top:24px;width:114px;height:77px" data-tipo="Nativo · Imagem">
+      <a href="#" class="logo-link" title="No Power BI: volta para a Início"><img src="img/empresax-assinatura-cor-456.png" alt="Assinatura EMPRESAX — voltar ao início" class="logo"></a>
+    </div>
+    <div class="visual nativo traco" style="left:148px;top:30px;width:1px;height:66px" data-tipo="Nativo · Caixa"></div>
+    <div class="visual nativo descritor" style="left:159px;top:24px;width:124px;height:77px" data-tipo="Nativo · Caixa de texto"><span>Central de</span><span>Balanças</span></div>
+    <div class="visual nativo carimbo" id="carimbo" data-tipo="Nativo · Caixa de texto (medida)"></div>
+    <nav class="menu" aria-label="Menu do relatório" id="menu"></nav>
+
+    <!-- ===== Deneb: faixa de KPIs ===== -->
+    <div class="visual deneb" style="left:24px;top:120px;width:1552px;height:100px" data-tipo="Deneb · eam-kpis.json">
+      <svg id="kpis" width="1552" height="100" role="img" aria-label="Indicadores das atividades do eAM: atividades, WOs, cobertura de WO, HH por ciclo, ciclos extras e pesos nas rotas."></svg>
+    </div>
+
+    <!-- ===== coluna A: como as atividades se distribuem ===== -->
+    <div class="visual deneb conteiner-borda" style="left:24px;top:232px;width:372px;height:200px" data-tipo="Deneb · eam-periodicidade.json">
+      <svg id="per" width="372" height="200" role="img" aria-label="Atividades por periodicidade. Clique numa barra para filtrar a lista."></svg>
+    </div>
+    <div class="visual deneb conteiner-borda" style="left:24px;top:444px;width:372px;height:200px" data-tipo="Deneb · eam-diretoria.json">
+      <svg id="dir" width="372" height="200" role="img" aria-label="Atividades por diretoria. Clique numa barra para filtrar a lista."></svg>
+    </div>
+    <div class="visual deneb conteiner-borda" style="left:24px;top:656px;width:372px;height:220px" data-tipo="Deneb · eam-meses.json">
+      <svg id="mes" width="372" height="220" role="img" aria-label="Próxima execução das atividades por mês. Clique numa coluna para filtrar a lista."></svg>
+    </div>
+
+    <!-- ===== coluna B: configuração e conferência ===== -->
+    <div class="visual deneb conteiner-borda" style="left:408px;top:232px;width:400px;height:440px" data-tipo="Deneb · eam-config.json">
+      <svg id="cfg" width="400" height="440" role="img" aria-label="Configuração padrão das atividades e das WOs no eAM, com as exceções. Clique numa exceção para ver as atividades."></svg>
+    </div>
+    <div class="visual deneb conteiner-borda" style="left:408px;top:684px;width:400px;height:192px" data-tipo="Deneb · eam-conferir.json">
+      <svg id="conf" width="400" height="192" role="img" aria-label="Pontos para conferir no eAM. Clique num ponto para ver as atividades envolvidas."></svg>
+    </div>
+
+    <!-- ===== coluna C: lista pesquisável + detalhe ===== -->
+    <div class="visual deneb conteiner-borda" style="left:820px;top:232px;width:756px;height:644px" data-tipo="Deneb · eam-lista.json (+ busca nativa)">
+      <svg id="lista" width="756" height="644" role="img" aria-label="Lista das atividades do eAM com código, intervalo, HH, próxima execução e WOs. Clique numa linha para ver o detalhe e as WOs."></svg>
+    </div>
+    <div class="visual nativo busca" id="buscaBox" style="left:1300px;top:244px;width:264px;height:36px" data-tipo="Nativo · Segmentador de pesquisa (Buscar atividade)">
+      <input type="text" id="busca" placeholder="Buscar código, TAG ou WO" aria-label="Buscar atividade por código eAM, TAG, rota ou número de WO" autocomplete="off">
+    </div>
+
+    <div class="dica" id="dica" role="tooltip" hidden></div>
+  </div>
+</main>
+
+<footer class="rodape" id="rodape">
+  <section>
+    <h2>O que cada bloco vira no Power BI</h2>
+    <table>
+      <thead><tr><th>Parte da página</th><th>No Power BI</th></tr></thead>
+      <tbody>
+        <tr><td>Assinatura, traço, "Central de / Balanças", menu</td><td><strong>Nativo</strong>: imagem (volta para a Início), caixa de 1 px, caixa de texto e <strong>5 botões</strong> de navegação (entra "Atividades eAM"; Início, Visão Operacional, Simulação e Como usar mudam de posição: lista <code>MENU</code> do gerador, 4 páginas existentes + esta). Conteúdo em y = 120 (cabeçalho 6f).</td></tr>
+        <tr><td>"Dados do eAM de dd/mm/aaaa"</td><td><strong>Nativo</strong>: caixa de texto ligada a uma medida (<code>ReportDetails › Generated Date</code>).</td></tr>
+        <tr><td>Faixa de 6 KPIs</td><td><strong>Deneb</strong> (Vega), um visual <code>eam-kpis.json</code>, só leitura. Responde aos filtros da lista e dos gráficos.</td></tr>
+        <tr><td>Periodicidade, Diretoria, Próxima execução por mês</td><td><strong>Deneb</strong>, um visual cada (<code>pbiCrossFilterApply</code> com <code>datum.X</code>, <code>{limit: 2500}</code>, modo avançado; Ctrl/Shift = seleção múltipla; 2º clique limpa). Barras de uma cor só, começando em zero; o gráfico filtrado por outro continua com a mesma escala.</td></tr>
+        <tr><td>Configuração padrão e Para conferir</td><td><strong>Deneb</strong>, um visual cada, sem filtro vindo dos outros visuais (<code>visualInteractions</code> NoFilter: é o retrato do cadastro, não da seleção). Clicar numa exceção ou num ponto a conferir filtra a lista pelas atividades envolvidas.</td></tr>
+        <tr><td>Busca</td><td><strong>Nativo</strong>: segmentador de pesquisa sobre uma tabela de busca desconectada (mesmo padrão da <code>Busca_Tag</code>: código eAM, TAG/rota, descrição, nº da WO).</td></tr>
+        <tr><td>Lista + detalhe da atividade</td><td><strong>Deneb</strong>, um visual <code>eam-lista.json</code>: linhas com rolagem, seleção por clique e o detalhe (descrição, ativo, WOs) embaixo. O detalhe não é um drill-through: a mesma view mostra a atividade selecionada.</td></tr>
+        <tr><td>Animação de entrada</td><td>Nenhuma neste protótipo (<code>duracaoEntrada = 0</code>); se o usuário quiser, mesma regra das outras páginas.</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Campos que o modelo precisa expor (pendência para o especialista-dados)</h2>
+    <p class="nota">Hoje existem <code>Dim_Atividade_eAM</code> (código, ativo, intervalo, HH, técnicos, UltimoServico) e <code>Fato_WO</code>. Faltam, todos lidos dos relatórios de 23/11/2026:</p>
+    <ul>
+      <li><strong>Activity Routing (por atividade):</strong> <code>Assigned Department</code> (T801-CIVIL), <code>Operation Seq</code> (10), <code>Usage</code> (= HH, já existe), <code>Schedule</code> (Yes), <code>Active Association Exists</code> (Y), <code>Creation Date</code>, <code>Created By</code>, <code>Item Desc</code> (descrição). Do Quasar: <code>Seq Res</code>, <code>Recurso</code>, <code>Status</code> ("No Prazo"), <code>Próxima Execução</code> (se ainda não estiver na dimensão).</li>
+      <li><strong>Derivados (colunas na dimensão):</strong> tipo (SCAL = balança, ROUT = rota, BLDG = semanal), diretoria pela sigla do código (RED/REF/POR/PAE), rótulo curto (TAG da balança, "Peso X", "Pesos da balança Y"), mês da próxima execução.</li>
+      <li><strong>Asset Routes:</strong> contagem de pesos vigentes por rota (<code>Associated Asset Number</code> com <code>Effectice To Date</code> vazio): 326 nas 35 rotas.</li>
+      <li><strong>Fato_WO:</strong> <code>Work Order Type</code> (REPAIR/ADMINISTRATIVE), <code>Owning Department</code>, <code>WO Creator</code>, <code>WO Create Date</code>, <code>Cycle Id</code>, <code>Status</code>, <code>Activity Type</code>, <code>Total Estimated Hours</code>; medida/coluna de <strong>ciclo extra</strong> (Cycle Id &gt; 1 em atividade não semanal).</li>
+      <li><strong>Duplicatas do Z26:</strong> WOs abertas da activity antiga <code>Y1ZSCALE-IN-INSPSCALE-OFCEL001</code> no mesmo ativo — são WOs <em>fora</em> das 95 atividades; hoje a <code>Fato_WO</code> só tem as das 95. Precisa de uma consulta (ou coluna "Ativo com WO de outra activity aberta") para o alerta.</li>
+      <li><strong>Medidas:</strong> % de WOs no padrão de tipo/departamento, atividades sem WO, última WO da série semanal, texto "Dados do eAM de dd/mm/aaaa".</li>
+    </ul>
+    <h2>Redundâncias cortadas</h2>
+    <ul>
+      <li>Status da atividade ("No Prazo", 95 de 95), recurso, departamento, operação e schedule <strong>não são colunas da lista</strong>: são constantes e aparecem uma vez, no bloco de configuração padrão.</li>
+      <li>"95 de 95 atividades" no bloco de configuração: o cabeçalho do grupo diz que são iguais em todas; só as exceções mostram "N de 139".</li>
+      <li>Tipo (balança/rota/semanal) e diretoria não têm coluna na lista: o nome já diz o tipo e a diretoria é filtro (gráfico) e linha do detalhe. A divisão 59/35/1 aparece só no KPI.</li>
+      <li>Ciclos extras: só no KPI (o ponto a conferir não repete). Cobertura 95 de 95 e "todas Released" ficam no KPI e não viram alerta.</li>
+      <li>Sem gráfico de pizza/rosca para tipo ou diretoria; sem gauge; sem tabela de WOs separada (as WOs ficam no detalhe da atividade).</li>
+      <li>Sem a coluna "Próxima execução" repetida no gráfico de meses e na lista com a mesma mensagem: o gráfico mostra a distribuição, a lista mostra a data de cada uma.</li>
+    </ul>
+    <h2>Notas</h2>
+    <ul>
+      <li class="nota" id="notaDados"></li>
+      <li class="nota">Referência fixa na extração (23/11/2026). Atualizar: <code>python -I prototipos/atividades-eam/gera_dados.py</code>. Teste: <code>?teste=1</code> (confere tamanhos de texto, cortes e totais). Parâmetros: <code>?captura=1&amp;per=336&amp;dir=PORTO&amp;mes=2027-03&amp;busca=134&amp;sel=12&amp;extra=cfg-dept</code>.</li>
+    </ul>
+  </section>
+</footer>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

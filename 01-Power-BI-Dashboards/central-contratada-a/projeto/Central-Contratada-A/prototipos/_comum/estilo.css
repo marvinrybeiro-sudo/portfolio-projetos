@@ -1,0 +1,101 @@
+/* Tokens do design system (templates/design-system.md + templates/tema-powerbi.json). Nenhuma outra cor.
+   Contraste medido com .claude/skills/design-auditoria/scripts/paleta.py (ver NOTAS.md de cada página). */
+:root {
+  --brand-primary: #0057A5;     /* 7,22:1 no branco · séries neutras, selecionado */
+  --surface-page: #F3F7F9;
+  --surface-card: #FFFFFF;
+  --text-primary: #163247;      /* 13,28:1 */
+  --text-title: #123E60;        /* 11,15:1 */
+  --text-secondary: #566978;    /* 5,69:1 branco · 5,28:1 página */
+  --border-subtle: #E3EBF0;     /* separadores e trilho de barra (não carrega dado) */
+  --contexto: #7D8D99;          /* marcas de contexto (3,42:1) — nunca texto */
+  --status-critico: #D84A52; --status-critico-texto: #B83740;   /* 4,18:1 marca · 5,74:1 texto */
+  --status-atencao: #C2820F; --status-atencao-texto: #8A5A00;   /* 3,23:1 marca · 5,93:1 texto */
+  --status-ok: #239874;      --status-ok-texto: #17694F;        /* 3,61:1 marca · 6,62:1 texto */
+  --raio-selo: 2px; --raio-botao: 4px; --raio-cartao: 6px; --raio-painel: 10px;
+  --fonte: Arial, Helvetica, sans-serif;
+  /* Escala (1600 × 900): 14 metadados · 16 conteúdo · 20 títulos · 40 números */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #DDE5EB; font-family: var(--fonte); color: var(--text-primary); }
+
+/* ---------- Moldura do protótipo (fora do palco: não vai para o Power BI) ---------- */
+.barra-prototipo { height: 40px; padding: 0 16px; font-size: 14px; background: #fff; border-bottom: 1px solid var(--border-subtle);
+  display: flex; align-items: center; gap: 12px; }
+.barra-prototipo .esp { flex: 1; }
+.barra-prototipo button, .barra-prototipo a.bt { font: inherit; font-size: 14px; padding: 4px 10px; border: 1px solid #C9D6DF; background: #fff;
+  border-radius: var(--raio-botao); cursor: pointer; color: var(--text-primary); text-decoration: none; }
+.barra-prototipo button[aria-pressed="true"] { background: var(--brand-primary); color: #fff; border-color: var(--brand-primary); }
+.rodape { height: 36px; padding: 0 16px; font-size: 14px; background: #fff; border-top: 1px solid var(--border-subtle);
+  display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; }
+.area { position: relative; height: calc(100vh - 76px); overflow: hidden; }
+.painel-lateral { position: absolute; right: 0; top: 0; bottom: 0; width: min(640px, 60vw); background: #fff; z-index: 50;
+  border-left: 1px solid #C9D6DF; box-shadow: -4px 0 16px rgba(22,50,71,.12); padding: 16px 20px; overflow: auto; font-size: 14px; display: none; }
+.painel-lateral.aberto { display: block; }
+.painel-lateral h2 { font-size: 18px; margin: 4px 0 10px; color: var(--text-title); }
+.painel-lateral h3 { font-size: 15px; margin: 16px 0 6px; color: var(--text-title); }
+.painel-lateral table { border-collapse: collapse; width: 100%; }
+.painel-lateral th, .painel-lateral td { text-align: left; vertical-align: top; padding: 5px 6px; border-bottom: 1px solid var(--border-subtle); }
+.painel-lateral th { background: var(--surface-page); }
+.painel-lateral li { margin: 3px 0; }
+.painel-lateral .fechar { float: right; }
+
+/* ---------- Palco 1600 × 900 ---------- */
+.palco { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; padding: 20px 24px 12px;
+  background: var(--surface-page); transform-origin: top left; transform: scale(var(--escala, 1));
+  display: flex; flex-direction: column; gap: 12px; }
+
+/* Topo: marca · título · navegação (botões nativos) · segmentadores nativos */
+.topo { height: 56px; display: flex; align-items: center; gap: 16px; flex: none; }
+.marca { width: 84px; height: 56px; border: 1px dashed #C9D6DF; border-radius: var(--raio-botao); display: grid; place-items: center;
+  font-size: 14px; color: var(--text-secondary); background: #fff; flex: none; }
+.titulos { width: 250px; flex: none; }
+.titulos .t1 { font-size: 20px; font-weight: bold; color: var(--text-title); }
+.titulos .t2 { font-size: 14px; color: var(--text-secondary); margin-top: 2px; }
+.nav { display: flex; gap: 4px; height: 40px; flex: none; }
+.nav a { display: flex; align-items: center; padding: 0 14px; font-size: 16px; color: var(--text-primary); text-decoration: none;
+  border-radius: var(--raio-botao); border: 1px solid transparent; white-space: nowrap; }
+.nav a:hover { background: #fff; border-color: #C9D6DF; }
+.nav a[aria-current="page"] { background: var(--brand-primary); color: #fff; font-weight: bold; }
+.topo .esp { flex: 1; }
+.seg { display: flex; flex-direction: column; gap: 2px; flex: none; }
+.seg label { font-size: 14px; color: var(--text-secondary); }
+.seg select { font: inherit; font-size: 16px; height: 32px; min-width: 190px; padding: 0 8px; border: 1px solid #C9D6DF; border-radius: var(--raio-botao);
+  background: #fff; color: var(--text-primary); }
+.bt-limpar { font: inherit; font-size: 14px; height: 32px; align-self: flex-end; padding: 0 12px; border: 1px solid #C9D6DF; background: #fff;
+  border-radius: var(--raio-botao); cursor: pointer; color: var(--text-primary); }
+.bt-limpar:hover { border-color: var(--brand-primary); }
+
+/* Cartões e blocos (mesma anatomia em todas as páginas) */
+.faixa { display: flex; gap: 12px; flex: none; }
+.cartao { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--raio-cartao); padding: 12px 16px; }
+.cartao .rot { font-size: 16px; font-weight: bold; color: var(--text-title); }
+.cartao .num { font-size: 40px; font-weight: bold; line-height: 1.1; margin-top: 4px; color: var(--text-primary); white-space: nowrap; }
+.cartao .num small { font-size: 20px; }
+.cartao .det { font-size: 14px; color: var(--text-secondary); margin-top: 4px; line-height: 1.35; }
+.bloco { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--raio-cartao); padding: 12px 16px;
+  display: flex; flex-direction: column; min-height: 0; }
+.bloco h2 { margin: 0; font-size: 20px; line-height: 24px; color: var(--text-title); flex: none; }
+.bloco .sub { font-size: 14px; line-height: 18px; color: var(--text-secondary); margin: 2px 0 6px; flex: none; }
+.bloco .grafico { flex: 1 1 0; min-height: 0; position: relative; overflow: hidden; }
+.meta-linha { font-size: 14px; color: var(--text-secondary); flex: none; height: 18px; display: flex; gap: 16px; }
+
+/* Estado vazio honesto (Nielsen 9): diz o que falta e quem lança */
+.vazio { border: 1px dashed #B8C7D2; border-radius: var(--raio-cartao); background: repeating-linear-gradient(135deg, #fff 0 10px, #F7FAFB 10px 20px);
+  color: var(--text-secondary); font-size: 14px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 4px; padding: 8px; }
+.vazio strong { font-size: 16px; color: var(--text-primary); }
+.cartao.reservado { border: 1px dashed #B8C7D2; background: #fff; }
+
+/* Status: sempre ícone/texto + cor */
+.st-critico { color: var(--status-critico-texto); }
+.st-atencao { color: var(--status-atencao-texto); }
+.st-ok { color: var(--status-ok-texto); }
+.ico { display: inline-block; width: 18px; text-align: center; font-weight: bold; }
+
+/* Dica (simula o tooltip do Deneb / nativo) */
+.dica { position: fixed; pointer-events: none; z-index: 100; background: #fff; border: 1px solid #C9D6DF; border-radius: var(--raio-botao);
+  box-shadow: 0 2px 8px rgba(22,50,71,.16); padding: 8px 10px; font-size: 14px; max-width: 420px; display: none; line-height: 1.4; }
+.dica b { color: var(--text-title); }
+svg text { font-family: var(--fonte); }
+.clicavel { cursor: pointer; }
+.grafico svg { display: block; }

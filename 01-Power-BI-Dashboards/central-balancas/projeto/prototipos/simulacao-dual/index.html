@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizonte de Atividades Ideal × Planejado — protótipo</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra-prototipo">
+  <span><strong>Protótipo para aprovação</strong> · página Horizonte de Atividades, Ideal × Planejado · 1600 × 900, ajustada à janela</span>
+  <label><input type="checkbox" id="mostrarVisuais"> Destacar os visuais (nativo / Deneb)</label>
+  <label title="Dados FICTÍCIOS, só para ver como o Planejado reage: reagenda 3 WOs (alerta de reagendadas), apaga uma WO no meio da série semanal, tira todas as WOs de uma rota, muda o HH de uma WO e deixa 6 WOs atrasadas (Sched antes de hoje: coluna Atrasadas). Com ?proxvencida=1 na URL, uma balança sem WO fica com a Próxima Execução da Quasar vencida (atrasada também no Ideal)"><input type="checkbox" id="exemploWO"> Exemplo fictício: WOs mexidas no eAM</label>
+  <button type="button" id="reverAnimacao">Rever animação de entrada</button>
+  <a href="#rodape">Notas do protótipo ↓</a>
+</header>
+
+<main class="palco-externo" id="palcoExterno">
+  <div class="palco" id="palco" aria-label="Página Horizonte de Atividades, 1600 por 900">
+
+    <!-- ===== cabeçalho EMPRESAX (decisões de 23/10; variação A aprovada em 27/10) ===== -->
+    <div class="visual nativo" style="left:24px;top:24px;width:114px;height:77px" data-tipo="Nativo · Imagem">
+      <a href="#" class="logo-link" title="No Power BI: volta para a Início"><img src="img/empresax-assinatura-cor-456.png" alt="Assinatura EMPRESAX — voltar ao início" class="logo"></a>
+    </div>
+    <div class="visual nativo traco" style="left:148px;top:30px;width:1px;height:66px" data-tipo="Nativo · Caixa"></div>
+    <div class="visual nativo descritor" style="left:159px;top:24px;width:124px;height:77px" data-tipo="Nativo · Caixa de texto"><span>Central de</span><span>Balanças</span></div>
+    <nav class="menu" aria-label="Menu do relatório" id="menu"></nav>
+
+    <!-- ===== controles (nativos): uma linha de 76 px ===== -->
+    <div class="linha-controles">
+      <div class="visual nativo segmentador ctl-visao" data-tipo="Nativo · Segmentador de 2 valores (tabela Param_Visao)"
+           title="Ideal: grade da Quasar. Planejado: WOs do eAM + o que falta lançar.">
+        <span class="seg-titulo" id="rotVisao">Visão</span>
+        <div class="alterna" role="radiogroup" aria-labelledby="rotVisao">
+          <button type="button" role="radio" data-visao="ideal" aria-checked="false">Ideal</button>
+          <button type="button" role="radio" data-visao="planejado" aria-checked="true">Planejado</button>
+        </div>
+      </div>
+      <div class="visual nativo segmentador ctl-horizonte" id="ctlHorizonte" data-tipo="Nativo · Segmentador valor único (título + caixa)">
+        <label class="seg-titulo" for="horizonteNumero">Horizonte (semanas)</label>
+        <input type="text" inputmode="decimal" id="horizonteNumero" value="12" aria-label="Horizonte em semanas, de 1 a 52">
+      </div>
+      <div class="visual nativo segmentador ctl-periodo" data-tipo="Nativo · Segmentador de data (Entre)">
+        <span class="seg-titulo">Período <span class="opc">(só futuro)</span> <button type="button" id="limpaPeriodo" hidden>limpar</button></span>
+        <div class="par-datas"><input type="date" id="deData" aria-label="Período: de"><span>até</span><input type="date" id="ateData" aria-label="Período: até"></div>
+      </div>
+      <div class="visual nativo bloco-capacidade" data-tipo="Nativo · bloco + 3 segmentadores de valor único">
+        <div class="segmentador"><label class="seg-titulo" for="tecnicos">Técnicos</label><input type="text" inputmode="decimal" id="tecnicos" value="1" aria-label="Técnicos, de 1 a 10"></div>
+        <div class="segmentador"><label class="seg-titulo" for="horasUteis">Horas seg–sex</label><input type="text" inputmode="decimal" id="horasUteis" value="7" aria-label="Horas por dia de segunda a sexta"></div>
+        <div class="segmentador"><label class="seg-titulo" for="horasSabado">Horas sábado</label><input type="text" inputmode="decimal" id="horasSabado" value="0" aria-label="Horas no sábado"></div>
+      </div>
+      <div class="visual nativo segmentador ctl-filtro" data-tipo="Nativo · Segmentador">
+        <span class="seg-titulo" id="rotDiretoria">Diretoria</span>
+        <div class="lista-suspensa" id="segDiretoria"></div>
+      </div>
+      <div class="visual nativo segmentador ctl-filtro" data-tipo="Nativo · Segmentador">
+        <span class="seg-titulo" id="rotArea">Área</span>
+        <div class="lista-suspensa" id="segArea"></div>
+      </div>
+      <div class="visual nativo carimbo" id="carimbo" data-tipo="Nativo · Caixa de texto"></div>
+    </div>
+    <div class="dica aviso-campo" id="avisoCampo" role="alert" hidden></div>
+
+    <!-- ===== Deneb: resumo + demanda × capacidade ===== -->
+    <div class="visual deneb" style="left:24px;top:208px;width:1120px;height:668px" data-tipo="Deneb · simulacao.json">
+      <svg id="grafico" width="1120" height="668" role="img"
+           aria-label="Resumo do horizonte e gráfico de demanda de HH por semana, empilhada por periodicidade, com a linha de capacidade e a folga até ela; quando há WOs atrasadas, uma coluna Atrasadas à esquerda. Clique numa semana, ou na coluna Atrasadas, para filtrar a lista."></svg>
+    </div>
+
+    <!-- ===== Deneb: lista de ocorrências ===== -->
+    <div class="visual deneb conteiner-borda" style="left:1156px;top:208px;width:420px;height:668px" data-tipo="Deneb · simulacao-lista.json">
+      <svg id="lista" width="420" height="668" role="img"
+           aria-label="Lista das ocorrências: atrasadas no topo, depois por semana, com a origem de cada uma: WO do eAM ou a lançar."></svg>
+    </div>
+
+    <div class="dica" id="dica" role="tooltip" hidden></div>
+  </div>
+</main>
+
+<footer class="rodape" id="rodape">
+  <section>
+    <h2>O que cada bloco vira no Power BI</h2>
+    <table>
+      <thead><tr><th>Parte da página</th><th>No Power BI</th></tr></thead>
+      <tbody>
+        <tr><td>Assinatura, traço, "Central de / Balanças" e menu</td><td><strong>Nativo</strong>: imagem (volta para a Início), caixa de texto de 1 px, caixa de texto, 4 botões de navegação (cabeçalho aprovado em 27/10, variação A: conteúdo em y = 120).</td></tr>
+        <tr><td>Visão (Ideal × Planejado)</td><td><strong>Nativo</strong>: segmentador de 2 valores sobre uma tabela desconectada <code>Param_Visao</code>, estilo botões lado a lado, padrão Planejado. As medidas leem a seleção (SELECTEDVALUE).</td></tr>
+        <tr><td>Horizonte, capacidade (técnicos, horas seg–sex, horas sábado)</td><td><strong>Nativo</strong>: segmentadores de valor único (parâmetros what-if já existentes), título + caixa, 76 px. Padrões 12 / 1 / 7 / <strong>0</strong> (sábado passa de 5 para 0: capacidade 35 HH/semana).</td></tr>
+        <tr><td>Período</td><td><strong>Nativo</strong>: segmentador de data (Entre) sobre <code>Param_Periodo</code>; só futuro; substitui o horizonte; seleciona semanas ISO inteiras.</td></tr>
+        <tr><td>Diretoria e Área</td><td><strong>Nativo</strong>: segmentadores em <code>Dim_Area_Diretoria</code>. <span class="novo">novo</span>O atendimento semanal fica na Diretoria <strong>REFINARIA</strong> e na Área <strong>REFINARIA</strong> (linha própria em <code>Dim_Area_Diretoria</code>): não some quando se escolhe a Área REFINARIA; some só se a Área escolhida for outra.</td></tr>
+        <tr><td>"Dados do eAM de dd/mm/aaaa"</td><td><strong>Nativo</strong>: caixa de texto ligada a uma medida (<code>ReportDetails › Generated Date</code> dos relatórios do Orbit).</td></tr>
+        <tr><td>Resumo (conclusão + 4 números) e gráfico demanda × capacidade</td><td><strong>Deneb</strong> (Vega), um visual: <code>simulacao.json</code>. Barras empilhadas por periodicidade, folga até a capacidade, linha de capacidade, selo de alertas, dicas. Clique numa semana filtra a lista (filtro cruzado); 2º clique limpa. <span class="novo">novo</span>Cobertura de WO = MIN(1, HH com WO ÷ previsto).</td></tr>
+        <tr><td><span class="novo">novo</span>Coluna <strong>Atrasadas</strong> e linha "Atrasadas (WO)" no resumo</td><td><strong>Deneb</strong>, no mesmo visual: coluna à esquerda do gráfico, HH empilhado por periodicidade, fora da escala semanal (cortada com marca de quebra se passar do topo); a linha vermelha no resumo diz N (WOs ou ocorrências) e HH. <strong>Nos dois modos</strong>, só quando N &gt; 0. Clique na coluna filtra a lista para as atrasadas. Medidas (pedir ao especialista-dados): atrasadas e HH atrasadas = Próxima Execução da Quasar &lt; <code>[Data de Referência]</code> sem WO (Planejado e Ideal) + WO aberta com Sched &lt; referência (só Planejado), fora de <code>[HH no Horizonte]</code>.</td></tr>
+        <tr><td><span class="novo">novo</span>Selo de alertas (âmbar)</td><td><strong>Deneb</strong>, no mesmo visual: uma linha por alerta, cada uma com dica listando os itens: atividade sem WO · WO com HH diferente da Quasar · buraco na série de WOs · <strong>WO reagendada</strong> (Sched fora da grade da própria atividade; dica "TAG (WO nº em dd/mm; grade dd/mm)"). Só avisa; a grade nunca muda.</td></tr>
+        <tr><td>Lista de ocorrências e resumo da semana clicada</td><td><strong>Deneb</strong>: <code>simulacao-lista.json</code>, com rolagem, selo de origem (WO nº × a lançar), carga por dia da semana clicada, <span class="novo">novo</span>seção ATRASADAS no topo (vermelha, "há N dias") e a marca "reagendada de dd/mm" nas WOs reagendadas.</td></tr>
+        <tr><td>Animação de entrada</td><td>Deneb (timer do Vega, <code>duracaoEntrada</code>; 0 = estado final). Pode se repetir quando um filtro recria o visual.</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Regras (23/11/2026)</h2>
+    <ul>
+      <li><strong>Fonte:</strong> eAM, não a aba ATIVIDADES. Atividades = <code>Dim_Atividade_eAM</code> (Quasar CS-CALIB ∩ Activities Routing: 59 balanças, 35 rotas de pesos, 1 atendimento semanal); WOs = <code>Fato_WO</code> (status ≠ Cancelled). As ocorrências virão de uma consulta Power Query.</li>
+      <li><strong>Grade da Quasar:</strong> último serviço + k × Intervalo (k ≥ 1). A Quasar ainda não traz o último serviço (nenhuma WO concluída): ele é <strong>estimado como Próxima Execução − Intervalo</strong> até a Quasar trazer a data real (por isso a grade começa na Próxima Execução).</li>
+      <li><strong>Ideal</strong> = a grade. <strong>Planejado</strong> = as WOs como estão (data Sched e HH da WO) + a parte da grade que cai depois da última Sched de cada atividade, esmaecida e rotulada "a lançar" (só por data, sem casamento). A WO nunca recalcula a grade. Sem WO: toda a grade da atividade é "a lançar" e aparece um aviso.</li>
+      <li><strong>Semanal</strong> = 7 HH por semana, como a Quasar, <span class="novo">novo</span>Diretoria e Área REFINARIA (sem área virtual), sem preenchimento até 35. A <strong>folga</strong> (capacidade − demanda) aparece no número do resumo, na dica e no resumo da semana, e como o espaço claro entre o topo da barra e a linha de 35 HH.</li>
+      <li><span class="novo">novo</span><strong>Atrasada</strong> = (a) <strong>Próxima Execução da Quasar vencida sem WO</strong> (nos <strong>dois</strong> modos; conta uma vez, as repetições anteriores a hoje são ignoradas) ou (b) <strong>WO aberta com Sched antes de hoje</strong> (só no Planejado; no Ideal a WO não entra). Fica <strong>fora das semanas e da demanda</strong> (coluna e linha próprias, não conta duas vezes); o serviço de uma WO atrasada também não volta como "a lançar" (a série conta como coberta até max(Sched, data esperada do ciclo) por WO). Não depende do horizonte nem do período; respeita Diretoria e Área. Nos dados fictícios: 0.</li>
+      <li><span class="novo">novo</span><strong>WO reagendada</strong> (regra por <strong>data</strong>, não por <code>Cycle Id</code>) = WO aberta cuja Sched não cai numa data da grade da própria atividade. Grade = último serviço estimado + k × Intervalo; é reagendada se (Sched − último serviço) &lt; Intervalo ou <code>MOD</code>(Sched − último serviço; Intervalo) ≠ 0. Alerta informativo; nada é corrigido; a dica mostra "TAG (WO nº em dd/mm; grade dd/mm)" e a lista mantém "reagendada de dd/mm". Nos dados fictícios: 0 de 139.</li>
+      <li><span class="novo">novo</span><strong>Cobertura de WO</strong> travada em 100% (MIN(1, HH das WOs na janela ÷ HH previstos pela grade)). "A lançar" continua contando na demanda do Planejado.</li>
+      <li><strong>Capacidade</strong> 35 HH/semana = 1 técnico × 7 h × 5 dias (sábado 0). "Acima" = demanda da semana &gt; capacidade. Sem feriados.</li>
+      <li><strong>Sem passado e sem "executada"</strong>: o eAM ainda não tem WO concluída das 95 atividades. As semanas começam na semana atual; o único "passado" que aparece é a coluna Atrasadas (WO aberta que já devia ter sido feita).</li>
+    </ul>
+    <h2>Redundâncias cortadas</h2>
+    <ul>
+      <li>Passado cinza e linha "hoje": nenhuma atividade tem data anterior à referência (a primeira é 14/12/2026). A coluna e a linha "Atrasadas" só aparecem quando N &gt; 0, em qualquer modo (hoje 0 nos dados fictícios; o exemplo fictício mostra).</li>
+      <li>Linha "Planejado: WOs do eAM + o que falta lançar" e linha de datas viraram uma só ("Planejado · dd/mm/aaaa a dd/mm/aaaa", com a explicação na dica): o segmentador Visão e a legenda já dizem o modo, e o espaço fica para a linha de atrasadas.</li>
+      <li>Área e tipo próprios para o semanal: ele é da REFINARIA (Diretoria e Área) e a legenda "Semanal · 7 d" já o identifica.</li>
+      <li>Alerta único com tudo na mesma frase: virou um selo com uma linha por alerta, cada uma com a sua dica.</li>
+      <li>Cor por diretoria: a diretoria virou filtro e texto da lista; a cor agora diz a periodicidade.</li>
+      <li>Saldo com atrasadas e "atrasadas ≈ N semanas": saem (zero hoje). Entra a cobertura de WO.</li>
+      <li>Subtítulo da página e nome da página fora do topo: o botão atual do menu já diz onde se está.</li>
+      <li>Segmentador "Visão" e rótulos da legenda substituem qualquer texto de "modo" fixo; o rodapé do gráfico muda sozinho com a seleção.</li>
+    </ul>
+    <p class="nota" id="notaDados"></p>
+  </section>
+</footer>
+
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

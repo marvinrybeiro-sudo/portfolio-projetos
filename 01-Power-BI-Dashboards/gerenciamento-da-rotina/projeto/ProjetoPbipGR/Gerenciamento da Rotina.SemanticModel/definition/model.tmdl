@@ -1,0 +1,68 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'GerenciamentoRotina [Pessoas]'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'GerenciamentoRotina [HS]'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'GerenciamentoRotina [Produtividade]'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup _Auxiliar
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup 'Dashboard Executivo/MainsKpis'
+
+	annotation PBI_QueryGroupOrder = 5
+
+queryGroup notificacaopare
+
+	annotation PBI_QueryGroupOrder = 5
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["AnoAnalise","Arquivos_TIMEPLAN","Arquivos_PCI","TMProdutividade","dResponsavel","_Medidas","LastUpdate","CCFV","InspeçãodeAtividades","ATP","DDS","CheckAtpNome (2)","Ferias","InovEmpresaX/Atitude","Feriados","dIndicador","JustificativaGerenciamento","Treinamento","notificacao/pare"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_2d2c51fa-932e-4f9e-afc4-bd4eee1035b9
+ref table LastUpdate
+ref table LocalDateTable_5daafdac-651f-426f-9d46-0a99ede8cf8f
+ref table _Medidas
+ref table Dcalendario
+ref table TMProdutividade
+ref table DDS
+ref table dResponsavel
+ref table ATP
+ref table _IndicadoresHS
+ref table InspeçãodeAtividades
+ref table Feriados
+ref table Ferias
+ref table LocalDateTable_fc45c364-6169-416e-8117-6a7f82d2aa8f
+ref table LocalDateTable_f1391616-d697-4c01-9b80-3dce306c82de
+ref table InovEmpresaX/Atitude
+ref table ParametrosPessoas
+ref table _IndicadoresProdutividade
+ref table dIndicador
+ref table LocalDateTable_24c969cd-abe8-42d6-8858-fe737d786925
+ref table JustificativaGerenciamento
+ref table Treinamento
+ref table LocalDateTable_aabbc99f-04fa-4696-ae13-122b6cd4b781
+ref table LocalDateTable_030aaa6f-e310-4be2-835d-9f32a316d07f
+ref table LocalDateTable_d610c176-aaba-45dc-ba51-8a0d7e667d02
+ref table notificacao/pare
+ref table CCFV
+
+ref cultureInfo pt-BR
+

@@ -1,0 +1,46 @@
+/// Justificativas. Grão: 1 pessoa × dia útil × motivo (D-5), só participantes na vigência. O texto livre não é carregado: vira categoria (dMotivoJustificativa).
+table fJustificativa
+	lineageTag: bc24a500-c15f-4d8d-97d0-9a2fdfc47087
+
+	column ChavePessoa
+		dataType: string
+		isHidden
+		lineageTag: d3c21464-d700-4890-80bd-71e9e2d2e5cd
+		summarizeBy: none
+		sourceColumn: ChavePessoa
+
+		annotation SummarizationSetBy = User
+
+	column Data
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 5215dc45-d21a-4b90-8d1c-092fc40ddcae
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = User
+
+	column CodMotivo
+		dataType: string
+		isHidden
+		lineageTag: fac35d59-df94-4f1f-b7dd-ec7a7acb449a
+		summarizeBy: none
+		sourceColumn: CodMotivo
+
+		annotation SummarizationSetBy = User
+
+	partition fJustificativa = m
+		mode: import
+		queryGroup: Modelo
+		source =
+				let
+				    Fonte = stgJustificativa,
+				    Uteis = Table.SelectRows(dCalendario, each [DiaUtil] = 1)[Data],
+				    MapaUteis = Record.FromList(List.Repeat({1}, List.Count(Uteis)), List.Transform(Uteis, each Date.ToText(_, "yyyyMMdd"))),
+				    Validas = Table.SelectRows(Fonte, each fnAtivo([ChavePessoa], [Data]) and Record.HasFields(MapaUteis, Date.ToText([Data], "yyyyMMdd"))),
+				    Final = Table.TransformColumnTypes(Table.SelectColumns(Validas, {"ChavePessoa", "Data", "CodMotivo"}), {{"ChavePessoa", type text}, {"Data", type date}, {"CodMotivo", type text}})
+				in
+				    Final
+
+	annotation PBI_ResultType = Table

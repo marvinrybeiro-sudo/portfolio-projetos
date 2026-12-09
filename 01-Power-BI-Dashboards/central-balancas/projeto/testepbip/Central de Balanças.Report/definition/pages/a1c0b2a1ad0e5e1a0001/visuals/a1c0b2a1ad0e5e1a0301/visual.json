@@ -1,0 +1,495 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "a1c0b2a1ad0e5e1a0301",
+  "position": {
+    "x": 24,
+    "y": 264,
+    "z": 20,
+    "height": 612,
+    "width": 770,
+    "tabOrder": 20
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Area_Diretoria"
+                    }
+                  },
+                  "Property": "Diretoria"
+                }
+              },
+              "queryRef": "Dim_Area_Diretoria.Diretoria",
+              "nativeQueryRef": "Diretoria",
+              "displayName": "Diretoria"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Area_Diretoria"
+                    }
+                  },
+                  "Property": "Area"
+                }
+              },
+              "queryRef": "Dim_Area_Diretoria.Area",
+              "nativeQueryRef": "Area",
+              "displayName": "Area"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hierarquia_Ativos"
+                    }
+                  },
+                  "Property": "ChaveBalanca"
+                }
+              },
+              "queryRef": "Hierarquia_Ativos.ChaveBalanca",
+              "nativeQueryRef": "ChaveBalanca"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hierarquia_Ativos"
+                    }
+                  },
+                  "Property": "Balanca"
+                }
+              },
+              "queryRef": "Hierarquia_Ativos.Balanca",
+              "nativeQueryRef": "Balanca"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hierarquia_Ativos"
+                    }
+                  },
+                  "Property": "Peso"
+                }
+              },
+              "queryRef": "Hierarquia_Ativos.Peso",
+              "nativeQueryRef": "Peso"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hierarquia_Ativos"
+                    }
+                  },
+                  "Property": "TipoAtivo"
+                }
+              },
+              "queryRef": "Hierarquia_Ativos.TipoAtivo",
+              "nativeQueryRef": "TipoAtivo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hierarquia_Ativos"
+                    }
+                  },
+                  "Property": "ChaveAtivo"
+                }
+              },
+              "queryRef": "Hierarquia_Ativos.ChaveAtivo",
+              "nativeQueryRef": "ChaveAtivo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Ativos no Filtro de Situação"
+                }
+              },
+              "queryRef": "_Medidas.Ativos no Filtro de Situação",
+              "nativeQueryRef": "Ativos",
+              "displayName": "Ativos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Situação do Prazo"
+                }
+              },
+              "queryRef": "_Medidas.Situação do Prazo",
+              "nativeQueryRef": "Situacao",
+              "displayName": "Situacao"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Próxima Calibração Texto"
+                }
+              },
+              "queryRef": "_Medidas.Próxima Calibração Texto",
+              "nativeQueryRef": "ProximaTexto",
+              "displayName": "ProximaTexto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Última Calibração Texto"
+                }
+              },
+              "queryRef": "_Medidas.Última Calibração Texto",
+              "nativeQueryRef": "UltimaTexto",
+              "displayName": "UltimaTexto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hierarquia_Ativos"
+                    }
+                  },
+                  "Property": "Compartilhada"
+                }
+              },
+              "queryRef": "Hierarquia_Ativos.Compartilhada",
+              "nativeQueryRef": "Compartilhada"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hierarquia_Ativos"
+                    }
+                  },
+                  "Property": "CompartilhadaTexto"
+                }
+              },
+              "queryRef": "Hierarquia_Ativos.CompartilhadaTexto",
+              "nativeQueryRef": "CompartilhadaTexto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hierarquia_Ativos"
+                    }
+                  },
+                  "Property": "AssetDescricao"
+                }
+              },
+              "queryRef": "Hierarquia_Ativos.AssetDescricao",
+              "nativeQueryRef": "AssetDescricao"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega/v5.json\",\n  \"description\": \"Árvore de ativos: Diretoria > Área > Balança > Peso. Balanças aparecem sempre pelo TAG na área delas (''sem pesos'' quando nenhum peso aponta para elas). Dentro de cada área, o nó ''Pesos não vinculados'' reúne os pesos com Parent Asset vazio. Balança fora do filtro (só pesos dela passam) fica sem selo. Escala: 14 px metadados, 16 px nomes, 20 px título. Pesos sem Parent Asset que citam balanças em OBSERVAÇÕES (coluna Compartilhada = ''|B-x|B-y|'') aparecem sob cada balança citada, marcados ''(compartilhado)'', e contam uma vez só nos totais de área e diretoria. Campos: Diretoria, Area, ChaveBalanca, Balanca, Peso, TipoAtivo, ChaveAtivo, Ativos, Situacao, ProximaTexto, UltimaTexto, Compartilhada, CompartilhadaTexto, AssetDescricao (só dos pesos; aparece na dica quando preenchida). Selecionado (via __selected__ ou clique): linha azul-clara, barra azul à esquerda e nome em azul; segundo clique limpa. Entrada ao carregar: linhas em fade/deslize escalonado (passoEntrada por linha, até 12 linhas; linhas abertas depois aparecem direto). duracaoEntrada = 0 desliga.\",\n  \"width\": {\n    \"signal\": \"pbiContainerWidth\"\n  },\n  \"height\": {\n    \"signal\": \"pbiContainerHeight\"\n  },\n  \"autosize\": {\n    \"type\": \"none\"\n  },\n  \"padding\": 0,\n  \"background\": \"#FFFFFF\",\n  \"signals\": [\n    {\n      \"name\": \"duracaoEntrada\",\n      \"value\": 600\n    },\n    {\n      \"name\": \"passoEntrada\",\n      \"value\": 25\n    },\n    {\n      \"name\": \"t0\",\n      \"init\": \"now()\"\n    },\n    {\n      \"name\": \"t\",\n      \"init\": \"now()\",\n      \"on\": [\n        {\n          \"events\": {\n            \"type\": \"timer\",\n            \"throttle\": 40\n          },\n          \"update\": \"t - t0 < duracaoEntrada + 80 ? now() : t\"\n        }\n      ]\n    },\n    {\n      \"name\": \"entrada\",\n      \"update\": \"duracaoEntrada > 0 ? t - t0 : 1e9\"\n    },\n    {\n      \"name\": \"duracaoLinha\",\n      \"update\": \"max(1, duracaoEntrada - 12 * passoEntrada)\"\n    },\n    {\n      \"name\": \"pEntrada\",\n      \"update\": \"(1 - pow(1 - clamp(entrada / duracaoEntrada, 0, 1), 3))\"\n    },\n    {\n      \"name\": \"topo\",\n      \"value\": 92\n    },\n    {\n      \"name\": \"alturaLinha\",\n      \"value\": 36\n    },\n    {\n      \"name\": \"recuo\",\n      \"value\": 24\n    },\n    {\n      \"name\": \"xBarra\",\n      \"update\": \"width - 352\"\n    },\n    {\n      \"name\": \"larguraBarra\",\n      \"value\": 100\n    },\n    {\n      \"name\": \"xSelo\",\n      \"update\": \"width - 352\"\n    },\n    {\n      \"name\": \"larguraSelo\",\n      \"value\": 116\n    },\n    {\n      \"name\": \"alternados\",\n      \"value\": \"\",\n      \"on\": [\n        {\n          \"events\": \"@botao:click\",\n          \"update\": \"indexof(alternados, ''#'' + datum.id + ''#'') >= 0 ? replace(alternados, ''#'' + datum.id + ''#'', '''') : alternados + ''#'' + datum.id + ''#''\"\n        }\n      ]\n    },\n    {\n      \"name\": \"totalLinhas\",\n      \"update\": \"length(data(''nos''))\"\n    },\n    {\n      \"name\": \"rolagemMax\",\n      \"update\": \"max(0, totalLinhas * alturaLinha - (height - topo) + 8)\"\n    },\n    {\n      \"name\": \"alturaBarraRolagem\",\n      \"update\": \"max(18, (height - topo - 8) * (height - topo) / max(1, totalLinhas * alturaLinha + 8))\"\n    },\n    {\n      \"name\": \"rolagem\",\n      \"value\": 0,\n      \"on\": [\n        {\n          \"events\": \"wheel!\",\n          \"force\": true,\n          \"update\": \"clamp(rolagem + event.deltaY, 0, rolagemMax)\"\n        },\n        {\n          \"events\": {\n            \"signal\": \"rolagemMax\"\n          },\n          \"update\": \"clamp(rolagem, 0, rolagemMax)\"\n        }\n      ]\n    },\n    {\n      \"name\": \"noSelecionado\",\n      \"value\": \"\",\n      \"on\": [\n        {\n          \"events\": \"@linha:click\",\n          \"update\": \"datum.sel ? '''' : datum.id\"\n        },\n        {\n          \"events\": \"@fundo:click\",\n          \"update\": \"''''\"\n        }\n      ]\n    },\n    {\n      \"name\": \"filtroPbi\",\n      \"on\": [\n        {\n          \"events\": \"@linha:click\",\n          \"update\": \"datum.sel ? pbiCrossFilterClear() : pbiCrossFilterApply(event, datum.filtro, {limit: 2500})\"\n        },\n        {\n          \"events\": \"@fundo:click\",\n          \"update\": \"pbiCrossFilterClear()\"\n        }\n      ]\n    }\n  ],\n  \"data\": [\n    {\n      \"name\": \"dataset\"\n    },\n    {\n      \"name\": \"base\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.Ativos > 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"ehBalanca\",\n          \"expr\": \"datum.TipoAtivo == ''Balança'' ? 1 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"ehPeso\",\n          \"expr\": \"datum.TipoAtivo == ''Peso'' ? 1 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"semVinculo\",\n          \"expr\": \"indexof(datum.ChaveBalanca, ''SV-'') == 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"compart\",\n          \"expr\": \"datum.ehPeso == 1 && isValid(datum.Compartilhada) && datum.Compartilhada != '''' ? true : false\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"naoVinc\",\n          \"expr\": \"datum.ehPeso == 1 && datum.semVinculo && !datum.compart ? true : false\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"area\",\n          \"expr\": \"datum.Area ? datum.Area : ''SEM ÁREA''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"dir\",\n          \"expr\": \"datum.Diretoria ? datum.Diretoria : ''SEM DIRETORIA''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oD\",\n          \"expr\": \"datum.dir\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"idD\",\n          \"expr\": \"''D>'' + datum.dir\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"idA\",\n          \"expr\": \"datum.idD + ''>'' + datum.area\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"idB\",\n          \"expr\": \"datum.naoVinc ? datum.idA + ''>NV'' : datum.idA + ''>'' + datum.ChaveBalanca\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"ordemBalanca\",\n          \"expr\": \"datum.Balanca + ''>'' + datum.ChaveBalanca\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"qV\",\n          \"expr\": \"datum.Situacao == ''Vencida'' ? 1 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"q30\",\n          \"expr\": \"datum.Situacao == ''Até 30 dias'' ? 1 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"qOk\",\n          \"expr\": \"datum.Situacao == ''Em dia'' ? 1 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"qSd\",\n          \"expr\": \"datum.Situacao == ''Sem data'' ? 1 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"codAtivo\",\n          \"expr\": \"datum.qV ? 4 : datum.q30 ? 3 : datum.qOk ? 1 : 2\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"codBalanca\",\n          \"expr\": \"datum.ehBalanca ? datum.codAtivo : null\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"qSel\",\n          \"expr\": \"datum.__selected__ == ''on'' ? 1 : 0\"\n        }\n      ]\n    },\n    {\n      \"name\": \"nD\",\n      \"source\": \"base\",\n      \"transform\": [\n        {\n          \"type\": \"aggregate\",\n          \"groupby\": [\n            \"idD\",\n            \"dir\",\n            \"oD\"\n          ],\n          \"fields\": [\n            \"ehBalanca\",\n            \"ehPeso\",\n            \"qV\",\n            \"q30\",\n            \"qOk\",\n            \"qSd\",\n            \"qSel\"\n          ],\n          \"ops\": [\n            \"sum\",\n            \"sum\",\n            \"sum\",\n            \"sum\",\n            \"sum\",\n            \"sum\",\n            \"sum\"\n          ],\n          \"as\": [\n            \"nB\",\n            \"nP\",\n            \"nV\",\n            \"n30\",\n            \"nOk\",\n            \"nSd\",\n            \"nSel\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"nivel\",\n          \"expr\": \"1\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"noGrupo\",\n          \"expr\": \"false\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"id\",\n          \"expr\": \"datum.idD\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"rotulo\",\n          \"expr\": \"datum.dir\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oA\",\n          \"expr\": \"''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oB\",\n          \"expr\": \"''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oP\",\n          \"expr\": \"''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"filtro\",\n          \"expr\": \"''datum.Diretoria == _{dir}_''\"\n        }\n      ]\n    },\n    {\n      \"name\": \"nA\",\n      \"source\": \"base\",\n      \"transform\": [\n        {\n          \"type\": \"aggregate\",\n          \"groupby\": [\n            \"idD\",\n            \"idA\",\n            \"dir\",\n            \"oD\",\n            \"area\"\n          ],\n          \"fields\": [\n            \"ehBalanca\",\n            \"ehPeso\",\n            \"qV\",\n            \"q30\",\n            \"qOk\",\n            \"qSd\",\n            \"qSel\"\n          ],\n          \"ops\": [\n            \"sum\",\n            \"sum\",\n            \"sum\",\n            \"sum\",\n            \"sum\",\n            \"sum\",\n            \"sum\"\n          ],\n          \"as\": [\n            \"nB\",\n            \"nP\",\n            \"nV\",\n            \"n30\",\n            \"nOk\",\n            \"nSd\",\n            \"nSel\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"nivel\",\n          \"expr\": \"2\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"noGrupo\",\n          \"expr\": \"false\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"id\",\n          \"expr\": \"datum.idA\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"rotulo\",\n          \"expr\": \"datum.area\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oA\",\n          \"expr\": \"datum.area\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oB\",\n          \"expr\": \"''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oP\",\n          \"expr\": \"''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"filtro\",\n          \"expr\": \"''datum.Diretoria == _{dir}_ && datum.Area == _{area}_''\"\n        }\n      ]\n    },\n    {\n      \"name\": \"balancasRef\",\n      \"source\": \"base\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.ehBalanca == 1\"\n        }\n      ]\n    },\n    {\n      \"name\": \"nC\",\n      \"source\": \"base\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.compart\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"listaBal\",\n          \"expr\": \"split(slice(datum.Compartilhada, 1, -1), ''|'')\"\n        },\n        {\n          \"type\": \"flatten\",\n          \"fields\": [\n            \"listaBal\"\n          ],\n          \"as\": [\n            \"chaveBal\"\n          ]\n        },\n        {\n          \"type\": \"lookup\",\n          \"from\": \"balancasRef\",\n          \"key\": \"ChaveBalanca\",\n          \"fields\": [\n            \"chaveBal\"\n          ],\n          \"values\": [\n            \"idD\",\n            \"idA\",\n            \"idB\",\n            \"dir\",\n            \"oD\",\n            \"area\",\n            \"ordemBalanca\"\n          ],\n          \"as\": [\n            \"bD\",\n            \"bA\",\n            \"bB\",\n            \"bDir\",\n            \"bOD\",\n            \"bArea\",\n            \"bOrdem\"\n          ]\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"isValid(datum.bB)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"nivel\",\n          \"expr\": \"4\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"noGrupo\",\n          \"expr\": \"false\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"id\",\n          \"expr\": \"''C>'' + datum.ChaveAtivo + ''>'' + datum.chaveBal\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"idD\",\n          \"expr\": \"datum.bD\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"idA\",\n          \"expr\": \"datum.bA\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"idB\",\n          \"expr\": \"datum.bB\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"dir\",\n          \"expr\": \"datum.bDir\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oD\",\n          \"expr\": \"datum.bOD\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"rotulo\",\n          \"expr\": \"''Peso · '' + datum.Peso + ''  (compartilhado)''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oA\",\n          \"expr\": \"datum.bArea\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oB\",\n          \"expr\": \"datum.bOrdem\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oP\",\n          \"expr\": \"datum.Peso + ''>'' + datum.ChaveAtivo\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"cod\",\n          \"expr\": \"datum.codAtivo\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"nSel\",\n          \"expr\": \"datum.qSel\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"filtro\",\n          \"expr\": \"''datum.ChaveAtivo == _{ChaveAtivo}_''\"\n        }\n      ]\n    },\n    {\n      \"name\": \"cPorBal\",\n      \"source\": \"nC\",\n      \"transform\": [\n        {\n          \"type\": \"aggregate\",\n          \"groupby\": [\n            \"idB\"\n          ],\n          \"ops\": [\n            \"count\"\n          ],\n          \"as\": [\n            \"nC\"\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"nB\",\n      \"source\": \"base\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"!datum.naoVinc && !datum.compart\"\n        },\n        {\n          \"type\": \"aggregate\",\n          \"groupby\": [\n            \"idD\",\n            \"idA\",\n            \"idB\",\n            \"dir\",\n            \"oD\",\n            \"area\",\n            \"ChaveBalanca\",\n            \"Balanca\",\n            \"ordemBalanca\"\n          ],\n          \"fields\": [\n            \"ehBalanca\",\n            \"ehPeso\",\n            \"qV\",\n            \"q30\",\n            \"qOk\",\n            \"qSd\",\n            \"codBalanca\",\n            \"qSel\"\n          ],\n          \"ops\": [\n            \"sum\",\n            \"sum\",\n            \"sum\",\n            \"sum\",\n            \"sum\",\n            \"sum\",\n            \"max\",\n            \"sum\"\n          ],\n          \"as\": [\n            \"nB\",\n            \"nP\",\n            \"nV\",\n            \"n30\",\n            \"nOk\",\n            \"nSd\",\n            \"cod\",\n            \"nSel\"\n          ]\n        },\n        {\n          \"type\": \"lookup\",\n          \"from\": \"cPorBal\",\n          \"key\": \"idB\",\n          \"fields\": [\n            \"idB\"\n          ],\n          \"values\": [\n            \"nC\"\n          ],\n          \"as\": [\n            \"nC\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"nivel\",\n          \"expr\": \"3\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"noGrupo\",\n          \"expr\": \"false\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"id\",\n          \"expr\": \"datum.idB\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"rotulo\",\n          \"expr\": \"datum.Balanca\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oA\",\n          \"expr\": \"datum.area\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oB\",\n          \"expr\": \"datum.ordemBalanca\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oP\",\n          \"expr\": \"''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"filtro\",\n          \"expr\": \"\\\"datum.ChaveBalanca == _{ChaveBalanca}_ || indexof(datum.Compartilhada || '''', ''|'' + _{ChaveBalanca}_ + ''|'') >= 0\\\"\"\n        }\n      ]\n    },\n    {\n      \"name\": \"nNV\",\n      \"source\": \"base\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.naoVinc\"\n        },\n        {\n          \"type\": \"aggregate\",\n          \"groupby\": [\n            \"idD\",\n            \"idA\",\n            \"idB\",\n            \"dir\",\n            \"oD\",\n            \"area\"\n          ],\n          \"fields\": [\n            \"ehBalanca\",\n            \"ehPeso\",\n            \"qV\",\n            \"q30\",\n            \"qOk\",\n            \"qSd\",\n            \"qSel\"\n          ],\n          \"ops\": [\n            \"sum\",\n            \"sum\",\n            \"sum\",\n            \"sum\",\n            \"sum\",\n            \"sum\",\n            \"sum\"\n          ],\n          \"as\": [\n            \"nB\",\n            \"nP\",\n            \"nV\",\n            \"n30\",\n            \"nOk\",\n            \"nSd\",\n            \"nSel\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"nivel\",\n          \"expr\": \"3\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"noGrupo\",\n          \"expr\": \"true\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"id\",\n          \"expr\": \"datum.idB\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"rotulo\",\n          \"expr\": \"''Pesos não vinculados''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oA\",\n          \"expr\": \"datum.area\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oB\",\n          \"expr\": \"''~''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oP\",\n          \"expr\": \"''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"filtro\",\n          \"expr\": \"\\\"datum.Area == _{area}_ && indexof(datum.ChaveBalanca, ''SV-'') == 0\\\"\"\n        }\n      ]\n    },\n    {\n      \"name\": \"nP\",\n      \"source\": \"base\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.ehPeso == 1 && !datum.naoVinc && !datum.compart\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"nivel\",\n          \"expr\": \"4\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"noGrupo\",\n          \"expr\": \"false\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"id\",\n          \"expr\": \"''P>'' + datum.ChaveAtivo\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"rotulo\",\n          \"expr\": \"''Peso · '' + datum.Peso\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oA\",\n          \"expr\": \"datum.area\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oB\",\n          \"expr\": \"datum.ordemBalanca\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oP\",\n          \"expr\": \"datum.Peso + ''>'' + datum.ChaveAtivo\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"cod\",\n          \"expr\": \"datum.codAtivo\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"filtro\",\n          \"expr\": \"''datum.ChaveAtivo == _{ChaveAtivo}_''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"nSel\",\n          \"expr\": \"datum.qSel\"\n        }\n      ]\n    },\n    {\n      \"name\": \"nG\",\n      \"source\": \"base\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.naoVinc\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"nivel\",\n          \"expr\": \"4\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"noGrupo\",\n          \"expr\": \"false\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"id\",\n          \"expr\": \"''G>'' + datum.ChaveAtivo\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"rotulo\",\n          \"expr\": \"datum.ehBalanca ? datum.Balanca : ''Peso · '' + datum.Peso\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oA\",\n          \"expr\": \"datum.area\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oB\",\n          \"expr\": \"''~''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oP\",\n          \"expr\": \"(datum.codAtivo == 4 ? ''1'' : datum.codAtivo == 3 ? ''2'' : datum.codAtivo == 2 ? ''3'' : ''4'') + ''>'' + datum.rotulo\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"cod\",\n          \"expr\": \"datum.codAtivo\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"filtro\",\n          \"expr\": \"''datum.ChaveAtivo == _{ChaveAtivo}_''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"nSel\",\n          \"expr\": \"datum.qSel\"\n        }\n      ]\n    },\n    {\n      \"name\": \"nos\",\n      \"source\": [\n        \"nD\",\n        \"nA\",\n        \"nB\",\n        \"nNV\",\n        \"nP\",\n        \"nC\",\n        \"nG\"\n      ],\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.nivel == 1 || (indexof(alternados, ''#'' + datum.idD + ''#'') < 0 && (datum.nivel == 2 || (indexof(alternados, ''#'' + datum.idA + ''#'') >= 0 && (datum.nivel == 3 || indexof(alternados, ''#'' + datum.idB + ''#'') >= 0))))\"\n        },\n        {\n          \"type\": \"window\",\n          \"sort\": {\n            \"field\": [\n              \"oD\",\n              \"oA\",\n              \"oB\",\n              \"oP\"\n            ],\n            \"order\": [\n              \"ascending\",\n              \"ascending\",\n              \"ascending\",\n              \"ascending\"\n            ]\n          },\n          \"ops\": [\n            \"row_number\"\n          ],\n          \"as\": [\n            \"linha\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"y0\",\n          \"expr\": \"(datum.linha - 1) * alturaLinha\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"x0\",\n          \"expr\": \"12 + (datum.nivel - 1) * recuo\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"aberto\",\n          \"expr\": \"datum.nivel == 1 ? indexof(alternados, ''#'' + datum.id + ''#'') < 0 : indexof(alternados, ''#'' + datum.id + ''#'') >= 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"total\",\n          \"expr\": \"datum.nivel < 4 ? datum.nB + datum.nP : 1\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"letra\",\n          \"expr\": \"datum.nivel == 1 ? ''D'' : datum.nivel == 2 ? ''A'' : datum.noGrupo ? ''!'' : datum.nivel == 3 || datum.TipoAtivo == ''Balança'' ? ''B'' : ''P''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"corCirculo\",\n          \"expr\": \"datum.noGrupo ? ''#56697A'' : datum.nivel == 1 ? ''#123E60'' : datum.nivel == 2 ? ''#0057A5'' : datum.letra == ''B'' ? ''#1F7BB0'' : ''#E3EBF0''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"situacaoTexto\",\n          \"expr\": \"datum.nivel == 3 && !isValid(datum.cod) ? '''' : datum.cod == 4 ? ''VENCIDA'' : datum.cod == 3 ? ''ATÉ 30 DIAS'' : datum.cod == 1 ? ''EM DIA'' : ''SEM DATA''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"comSelo\",\n          \"expr\": \"datum.nivel == 4 || (datum.nivel == 3 && !datum.noGrupo && isValid(datum.cod))\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"situacaoCor\",\n          \"expr\": \"datum.cod == 4 ? ''#D84A52'' : datum.cod == 3 ? ''#C2820F'' : datum.cod == 1 ? ''#239874'' : ''#7D8D99''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"situacaoTextoCor\",\n          \"expr\": \"datum.cod == 4 ? ''#B83740'' : datum.cod == 3 ? ''#8A5A00'' : datum.cod == 1 ? ''#17694F'' : ''#56697A''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"direita\",\n          \"expr\": \"datum.nivel <= 2 || datum.noGrupo ? (datum.nB + '' bal. · '' + datum.nP + (datum.nP == 1 ? '' peso'' : '' pesos'')) : datum.nivel == 3 ? (datum.nP + (datum.nC || 0) == 0 ? ''sem pesos'' : (datum.nP + (datum.nC || 0)) + (datum.nP + (datum.nC || 0) == 1 ? '' peso'' : '' pesos'')) : (datum.ProximaTexto ? ''Próx. '' + datum.ProximaTexto : ''Sem data'')\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"sel\",\n          \"expr\": \"datum.id == noSelecionado || (datum.nivel == 4 ? datum.nSel == 1 : datum.nSel > 0 && datum.nSel == datum.nB + datum.nP)\"\n        }\n      ]\n    },\n    {\n      \"name\": \"legenda\",\n      \"values\": [\n        {\n          \"x\": 0,\n          \"texto\": \"Vencida\",\n          \"cor\": \"#D84A52\"\n        },\n        {\n          \"x\": 92,\n          \"texto\": \"Até 30 dias\",\n          \"cor\": \"#C2820F\"\n        },\n        {\n          \"x\": 200,\n          \"texto\": \"Em dia\",\n          \"cor\": \"#239874\"\n        },\n        {\n          \"x\": 284,\n          \"texto\": \"Sem data\",\n          \"cor\": \"#7D8D99\"\n        }\n      ]\n    }\n  ],\n  \"marks\": [\n    {\n      \"type\": \"rect\",\n      \"name\": \"fundo\",\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 0\n          },\n          \"y\": {\n            \"value\": 0\n          },\n          \"width\": {\n            \"signal\": \"width\"\n          },\n          \"height\": {\n            \"signal\": \"height\"\n          },\n          \"fill\": {\n            \"value\": \"#FFFFFF\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 16\n          },\n          \"y\": {\n            \"value\": 28\n          },\n          \"text\": {\n            \"value\": \"Árvore de ativos\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 20\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"value\": \"#123E60\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 16\n          },\n          \"y\": {\n            \"value\": 52\n          },\n          \"text\": {\n            \"value\": \"Diretoria › Área › Balança › Peso · + / − expande · clique na linha para filtrar\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fill\": {\n            \"value\": \"#566978\"\n          },\n          \"limit\": {\n            \"signal\": \"width - 32\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"symbol\",\n      \"from\": {\n        \"data\": \"legenda\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"22 + datum.x\"\n          },\n          \"y\": {\n            \"value\": 74\n          },\n          \"shape\": {\n            \"value\": \"square\"\n          },\n          \"size\": {\n            \"value\": 100\n          },\n          \"fill\": {\n            \"field\": \"cor\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"legenda\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"32 + datum.x\"\n          },\n          \"y\": {\n            \"value\": 74\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"text\": {\n            \"field\": \"texto\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fill\": {\n            \"value\": \"#566978\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"rule\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 0\n          },\n          \"x2\": {\n            \"signal\": \"width\"\n          },\n          \"y\": {\n            \"signal\": \"topo - 1\"\n          },\n          \"stroke\": {\n            \"value\": \"#E3EBF0\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"width / 2\"\n          },\n          \"y\": {\n            \"signal\": \"topo + 44\"\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"text\": {\n            \"signal\": \"totalLinhas == 0 ? ''Nenhum ativo para os filtros selecionados'' : ''''\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 16\n          },\n          \"fill\": {\n            \"value\": \"#566978\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"group\",\n      \"name\": \"corpo\",\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 0\n          },\n          \"y\": {\n            \"signal\": \"topo\"\n          },\n          \"width\": {\n            \"signal\": \"width\"\n          },\n          \"height\": {\n            \"signal\": \"height - topo\"\n          },\n          \"clip\": {\n            \"value\": true\n          }\n        }\n      },\n      \"marks\": [\n        {\n          \"type\": \"rect\",\n          \"name\": \"linha\",\n          \"from\": {\n            \"data\": \"nos\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 0\n              },\n              \"width\": {\n                \"signal\": \"width\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"height\": {\n                \"signal\": \"alturaLinha\"\n              },\n              \"fill\": {\n                \"signal\": \"datum.sel ? ''#DCEAF6'' : datum.nivel == 1 ? ''#F3F7F9'' : ''#FFFFFF''\"\n              },\n              \"cursor\": {\n                \"value\": \"pointer\"\n              },\n              \"tooltip\": {\n                \"signal\": \"datum.nivel < 4 ? {''Nó'': datum.rotulo, ''Balanças'': datum.nB, ''Pesos'': datum.nivel == 3 ? datum.nP + (datum.nC || 0) : datum.nP, ''Pesos compartilhados'': datum.nivel == 3 ? (datum.nC || 0) : ''—'', ''Vencidas'': datum.nV, ''Até 30 dias'': datum.n30, ''Em dia'': datum.nOk, ''Sem data'': datum.nSd} : datum.ehPeso && datum.AssetDescricao ? {''Ativo'': datum.rotulo, ''Descrição'': datum.AssetDescricao, ''Balança'': datum.compart ? datum.CompartilhadaTexto + '' (pelas observações)'' : datum.ehPeso ? datum.Balanca : ''—'', ''Área'': datum.area, ''Situação'': datum.Situacao, ''Última calibração'': datum.UltimaTexto || ''—'', ''Próxima calibração'': datum.ProximaTexto || ''Sem data''} : {''Ativo'': datum.rotulo, ''Balança'': datum.compart ? datum.CompartilhadaTexto + '' (pelas observações)'' : datum.ehPeso ? datum.Balanca : ''—'', ''Área'': datum.area, ''Situação'': datum.Situacao, ''Última calibração'': datum.UltimaTexto || ''—'', ''Próxima calibração'': datum.ProximaTexto || ''Sem data''}\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            },\n            \"hover\": {\n              \"fill\": {\n                \"signal\": \"datum.sel ? ''#DCEAF6'' : ''#EEF4F9''\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"interactive\": false,\n          \"from\": {\n            \"data\": \"nos\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 0\n              },\n              \"width\": {\n                \"value\": 5\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"height\": {\n                \"signal\": \"alturaLinha\"\n              },\n              \"fill\": {\n                \"value\": \"#0057A5\"\n              },\n              \"opacity\": {\n                \"signal\": \"(datum.sel ? 1 : 0) * (1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rule\",\n          \"from\": {\n            \"data\": \"nos\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"datum.x0\"\n              },\n              \"x2\": {\n                \"signal\": \"width\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem + alturaLinha - 0.5) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"stroke\": {\n                \"value\": \"#E3EBF0\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"nos\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"datum.x0 + 11\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem + alturaLinha / 2) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"align\": {\n                \"value\": \"center\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"signal\": \"datum.nivel == 4 || (datum.nivel == 3 && !datum.noGrupo && datum.nP + (datum.nC || 0) == 0) ? '''' : datum.aberto ? ''−'' : ''+''\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 18\n              },\n              \"fontWeight\": {\n                \"value\": \"bold\"\n              },\n              \"fill\": {\n                \"value\": \"#0057A5\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"symbol\",\n          \"from\": {\n            \"data\": \"nos\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"datum.x0 + 36\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem + alturaLinha / 2) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"shape\": {\n                \"value\": \"circle\"\n              },\n              \"size\": {\n                \"value\": 576\n              },\n              \"fill\": {\n                \"field\": \"corCirculo\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"nos\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"datum.x0 + 36\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem + alturaLinha / 2 + 1) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"align\": {\n                \"value\": \"center\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"field\": \"letra\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"value\": \"bold\"\n              },\n              \"fill\": {\n                \"signal\": \"datum.corCirculo == ''#E3EBF0'' ? ''#123E60'' : ''#FFFFFF''\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"nos\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"datum.x0 + 56\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem + alturaLinha / 2) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"field\": \"rotulo\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 16\n              },\n              \"fontWeight\": {\n                \"signal\": \"datum.nivel <= 2 || datum.noGrupo || datum.sel ? ''bold'' : ''normal''\"\n              },\n              \"fill\": {\n                \"signal\": \"datum.sel ? ''#0057A5'' : ''#163247''\"\n              },\n              \"limit\": {\n                \"signal\": \"max(40, xBarra - datum.x0 - 56 - 12)\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"from\": {\n            \"data\": \"nos\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"xSelo\"\n              },\n              \"width\": {\n                \"signal\": \"larguraSelo\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem + 6) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"height\": {\n                \"signal\": \"alturaLinha - 12\"\n              },\n              \"cornerRadius\": {\n                \"value\": 12\n              },\n              \"fill\": {\n                \"field\": \"situacaoCor\"\n              },\n              \"fillOpacity\": {\n                \"signal\": \"datum.comSelo ? 0.16 : 0\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"nos\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"xSelo + larguraSelo / 2\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem + alturaLinha / 2 + 1) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"align\": {\n                \"value\": \"center\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"signal\": \"datum.comSelo ? datum.situacaoTexto : ''''\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"value\": \"bold\"\n              },\n              \"fill\": {\n                \"field\": \"situacaoTextoCor\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"from\": {\n            \"data\": \"nos\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"xBarra\"\n              },\n              \"width\": {\n                \"signal\": \"(datum.nivel <= 2 || datum.noGrupo) ? larguraBarra * datum.nV / datum.total : 0\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem + alturaLinha / 2 - 5) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"height\": {\n                \"value\": 10\n              },\n              \"fill\": {\n                \"value\": \"#D84A52\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"from\": {\n            \"data\": \"nos\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"(datum.nivel <= 2 || datum.noGrupo) ? xBarra + larguraBarra * datum.nV / datum.total : 0\"\n              },\n              \"width\": {\n                \"signal\": \"(datum.nivel <= 2 || datum.noGrupo) ? larguraBarra * datum.n30 / datum.total : 0\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem + alturaLinha / 2 - 5) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"height\": {\n                \"value\": 10\n              },\n              \"fill\": {\n                \"value\": \"#C2820F\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"from\": {\n            \"data\": \"nos\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"(datum.nivel <= 2 || datum.noGrupo) ? xBarra + larguraBarra * (datum.nV + datum.n30) / datum.total : 0\"\n              },\n              \"width\": {\n                \"signal\": \"(datum.nivel <= 2 || datum.noGrupo) ? larguraBarra * datum.nOk / datum.total : 0\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem + alturaLinha / 2 - 5) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"height\": {\n                \"value\": 10\n              },\n              \"fill\": {\n                \"value\": \"#239874\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"from\": {\n            \"data\": \"nos\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"(datum.nivel <= 2 || datum.noGrupo) ? xBarra + larguraBarra * (datum.nV + datum.n30 + datum.nOk) / datum.total : 0\"\n              },\n              \"width\": {\n                \"signal\": \"(datum.nivel <= 2 || datum.noGrupo) ? larguraBarra * datum.nSd / datum.total : 0\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem + alturaLinha / 2 - 5) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"height\": {\n                \"value\": 10\n              },\n              \"fill\": {\n                \"value\": \"#7D8D99\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"nos\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"xBarra + larguraBarra + 8\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem + alturaLinha / 2 + 1) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"signal\": \"(datum.nivel <= 2 || datum.noGrupo) && datum.nV > 0 ? datum.nV + '' venc.'' : ''''\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"value\": \"bold\"\n              },\n              \"fill\": {\n                \"value\": \"#B83740\"\n              },\n              \"limit\": {\n                \"value\": 72\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"nos\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"width - 16\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem + alturaLinha / 2 + 1) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"align\": {\n                \"value\": \"right\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"text\": {\n                \"field\": \"direita\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fill\": {\n                \"value\": \"#566978\"\n              },\n              \"limit\": {\n                \"value\": 160\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"name\": \"botao\",\n          \"from\": {\n            \"data\": \"nos\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"datum.x0\"\n              },\n              \"width\": {\n                \"signal\": \"datum.nivel == 4 || (datum.nivel == 3 && !datum.noGrupo && datum.nP + (datum.nC || 0) == 0) ? 0 : 22\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem + 7) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"height\": {\n                \"signal\": \"alturaLinha - 14\"\n              },\n              \"cornerRadius\": {\n                \"value\": 4\n              },\n              \"fill\": {\n                \"value\": \"#0057A5\"\n              },\n              \"fillOpacity\": {\n                \"value\": 0.08\n              },\n              \"cursor\": {\n                \"value\": \"pointer\"\n              },\n              \"tooltip\": {\n                \"signal\": \"datum.aberto ? ''Recolher'' : ''Expandir''\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linha - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            },\n            \"hover\": {\n              \"fillOpacity\": {\n                \"value\": 0.2\n              }\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"type\": \"rect\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"width - 6\"\n          },\n          \"width\": {\n            \"value\": 4\n          },\n          \"y\": {\n            \"signal\": \"topo + 4\"\n          },\n          \"height\": {\n            \"signal\": \"height - topo - 8\"\n          },\n          \"cornerRadius\": {\n            \"value\": 2\n          },\n          \"fill\": {\n            \"value\": \"#E3EBF0\"\n          },\n          \"opacity\": {\n            \"signal\": \"rolagemMax > 0 ? 1 : 0\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"width - 6\"\n          },\n          \"width\": {\n            \"value\": 4\n          },\n          \"y\": {\n            \"signal\": \"topo + 4 + (rolagemMax > 0 ? rolagem / rolagemMax * (height - topo - 8 - alturaBarraRolagem) : 0)\"\n          },\n          \"height\": {\n            \"signal\": \"alturaBarraRolagem\"\n          },\n          \"cornerRadius\": {\n            \"value\": 2\n          },\n          \"fill\": {\n            \"value\": \"#0057A5\"\n          },\n          \"opacity\": {\n            \"signal\": \"rolagemMax > 0 ? 1 : 0\"\n          }\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"autosize\": {\n    \"type\": \"none\"\n  }\n}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'advanced'"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "610D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "768D"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"Diretoria\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Area\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"ChaveBalanca\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Balanca\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Peso\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"TipoAtivo\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"ChaveAtivo\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Compartilhada\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"CompartilhadaTexto\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"AssetDescricao\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Ativos\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Situacao\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"ProximaTexto\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"UltimaTexto\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E3EBF0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Árvore de ativos por diretoria, área, balança e peso, com a situação do prazo de cada item. Clique numa linha para filtrar a página.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

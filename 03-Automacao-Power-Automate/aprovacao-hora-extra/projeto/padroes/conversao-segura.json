@@ -1,0 +1,18 @@
+{
+  "_leia": "Conversões com if(empty(...)) não derrubam a execução quando a célula vem vazia. Decida com o dono do processo o que mostrar no vazio: não invente valor; '—' deixa claro que falta dado. Um texto que não é número ainda falha: o contrato de dados (ferramentas/contrato.py) pega esse caso antes.",
+  "actions": {
+    "Formatar_linhas": {
+      "type": "Select",
+      "runAfter": {},
+      "inputs": {
+        "from": "<ORIGEM_DAS_LINHAS>",
+        "select": {
+          "Numero": "@if(empty(item()?['QUANTIDADE']), '—', formatNumber(float(item()?['QUANTIDADE']), '0'))",
+          "Valor": "@if(empty(item()?['VALOR']), '—', concat('R$ ', formatNumber(float(item()?['VALOR']), 'N2', 'pt-BR')))",
+          "Data": "@if(empty(item()?['DATA']), '—', formatDateTime(item()?['DATA'], 'dd/MM/yyyy'))",
+          "Texto": "@coalesce(item()?['TEXTO'], '—')"
+        }
+      }
+    }
+  }
+}

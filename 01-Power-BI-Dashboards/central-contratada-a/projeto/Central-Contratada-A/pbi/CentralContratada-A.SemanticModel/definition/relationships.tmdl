@@ -1,0 +1,52 @@
+relationship ed858e7a-7460-4f79-ab01-2496b849971d
+	fromColumn: Fato_Execucao.ID_Contrato
+	toColumn: Dim_Contrato.ID_Contrato
+
+relationship e4201013-e2b8-4a7c-af1c-8f0351ea5aad
+	fromColumn: Fato_TT.ID_Contrato
+	toColumn: Dim_Contrato.ID_Contrato
+
+relationship cead62ac-a479-4729-a9a6-bbe7e2c2e789
+	fromColumn: Fato_HJ.ID_Contrato
+	toColumn: Dim_Contrato.ID_Contrato
+
+relationship c354071d-3c21-4412-94a1-dd107bdc369d
+	fromColumn: Fato_Medicao.ID_Contrato
+	toColumn: Dim_Contrato.ID_Contrato
+
+relationship 44451fd1-67a1-42ff-8344-6fb9c8dc9f91
+	fromColumn: Fato_Metas.ID_Contrato
+	toColumn: Dim_Contrato.ID_Contrato
+
+relationship 7859e5f8-fec1-4598-aec6-bf558ebd3aa0
+	fromColumn: Fato_Execucao.Periodo_Fech
+	toColumn: Dim_Periodo.Periodo_Fech
+
+relationship 10df4b63-9456-4fe2-a37a-3bf5602536fc
+	fromColumn: Fato_TT.Periodo_Fech
+	toColumn: Dim_Periodo.Periodo_Fech
+
+relationship 98dc7f2b-f9af-4ca2-a2b4-5d5ad3c89945
+	fromColumn: Fato_HJ.Periodo_Fech
+	toColumn: Dim_Periodo.Periodo_Fech
+
+relationship d7f78710-8467-4546-90cc-b1526c322c78
+	fromColumn: Fato_Medicao.Periodo_Fech
+	toColumn: Dim_Periodo.Periodo_Fech
+
+relationship 3d640d81-efe1-4b14-be7c-9ba1726952c6
+	fromColumn: Fato_Metas.Periodo_Fech
+	toColumn: Dim_Periodo.Periodo_Fech
+
+relationship 5a758949-8e0a-4b82-914f-67fd1d856144
+	fromColumn: Fato_Execucao.Tag_Chave
+	toColumn: Dim_Tag.Tag_Chave
+
+relationship 27bf3996-6409-4237-a61c-395663e875f7
+	fromColumn: Fato_TT.Tag_Chave
+	toColumn: Dim_Tag.Tag_Chave
+
+relationship c099a1b0-4cfa-4e45-a2e5-6dbe9f5ad1b9
+	fromColumn: Fato_HJ.Equipamento_Chave
+	toColumn: Dim_Equipamento.Equipamento_Chave
+

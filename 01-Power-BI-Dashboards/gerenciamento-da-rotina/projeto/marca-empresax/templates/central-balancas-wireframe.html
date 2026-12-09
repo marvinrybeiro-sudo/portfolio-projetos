@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Protótipo visual da Central de Balanças: calibrações e hierarquia de ativos.">
+  <title>Central de Balanças | Protótipo</title>
+  <link rel="stylesheet" href="central-balancas-wireframe.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-lockup" src="assets/empresax-consortium-logo.png" alt="Assinatura institucional EMPRESAX com as marcas EmpresaX, Parceira-A e Parceira-B">
+        <span class="brand-divider"></span>
+        <span class="product-name">CENTRAL DE<br>BALANÇAS</span>
+      </div>
+      <div class="header-context">
+        <span class="eyebrow">PC&amp;S TECH <b>/</b> METROLOGIA</span>
+        <h1>Calibrações e estrutura de ativos</h1>
+      </div>
+      <div class="refresh-info">
+        <span class="refresh-icon" aria-hidden="true">↻</span>
+        <span><small>ÚLTIMA ATUALIZAÇÃO</small><strong>15 out 2026 <em>•</em> 08:35</strong></span>
+      </div>
+    </header>
+
+    <section class="filters" aria-label="Filtros do relatório">
+      <div class="filter-title">
+        <span class="filter-symbol" aria-hidden="true">☷</span>
+        <span>REFINAR<br><b>VISUALIZAÇÃO</b></span>
+      </div>
+      <label class="filter">
+        <span>DIRETORIA</span>
+        <select aria-label="Filtrar diretoria"><option>Todas as diretorias</option></select>
+      </label>
+      <label class="filter">
+        <span>ÁREA</span>
+        <select aria-label="Filtrar área"><option>Todas as áreas</option></select>
+      </label>
+      <label class="filter">
+        <span>CADASTRO DOS PESOS</span>
+        <select aria-label="Filtrar situação do cadastro"><option>Ativos</option><option>Todos</option><option>Desativados</option></select>
+      </label>
+      <div class="filter filter-link">
+        <span>VÍNCULO DOS PESOS</span>
+        <div class="segmented" role="group" aria-label="Filtrar vínculo">
+          <button class="selected" type="button">Todos</button>
+          <button type="button">Vinculados</button>
+          <button type="button">Não vinculados</button>
+        </div>
+      </div>
+      <button class="clear-filters" type="button" aria-label="Limpar filtros"><span aria-hidden="true">×</span> Limpar</button>
+    </section>
+
+    <section class="summary" aria-labelledby="summary-heading">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">MONITORAMENTO</span>
+          <h2 id="summary-heading">Situação das calibrações</h2>
+        </div>
+        <span class="demo-note"><span aria-hidden="true">◆</span> PROTÓTIPO · NÚMEROS ILUSTRATIVOS</span>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="status-card overdue">
+          <div class="status-top"><span class="status-icon" aria-hidden="true">!</span><span>VENCIDAS</span><span class="status-chevron" aria-hidden="true">↗</span></div>
+          <div class="status-numbers"><div><strong>08</strong><small>BALANÇAS</small></div><i></i><div><strong>12</strong><small>PESOS</small></div></div>
+          <div class="status-foot"><span>Requer ação imediata</span><span class="dot"></span></div>
+        </article>
+
+        <article class="status-card due-soon">
+          <div class="status-top"><span class="status-icon" aria-hidden="true">◷</span><span>ATÉ 30 DIAS</span><span class="status-chevron" aria-hidden="true">↗</span></div>
+          <div class="status-numbers"><div><strong>06</strong><small>BALANÇAS</small></div><i></i><div><strong>09</strong><small>PESOS</small></div></div>
+          <div class="status-foot"><span>Próximas calibrações</span><span class="dot"></span></div>
+        </article>
+
+        <article class="status-card on-time">
+          <div class="status-top"><span class="status-icon" aria-hidden="true">✓</span><span>EM DIA</span><span class="status-chevron" aria-hidden="true">↗</span></div>
+          <div class="status-numbers"><div><strong>44</strong><small>BALANÇAS</small></div><i></i><div><strong>—</strong><small>PESOS</small></div></div>
+          <div class="status-foot"><span>Dentro do prazo</span><span class="dot"></span></div>
+        </article>
+
+        <article class="status-card no-date">
+          <div class="status-top"><span class="status-icon" aria-hidden="true">–</span><span>SEM DATA</span><span class="status-chevron" aria-hidden="true">↗</span></div>
+          <div class="status-numbers"><div><strong>04</strong><small>BALANÇAS</small></div><i></i><div><strong>—</strong><small>PESOS</small></div></div>
+          <div class="status-foot"><span>Cadastro incompleto</span><span class="dot"></span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="work-area" aria-label="Exploração de ativos e próximas calibrações">
+      <article class="tree-panel panel">
+        <header class="panel-heading">
+          <div class="panel-title">
+            <span class="panel-icon tree-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 4v5m0 0H6v4m6-4h6v4M6 13v2m-3 0h6v5H3zm6 0h6v5H9zm6 0h6v5h-6zM15 13v2"/></svg>
+            </span>
+            <div><span class="section-kicker">NAVEGUE PELA ESTRUTURA</span><h2>Árvore de ativos</h2></div>
+          </div>
+          <button class="icon-button" type="button" aria-label="Mais opções">•••</button>
+        </header>
+        <div class="matrix-toolbar">
+          <span><b>Diretoria</b> <i>›</i> <b>Área</b> <i>›</i> <b>Balança</b> <i>›</i> <b>Peso</b></span>
+          <span class="expand-hint"><span aria-hidden="true">⊞</span> Use os ícones + / − para expandir</span>
+        </div>
+        <div class="tree-legend">
+          <span><i class="legend-dot red"></i> Vencida</span>
+          <span><i class="legend-dot amber"></i> Até 30 dias</span>
+          <span><i class="legend-dot green"></i> Em dia</span>
+          <span><i class="legend-dot gray"></i> Sem data / sem vínculo</span>
+        </div>
+        <div class="tree-scroll">
+          <ul class="asset-tree">
+            <li>
+              <details open>
+                <summary class="level-directorate"><span class="twisty" aria-hidden="true"></span><span class="node-glyph directorate-glyph">D</span><span class="node-name">REDUÇÃO</span><span class="node-count">18 ativos</span></summary>
+                <ul>
+                  <li>
+                    <details open>
+                      <summary class="level-area"><span class="twisty" aria-hidden="true"></span><span class="node-glyph area-glyph">A</span><span class="node-name">ELETRODOS</span><span class="node-count">7 ativos</span></summary>
+                      <ul>
+                        <li>
+                          <details open>
+                            <summary class="level-scale"><span class="twisty" aria-hidden="true"></span><span class="node-glyph scale-glyph">B</span><span class="node-name">EQ-232-BAL-04</span><span class="tag-chip amber">VENCE EM 12 DIAS</span><span class="node-count">3 pesos</span></summary>
+                            <ul>
+                              <li><div class="tree-node level-weight"><span class="node-glyph weight-glyph">P</span><span class="node-name">Peso · P-EL-001</span><span class="tag-chip green">EM DIA</span><span class="node-detail">Próx. 04 nov 2026</span></div></li>
+                              <li><div class="tree-node level-weight"><span class="node-glyph weight-glyph">P</span><span class="node-name">Peso · P-EL-002</span><span class="tag-chip red">VENCIDO</span><span class="node-detail">Próx. 01 out 2026</span></div></li>
+                              <li><div class="tree-node level-weight unlinked"><span class="node-glyph weight-glyph">P</span><span class="node-name">Peso · P-EL-003</span><span class="tag-chip gray-chip">NÃO VINCULADO</span></div></li>
+                            </ul>
+                          </details>
+                        </li>
+                        <li><div class="tree-node level-scale"><span class="tree-spacer"></span><span class="node-glyph scale-glyph">B</span><span class="node-name">EQ-232-BAL-03</span><span class="tag-chip green">EM DIA</span><span class="node-count">2 pesos</span></div></li>
+                      </ul>
+                    </details>
+                  </li>
+                  <li>
+                    <details>
+                      <summary class="level-area"><span class="twisty" aria-hidden="true"></span><span class="node-glyph area-glyph">A</span><span class="node-name">CALCINAÇÃO</span><span class="node-count">11 ativos</span></summary>
+                      <ul><li><div class="tree-node level-scale"><span class="tree-spacer"></span><span class="node-glyph scale-glyph">B</span><span class="node-name">SCAL-AHDG-EQ-140-BAL-02</span><span class="tag-chip red">VENCIDA</span></div></li></ul>
+                    </details>
+                  </li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary class="level-directorate"><span class="twisty" aria-hidden="true"></span><span class="node-glyph directorate-glyph">D</span><span class="node-name">REFINARIA</span><span class="node-count">12 ativos</span></summary>
+                <ul>
+                  <li><div class="tree-node level-area"><span class="tree-spacer"></span><span class="node-glyph area-glyph">A</span><span class="node-name">DIGESTÃO</span><span class="node-count">6 ativos</span></div></li>
+                  <li><div class="tree-node level-area"><span class="tree-spacer"></span><span class="node-glyph area-glyph">A</span><span class="node-name">OUTRAS ÁREAS</span><span class="node-count">6 ativos</span></div></li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary class="level-directorate"><span class="twisty" aria-hidden="true"></span><span class="node-glyph directorate-glyph">D</span><span class="node-name">OUTRAS DIRETORIAS</span><span class="node-count">...</span></summary>
+              </details>
+            </li>
+          </ul>
+        </div>
+        <footer class="tree-footer"><span>Selecione uma linha para filtrar os outros visuais.</span><span>Matriz nativa · hierarquia expansível</span></footer>
+      </article>
+
+      <aside class="schedule-column">
+        <article class="agenda-panel panel">
+          <header class="panel-heading compact-heading">
+            <div class="panel-title">
+              <span class="panel-icon agenda-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg>
+              </span>
+              <div><span class="section-kicker">PRÓXIMOS 30 DIAS</span><h2>Agenda por semana</h2></div>
+            </div>
+            <span class="agenda-total"><b>15</b> calibrações</span>
+          </header>
+          <div class="weekly-chart" role="img" aria-label="Gráfico ilustrativo de calibrações por semana ISO">
+            <div class="chart-y"><span>8</span><span>4</span><span>0</span></div>
+            <div class="chart-main">
+              <div class="gridline line-one"></div><div class="gridline line-two"></div><div class="gridline line-three"></div>
+              <div class="bars">
+                <div class="bar-group"><span class="bar-value">3</span><div class="bar bar-a" style="--bar:40%"></div><span class="bar-label active-week">S42</span></div>
+                <div class="bar-group"><span class="bar-value">6</span><div class="bar bar-b" style="--bar:76%"></div><span class="bar-label">S43</span></div>
+                <div class="bar-group"><span class="bar-value">4</span><div class="bar bar-a" style="--bar:54%"></div><span class="bar-label">S44</span></div>
+                <div class="bar-group"><span class="bar-value">1</span><div class="bar bar-a" style="--bar:18%"></div><span class="bar-label">S45</span></div>
+                <div class="bar-group"><span class="bar-value">1</span><div class="bar bar-a" style="--bar:18%"></div><span class="bar-label">S46</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-legend"><span><i></i> Calibrações por semana ISO</span><span>2026</span></div>
+        </article>
+
+        <article class="upcoming-panel panel">
+          <header class="panel-heading compact-heading">
+            <div class="panel-title">
+              <span class="panel-icon list-icon" aria-hidden="true">≡</span>
+              <div><span class="section-kicker">HOJE ATÉ +30 DIAS</span><h2>Próximas calibrações</h2></div>
+            </div>
+            <span class="small-counter">15</span>
+          </header>
+          <div class="upcoming-list">
+            <div class="upcoming-item">
+              <span class="date-block soon-date"><b>27</b><small>OUT</small></span>
+              <span class="upcoming-copy"><b>EQ-232-BAL-04</b><small>REDUÇÃO <i>•</i> ELETRODOS <i>•</i> BALANÇA</small></span>
+              <span class="due-pill soon-pill">12 DIAS</span>
+            </div>
+            <div class="upcoming-item">
+              <span class="date-block"><b>29</b><small>OUT</small></span>
+              <span class="upcoming-copy"><b>Peso · P-EL-015</b><small>REDUÇÃO <i>•</i> ELETRODOS <i>•</i> PESO</small></span>
+              <span class="due-pill soon-pill">14 DIAS</span>
+            </div>
+            <div class="upcoming-item">
+              <span class="date-block"><b>02</b><small>NOV</small></span>
+              <span class="upcoming-copy"><b>EQ-134-BAL-04</b><small>REFINARIA <i>•</i> DIGESTÃO <i>•</i> BALANÇA</small></span>
+              <span class="due-pill soon-pill">18 DIAS</span>
+            </div>
+            <div class="upcoming-item">
+              <span class="date-block"><b>06</b><small>NOV</small></span>
+              <span class="upcoming-copy"><b>Peso · P-DG-021</b><small>REFINARIA <i>•</i> DIGESTÃO <i>•</i> PESO</small></span>
+              <span class="due-pill soon-pill">22 DIAS</span>
+            </div>
+          </div>
+          <button class="view-all" type="button">VER TODAS AS PRÓXIMAS <span aria-hidden="true">→</span></button>
+        </article>
+      </aside>
+    </section>
+
+    <footer class="page-footer">
+      <div class="footer-status"><span class="footer-live"></span> VISÃO OPERACIONAL <span class="footer-separator">|</span> DADOS DE DEMONSTRAÇÃO</div>
+      <div class="footer-legend"><span><i class="legend-dot red"></i> Vencida</span><span><i class="legend-dot amber"></i> Até 30 dias</span><span><i class="legend-dot green"></i> Em dia</span><span><i class="legend-dot gray"></i> Sem data / não vinculado</span></div>
+      <span class="footer-brand">EMPRESAX <small>• PC&amp;S TECH</small></span>
+    </footer>
+  </main>
+</body>
+</html>

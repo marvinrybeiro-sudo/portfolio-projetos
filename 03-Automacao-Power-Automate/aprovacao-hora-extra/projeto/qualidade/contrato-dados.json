@@ -1,0 +1,29 @@
+{
+  "_leia": "EXEMPLO: troque pelo contrato real (contrato.py esqueleto). Tipos: texto, numero, data, email. cobertura: cada valor de 'de' precisa ter exatamente uma linha em 'em'.",
+  "fontes": {
+    "Itens": {
+      "aba": "Itens",
+      "linha_cabecalho": 1,
+      "chave": "CODIGO",
+      "colunas": {
+        "CODIGO": {"tipo": "texto", "obrigatoria": true},
+        "AREA": {"tipo": "texto", "obrigatoria": true},
+        "VALOR": {"tipo": "numero", "obrigatoria": true},
+        "DATA": {"tipo": "data", "obrigatoria": true},
+        "OBSERVACAO": {"tipo": "texto", "obrigatoria": false}
+      }
+    },
+    "Responsaveis": {
+      "aba": "Responsaveis",
+      "linha_cabecalho": 1,
+      "chave": "AREA",
+      "colunas": {
+        "AREA": {"tipo": "texto", "obrigatoria": true},
+        "EMAIL": {"tipo": "email", "obrigatoria": true}
+      }
+    }
+  },
+  "cobertura": [
+    {"de": {"fonte": "Itens", "coluna": "AREA"}, "em": {"fonte": "Responsaveis", "coluna": "AREA"}}
+  ]
+}

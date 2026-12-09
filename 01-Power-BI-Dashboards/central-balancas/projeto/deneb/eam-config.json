@@ -1,0 +1,2013 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Configuração padrão no eAM (retrato do cadastro; não recebe filtro dos outros visuais, visualInteractions NoFilter): o que se repete em todas as atividades (recurso, departamento atribuído, operação e seq. do recurso, técnicos, schedule e status da Quasar) e nas WOs (tipo padrão, com o número de WOs fora do padrão e uma linha de exceção; departamento da WO só informativo, pois varia por WO: o mais frequente, os outros e a dica com todos). Clicar na linha de exceção filtra a lista e os demais visuais pelas atividades envolvidas (filtro cruzado em datum.ForaTipoA/ForaDeptA e no texto TagsTipo/TagsDept, {limit: 2500}); 2º clique limpa. Rodapé: quem criou as atividades e quando. Campos (uma linha por atividade): Atividade, Recurso, Dept (DepartamentoAtribuido), Op (OperacaoSeq), Seq (SeqRecurso), Pessoas, Sched (ScheduleAtivo), StatusQ (StatusQuasar), Criador (CriadoPor), Criada (CriacaoAtividade), WOs ([WOs eAM]), ForaTipoA ([Atividades com Tipo de WO Fora do Padrão]), ForaDeptA ([Atividades com Departamento de WO Fora do Padrão]), ForaTipoW ([WOs com Tipo Fora do Padrão]), ForaDeptW ([WOs com Departamento Fora do Padrão]), TagsTipo ([TAGs com Tipo de WO Fora do Padrão]), TagsDept ([TAGs com Departamento de WO Fora do Padrão]), TipoPad ([Tipo de WO Padrão]), DeptPad ([Departamento de WO Padrão]). Entrada ao carregar: linhas em fade; duracaoEntrada = 0 desliga.",
+  "width": {
+    "signal": "pbiContainerWidth"
+  },
+  "height": {
+    "signal": "pbiContainerHeight"
+  },
+  "autosize": {
+    "type": "none"
+  },
+  "padding": 0,
+  "signals": [
+    {
+      "name": "duracaoEntrada",
+      "value": 600
+    },
+    {
+      "name": "passoEntrada",
+      "value": 45
+    },
+    {
+      "name": "t0",
+      "init": "now()"
+    },
+    {
+      "name": "t",
+      "init": "now()",
+      "on": [
+        {
+          "events": {
+            "type": "timer",
+            "throttle": 40
+          },
+          "update": "t - t0 < duracaoEntrada + 30 * passoEntrada + 80 ? now() : t"
+        }
+      ]
+    },
+    {
+      "name": "entrada",
+      "update": "duracaoEntrada > 0 ? t - t0 : 1e9"
+    },
+    {
+      "name": "pEntrada",
+      "update": "(1 - pow(1 - clamp(entrada / duracaoEntrada, 0, 1), 3))"
+    },
+    {
+      "name": "pResumo",
+      "update": "(1 - pow(1 - clamp(entrada / (duracaoEntrada * 0.7), 0, 1), 3))"
+    },
+    {
+      "name": "selecionada",
+      "value": "",
+      "on": [
+        {
+          "events": "@excecaoT:click",
+          "update": "datum.sel ? (pbiCrossFilterClear() ? '' : '') : datum.multi ? (pbiCrossFilterApply(event, 'datum.ForaTipoA > 0', {limit: 2500}) ? datum.id : datum.id) : (pbiCrossFilterApply(event, 'datum.ForaTipoA > 0 && indexof(datum.TagsTipo, _{chave}_) >= 0', {limit: 2500}) ? datum.id : datum.id)"
+        },
+        {
+          "events": "@fundo:click",
+          "update": "pbiCrossFilterClear() ? '' : ''"
+        }
+      ]
+    },
+    {
+      "name": "nAtiv",
+      "update": "length(data('dataset'))"
+    },
+    {
+      "name": "tot",
+      "update": "length(data('totais')) ? data('totais')[0] : {}"
+    },
+    {
+      "name": "nSel",
+      "update": "tot.nSel || 0"
+    },
+    {
+      "name": "totWO",
+      "update": "tot.wo || 0"
+    },
+    {
+      "name": "foraT",
+      "update": "tot.ft || 0"
+    },
+    {
+      "name": "foraD",
+      "update": "tot.fd || 0"
+    },
+    {
+      "name": "tipoPad",
+      "update": "(length(data('dataset')) ? data('dataset')[0].TipoPad : '') || 'REPAIR'"
+    },
+    {
+      "name": "deptPad",
+      "update": "(length(data('dataset')) ? data('dataset')[0].DeptPad : '') || 'T801-CIVIL'"
+    },
+    {
+      "name": "yR1",
+      "value": 104
+    },
+    {
+      "name": "yR2",
+      "value": 278
+    },
+    {
+      "name": "nExcT",
+      "update": "min(1, length(data('excT')))"
+    },
+    {
+      "name": "yDept",
+      "update": "yR2 + 28 + nExcT * 28"
+    },
+    {
+      "name": "nDept",
+      "update": "length(data('deptDist'))"
+    },
+    {
+      "name": "dept1",
+      "update": "nDept ? data('deptDist')[0] : {}"
+    },
+    {
+      "name": "deptLista",
+      "update": "nDept ? join(pluck(data('deptDist'), 'vc'), ', ') : ''"
+    },
+    {
+      "name": "deptOutros",
+      "update": "nDept > 1 ? join(pluck(slice(data('deptDist'), 1, 3), 'vc'), ' · ') + (nDept > 3 ? ' · +' + (nDept - 3) + (nDept - 3 == 1 ? ' outro' : ' outros') : '') : ''"
+    },
+    {
+      "name": "criador",
+      "update": "(length(data('dataset')) ? data('dataset')[0].Criador : '') || ''"
+    },
+    {
+      "name": "criada",
+      "update": "length(data('dataset')) && isValid(data('dataset')[0].Criada) ? time(toDate(data('dataset')[0].Criada)) + 43200000 : null"
+    },
+    {
+      "name": "v_recurso",
+      "update": "length(data('m_recurso')) ? data('m_recurso')[0].k : '—'"
+    },
+    {
+      "name": "d_recurso",
+      "update": "max(0, length(data('m_recurso')) - 1)"
+    },
+    {
+      "name": "v_dept",
+      "update": "length(data('m_dept')) ? data('m_dept')[0].k : '—'"
+    },
+    {
+      "name": "d_dept",
+      "update": "max(0, length(data('m_dept')) - 1)"
+    },
+    {
+      "name": "v_op",
+      "update": "length(data('m_op')) ? data('m_op')[0].k : '—'"
+    },
+    {
+      "name": "d_op",
+      "update": "max(0, length(data('m_op')) - 1)"
+    },
+    {
+      "name": "v_pessoas",
+      "update": "length(data('m_pessoas')) ? data('m_pessoas')[0].k : '—'"
+    },
+    {
+      "name": "d_pessoas",
+      "update": "max(0, length(data('m_pessoas')) - 1)"
+    },
+    {
+      "name": "v_sched",
+      "update": "length(data('m_sched')) ? data('m_sched')[0].k : '—'"
+    },
+    {
+      "name": "d_sched",
+      "update": "max(0, length(data('m_sched')) - 1)"
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "base",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "recurso",
+          "expr": "datum.Recurso || '—'"
+        },
+        {
+          "type": "formula",
+          "as": "dept",
+          "expr": "datum.Dept || '—'"
+        },
+        {
+          "type": "formula",
+          "as": "op",
+          "expr": "(datum.Op || '—') + ' · ' + (isValid(datum.Seq) ? datum.Seq : '—')"
+        },
+        {
+          "type": "formula",
+          "as": "pessoas",
+          "expr": "'' + (isValid(datum.Pessoas) ? datum.Pessoas : '—')"
+        },
+        {
+          "type": "formula",
+          "as": "sched",
+          "expr": "(datum.Sched == 'Yes' ? 'Ativo' : datum.Sched || '—') + ' · ' + (datum.StatusQ || '—')"
+        }
+      ]
+    },
+    {
+      "name": "totais",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "sel",
+          "expr": "datum.__selected__ == 'on' ? 1 : 0"
+        },
+        {
+          "type": "aggregate",
+          "ops": [
+            "sum",
+            "sum",
+            "sum",
+            "sum"
+          ],
+          "fields": [
+            "WOs",
+            "ForaTipoW",
+            "ForaDeptW",
+            "sel"
+          ],
+          "as": [
+            "wo",
+            "ft",
+            "fd",
+            "nSel"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "m_recurso",
+      "source": "base",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": [
+            "recurso"
+          ],
+          "ops": [
+            "count"
+          ],
+          "as": [
+            "c"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "k",
+          "expr": "datum.recurso"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "c",
+            "order": "descending"
+          }
+        }
+      ]
+    },
+    {
+      "name": "m_dept",
+      "source": "base",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": [
+            "dept"
+          ],
+          "ops": [
+            "count"
+          ],
+          "as": [
+            "c"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "k",
+          "expr": "datum.dept"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "c",
+            "order": "descending"
+          }
+        }
+      ]
+    },
+    {
+      "name": "m_op",
+      "source": "base",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": [
+            "op"
+          ],
+          "ops": [
+            "count"
+          ],
+          "as": [
+            "c"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "k",
+          "expr": "datum.op"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "c",
+            "order": "descending"
+          }
+        }
+      ]
+    },
+    {
+      "name": "m_pessoas",
+      "source": "base",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": [
+            "pessoas"
+          ],
+          "ops": [
+            "count"
+          ],
+          "as": [
+            "c"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "k",
+          "expr": "datum.pessoas"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "c",
+            "order": "descending"
+          }
+        }
+      ]
+    },
+    {
+      "name": "m_sched",
+      "source": "base",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": [
+            "sched"
+          ],
+          "ops": [
+            "count"
+          ],
+          "as": [
+            "c"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "k",
+          "expr": "datum.sched"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "c",
+            "order": "descending"
+          }
+        }
+      ]
+    },
+    {
+      "name": "excT",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "(datum.ForaTipoW || 0) > 0 && isValid(datum.TagsTipo)"
+        },
+        {
+          "type": "formula",
+          "as": "selr",
+          "expr": "datum.__selected__ == 'on' ? 1 : 0"
+        },
+        {
+          "type": "formula",
+          "as": "it",
+          "expr": "split(datum.TagsTipo, '; ')"
+        },
+        {
+          "type": "flatten",
+          "fields": [
+            "it"
+          ],
+          "as": [
+            "item"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "val",
+          "expr": "replace(datum.item, regexp('^.*, ([^)]*)[)]$'), '$1')"
+        },
+        {
+          "type": "formula",
+          "as": "rot",
+          "expr": "replace(datum.item, regexp(' [(]WO .*$'), '')"
+        },
+        {
+          "type": "aggregate",
+          "groupby": [
+            "val",
+            "Atividade",
+            "rot"
+          ],
+          "ops": [
+            "count",
+            "max"
+          ],
+          "fields": [
+            null,
+            "selr"
+          ],
+          "as": [
+            "c",
+            "selr"
+          ]
+        },
+        {
+          "type": "joinaggregate",
+          "ops": [
+            "distinct"
+          ],
+          "fields": [
+            "Atividade"
+          ],
+          "as": [
+            "nAtivTot"
+          ]
+        },
+        {
+          "type": "aggregate",
+          "groupby": [
+            "val",
+            "nAtivTot"
+          ],
+          "ops": [
+            "count",
+            "sum",
+            "min",
+            "max"
+          ],
+          "fields": [
+            null,
+            "c",
+            "rot",
+            "selr"
+          ],
+          "as": [
+            "nAtiv",
+            "nWO",
+            "rotulo",
+            "selr"
+          ]
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": [
+              "nWO",
+              "val"
+            ],
+            "order": [
+              "descending",
+              "ascending"
+            ]
+          }
+        },
+        {
+          "type": "window",
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "n"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "vc",
+          "expr": "datum.val + ' (' + datum.nWO + ')'"
+        },
+        {
+          "type": "joinaggregate",
+          "ops": [
+            "count",
+            "sum",
+            "values",
+            "max"
+          ],
+          "fields": [
+            null,
+            "nWO",
+            "vc",
+            "selr"
+          ],
+          "as": [
+            "nVal",
+            "nWOTot",
+            "vals",
+            "selTot"
+          ]
+        },
+        {
+          "type": "filter",
+          "expr": "datum.n == 1"
+        },
+        {
+          "type": "formula",
+          "as": "multi",
+          "expr": "datum.nVal > 1"
+        },
+        {
+          "type": "formula",
+          "as": "lista",
+          "expr": "join(pluck(datum.vals, 'vc'), ', ')"
+        },
+        {
+          "type": "formula",
+          "as": "chave",
+          "expr": "', ' + datum.val + ')'"
+        },
+        {
+          "type": "formula",
+          "as": "id",
+          "expr": "datum.multi ? 'T:*' : 'T:' + datum.val"
+        },
+        {
+          "type": "formula",
+          "as": "tipo",
+          "expr": "'T'"
+        },
+        {
+          "type": "formula",
+          "as": "sel",
+          "expr": "selecionada === datum.id || (nSel > 0 && datum.selTot > 0 && nSel == (datum.multi ? datum.nAtivTot : datum.nAtiv))"
+        }
+      ]
+    },
+    {
+      "name": "deptFora",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "(datum.ForaDeptW || 0) > 0 && isValid(datum.TagsDept)"
+        },
+        {
+          "type": "formula",
+          "as": "it",
+          "expr": "split(datum.TagsDept, '; ')"
+        },
+        {
+          "type": "flatten",
+          "fields": [
+            "it"
+          ],
+          "as": [
+            "item"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "val",
+          "expr": "replace(datum.item, regexp('^.*, ([^)]*)[)]$'), '$1')"
+        },
+        {
+          "type": "aggregate",
+          "groupby": [
+            "val"
+          ],
+          "ops": [
+            "count"
+          ],
+          "as": [
+            "nWO"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "deptBase",
+      "values": [
+        {}
+      ],
+      "transform": [
+        {
+          "type": "formula",
+          "as": "val",
+          "expr": "deptPad"
+        },
+        {
+          "type": "formula",
+          "as": "nWO",
+          "expr": "totWO - foraD"
+        }
+      ]
+    },
+    {
+      "name": "deptDist",
+      "source": [
+        "deptFora",
+        "deptBase"
+      ],
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.nWO > 0"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": [
+              "nWO",
+              "val"
+            ],
+            "order": [
+              "descending",
+              "ascending"
+            ]
+          }
+        },
+        {
+          "type": "formula",
+          "as": "vc",
+          "expr": "datum.val + ' ' + datum.nWO"
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "name": "fundo",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "width": {
+            "signal": "width"
+          },
+          "height": {
+            "signal": "height"
+          },
+          "fill": {
+            "value": "transparent"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 30
+          },
+          "text": {
+            "value": "Configuração padrão no eAM"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 20
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#123E60"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 50
+          },
+          "text": {
+            "value": "o que se repete e onde há exceção"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          },
+          "limit": {
+            "signal": "width - 32"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 74
+          },
+          "text": {
+            "signal": "'NA ATIVIDADE · iguais nas ' + nAtiv"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          },
+          "limit": {
+            "value": 368
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "x2": {
+            "signal": "width - 16"
+          },
+          "y": {
+            "value": 82
+          },
+          "y2": {
+            "value": 82
+          },
+          "stroke": {
+            "value": "#E3EBF0"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "yR1 + 0 + 4"
+          },
+          "text": {
+            "value": "Recurso"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(0, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 196
+          },
+          "y": {
+            "signal": "yR1 + 0 + 4"
+          },
+          "text": {
+            "signal": "v_recurso"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(0, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          },
+          "limit": {
+            "value": 150
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 16"
+          },
+          "y": {
+            "signal": "yR1 + 0 + 4"
+          },
+          "text": {
+            "signal": "d_recurso > 0 ? '+' + d_recurso + (d_recurso == 1 ? ' diferente' : ' diferentes') : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#8A5A00"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(0, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          },
+          "tooltip": {
+            "signal": "'Há ' + d_recurso + ' atividade(s) com outro valor neste campo'"
+          },
+          "cursor": {
+            "value": "help"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "yR1 + 28 + 4"
+          },
+          "text": {
+            "value": "Departamento atribuído"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(1, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 196
+          },
+          "y": {
+            "signal": "yR1 + 28 + 4"
+          },
+          "text": {
+            "signal": "v_dept"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(1, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          },
+          "limit": {
+            "value": 150
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 16"
+          },
+          "y": {
+            "signal": "yR1 + 28 + 4"
+          },
+          "text": {
+            "signal": "d_dept > 0 ? '+' + d_dept + (d_dept == 1 ? ' diferente' : ' diferentes') : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#8A5A00"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(1, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          },
+          "tooltip": {
+            "signal": "'Há ' + d_dept + ' atividade(s) com outro valor neste campo'"
+          },
+          "cursor": {
+            "value": "help"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "yR1 + 56 + 4"
+          },
+          "text": {
+            "value": "Operação · seq. do recurso"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(2, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 196
+          },
+          "y": {
+            "signal": "yR1 + 56 + 4"
+          },
+          "text": {
+            "signal": "v_op"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(2, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          },
+          "limit": {
+            "value": 150
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 16"
+          },
+          "y": {
+            "signal": "yR1 + 56 + 4"
+          },
+          "text": {
+            "signal": "d_op > 0 ? '+' + d_op + (d_op == 1 ? ' diferente' : ' diferentes') : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#8A5A00"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(2, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          },
+          "tooltip": {
+            "signal": "'Há ' + d_op + ' atividade(s) com outro valor neste campo'"
+          },
+          "cursor": {
+            "value": "help"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "yR1 + 84 + 4"
+          },
+          "text": {
+            "value": "Técnicos por execução"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(3, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 196
+          },
+          "y": {
+            "signal": "yR1 + 84 + 4"
+          },
+          "text": {
+            "signal": "v_pessoas"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(3, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          },
+          "limit": {
+            "value": 150
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 16"
+          },
+          "y": {
+            "signal": "yR1 + 84 + 4"
+          },
+          "text": {
+            "signal": "d_pessoas > 0 ? '+' + d_pessoas + (d_pessoas == 1 ? ' diferente' : ' diferentes') : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#8A5A00"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(3, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          },
+          "tooltip": {
+            "signal": "'Há ' + d_pessoas + ' atividade(s) com outro valor neste campo'"
+          },
+          "cursor": {
+            "value": "help"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "yR1 + 112 + 4"
+          },
+          "text": {
+            "value": "Schedule · status"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(4, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 196
+          },
+          "y": {
+            "signal": "yR1 + 112 + 4"
+          },
+          "text": {
+            "signal": "v_sched"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(4, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          },
+          "limit": {
+            "value": 150
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 16"
+          },
+          "y": {
+            "signal": "yR1 + 112 + 4"
+          },
+          "text": {
+            "signal": "d_sched > 0 ? '+' + d_sched + (d_sched == 1 ? ' diferente' : ' diferentes') : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#8A5A00"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(4, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          },
+          "tooltip": {
+            "signal": "'Há ' + d_sched + ' atividade(s) com outro valor neste campo'"
+          },
+          "cursor": {
+            "value": "help"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 248
+          },
+          "text": {
+            "signal": "'NAS WOs · ' + replace(replace(replace(format(totWO, ',.0~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.')"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          },
+          "limit": {
+            "value": 368
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "x2": {
+            "signal": "width - 16"
+          },
+          "y": {
+            "value": 256
+          },
+          "y2": {
+            "value": 256
+          },
+          "stroke": {
+            "value": "#E3EBF0"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "yR2 + 4"
+          },
+          "text": {
+            "value": "Tipo de WO"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(5, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 196
+          },
+          "y": {
+            "signal": "yR2 + 4"
+          },
+          "text": {
+            "signal": "tipoPad"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(5, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          },
+          "limit": {
+            "value": 150
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 16"
+          },
+          "y": {
+            "signal": "yR2 + 4"
+          },
+          "text": {
+            "signal": "foraT > 0 ? replace(replace(replace(format(totWO - foraT, ',.0~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' de ' + replace(replace(replace(format(totWO, ',.0~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#8A5A00"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(5, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 12
+          },
+          "y": {
+            "signal": "(yR2 + 28) - 14"
+          },
+          "fill": {
+            "signal": "datum.sel ? '#E6EFF8' : 'transparent'"
+          },
+          "cornerRadius": {
+            "value": 4
+          },
+          "width": {
+            "signal": "width - 24"
+          },
+          "height": {
+            "value": 24
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(6, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          },
+          "tooltip": {
+            "signal": "datum.multi ? {'WOs': datum.nWOTot + ' fora do padrão', 'Tipos': datum.lista, 'Atividades': datum.nAtivTot, 'Filtro': datum.sel ? 'clique de novo para limpar' : 'clique para ver as atividades na lista'} : {'WOs': datum.nWO + ' com ' + datum.val, 'Atividades': datum.rotulo + (datum.nAtiv > 1 ? ' e mais ' + (datum.nAtiv - 1) : ''), 'Filtro': datum.sel ? 'clique de novo para limpar' : 'clique para ver as atividades na lista'}"
+          },
+          "cursor": {
+            "value": "pointer"
+          }
+        },
+        "hover": {
+          "fill": {
+            "signal": "datum.sel ? '#E6EFF8' : '#F3F7F9'"
+          }
+        }
+      },
+      "name": "excecaoT",
+      "from": {
+        "data": "excT"
+      }
+    },
+    {
+      "type": "symbol",
+      "interactive": false,
+      "from": {
+        "data": "excT"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 26
+          },
+          "y": {
+            "signal": "(yR2 + 28) - 3"
+          },
+          "shape": {
+            "value": "triangle-up"
+          },
+          "size": {
+            "value": 110
+          },
+          "fill": {
+            "value": "#8A5A00"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(6, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 40
+          },
+          "y": {
+            "signal": "(yR2 + 28) + 2"
+          },
+          "text": {
+            "signal": "datum.multi ? datum.nWOTot + ' WOs em ' + datum.nVal + ' outros tipos' : datum.nWO + (datum.nWO == 1 ? ' WO ' : ' WOs ') + '' + datum.val + ' · ' + (datum.nAtiv == 1 ? datum.rotulo : datum.nAtiv + ' atividades')"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "signal": "datum.sel ? 'bold' : 'normal'"
+          },
+          "fill": {
+            "value": "#8A5A00"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(6, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          },
+          "limit": {
+            "signal": "width - 56"
+          }
+        }
+      },
+      "from": {
+        "data": "excT"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "yDept + 4"
+          },
+          "text": {
+            "value": "Departamento da WO"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(7, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 196
+          },
+          "y": {
+            "signal": "yDept + 4"
+          },
+          "text": {
+            "signal": "dept1.val || '—'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(7, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          },
+          "limit": {
+            "value": 150
+          },
+          "tooltip": {
+            "signal": "nDept > 1 ? {'Departamentos das WOs': deptLista, 'Obs.': 'o departamento varia por WO; não é exceção'} : ''"
+          },
+          "cursor": {
+            "value": "help"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 16"
+          },
+          "y": {
+            "signal": "yDept + 4"
+          },
+          "text": {
+            "signal": "nDept > 1 ? replace(replace(replace(format(dept1.nWO, ',.0~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' de ' + replace(replace(replace(format(totWO, ',.0~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(7, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          },
+          "tooltip": {
+            "signal": "nDept > 1 ? {'Departamentos das WOs': deptLista, 'Obs.': 'o departamento varia por WO; não é exceção'} : ''"
+          },
+          "cursor": {
+            "value": "help"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "yDept + 30"
+          },
+          "text": {
+            "signal": "nDept > 1 ? 'varia por WO · ' + deptOutros : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(8, 12) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          },
+          "limit": {
+            "signal": "width - 32"
+          },
+          "tooltip": {
+            "signal": "nDept > 1 ? {'Departamentos das WOs': deptLista, 'Obs.': 'o departamento varia por WO; não é exceção'} : ''"
+          },
+          "cursor": {
+            "value": "help"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "height - 30"
+          },
+          "text": {
+            "signal": "criador ? 'Atividades criadas por ' + criador : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          },
+          "limit": {
+            "signal": "width - 32"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "height - 12"
+          },
+          "text": {
+            "signal": "isValid(criada) ? 'em ' + timeFormat(criada, '%d/%m/%Y') : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    }
+  ]
+}

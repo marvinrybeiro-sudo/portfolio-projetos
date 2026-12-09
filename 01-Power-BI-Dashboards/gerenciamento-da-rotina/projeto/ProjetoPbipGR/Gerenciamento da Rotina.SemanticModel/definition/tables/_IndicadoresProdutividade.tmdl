@@ -1,0 +1,56 @@
+table _IndicadoresProdutividade
+	isHidden
+	lineageTag: 143b3c94-0c3d-49a0-b265-8ad7fc56ce8b
+
+	column IndicadoresProdutividade
+		isHidden
+		lineageTag: 343e6b17-9a64-418d-908a-ed6cd2ee3798
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'IndicadoresProdutividade Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'IndicadoresProdutividade Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'IndicadoresProdutividade Campos'
+		isHidden
+		lineageTag: 6de8dcdb-72dd-438f-9399-d71c0336acfe
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'IndicadoresProdutividade Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'IndicadoresProdutividade Pedido'
+		isHidden
+		formatString: 0
+		lineageTag: a2a23da0-f3e4-45c4-be6d-4c7a4f3794d1
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeProdutividade = _IndicadoresProdutividade[IndicadoresProdutividade]
+		isHidden
+		lineageTag: 62fd3f02-0c09-4acb-b701-de5246c0a067
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _IndicadoresProdutividade = calculated
+		mode: import
+		source =
+				{
+				    ("Tempos e Movimentos", NAMEOF('_Medidas'[TemposeMovimentos]), 0)
+				}
+
+	annotation PBI_Id = ee008adbda37440082de417189e60d3f
+

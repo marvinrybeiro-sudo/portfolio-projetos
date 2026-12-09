@@ -1,0 +1,503 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "c0a1b2c3d4e5f6a70008",
+  "position": {
+    "x": 24,
+    "y": 146,
+    "z": 9,
+    "height": 120,
+    "width": 1552,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "Tag KPI Consumo vs Media"
+                }
+              },
+              "queryRef": "f_os_fechamento.Tag KPI Consumo vs Media",
+              "nativeQueryRef": "TagKPI1",
+              "displayName": "TagKPI1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "Tag Area Selecionada"
+                }
+              },
+              "queryRef": "f_os_fechamento.Tag Area Selecionada",
+              "nativeQueryRef": "TagArea",
+              "displayName": "TagArea"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "KPI1 Valor"
+                }
+              },
+              "queryRef": "f_os_fechamento.KPI1 Valor",
+              "nativeQueryRef": "Val1",
+              "displayName": "Val1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "KPI1 Linha 1"
+                }
+              },
+              "queryRef": "f_os_fechamento.KPI1 Linha 1",
+              "nativeQueryRef": "Ref1",
+              "displayName": "Ref1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "KPI1 Linha 2"
+                }
+              },
+              "queryRef": "f_os_fechamento.KPI1 Linha 2",
+              "nativeQueryRef": "Var1",
+              "displayName": "Var1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "KPI2 Valor"
+                }
+              },
+              "queryRef": "f_os_fechamento.KPI2 Valor",
+              "nativeQueryRef": "Val2",
+              "displayName": "Val2"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "KPI2 Linha 1"
+                }
+              },
+              "queryRef": "f_os_fechamento.KPI2 Linha 1",
+              "nativeQueryRef": "Ref2",
+              "displayName": "Ref2"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "KPI2 Linha 2"
+                }
+              },
+              "queryRef": "f_os_fechamento.KPI2 Linha 2",
+              "nativeQueryRef": "Var2",
+              "displayName": "Var2"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "KPI3 Valor"
+                }
+              },
+              "queryRef": "f_os_fechamento.KPI3 Valor",
+              "nativeQueryRef": "Val3",
+              "displayName": "Val3"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "KPI3 Linha 1"
+                }
+              },
+              "queryRef": "f_os_fechamento.KPI3 Linha 1",
+              "nativeQueryRef": "Ref3",
+              "displayName": "Ref3"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "KPI3 Linha 2"
+                }
+              },
+              "queryRef": "f_os_fechamento.KPI3 Linha 2",
+              "nativeQueryRef": "Var3",
+              "displayName": "Var3"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "KPI4 Valor"
+                }
+              },
+              "queryRef": "f_os_fechamento.KPI4 Valor",
+              "nativeQueryRef": "Val4",
+              "displayName": "Val4"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "KPI4 Linha 1"
+                }
+              },
+              "queryRef": "f_os_fechamento.KPI4 Linha 1",
+              "nativeQueryRef": "Ref4",
+              "displayName": "Ref4"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "KPI4 Linha 2"
+                }
+              },
+              "queryRef": "f_os_fechamento.KPI4 Linha 2",
+              "nativeQueryRef": "Var4",
+              "displayName": "Var4"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega/v5.json\",\n  \"description\": \"Quatro cartões de KPI com a mesma anatomia (título 16 px, tag de área 14 px, valor 40 px, referência e variação 14 px). Um único visual, uma linha de dados. Campos (medidas de f_os_fechamento): TagKPI1 ([Tag KPI Consumo vs Media]), TagArea ([Tag Area Selecionada] = recorte de área/TAG; nos cartões 2 a 4 vira só ''área filtrada'', ''tag filtrada'' ou ''área e tag filtradas'', sem repetir os nomes), Val1..Val4 ([KPI1..4 Valor]), Ref1..Ref4 ([KPI1..4 Linha 1]), Var1..Var4 ([KPI1..4 Linha 2]). Textos já formatados pelo DAX (pt-BR); a etiqueta de área já vem do modelo em Title Case (d_area[AreaRotulo]; sem conversão de caixa na spec desde 03/11/2026). Sem interação (cartões não filtram). Entrada: fade + deslize escalonado (duracaoEntrada; 0 = sem animação). Altura: 120.\",\n  \"width\": {\n    \"signal\": \"pbiContainerWidth\"\n  },\n  \"height\": {\n    \"signal\": \"pbiContainerHeight\"\n  },\n  \"autosize\": {\n    \"type\": \"none\"\n  },\n  \"padding\": 0,\n  \"signals\": [\n    {\n      \"name\": \"duracaoEntrada\",\n      \"value\": 600\n    },\n    {\n      \"name\": \"t0\",\n      \"init\": \"now()\"\n    },\n    {\n      \"name\": \"t\",\n      \"init\": \"now()\",\n      \"on\": [\n        {\n          \"events\": {\n            \"type\": \"timer\",\n            \"throttle\": 40\n          },\n          \"update\": \"t - t0 < duracaoEntrada + 600 ? now() : t\"\n        }\n      ]\n    },\n    {\n      \"name\": \"entrada\",\n      \"update\": \"duracaoEntrada > 0 ? t - t0 : 1e9\"\n    },\n    {\n      \"name\": \"espaco\",\n      \"value\": 12\n    },\n    {\n      \"name\": \"cw\",\n      \"update\": \"(width - 3 * 12) / 4\"\n    }\n  ],\n  \"data\": [\n    {\n      \"name\": \"dataset\"\n    },\n    {\n      \"name\": \"titulos\",\n      \"values\": [\n        {\n          \"i\": 1,\n          \"titulo\": \"Consumo do mês vs média\"\n        },\n        {\n          \"i\": 2,\n          \"titulo\": \"Valor executado\"\n        },\n        {\n          \"i\": 3,\n          \"titulo\": \"m² executados\"\n        },\n        {\n          \"i\": 4,\n          \"titulo\": \"Custo por m²\"\n        }\n      ]\n    },\n    {\n      \"name\": \"cartoes\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"formula\",\n          \"as\": \"lista\",\n          \"expr\": \"[1, 2, 3, 4]\"\n        },\n        {\n          \"type\": \"flatten\",\n          \"fields\": [\n            \"lista\"\n          ],\n          \"as\": [\n            \"i\"\n          ]\n        },\n        {\n          \"type\": \"lookup\",\n          \"from\": \"titulos\",\n          \"key\": \"i\",\n          \"fields\": [\n            \"i\"\n          ],\n          \"values\": [\n            \"titulo\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"recorte\",\n          \"expr\": \"isValid(datum.TagArea) ? '''' + datum.TagArea : ''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"temTag\",\n          \"expr\": \"indexof(datum.recorte, ''TAG '') >= 0 || indexof(datum.recorte, ''várias tags'') >= 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"temArea\",\n          \"expr\": \"length(datum.recorte) > 0 && (!datum.temTag || indexof(datum.recorte, '' · '') >= 0)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"tagCurta\",\n          \"expr\": \"datum.temArea && datum.temTag ? ''área e tag filtradas'' : datum.temArea ? ''área filtrada'' : datum.temTag ? ''tag filtrada'' : ''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"tagRaw\",\n          \"expr\": \"datum.i == 1 ? datum.TagKPI1 : datum.tagCurta\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"tag\",\n          \"expr\": \"isValid(datum.tagRaw) ? trim(datum.tagRaw) : ''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"val\",\n          \"expr\": \"datum[''Val'' + datum.i]\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"ref\",\n          \"expr\": \"datum[''Ref'' + datum.i]\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"var\",\n          \"expr\": \"datum[''Var'' + datum.i]\"\n        }\n      ]\n    }\n  ],\n  \"marks\": [\n    {\n      \"type\": \"rect\",\n      \"from\": {\n        \"data\": \"cartoes\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"(datum.i - 1) * (cw + 12) + 0.5\"\n          },\n          \"y\": {\n            \"signal\": \"0.5 + (1 - (1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))) * 8\"\n          },\n          \"width\": {\n            \"signal\": \"cw - 1\"\n          },\n          \"height\": {\n            \"signal\": \"height - 1\"\n          },\n          \"cornerRadius\": {\n            \"value\": 6\n          },\n          \"fill\": {\n            \"value\": \"#FFFFFF\"\n          },\n          \"stroke\": {\n            \"value\": \"#E3EBF0\"\n          },\n          \"strokeWidth\": {\n            \"value\": 1\n          },\n          \"opacity\": {\n            \"signal\": \"(1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"cartoes\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"(datum.i - 1) * (cw + 12) + 16\"\n          },\n          \"y\": {\n            \"signal\": \"25 + (1 - (1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))) * 8\"\n          },\n          \"text\": {\n            \"field\": \"titulo\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 16\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"value\": \"#163247\"\n          },\n          \"align\": {\n            \"value\": \"left\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"opacity\": {\n            \"signal\": \"(1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"cartoes\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"(datum.i - 1) * (cw + 12) + cw - 16\"\n          },\n          \"y\": {\n            \"signal\": \"25 + (1 - (1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))) * 8\"\n          },\n          \"text\": {\n            \"field\": \"tag\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fontWeight\": {\n            \"value\": \"normal\"\n          },\n          \"fill\": {\n            \"value\": \"#566978\"\n          },\n          \"align\": {\n            \"value\": \"right\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"opacity\": {\n            \"signal\": \"(1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"cartoes\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"(datum.i - 1) * (cw + 12) + 16\"\n          },\n          \"y\": {\n            \"signal\": \"68 + (1 - (1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))) * 8\"\n          },\n          \"text\": {\n            \"field\": \"val\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 40\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"value\": \"#163247\"\n          },\n          \"align\": {\n            \"value\": \"left\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"limit\": {\n            \"signal\": \"cw - 32\"\n          },\n          \"opacity\": {\n            \"signal\": \"(1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"cartoes\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"(datum.i - 1) * (cw + 12) + 16\"\n          },\n          \"y\": {\n            \"signal\": \"90 + (1 - (1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))) * 8\"\n          },\n          \"text\": {\n            \"field\": \"ref\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fontWeight\": {\n            \"value\": \"normal\"\n          },\n          \"fill\": {\n            \"value\": \"#566978\"\n          },\n          \"align\": {\n            \"value\": \"left\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"limit\": {\n            \"signal\": \"cw - 32\"\n          },\n          \"opacity\": {\n            \"signal\": \"(1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"cartoes\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"(datum.i - 1) * (cw + 12) + 16\"\n          },\n          \"y\": {\n            \"signal\": \"108 + (1 - (1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))) * 8\"\n          },\n          \"text\": {\n            \"field\": \"var\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fontWeight\": {\n            \"signal\": \"datum.i == 1 ? ''bold'' : ''normal''\"\n          },\n          \"fill\": {\n            \"value\": \"#163247\"\n          },\n          \"align\": {\n            \"value\": \"left\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"limit\": {\n            \"signal\": \"cw - 32\"\n          },\n          \"opacity\": {\n            \"signal\": \"(1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))\"\n          }\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"autosize\": {\n    \"type\": \"none\"\n  }\n}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'advanced'"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "120D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1552D"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"TagKPI1\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"TagArea\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Val1\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Ref1\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Var1\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Val2\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Ref2\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Var2\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Val3\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Ref3\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Var3\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Val4\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Ref4\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Var4\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E3EBF0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Quatro indicadores do mês de referência: consumo vs média do contrato (todas as áreas e tags), valor executado, m² executados e custo por m², cada um com o mês anterior e a variação'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

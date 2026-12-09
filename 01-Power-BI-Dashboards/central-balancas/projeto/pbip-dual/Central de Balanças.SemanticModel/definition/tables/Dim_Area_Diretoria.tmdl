@@ -1,0 +1,178 @@
+table Dim_Area_Diretoria
+	lineageTag: ea6935f9-148f-4b87-82f4-2806bbef1d94
+
+	column Area
+		dataType: string
+		lineageTag: 93c4c2d0-6ebc-46cb-8cb8-9bb617b17a63
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Diretoria
+		dataType: string
+		lineageTag: b3ac0d59-caec-4eec-ba39-c242bd11e074
+		summarizeBy: none
+		sourceColumn: Diretoria
+
+		annotation SummarizationSetBy = Automatic
+
+	/// "Sim" = área sem balança nem peso, criada só para a Simulação (REFINARIA, do atendimento semanal no prédio); "Não" = área da planilha de controle. Nas páginas de calibração, filtrar AreaVirtual = Não no segmentador de Área.
+	column AreaVirtual
+		dataType: string
+		lineageTag: 5d0b7c42-8f13-4a96-b3e7-1c9a60e2f4d8
+		summarizeBy: none
+		sourceColumn: AreaVirtual
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Area_Diretoria = m
+		mode: import
+		source =
+				let
+				    Site = "https://contoso.sharepoint.com/teams/CentralBalancasEmpX",
+				    Pasta = "https://contoso.sharepoint.com/teams/CentralBalancasEmpX/Shared Documents/General/",
+				    NomeArquivo = "CONTROLE AUXILIAR DE PLANEJAMENTO.xlsx",
+				    SegmentosPasta = List.Select(
+				        Text.Split(Text.AfterDelimiter(Pasta, Site & "/"), "/"),
+				        each _ <> ""
+				    ),
+				    ConteudoPasta = List.Accumulate(
+				        SegmentosPasta,
+				        SharePoint.Contents(Site, [ApiVersion = 15]),
+				        (Nivel, NomeSubpasta) => Nivel{[Name = NomeSubpasta]}[Content]
+				    ),
+				
+				    ArquivoEncontrado = Table.SelectRows(
+				        ConteudoPasta,
+				        each [Name] = NomeArquivo
+				    ),
+				
+				    QuantidadeArquivos = Table.RowCount(ArquivoEncontrado),
+				    ConteudoArquivo =
+				        if QuantidadeArquivos = 1 then
+				            ArquivoEncontrado{0}[Content]
+				        else
+				            error Error.Record(
+				                "ArquivoSharePoint",
+				                "Era esperado encontrar exatamente um arquivo de controle na pasta informada.",
+				                [Arquivo = NomeArquivo, QuantidadeEncontrada = QuantidadeArquivos, Pasta = Pasta]
+				            ),
+				
+				    PastaDeTrabalho = Excel.Workbook(ConteudoArquivo, null, true),
+				    // A aba pode se chamar "Dim_Area_Diretoria" ou "ÁREAS E DIRETORIAS".
+				    AbasAceitas = {"Dim_Area_Diretoria", "ÁREAS E DIRETORIAS"},
+				    AbaEncontrada = Table.SelectRows(
+				        PastaDeTrabalho,
+				        each [Kind] = "Sheet" and List.Contains(AbasAceitas, Text.Trim([Item]))
+				    ),
+				    Dados =
+				        if Table.RowCount(AbaEncontrada) = 1 then
+				            AbaEncontrada{0}[Data]
+				        else
+				            error Error.Record(
+				                "AbaAreasDiretorias",
+				                "Era esperado encontrar exatamente uma aba de áreas e diretorias: " & Text.Combine(AbasAceitas, " ou ") & ".",
+				                [Arquivo = NomeArquivo, QuantidadeEncontrada = Table.RowCount(AbaEncontrada)]
+				            ),
+				    Cabecalhos = Table.TransformColumnNames(
+				        Table.PromoteHeaders(Dados, [PromoteAllScalars = true]),
+				        each Text.Trim(_)
+				    ),
+				    ColunasFaltando = List.Difference({"Area", "Diretoria"}, Table.ColumnNames(Cabecalhos)),
+				    CabecalhosValidados =
+				        if List.IsEmpty(ColunasFaltando) then
+				            Cabecalhos
+				        else
+				            error Error.Record(
+				                "ColunasObrigatorias",
+				                "A aba de áreas e diretorias não tem a(s) coluna(s): " & Text.Combine(ColunasFaltando, ", ") & ".",
+				                [Arquivo = NomeArquivo]
+				            ),
+				    Colunas = Table.SelectColumns(
+				        CabecalhosValidados,
+				        {"Area", "Diretoria"},
+				        MissingField.UseNull
+				    ),
+				
+				    Normaliza = (Valor as any) as nullable text =>
+				        let
+				            Texto = if Valor = null then null else Text.Upper(Text.Trim(Text.From(Valor))),
+				            ParesAcentos = {
+				                {"Ç", "C"},
+				                {"Á", "A"}, {"À", "A"}, {"Â", "A"}, {"Ã", "A"},
+				                {"É", "E"}, {"Ê", "E"}, {"Í", "I"},
+				                {"Ó", "O"}, {"Ô", "O"}, {"Ú", "U"}
+				            },
+				            SemAcentos =
+				                if Texto = null then
+				                    null
+				                else
+				                    List.Accumulate(
+				                        ParesAcentos,
+				                        Texto,
+				                        (Estado, Par) => Text.Replace(Estado, Par{0}, Par{1})
+				                    )
+				        in
+				            if SemAcentos = "ELETRODO" then "ELETRODOS"
+				            else if SemAcentos = "CALCINACAO" then "CALCINAÇÃO"
+				            else if SemAcentos = "DIGESTAO" then "DIGESTÃO"
+				            else if SemAcentos = "REDUCAO" then "REDUÇÃO"
+				            else SemAcentos,
+				
+				    Normalizadas = Table.TransformColumns(
+				        Colunas,
+				        {
+				            {"Area", each Normaliza(_), type text},
+				            {"Diretoria", each Normaliza(_), type text}
+				        }
+				    ),
+				
+				    AreasDaPlanilha = Table.SelectRows(
+				        Normalizadas,
+				        each [Area] <> null and [Area] <> ""
+				    ),
+				    AreasValidas = Table.AddColumn(AreasDaPlanilha, "AreaVirtual", each "Não", type text),
+				
+				    // Reserva: áreas já aprovadas entram só se não estiverem na aba da planilha (nunca duplicam a linha da planilha).
+				    // REFINARIA = área do atendimento semanal (laudos no prédio, atividade administrativa sem balança), Diretoria REFINARIA
+				    // (decisão do usuário, 23/11/2026; substitui a área virtual APOIO). Dim_Atividade_eAM usa este nome; a planilha de controle não tem
+				    // essa linha. AreaVirtual = "Sim": sem balança nem peso, não deve aparecer no segmentador de Área das páginas de calibração.
+				    AreasAprovadas = #table(
+				        type table [Area = text, Diretoria = text, AreaVirtual = text],
+				        {
+				            {"ELETRODOS", "REDUÇÃO", "Não"},
+				            {"DIGESTÃO", "REFINARIA", "Não"},
+				            {"REFINARIA", "REFINARIA", "Sim"}
+				        }
+				    ),
+				    AcrescentaAreasAprovadas = Table.Combine(
+				        {
+				            AreasValidas,
+				            Table.SelectRows(AreasAprovadas, each not List.Contains(AreasValidas[Area], [Area]))
+				        }
+				    ),
+				    Distintas = Table.Distinct(AcrescentaAreasAprovadas),
+				    PorArea = Table.Group(
+				        Distintas,
+				        {"Area"},
+				        {{"Quantidade", each Table.RowCount(_), Int64.Type}}
+				    ),
+				    Conflitos = Table.SelectRows(PorArea, each [Quantidade] > 1),
+				
+				    Resultado =
+				        if Table.RowCount(Conflitos) > 0 then
+				            error Error.Record(
+				                "MapeamentoDeAreas",
+				                "Há áreas associadas a mais de uma diretoria. Corrija o mapeamento antes de carregar.",
+				                [AreasComConflito = Conflitos[Area]]
+				            )
+				        else
+				            Distintas
+				in
+				    Resultado
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

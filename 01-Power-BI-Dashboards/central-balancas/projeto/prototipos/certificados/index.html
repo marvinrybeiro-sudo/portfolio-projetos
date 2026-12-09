@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificados — protótipo</title>
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="lateral.css">
+</head>
+<body>
+<header class="barra-prototipo" id="barra">
+  <div class="barra-linha">
+    <strong>Protótipo para aprovação</strong>
+    <span class="meta">Página Certificados (5º item do menu, antes de Como usar) · dados fictícios (situação pela planilha): 106 arquivos, 383 ativos, referência 04/12/2026 · 1600 × 900 ajustado à janela</span>
+    <label><input type="checkbox" id="mostrar"> Destacar Deneb × nativo</label>
+    <a class="ir-rodape" href="#rodape">Deneb × nativo, decisões, redundâncias cortadas ↓</a>
+  </div>
+</header>
+
+<main class="palco-externo" id="palcoExterno">
+  <div class="palco" id="palco" aria-label="Página Certificados, 1600 por 900">
+    <!-- Menu lateral = imagem de fundo da página; no Power BI os botões são nativos transparentes -->
+    <svg class="lateral-fundo" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true"><path id="lateralPath" fill="#0057A5"/></svg>
+    <nav class="lateral" aria-label="Menu do relatório"><ul id="itens"></ul></nav>
+
+    <div class="v assinatura" style="left:244px;top:24px;width:114px;height:77px"><img src="img/empresax-assinatura-cor-456.png" alt="Assinatura EMPRESAX"></div>
+    <div class="v traco" style="left:368px;top:30px;width:1px;height:66px"></div>
+    <div class="v descritor" style="left:379px;top:24px;width:124px;height:77px"><span>Central de</span><span>Balanças</span></div>
+    <div class="v nome-pagina" style="left:534px;top:24px;width:262px;height:77px">Certificados</div>
+
+    <div class="v seg" data-tipo="Nativo · Segmentador" style="left:812px;top:30px;width:176px;height:64px">
+      <label class="t" for="fDiretoria">Diretoria</label><select class="c" id="fDiretoria"><option value="">Todos</option></select></div>
+    <div class="v seg" data-tipo="Nativo · Segmentador" style="left:1000px;top:30px;width:176px;height:64px">
+      <label class="t" for="fArea">Área</label><select class="c" id="fArea"><option value="">Todos</option></select></div>
+    <div class="v seg" data-tipo="Nativo · Segmentador (busca)" style="left:1188px;top:30px;width:228px;height:64px">
+      <label class="t" for="fTag">Buscar TAG</label><input class="c" id="fTag" placeholder="TAG de balança, rota ou peso" autocomplete="off"></div>
+    <button type="button" class="v botao-contorno" id="limpar" data-tipo="Nativo · Botão" style="left:1428px;top:38px;width:148px;height:48px">Limpar filtros</button>
+
+    <div class="v" id="vCartoes" data-tipo="Deneb · 3 cartões (mesma regra da Visão Operacional; filtro cruzado)" style="left:244px;top:120px;width:1332px;height:132px"></div>
+
+    <div class="v cartao-branco" id="vLista" data-tipo="Deneb · Lista (cabeçalho que ordena, rolagem; PDF = ícone com link em nova aba)" style="left:244px;top:264px;width:1332px;height:556px;display:flex;flex-direction:column">
+      <div class="lista-topo" id="listaTopo"></div>
+      <div class="tab-cab" id="tabCab"></div>
+      <div class="tab-corpo" id="tabCorpo" style="flex:1"></div>
+    </div>
+
+    <div class="v cartao-branco conf" id="vConf" data-tipo="Nativo · 3 cartões de medida + 1 segmentador de 2 valores" style="left:244px;top:832px;width:1332px;height:44px"></div>
+    <div id="camada"></div>
+  </div>
+</main>
+
+<div class="dica" id="dica" role="tooltip" hidden></div>
+
+<footer class="rodape" id="rodape">
+  <section>
+    <h2>Desenho proposto e por quê</h2>
+    <p><strong>Mesma base da Visão Operacional.</strong> Situação e datas de prazo vêm da planilha de controle (ÚLT. e PRÓX. CALIBRAÇÃO): Vencida = próxima calibração antes de hoje, Vence em breve = até 30 dias, Em dia = depois, com as mesmas cores. Cartões e lista não contradizem a Visão Operacional (referência 04/12/2026: balanças 1 vencida · 1 vence em breve · 55 em dia; pesos 0 · 24 · 302). O certificado entra como <strong>documento</strong>: nº, tipo, data da calibração e PDF a um clique. Quando a planilha registra calibração mais nova que o último PDF arquivado, a linha ganha o selo <strong>Pendente</strong> (faixa Conferência filtra). <strong>Pesos por rota:</strong> 1 linha por balança + 1 por rota ("N pesos", calibrados juntos) = 57 + 35 = 92 linhas.</p>
+    <h2>O que vira o quê no Power BI</h2>
+    <table>
+      <thead><tr><th>Parte da página</th><th>Vira</th><th>Observação</th></tr></thead>
+      <tbody>
+        <tr><td>Menu lateral (Certificados antes de Como usar), marca, nome da página, Diretoria, Área, Buscar TAG, Limpar filtros</td><td><strong>Nativo</strong></td><td>Igual à Visão Operacional (fundo de página + botões transparentes; 5º botão "Certificados", "Como usar" passa a 6º). Buscar TAG precisa chegar nas tabelas de certificado.</td></tr>
+        <tr><td>3 cartões (Vencidas · Vence em breve · Em dia)</td><td><strong>Deneb</strong>: novo <code>deneb/certificados-cartoes.json</code></td><td>Mesma anatomia dos cartões da Visão Operacional; podem reutilizar as medidas de situação da Visão Operacional (<code>Situacao_Prazo</code>, janela de 30 dias).</td></tr>
+        <tr><td>Lista (balança + rota de pesos)</td><td><strong>Deneb</strong>: <code>deneb/certificados-lista.json</code> (substitui a tabela nativa)</td><td>Colunas: Prazo (planilha) = <code>[Próxima Calibração]</code> e Próx. WO = <code>[Próxima WO Released]</code> (dica com o nº da WO; vazio = "sem WO"). PDF = ícone com <code>[Link do Último Certificado]</code> (<code>href</code> do Vega, nova aba). Situação pela planilha; "Pendente" = certificado mais antigo que a ÚLT. CALIBRAÇÃO. Sem filtros em chips (os cartões já mostram o selecionado).</td></tr>
+        <tr><td>Bloco Conferência</td><td><strong>Nativo</strong>: 3 cartões de medida + segmentador Todos/Pendente</td><td>Arquivos para completar, TAGs fora do cadastro e ativos com certificado pendente de arquivar (precisa de coluna Sim/Não no modelo).</td></tr>
+        <tr><td>Painel do PDF, dica das linhas, barra de destaque, esta seção</td><td>Só no protótipo</td><td>A dica da linha é a dica nativa (campos de dica).</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Redundâncias cortadas</h2>
+    <ul>
+      <li>Saiu a validade calculada por PERIOD. e a coluna "Planilha" com "≠": a planilha é a base da situação, então não há dois prazos para o mesmo ativo (botão de alternar removido).</li>
+      <li>Sem coluna "Tipo de ativo", "Área" e "Diretoria" na lista (filtros de cima; a dica traz a área); sem gráfico de situação por área ou mês.</li>
+      <li>Sem coluna "Nome do arquivo" (a dica traz o caminho). Aviso de TAG fora do cadastro, arquivos para completar e pendentes de arquivar numa faixa só.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Dúvidas para o usuário</h2>
+    <ol>
+      <li>Pendente = último PDF anterior à ÚLT. CALIBRAÇÃO da planilha, sem tolerância (hoje 29 itens, 212 ativos). Vale uma tolerância de dias (ex.: 7)?</li>
+      <li>Para rota, a situação da linha é a do pior peso e a data da planilha a mais próxima; os cartões contam cada peso. Confirmar.</li>
+    </ol>
+  </section>
+</footer>
+
+<script src="dados.js"></script>
+<script src="lateral.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

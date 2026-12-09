@@ -1,0 +1,145 @@
+table Hierarquia_Ativos
+	lineageTag: 76ffb878-320b-4754-ac3d-ef1922eaa867
+
+	column ChaveAtivo
+		dataType: string
+		isHidden
+		lineageTag: ec649be2-7c39-4033-aa7e-bb54fb7c9539
+		summarizeBy: none
+		sourceColumn: [ChaveAtivo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoAtivo
+		dataType: string
+		lineageTag: 93f032ff-9765-432a-870f-7b03df96f323
+		summarizeBy: none
+		sourceColumn: [TipoAtivo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		isHidden
+		lineageTag: 64e15a06-ce41-4aa6-844a-f4b087300c0c
+		summarizeBy: none
+		sourceColumn: [Area]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChaveBalanca
+		dataType: string
+		isHidden
+		lineageTag: 1dfbf8e0-e1df-4bcf-a7be-717b470a5361
+		summarizeBy: none
+		sourceColumn: [ChaveBalanca]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Balanca
+		dataType: string
+		lineageTag: 204ec92d-e53d-4554-ae4d-7488e22820ed
+		summarizeBy: none
+		sourceColumn: [Balanca]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Peso
+		dataType: string
+		lineageTag: 47f45d92-9d21-43da-be94-7543183ba580
+		summarizeBy: none
+		sourceColumn: [Peso]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Compartilhada
+		dataType: string
+		isHidden
+		lineageTag: 62ff71ea-58a1-460b-b9a0-48b7bd0e25ec
+		summarizeBy: none
+		sourceColumn: [Compartilhada]
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompartilhadaTexto
+		dataType: string
+		lineageTag: 535f3032-fc27-4ab5-a363-0f50ef964252
+		summarizeBy: none
+		sourceColumn: [CompartilhadaTexto]
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetDescricao
+		dataType: string
+		lineageTag: 4b8d2f60-7c15-49e3-a0d9-1e6a3c5b7f48
+		summarizeBy: none
+		sourceColumn: [AssetDescricao]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Hierarquia_Ativos = calculated
+		mode: import
+		source =
+				VAR Pesos =
+				    SELECTCOLUMNS(
+				        ADDCOLUMNS(
+				            Fato_Peso_Calibracao,
+				            "@ChaveBalanca",
+				                IF(
+				                    NOT ISBLANK(Fato_Peso_Calibracao[ParentAssetKey]),
+				                    LOOKUPVALUE(
+				                        Fato_Balanca_Calibracao[ChaveAtivo],
+				                        Fato_Balanca_Calibracao[Tag_eAM], Fato_Peso_Calibracao[ParentAssetKey],
+				                        BLANK()
+				                    )
+				                )
+				        ),
+				        "ChaveAtivo", Fato_Peso_Calibracao[ChaveAtivo],
+				        "TipoAtivo", "Peso",
+				        "Area",
+				            IF(
+				                ISBLANK([@ChaveBalanca]),
+				                Fato_Peso_Calibracao[Area],
+				                LOOKUPVALUE(Fato_Balanca_Calibracao[Area], Fato_Balanca_Calibracao[ChaveAtivo], [@ChaveBalanca])
+				            ),
+				        "ChaveBalanca", COALESCE([@ChaveBalanca], "SV-" & Fato_Peso_Calibracao[Area]),
+				        "Balanca",
+				            IF(
+				                ISBLANK([@ChaveBalanca]),
+				                "Sem vínculo",
+				                LOOKUPVALUE(Fato_Balanca_Calibracao[TagProcedimento], Fato_Balanca_Calibracao[ChaveAtivo], [@ChaveBalanca])
+				            ),
+				        "Peso", Fato_Peso_Calibracao[Tag],
+				        "AssetDescricao", Fato_Peso_Calibracao[AssetDescricao],
+				        // Balanças citadas em OBSERVAÇÕES quando o peso não tem Parent Asset (ver Fato_Peso_Calibracao).
+				        "Compartilhada",
+				            VAR Obs = Fato_Peso_Calibracao[BalancasObservacao]
+				            RETURN
+				                IF(
+				                    NOT ISBLANK(Obs),
+				                    "|" & CONCATENATEX(FILTER(Fato_Balanca_Calibracao, CONTAINSSTRING(Obs, "|" & Fato_Balanca_Calibracao[Tag_eAM] & "|")), Fato_Balanca_Calibracao[ChaveAtivo], "|") & "|"
+				                ),
+				        "CompartilhadaTexto",
+				            VAR Obs = Fato_Peso_Calibracao[BalancasObservacao]
+				            RETURN
+				                IF(
+				                    NOT ISBLANK(Obs),
+				                    CONCATENATEX(FILTER(Fato_Balanca_Calibracao, CONTAINSSTRING(Obs, "|" & Fato_Balanca_Calibracao[Tag_eAM] & "|")), Fato_Balanca_Calibracao[TagProcedimento], " e ", Fato_Balanca_Calibracao[TagProcedimento], ASC)
+				                )
+				    )
+				VAR Balancas =
+				    SELECTCOLUMNS(
+				        Fato_Balanca_Calibracao,
+				        "ChaveAtivo", Fato_Balanca_Calibracao[ChaveAtivo],
+				        "TipoAtivo", "Balança",
+				        "Area", Fato_Balanca_Calibracao[Area],
+				        "ChaveBalanca", Fato_Balanca_Calibracao[ChaveAtivo],
+				        "Balanca", Fato_Balanca_Calibracao[TagProcedimento],
+				        "Peso", BLANK(),
+				        "AssetDescricao", BLANK(),
+				        "Compartilhada", BLANK(),
+				        "CompartilhadaTexto", BLANK()
+				    )
+				RETURN
+				    UNION(Pesos, Balancas)
+

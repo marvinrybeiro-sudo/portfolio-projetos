@@ -1,0 +1,173 @@
+/* Tokens de templates/design-system.md. Única cor extra: tinta clara de série, medida (3,29:1 sobre branco). */
+:root {
+  --brand-primary: #0057A5;
+  --brand-area-name: #135B93;
+  --brand-divider: #C5D8EA;
+  --serie-clara: #6791C0;          /* colunas/barras não selecionadas: 3,29:1 sobre #FFFFFF; ΔE 22 para o azul de marca */
+  --serie-fundo: #E6EEF6;          /* moldura do total / linha selecionada */
+  --surface-page: #F3F7F9;
+  --surface-card: #FFFFFF;
+  --text-primary: #163247;
+  --text-secondary: #566978;
+  --border-subtle: #E3EBF0;
+  --raio-botao: 4px; --raio-cartao: 6px;
+  --fonte: Arial, Helvetica, sans-serif;
+  /* Escala (1600 x 900): 14 metadados · 16 conteúdo · 20 títulos · 40 números */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #DDE5EB; font-family: var(--fonte); color: var(--text-primary); }
+body { display: flex; flex-direction: column; }
+.barra-prototipo { padding: 6px 16px; font-size: 14px; background: #fff; border-bottom: 1px solid var(--border-subtle); }
+.rodape { padding: 4px 16px; font-size: 13px; line-height: 1.35; background: #fff; border-top: 1px solid var(--border-subtle); }
+.rodape p { margin: 3px 0; }
+.area { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+
+.palco {
+  position: absolute; left: 0; top: 0; width: 1600px; height: 900px; padding: 24px;
+  background: var(--surface-page); transform-origin: top left; transform: scale(var(--escala, 1));
+  display: grid; grid-template-rows: 80px 26px 120px 232px 1fr 36px; row-gap: 8px;   /* a tabela completa fica com a sobra (~318 px) */
+}
+button, select { font-family: var(--fonte); }
+
+/* Topo */
+.topo { display: flex; align-items: center; gap: 10px; position: relative; z-index: 4; }   /* a lista de tags aberta fica por cima dos cartões */
+.marca { width: 114px; height: 77px; display: block; }
+.traco { width: 1px; height: 66px; background: var(--brand-divider); }
+.descritor { font-size: 20px; font-weight: bold; color: var(--brand-area-name); line-height: 1.2; }
+.pagina { margin: 0 0 0 30px; font-size: 20px; font-weight: bold; color: var(--text-primary); }
+.filtros { margin-left: auto; align-self: flex-end; display: flex; align-items: flex-end; gap: 12px; }
+.campo { display: flex; flex-direction: column; gap: 3px; font-size: 14px; color: var(--text-secondary); }
+.campo select { height: 36px; min-width: 230px; padding: 0 8px; font-size: 16px; color: var(--text-primary); background: var(--surface-card); border: 1px solid var(--text-secondary); border-radius: var(--raio-botao); }
+.campo.area select { min-width: 210px; width: 210px; }
+.periodo .par { display: flex; align-items: center; gap: 6px; }
+.periodo select { min-width: 0; width: 118px; }
+.periodo .ate { font-size: 14px; color: var(--text-secondary); }
+/* Tag: lista suspensa com pesquisa (segmentador nativo "Lista suspensa" com Pesquisar ligado) */
+.combo { position: relative; }
+.combo-botao { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 280px; height: 36px; padding: 0 8px; font-size: 16px; color: var(--text-primary); text-align: left; background: var(--surface-card); border: 1px solid var(--text-secondary); border-radius: var(--raio-botao); cursor: pointer; }
+.combo-botao span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.combo-botao::after { content: '▾'; flex: none; font-size: 14px; color: var(--text-secondary); }
+.combo-botao.ativo { border-color: var(--brand-primary); }
+.combo-painel { position: absolute; right: 0; top: 40px; z-index: 6; width: 340px; padding: 8px; background: var(--surface-card); border: 1px solid var(--text-secondary); border-radius: var(--raio-botao); }
+.combo-painel input { width: 100%; height: 32px; padding: 0 8px; font-size: 16px; font-family: var(--fonte); color: var(--text-primary); border: 1px solid var(--text-secondary); border-radius: var(--raio-botao); }
+.combo-painel ul { list-style: none; margin: 6px 0 0; padding: 0; max-height: 300px; overflow-y: auto; }
+.combo-painel .opc { display: block; width: 100%; min-height: 28px; padding: 4px 8px; font-size: 16px; text-align: left; color: var(--text-primary); background: none; border: 0; border-radius: 3px; cursor: pointer; overflow-wrap: anywhere; }
+.combo-painel .opc:hover, .combo-painel .opc:focus-visible { background: var(--surface-page); }
+.combo-painel .opc.sel { background: var(--serie-fundo); font-weight: bold; }
+.combo-painel .nada { padding: 8px; font-size: 14px; color: var(--text-secondary); }
+.botao { height: 36px; padding: 0 16px; font-size: 16px; color: var(--brand-primary); background: var(--surface-card); border: 1px solid var(--brand-primary); border-radius: var(--raio-botao); cursor: pointer; }
+.botao:hover:not(:disabled) { background: var(--brand-primary); color: #fff; }
+.botao:disabled { color: var(--text-secondary); border-color: var(--border-subtle); cursor: default; }
+select:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+
+/* Frase-resumo */
+.resumo { margin: 0; font-size: 16px; line-height: 26px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.resumo b { color: var(--brand-primary); }
+
+/* KPIs: mesma anatomia — título, valor, referência, Δ */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--raio-cartao); padding: 8px 16px; display: flex; flex-direction: column; }
+.kpi .t { font-size: 16px; font-weight: bold; line-height: 22px; display: flex; justify-content: space-between; }
+.kpi .t small { font-size: 14px; font-weight: normal; color: var(--text-secondary); max-width: 58%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi .n { font-size: 40px; font-weight: bold; line-height: 46px; color: var(--text-primary); white-space: nowrap; }
+.kpi .l { font-size: 14px; line-height: 18px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi .l.d { color: var(--text-primary); }
+.kpi .l.forte { font-weight: bold; }
+
+/* Blocos */
+.meio { display: grid; grid-template-columns: 1000px 1fr; gap: 12px; }
+.bloco { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--raio-cartao); padding: 8px 16px; min-height: 0; overflow: hidden; }
+.bloco h2 { margin: 0; font-size: 20px; line-height: 28px; font-weight: bold; color: var(--text-primary); display: flex; justify-content: space-between; align-items: baseline; white-space: nowrap; }
+.bloco h2 small { font-size: 14px; font-weight: normal; color: var(--text-secondary); }
+#grafMes { width: 100%; height: 186px; display: block; }
+#grafMes .col.apagada .barra, #grafMes .col.apagada .contorno { opacity: .45; }
+#grafMes text { font-family: var(--fonte); }
+/* Realce e esmaecimento (item 1): hover/seleção esmaece o resto; transição de ~150 ms só no protótipo */
+.col { cursor: pointer; }
+.col:hover .barra { filter: brightness(0.85); }
+#grafMes .barra, #grafMes .contorno { transition: y .15s ease, height .15s ease, fill .15s ease, opacity .15s ease; }
+#grafMes .sublinha, #grafMes .rot, #grafMes .nota, #grafMes .col text { transition: fill-opacity .15s ease, opacity .15s ease, fill .15s ease, x .15s ease, y .15s ease; }
+#grafMes:has(.col:hover) .col:not(:hover):not(.sel) .barra,
+#grafMes:has(.col:hover) .col:not(:hover):not(.sel) .contorno { opacity: .45; }
+#grafMes .col:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: -2px; }
+
+/* Barras por área */
+.barras { display: flex; flex-direction: column; }
+.linha { display: grid; grid-template-columns: 150px 1fr 84px 40px; align-items: center; column-gap: 8px; width: 100%; padding: 0 4px; margin: 0; background: none; border: 0; text-align: left; font-size: 14px; color: var(--text-primary); cursor: pointer; border-radius: 3px; }
+.linha:hover { background: var(--surface-page); }
+.linha.sel { background: var(--serie-fundo); font-weight: bold; }
+.linha.agreg { cursor: default; color: var(--text-secondary); }
+.linha.agreg:hover { background: none; }
+.linha .nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.linha .trilho { height: 14px; }
+.linha .trilho i { display: block; height: 14px; border-radius: 2px; background: var(--brand-primary); transition: width .15s ease, background-color .15s ease, opacity .15s ease; }
+.barras:has(.linha[data-a]:hover) .linha:not(:hover):not(.sel) .trilho i { opacity: .45; }
+.linha.suave .trilho i, .linha.agreg .trilho i { background: var(--serie-clara); }
+.linha.sel .trilho i { background: var(--brand-primary); }
+.linha .val, .linha .pct { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Tabela completa (nativa): rolagem vertical, cabeçalho fixo, ordenação pelo cabeçalho */
+.tabela { padding-bottom: 6px; display: flex; flex-direction: column; }
+.rolagem { flex: 1; min-height: 0; overflow-y: auto; margin-top: 2px; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
+th { position: sticky; top: 0; z-index: 1; text-align: left; font-weight: normal; color: var(--text-secondary); background: var(--surface-card); height: 26px; box-shadow: inset 0 -1px 0 var(--brand-divider); padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; user-select: none; }
+th.ord { color: var(--text-primary); font-weight: bold; }
+td { height: 22px; line-height: 22px; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-bottom: 1px solid var(--border-subtle); }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.vazio { padding: 24px 8px; font-size: 16px; color: var(--text-secondary); }
+td.vazio { white-space: normal; height: auto; line-height: 22px; }
+.barras .vazio { margin: 0; padding: 16px 4px; }
+
+.fonte { font-size: 14px; line-height: 18px; color: var(--text-secondary); }
+.dica { position: absolute; display: none; pointer-events: none; z-index: 5; max-width: 340px; padding: 8px 10px; font-size: 14px; line-height: 18px; color: var(--text-primary); background: #fff; border: 1px solid var(--text-secondary); border-radius: var(--raio-botao); }
+
+/* Quem pede menos movimento não recebe transição */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* Pintor animado no espaço vazio do topo (entre o descritor e os filtros); 68 x 68 do SVG exibido a 77 px, mesma altura da assinatura */
+.pintor { width: 77px; height: 77px; display: block; margin-left: 48px; flex: none; border-radius: var(--raio-botao); }
+.pausa { align-self: flex-end; height: 28px; margin-left: 8px; padding: 0 10px; font-size: 14px; color: var(--brand-primary); background: none; border: 1px solid var(--brand-divider); border-radius: var(--raio-botao); cursor: pointer; }
+.pausa:hover { background: var(--serie-fundo); border-color: var(--brand-primary); }
+
+/* Entrada ao carregar (só no protótipo; ~1,7 s, uma vez). Ativa só com body.entrada, posta por entrada.js; qualquer clique/tecla/rolagem remove a classe e pula.
+   Nada bloqueia: pointer-events e foco seguem normais. Sem prefers-reduced-motion não há classe. */
+@keyframes surge { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes entra-pintor { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes cresce { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes estende { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+body.entrada .marca, body.entrada .traco, body.entrada .descritor, body.entrada .filtros { animation: surge .35s ease-out both; }
+body.entrada .pintor, body.entrada .pausa { animation: entra-pintor .5s .15s ease-out both; }
+body.entrada .filtros { animation-delay: .1s; }
+body.entrada .resumo, body.entrada .fonte { animation: surge .35s .2s ease-out both; }
+body.entrada .kpi { animation: surge .4s ease-out both; }
+body.entrada .kpi:nth-child(1) { animation-delay: .25s; } body.entrada .kpi:nth-child(2) { animation-delay: .33s; }
+body.entrada .kpi:nth-child(3) { animation-delay: .41s; } body.entrada .kpi:nth-child(4) { animation-delay: .49s; }
+body.entrada #blocoMes { animation: surge .4s .6s ease-out both; }
+body.entrada #blocoArea { animation: surge .4s .68s ease-out both; }
+body.entrada #blocoTab { animation: surge .4s .85s ease-out both; }
+body.entrada #grafMes .barra, body.entrada #grafMes .contorno { transform-box: fill-box; transform-origin: 50% 100%; animation: cresce .5s ease-out both; }
+body.entrada #grafMes .rot, body.entrada #grafMes .nota, body.entrada #grafMes .sublinha { animation: aparece .3s 1.2s both; }
+body.entrada .linha .trilho i { transform-origin: 0 50%; animation: estende .5s ease-out both; }
+body.entrada #grafMes .col:nth-of-type(1) .barra, body.entrada #grafMes .col:nth-of-type(1) .contorno { animation-delay: 0.70s; }
+body.entrada #grafMes .col:nth-of-type(2) .barra, body.entrada #grafMes .col:nth-of-type(2) .contorno { animation-delay: 0.74s; }
+body.entrada #grafMes .col:nth-of-type(3) .barra, body.entrada #grafMes .col:nth-of-type(3) .contorno { animation-delay: 0.78s; }
+body.entrada #grafMes .col:nth-of-type(4) .barra, body.entrada #grafMes .col:nth-of-type(4) .contorno { animation-delay: 0.82s; }
+body.entrada #grafMes .col:nth-of-type(5) .barra, body.entrada #grafMes .col:nth-of-type(5) .contorno { animation-delay: 0.86s; }
+body.entrada #grafMes .col:nth-of-type(6) .barra, body.entrada #grafMes .col:nth-of-type(6) .contorno { animation-delay: 0.90s; }
+body.entrada #grafMes .col:nth-of-type(7) .barra, body.entrada #grafMes .col:nth-of-type(7) .contorno { animation-delay: 0.94s; }
+body.entrada #grafMes .col:nth-of-type(8) .barra, body.entrada #grafMes .col:nth-of-type(8) .contorno { animation-delay: 0.98s; }
+body.entrada #grafMes .col:nth-of-type(9) .barra, body.entrada #grafMes .col:nth-of-type(9) .contorno { animation-delay: 1.02s; }
+body.entrada #grafMes .col:nth-of-type(10) .barra, body.entrada #grafMes .col:nth-of-type(10) .contorno { animation-delay: 1.06s; }
+body.entrada #grafMes .col:nth-of-type(11) .barra, body.entrada #grafMes .col:nth-of-type(11) .contorno { animation-delay: 1.10s; }
+body.entrada #grafMes .col:nth-of-type(12) .barra, body.entrada #grafMes .col:nth-of-type(12) .contorno { animation-delay: 1.14s; }
+body.entrada .barras .linha:nth-child(1) .trilho i { animation-delay: 0.80s; }
+body.entrada .barras .linha:nth-child(2) .trilho i { animation-delay: 0.85s; }
+body.entrada .barras .linha:nth-child(3) .trilho i { animation-delay: 0.90s; }
+body.entrada .barras .linha:nth-child(4) .trilho i { animation-delay: 0.95s; }
+body.entrada .barras .linha:nth-child(5) .trilho i { animation-delay: 1.00s; }
+body.entrada .barras .linha:nth-child(6) .trilho i { animation-delay: 1.05s; }
+body.entrada .barras .linha:nth-child(7) .trilho i { animation-delay: 1.10s; }
+body.entrada .barras .linha:nth-child(8) .trilho i { animation-delay: 1.15s; }
+body.entrada .barras .linha:nth-child(9) .trilho i { animation-delay: 1.20s; }
+body.entrada .barras .linha:nth-child(10) .trilho i { animation-delay: 1.25s; }

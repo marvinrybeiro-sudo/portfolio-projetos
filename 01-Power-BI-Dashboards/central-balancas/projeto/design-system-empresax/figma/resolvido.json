@@ -1,0 +1,2216 @@
+{
+ "primitivo.cor.azul-empresax": {
+  "v": "#0057A5",
+  "raw": "#0057A5",
+  "t": "color",
+  "d": "Azul EMPRESAX e EmpresaX. CMYK 100 70 0 3 [manual p. 9]; HEX por ICC (MuPDF 1.28, CMYK padrão → sRGB) [convertido, não oficial]. 7,22:1 sobre branco. Valor único em todos os meios, inclusive o dashboard: decidido em 23/10/2026 (decisão 3) [decisão 23/10]. RGB/Pantone oficiais ainda a pedir à Comunicação."
+ },
+ "primitivo.cor.azul-descritor": {
+  "v": "#135B93",
+  "raw": "#135B93",
+  "t": "color",
+  "d": "Azul do nome da área ao lado da marca, CMYK 95 68 18 3 [manual p. 16] [medido]. 7,13:1 sobre branco."
+ },
+ "primitivo.cor.azul-10": {
+  "v": "#E6EEF6",
+  "raw": "#E6EEF6",
+  "t": "color",
+  "d": "Azul EMPRESAX a 10% sobre branco: realce, hover e selecionado em fundo claro [inferido]. Não é cor nova: é o azul com transparência."
+ },
+ "primitivo.cor.traco-marca": {
+  "v": "#C5D8EA",
+  "raw": "#C5D8EA",
+  "t": "color",
+  "d": "Traço vertical entre a assinatura e o nome da área: 1 px, mais baixo que a assinatura [dashboard] [decisão 23/10]. Diverge do manual (K30, ~1,5 pt, ~1,3 × a altura da assinatura, p. 16) por decisão do usuário (decisão 8). Decorativo: 1,46:1 sobre branco, sem mínimo de contraste."
+ },
+ "primitivo.cor.branco": {
+  "v": "#FFFFFF",
+  "raw": "#FFFFFF",
+  "t": "color",
+  "d": "Branco, CMYK 0 0 0 0 [manual pp. 2, 5, 11]. Fundo de página no impresso, Office e web; cartões em todos os meios (no dashboard, sobre a página #F3F7F9)."
+ },
+ "primitivo.cor.preto": {
+  "v": "#221F1F",
+  "raw": "#221F1F",
+  "t": "color",
+  "d": "Preto, CMYK 0 0 0 100 [manual pp. 4, 11]; HEX [convertido, não oficial]. Texto corrido no impresso, no Office e na web corporativa (16,36:1 sobre branco) [decisão 23/10, decisão 1]."
+ },
+ "primitivo.cor.cinza.k90": {
+  "v": "#403F41",
+  "raw": "#403F41",
+  "t": "color",
+  "d": "K90 — nota da p. 16 [medido]. Texto de nota (10,47:1 sobre branco)."
+ },
+ "primitivo.cor.cinza.k80": {
+  "v": "#57585A",
+  "raw": "#57585A",
+  "t": "color",
+  "d": "K80 — subtítulo da capa [manual pp. 1, 17] [medido]. Texto secundário: 7,12:1 sobre branco, 6,35:1 sobre K5."
+ },
+ "primitivo.cor.cinza.k60": {
+  "v": "#808284",
+  "raw": "#808284",
+  "t": "color",
+  "d": "K60 [inferido]. Marcas gráficas neutras e borda de controle (input) no claro: 3,86:1 sobre branco [decisão 23/10, decisão 12]. Não serve para texto."
+ },
+ "primitivo.cor.cinza.k30": {
+  "v": "#BBBDBF",
+  "raw": "#BBBDBF",
+  "t": "color",
+  "d": "K30 — traço vertical do manual [manual p. 16] [medido]; a composição usa #C5D8EA (decisão 8). Só decorativo sobre branco (1,88:1)."
+ },
+ "primitivo.cor.cinza.k10": {
+  "v": "#E6E7E8",
+  "raw": "#E6E7E8",
+  "t": "color",
+  "d": "K10 [inferido]. Linhas de tabela e bordas decorativas (1,24:1 — não serve para borda de controle)."
+ },
+ "primitivo.cor.cinza.k05": {
+  "v": "#F1F2F2",
+  "raw": "#F1F2F2",
+  "t": "color",
+  "d": "K5 [inferido]. Fundo de bloco, aviso e controles secundários; texto principal no modo escuro."
+ },
+ "primitivo.cor.escuro.fundo": {
+  "v": "#17202A",
+  "raw": "#17202A",
+  "t": "color",
+  "d": "Página (background) no escuro. Texto K5: 14,67:1."
+ },
+ "primitivo.cor.escuro.cartao": {
+  "v": "#1F2A36",
+  "raw": "#1F2A36",
+  "t": "color",
+  "d": "Cartão, popover e barra lateral: um degrau acima do fundo (1,13:1). Texto K5: 12,98:1."
+ },
+ "primitivo.cor.escuro.realce": {
+  "v": "#2A3644",
+  "raw": "#2A3644",
+  "t": "color",
+  "d": "Fundo secundário/discreto (secondary, muted)."
+ },
+ "primitivo.cor.escuro.borda": {
+  "v": "#3A4756",
+  "raw": "#3A4756",
+  "t": "color",
+  "d": "Borda decorativa e separador (1,54:1 sobre o cartão; não serve para controle)."
+ },
+ "primitivo.cor.escuro.input": {
+  "v": "#7D8A97",
+  "raw": "#7D8A97",
+  "t": "color",
+  "d": "Borda de controle no escuro: 4,66:1 sobre o fundo e 4,13:1 sobre o cartão."
+ },
+ "primitivo.cor.escuro.texto-secundario": {
+  "v": "#B4C0CB",
+  "raw": "#B4C0CB",
+  "t": "color",
+  "d": "Texto secundário no escuro: 8,89:1 sobre o fundo, 6,63:1 sobre o realce."
+ },
+ "primitivo.cor.escuro.azul": {
+  "v": "#7FB0EA",
+  "raw": "#7FB0EA",
+  "t": "color",
+  "d": "Azul de interface no escuro (ação, link, foco): 7,29:1 sobre o fundo. Mesmo matiz do azul EMPRESAX, mais claro; não substitui o azul da marca (a assinatura usa sempre o arquivo oficial)."
+ },
+ "primitivo.cor.escuro.azul-realce": {
+  "v": "#112E49",
+  "raw": "#112E49",
+  "t": "color",
+  "d": "Azul EMPRESAX a 25% sobre o fundo escuro: hover e item ativo. Azul de interface sobre ele: 6,16:1."
+ },
+ "primitivo.cor.dashboard.texto": {
+  "v": "#163247",
+  "raw": "#163247",
+  "t": "color",
+  "d": "Texto principal do dashboard: 13,28:1 sobre o cartão branco, 12,32:1 sobre a página."
+ },
+ "primitivo.cor.dashboard.texto-secundario": {
+  "v": "#566978",
+  "raw": "#566978",
+  "t": "color",
+  "d": "Texto secundário do dashboard (metadados, eixos): 5,69:1 sobre branco, 5,28:1 sobre a página."
+ },
+ "primitivo.cor.dashboard.pagina": {
+  "v": "#F3F7F9",
+  "raw": "#F3F7F9",
+  "t": "color",
+  "d": "Fundo da página do dashboard; os cartões ficam brancos e se destacam sem borda pesada (figura e fundo)."
+ },
+ "primitivo.cor.dashboard.cartao": {
+  "v": "#FFFFFF",
+  "raw": "{primitivo.cor.branco}",
+  "t": "color",
+  "d": "Cartão/visual do dashboard: branco."
+ },
+ "primitivo.cor.dashboard.borda": {
+  "v": "#E3EBF0",
+  "raw": "#E3EBF0",
+  "t": "color",
+  "d": "Borda decorativa do cartão no dashboard (1,12:1 sobre a página; não serve para controle)."
+ },
+ "primitivo.cor.status.claro.vencida.grafico": {
+  "v": "#D84A52",
+  "raw": "#D84A52",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.claro.vencida.texto": {
+  "v": "#B83740",
+  "raw": "#B83740",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.claro.vencida.fundo": {
+  "v": "#F9E2E3",
+  "raw": "#F9E2E3",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.claro.esta-semana.grafico": {
+  "v": "#8A5A00",
+  "raw": "#8A5A00",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.claro.esta-semana.texto": {
+  "v": "#8A5A00",
+  "raw": "#8A5A00",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.claro.esta-semana.fundo": {
+  "v": "#F5EBD9",
+  "raw": "#F5EBD9",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.claro.ate-30.grafico": {
+  "v": "#C2820F",
+  "raw": "#C2820F",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.claro.ate-30.texto": {
+  "v": "#8A5A00",
+  "raw": "#8A5A00",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.claro.ate-30.fundo": {
+  "v": "#F5EBD9",
+  "raw": "#F5EBD9",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.claro.em-dia.grafico": {
+  "v": "#239874",
+  "raw": "#239874",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.claro.em-dia.texto": {
+  "v": "#17694F",
+  "raw": "#17694F",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.claro.em-dia.fundo": {
+  "v": "#DCEFE9",
+  "raw": "#DCEFE9",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.claro.sem-data.grafico": {
+  "v": "#7D8D99",
+  "raw": "#7D8D99",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.claro.sem-data.texto": {
+  "v": "#56697A",
+  "raw": "#56697A",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.claro.sem-data.fundo": {
+  "v": "#EAEDEF",
+  "raw": "#EAEDEF",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.escuro.vencida.grafico": {
+  "v": "#C35557",
+  "raw": "#C35557",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.escuro.vencida.texto": {
+  "v": "#F29CA0",
+  "raw": "#F29CA0",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.escuro.vencida.fundo": {
+  "v": "#40333D",
+  "raw": "#40333D",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.escuro.esta-semana.grafico": {
+  "v": "#F9D691",
+  "raw": "#F9D691",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.escuro.esta-semana.texto": {
+  "v": "#EBC26E",
+  "raw": "#EBC26E",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.escuro.esta-semana.fundo": {
+  "v": "#4B4C48",
+  "raw": "#4B4C48",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.escuro.ate-30.grafico": {
+  "v": "#D4932C",
+  "raw": "#D4932C",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.escuro.ate-30.texto": {
+  "v": "#EBC26E",
+  "raw": "#EBC26E",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.escuro.ate-30.fundo": {
+  "v": "#433F34",
+  "raw": "#433F34",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.escuro.em-dia.grafico": {
+  "v": "#64B496",
+  "raw": "#64B496",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.escuro.em-dia.texto": {
+  "v": "#74D3B0",
+  "raw": "#74D3B0",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.escuro.em-dia.fundo": {
+  "v": "#2D4649",
+  "raw": "#2D4649",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.escuro.sem-data.grafico": {
+  "v": "#737F89",
+  "raw": "#737F89",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.escuro.sem-data.texto": {
+  "v": "#B9C3CA",
+  "raw": "#B9C3CA",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.status.escuro.sem-data.fundo": {
+  "v": "#303B47",
+  "raw": "#303B47",
+  "t": "color",
+  "d": ""
+ },
+ "primitivo.cor.serie.claro.azul": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.azul-empresax}",
+  "t": "color",
+  "d": "Série 1 — azul EMPRESAX (7,22:1)."
+ },
+ "primitivo.cor.serie.claro.ceu": {
+  "v": "#3795BE",
+  "raw": "#3795BE",
+  "t": "color",
+  "d": "Série 2 — céu (3,38:1). Diretoria PORTO na Simulação [dashboard]."
+ },
+ "primitivo.cor.serie.claro.areia": {
+  "v": "#A98C70",
+  "raw": "#A98C70",
+  "t": "color",
+  "d": "Série 3 — areia (3,15:1). Diretoria PAE na Simulação [dashboard]."
+ },
+ "primitivo.cor.serie.claro.malva": {
+  "v": "#B36A8F",
+  "raw": "#B36A8F",
+  "t": "color",
+  "d": "Série 4 — malva (3,91:1). Diretoria REFINARIA na Simulação [dashboard]."
+ },
+ "primitivo.cor.serie.claro.petroleo": {
+  "v": "#1F3A4D",
+  "raw": "#1F3A4D",
+  "t": "color",
+  "d": "Série 5 — petróleo (11,86:1). Diretoria REDUÇÃO na Simulação [dashboard]. Par azul × petróleo: ΔE 14,0–18,2 (atenção: rótulo direto)."
+ },
+ "primitivo.cor.serie.claro.cafe": {
+  "v": "#4A3B2A",
+  "raw": "#4A3B2A",
+  "t": "color",
+  "d": "Série 6 — café (10,77:1). chart-6, accent6 do PowerPoint e 6ª cor do Power BI; ΔE ≥ 21,5 contra as outras cinco em todas as visões."
+ },
+ "primitivo.cor.serie.escuro.azul": {
+  "v": "#6288E3",
+  "raw": "#6288E3",
+  "t": "color",
+  "d": "Série 1 no escuro (4,26:1 sobre #1F2A36)."
+ },
+ "primitivo.cor.serie.escuro.ceu": {
+  "v": "#63BDE8",
+  "raw": "#63BDE8",
+  "t": "color",
+  "d": "Série 2 no escuro."
+ },
+ "primitivo.cor.serie.escuro.areia": {
+  "v": "#E6BB91",
+  "raw": "#E6BB91",
+  "t": "color",
+  "d": "Série 3 no escuro."
+ },
+ "primitivo.cor.serie.escuro.malva": {
+  "v": "#BB7196",
+  "raw": "#BB7196",
+  "t": "color",
+  "d": "Série 4 no escuro."
+ },
+ "primitivo.cor.serie.escuro.petroleo": {
+  "v": "#C2DCE9",
+  "raw": "#C2DCE9",
+  "t": "color",
+  "d": "Série 5 no escuro (no escuro o petróleo vira o tom mais claro, para separar do azul)."
+ },
+ "primitivo.cor.serie.escuro.cafe": {
+  "v": "#A99C8F",
+  "raw": "#A99C8F",
+  "t": "color",
+  "d": "Série 6 no escuro."
+ },
+ "primitivo.cor.serie-seq.claro.1": {
+  "v": "#092340",
+  "raw": "#092340",
+  "t": "color",
+  "d": "Azul 900 — maior (15,84:1 sobre branco)."
+ },
+ "primitivo.cor.serie-seq.claro.2": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.azul-empresax}",
+  "t": "color",
+  "d": "Azul EMPRESAX (7,22:1)."
+ },
+ "primitivo.cor.serie-seq.claro.3": {
+  "v": "#5590CC",
+  "raw": "#5590CC",
+  "t": "color",
+  "d": "Azul 500 (3,36:1)."
+ },
+ "primitivo.cor.serie-seq.claro.4": {
+  "v": "#A9C6E8",
+  "raw": "#A9C6E8",
+  "t": "color",
+  "d": "Azul 300 — menor (1,76:1): só com contorno ou rótulo."
+ },
+ "primitivo.cor.serie-seq.escuro.1": {
+  "v": "#D3E3F6",
+  "raw": "#D3E3F6",
+  "t": "color",
+  "d": "Maior no escuro (11,15:1 sobre #1F2A36)."
+ },
+ "primitivo.cor.serie-seq.escuro.2": {
+  "v": "#8DB6E8",
+  "raw": "#8DB6E8",
+  "t": "color",
+  "d": "6,92:1."
+ },
+ "primitivo.cor.serie-seq.escuro.3": {
+  "v": "#4F82C4",
+  "raw": "#4F82C4",
+  "t": "color",
+  "d": "3,69:1."
+ },
+ "primitivo.cor.serie-seq.escuro.4": {
+  "v": "#2D5486",
+  "raw": "#2D5486",
+  "t": "color",
+  "d": "Menor no escuro (1,89:1): só com contorno ou rótulo."
+ },
+ "tema.claro.background": {
+  "v": "#FFFFFF",
+  "raw": "{primitivo.cor.branco}",
+  "t": "color",
+  "d": "Fundo da página: branco (decisão 2). A página do dashboard usa meio.dashboard (#F3F7F9)."
+ },
+ "tema.claro.foreground": {
+  "v": "#221F1F",
+  "raw": "{primitivo.cor.preto}",
+  "t": "color",
+  "d": "Texto principal: preto (impresso, Office e web corporativa; decisão 1). O dashboard usa meio.dashboard (#163247)."
+ },
+ "tema.claro.card": {
+  "v": "#FFFFFF",
+  "raw": "{primitivo.cor.branco}",
+  "t": "color",
+  "d": "Cartão (Card). Separado do fundo por borda, não por sombra."
+ },
+ "tema.claro.card-foreground": {
+  "v": "#221F1F",
+  "raw": "{primitivo.cor.preto}",
+  "t": "color",
+  "d": "Texto no cartão."
+ },
+ "tema.claro.popover": {
+  "v": "#FFFFFF",
+  "raw": "{primitivo.cor.branco}",
+  "t": "color",
+  "d": "Camadas flutuantes: lista do Select, menu, popover."
+ },
+ "tema.claro.popover-foreground": {
+  "v": "#221F1F",
+  "raw": "{primitivo.cor.preto}",
+  "t": "color",
+  "d": "Texto em popover."
+ },
+ "tema.claro.primary": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.azul-empresax}",
+  "t": "color",
+  "d": "Ação principal (um botão primário por tela), selecionado, link."
+ },
+ "tema.claro.primary-foreground": {
+  "v": "#FFFFFF",
+  "raw": "{primitivo.cor.branco}",
+  "t": "color",
+  "d": "Texto sobre primary (7,22:1)."
+ },
+ "tema.claro.secondary": {
+  "v": "#F1F2F2",
+  "raw": "{primitivo.cor.cinza.k05}",
+  "t": "color",
+  "d": "Botão secundário e badge secundário."
+ },
+ "tema.claro.secondary-foreground": {
+  "v": "#221F1F",
+  "raw": "{primitivo.cor.preto}",
+  "t": "color",
+  "d": "Texto sobre secondary."
+ },
+ "tema.claro.muted": {
+  "v": "#F1F2F2",
+  "raw": "{primitivo.cor.cinza.k05}",
+  "t": "color",
+  "d": "Fundo discreto: trilho, esqueleto, cabeçalho de tabela, bloco de nota."
+ },
+ "tema.claro.muted-foreground": {
+  "v": "#57585A",
+  "raw": "{primitivo.cor.cinza.k80}",
+  "t": "color",
+  "d": "Texto secundário: descrição, metadado, data de corte, fonte."
+ },
+ "tema.claro.accent": {
+  "v": "#E6EEF6",
+  "raw": "{primitivo.cor.azul-10}",
+  "t": "color",
+  "d": "Realce de passagem do mouse e item ativo em menu/lista (azul a 10%)."
+ },
+ "tema.claro.accent-foreground": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.azul-empresax}",
+  "t": "color",
+  "d": "Texto sobre accent (6,17:1)."
+ },
+ "tema.claro.destructive": {
+  "v": "#B83740",
+  "raw": "{primitivo.cor.status.claro.vencida.texto}",
+  "t": "color",
+  "d": "Ação destrutiva e mensagem de erro. Usa o vermelho de texto do status (5,74:1 sobre branco); o #D84A52 fica só para marca gráfica."
+ },
+ "tema.claro.destructive-foreground": {
+  "v": "#FFFFFF",
+  "raw": "{primitivo.cor.branco}",
+  "t": "color",
+  "d": "Texto sobre destructive (5,74:1). O shadcn/ui v4 não usa mais este token; mantido para v3 e para os meios Office."
+ },
+ "tema.claro.border": {
+  "v": "#E6E7E8",
+  "raw": "{primitivo.cor.cinza.k10}",
+  "t": "color",
+  "d": "Borda decorativa: cartão, separador, linha de tabela (1,24:1 — não serve para controle)."
+ },
+ "tema.claro.input": {
+  "v": "#808284",
+  "raw": "{primitivo.cor.cinza.k60}",
+  "t": "color",
+  "d": "Borda de controle (Input, Select, Checkbox, Switch desligado): ≥ 3:1 (WCAG 1.4.11). K60, mais escura que no shadcn/ui padrão de propósito (decisão 12)."
+ },
+ "tema.claro.ring": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.azul-empresax}",
+  "t": "color",
+  "d": "Anel de foco (teclado)."
+ },
+ "tema.claro.chart-1": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.serie.claro.azul}",
+  "t": "color",
+  "d": "Série 1 — azul EMPRESAX."
+ },
+ "tema.claro.chart-2": {
+  "v": "#3795BE",
+  "raw": "{primitivo.cor.serie.claro.ceu}",
+  "t": "color",
+  "d": "Série 2 — céu."
+ },
+ "tema.claro.chart-3": {
+  "v": "#A98C70",
+  "raw": "{primitivo.cor.serie.claro.areia}",
+  "t": "color",
+  "d": "Série 3 — areia."
+ },
+ "tema.claro.chart-4": {
+  "v": "#B36A8F",
+  "raw": "{primitivo.cor.serie.claro.malva}",
+  "t": "color",
+  "d": "Série 4 — malva."
+ },
+ "tema.claro.chart-5": {
+  "v": "#1F3A4D",
+  "raw": "{primitivo.cor.serie.claro.petroleo}",
+  "t": "color",
+  "d": "Série 5 — petróleo."
+ },
+ "tema.claro.chart-6": {
+  "v": "#4A3B2A",
+  "raw": "{primitivo.cor.serie.claro.cafe}",
+  "t": "color",
+  "d": "Série 6 — café (6ª categoria; accent6 no Office)."
+ },
+ "tema.claro.sidebar": {
+  "v": "#F1F2F2",
+  "raw": "{primitivo.cor.cinza.k05}",
+  "t": "color",
+  "d": "Barra lateral / painel de navegação."
+ },
+ "tema.claro.sidebar-foreground": {
+  "v": "#221F1F",
+  "raw": "{primitivo.cor.preto}",
+  "t": "color",
+  "d": "Texto da barra lateral."
+ },
+ "tema.claro.sidebar-primary": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.azul-empresax}",
+  "t": "color",
+  "d": "Item principal/atual na barra lateral."
+ },
+ "tema.claro.sidebar-primary-foreground": {
+  "v": "#FFFFFF",
+  "raw": "{primitivo.cor.branco}",
+  "t": "color",
+  "d": "Texto sobre sidebar-primary."
+ },
+ "tema.claro.sidebar-accent": {
+  "v": "#E6EEF6",
+  "raw": "{primitivo.cor.azul-10}",
+  "t": "color",
+  "d": "Realce de item na barra lateral."
+ },
+ "tema.claro.sidebar-accent-foreground": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.azul-empresax}",
+  "t": "color",
+  "d": "Texto sobre sidebar-accent."
+ },
+ "tema.claro.sidebar-border": {
+  "v": "#E6E7E8",
+  "raw": "{primitivo.cor.cinza.k10}",
+  "t": "color",
+  "d": "Borda da barra lateral."
+ },
+ "tema.claro.sidebar-ring": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.azul-empresax}",
+  "t": "color",
+  "d": "Foco na barra lateral."
+ },
+ "tema.claro.radius": {
+  "v": "0.375rem",
+  "raw": "{raio.base}",
+  "t": "dimension",
+  "d": "Raio base (--radius): 6 px (decisão 15)."
+ },
+ "tema.escuro.background": {
+  "v": "#17202A",
+  "raw": "{primitivo.cor.escuro.fundo}",
+  "t": "color",
+  "d": "Fundo da página: cinza azulado escuro."
+ },
+ "tema.escuro.foreground": {
+  "v": "#F1F2F2",
+  "raw": "{primitivo.cor.cinza.k05}",
+  "t": "color",
+  "d": "Texto principal."
+ },
+ "tema.escuro.card": {
+  "v": "#1F2A36",
+  "raw": "{primitivo.cor.escuro.cartao}",
+  "t": "color",
+  "d": "Cartão."
+ },
+ "tema.escuro.card-foreground": {
+  "v": "#F1F2F2",
+  "raw": "{primitivo.cor.cinza.k05}",
+  "t": "color",
+  "d": "Texto no cartão."
+ },
+ "tema.escuro.popover": {
+  "v": "#1F2A36",
+  "raw": "{primitivo.cor.escuro.cartao}",
+  "t": "color",
+  "d": "Camadas flutuantes."
+ },
+ "tema.escuro.popover-foreground": {
+  "v": "#F1F2F2",
+  "raw": "{primitivo.cor.cinza.k05}",
+  "t": "color",
+  "d": "Texto em popover."
+ },
+ "tema.escuro.primary": {
+  "v": "#7FB0EA",
+  "raw": "{primitivo.cor.escuro.azul}",
+  "t": "color",
+  "d": "Ação principal no escuro."
+ },
+ "tema.escuro.primary-foreground": {
+  "v": "#17202A",
+  "raw": "{primitivo.cor.escuro.fundo}",
+  "t": "color",
+  "d": "Texto sobre primary (7,29:1)."
+ },
+ "tema.escuro.secondary": {
+  "v": "#2A3644",
+  "raw": "{primitivo.cor.escuro.realce}",
+  "t": "color",
+  "d": "Botão/badge secundário."
+ },
+ "tema.escuro.secondary-foreground": {
+  "v": "#F1F2F2",
+  "raw": "{primitivo.cor.cinza.k05}",
+  "t": "color",
+  "d": "Texto sobre secondary."
+ },
+ "tema.escuro.muted": {
+  "v": "#2A3644",
+  "raw": "{primitivo.cor.escuro.realce}",
+  "t": "color",
+  "d": "Fundo discreto."
+ },
+ "tema.escuro.muted-foreground": {
+  "v": "#B4C0CB",
+  "raw": "{primitivo.cor.escuro.texto-secundario}",
+  "t": "color",
+  "d": "Texto secundário."
+ },
+ "tema.escuro.accent": {
+  "v": "#112E49",
+  "raw": "{primitivo.cor.escuro.azul-realce}",
+  "t": "color",
+  "d": "Realce de passagem do mouse / item ativo."
+ },
+ "tema.escuro.accent-foreground": {
+  "v": "#7FB0EA",
+  "raw": "{primitivo.cor.escuro.azul}",
+  "t": "color",
+  "d": "Texto sobre accent."
+ },
+ "tema.escuro.destructive": {
+  "v": "#F29CA0",
+  "raw": "{primitivo.cor.status.escuro.vencida.texto}",
+  "t": "color",
+  "d": "Ação destrutiva e erro no escuro."
+ },
+ "tema.escuro.destructive-foreground": {
+  "v": "#17202A",
+  "raw": "{primitivo.cor.escuro.fundo}",
+  "t": "color",
+  "d": "Texto sobre destructive."
+ },
+ "tema.escuro.border": {
+  "v": "#3A4756",
+  "raw": "{primitivo.cor.escuro.borda}",
+  "t": "color",
+  "d": "Borda decorativa."
+ },
+ "tema.escuro.input": {
+  "v": "#7D8A97",
+  "raw": "{primitivo.cor.escuro.input}",
+  "t": "color",
+  "d": "Borda de controle (≥ 3:1 sobre fundo e cartão)."
+ },
+ "tema.escuro.ring": {
+  "v": "#7FB0EA",
+  "raw": "{primitivo.cor.escuro.azul}",
+  "t": "color",
+  "d": "Anel de foco."
+ },
+ "tema.escuro.chart-1": {
+  "v": "#6288E3",
+  "raw": "{primitivo.cor.serie.escuro.azul}",
+  "t": "color",
+  "d": "Série 1."
+ },
+ "tema.escuro.chart-2": {
+  "v": "#63BDE8",
+  "raw": "{primitivo.cor.serie.escuro.ceu}",
+  "t": "color",
+  "d": "Série 2."
+ },
+ "tema.escuro.chart-3": {
+  "v": "#E6BB91",
+  "raw": "{primitivo.cor.serie.escuro.areia}",
+  "t": "color",
+  "d": "Série 3."
+ },
+ "tema.escuro.chart-4": {
+  "v": "#BB7196",
+  "raw": "{primitivo.cor.serie.escuro.malva}",
+  "t": "color",
+  "d": "Série 4."
+ },
+ "tema.escuro.chart-5": {
+  "v": "#C2DCE9",
+  "raw": "{primitivo.cor.serie.escuro.petroleo}",
+  "t": "color",
+  "d": "Série 5."
+ },
+ "tema.escuro.chart-6": {
+  "v": "#A99C8F",
+  "raw": "{primitivo.cor.serie.escuro.cafe}",
+  "t": "color",
+  "d": "Série 6 — café (6ª categoria; accent6 no Office)."
+ },
+ "tema.escuro.sidebar": {
+  "v": "#1F2A36",
+  "raw": "{primitivo.cor.escuro.cartao}",
+  "t": "color",
+  "d": "Barra lateral."
+ },
+ "tema.escuro.sidebar-foreground": {
+  "v": "#F1F2F2",
+  "raw": "{primitivo.cor.cinza.k05}",
+  "t": "color",
+  "d": "Texto da barra lateral."
+ },
+ "tema.escuro.sidebar-primary": {
+  "v": "#7FB0EA",
+  "raw": "{primitivo.cor.escuro.azul}",
+  "t": "color",
+  "d": "Item atual."
+ },
+ "tema.escuro.sidebar-primary-foreground": {
+  "v": "#17202A",
+  "raw": "{primitivo.cor.escuro.fundo}",
+  "t": "color",
+  "d": "Texto sobre sidebar-primary."
+ },
+ "tema.escuro.sidebar-accent": {
+  "v": "#112E49",
+  "raw": "{primitivo.cor.escuro.azul-realce}",
+  "t": "color",
+  "d": "Realce de item."
+ },
+ "tema.escuro.sidebar-accent-foreground": {
+  "v": "#7FB0EA",
+  "raw": "{primitivo.cor.escuro.azul}",
+  "t": "color",
+  "d": "Texto sobre sidebar-accent."
+ },
+ "tema.escuro.sidebar-border": {
+  "v": "#3A4756",
+  "raw": "{primitivo.cor.escuro.borda}",
+  "t": "color",
+  "d": "Borda da barra lateral."
+ },
+ "tema.escuro.sidebar-ring": {
+  "v": "#7FB0EA",
+  "raw": "{primitivo.cor.escuro.azul}",
+  "t": "color",
+  "d": "Foco."
+ },
+ "tema.escuro.radius": {
+  "v": "0.375rem",
+  "raw": "{raio.base}",
+  "t": "dimension",
+  "d": "Raio base (igual ao claro)."
+ },
+ "empresax.claro.status-vencida": {
+  "v": "#D84A52",
+  "raw": "{primitivo.cor.status.claro.vencida.grafico}",
+  "t": "color",
+  "d": "Vencida — marca gráfica (▲)."
+ },
+ "empresax.claro.status-vencida-texto": {
+  "v": "#B83740",
+  "raw": "{primitivo.cor.status.claro.vencida.texto}",
+  "t": "color",
+  "d": "Vencida — texto de selo/rótulo."
+ },
+ "empresax.claro.status-vencida-fundo": {
+  "v": "#F9E2E3",
+  "raw": "{primitivo.cor.status.claro.vencida.fundo}",
+  "t": "color",
+  "d": "Vencida — fundo do selo."
+ },
+ "empresax.claro.status-esta-semana": {
+  "v": "#8A5A00",
+  "raw": "{primitivo.cor.status.claro.esta-semana.grafico}",
+  "t": "color",
+  "d": "Esta semana (subconjunto de até 30 dias) — marca gráfica (■)."
+ },
+ "empresax.claro.status-esta-semana-texto": {
+  "v": "#8A5A00",
+  "raw": "{primitivo.cor.status.claro.esta-semana.texto}",
+  "t": "color",
+  "d": "Esta semana — texto."
+ },
+ "empresax.claro.status-esta-semana-fundo": {
+  "v": "#F5EBD9",
+  "raw": "{primitivo.cor.status.claro.esta-semana.fundo}",
+  "t": "color",
+  "d": "Esta semana — fundo do selo."
+ },
+ "empresax.claro.status-ate-30": {
+  "v": "#C2820F",
+  "raw": "{primitivo.cor.status.claro.ate-30.grafico}",
+  "t": "color",
+  "d": "Até 30 dias — marca gráfica (□)."
+ },
+ "empresax.claro.status-ate-30-texto": {
+  "v": "#8A5A00",
+  "raw": "{primitivo.cor.status.claro.ate-30.texto}",
+  "t": "color",
+  "d": "Até 30 dias — texto."
+ },
+ "empresax.claro.status-ate-30-fundo": {
+  "v": "#F5EBD9",
+  "raw": "{primitivo.cor.status.claro.ate-30.fundo}",
+  "t": "color",
+  "d": "Até 30 dias — fundo do selo."
+ },
+ "empresax.claro.status-em-dia": {
+  "v": "#239874",
+  "raw": "{primitivo.cor.status.claro.em-dia.grafico}",
+  "t": "color",
+  "d": "Em dia — marca gráfica (●)."
+ },
+ "empresax.claro.status-em-dia-texto": {
+  "v": "#17694F",
+  "raw": "{primitivo.cor.status.claro.em-dia.texto}",
+  "t": "color",
+  "d": "Em dia — texto."
+ },
+ "empresax.claro.status-em-dia-fundo": {
+  "v": "#DCEFE9",
+  "raw": "{primitivo.cor.status.claro.em-dia.fundo}",
+  "t": "color",
+  "d": "Em dia — fundo do selo."
+ },
+ "empresax.claro.status-sem-data": {
+  "v": "#7D8D99",
+  "raw": "{primitivo.cor.status.claro.sem-data.grafico}",
+  "t": "color",
+  "d": "Sem data / sem vínculo — marca gráfica (○)."
+ },
+ "empresax.claro.status-sem-data-texto": {
+  "v": "#56697A",
+  "raw": "{primitivo.cor.status.claro.sem-data.texto}",
+  "t": "color",
+  "d": "Sem data — texto."
+ },
+ "empresax.claro.status-sem-data-fundo": {
+  "v": "#EAEDEF",
+  "raw": "{primitivo.cor.status.claro.sem-data.fundo}",
+  "t": "color",
+  "d": "Sem data — fundo do selo."
+ },
+ "empresax.claro.success": {
+  "v": "#17694F",
+  "raw": "{primitivo.cor.status.claro.em-dia.texto}",
+  "t": "color",
+  "d": "Sucesso/confirmação (ícone, texto, borda de alerta). Mesma família de 'em dia'."
+ },
+ "empresax.claro.success-foreground": {
+  "v": "#FFFFFF",
+  "raw": "{primitivo.cor.branco}",
+  "t": "color",
+  "d": "Texto sobre success."
+ },
+ "empresax.claro.warning": {
+  "v": "#8A5A00",
+  "raw": "{primitivo.cor.status.claro.esta-semana.texto}",
+  "t": "color",
+  "d": "Atenção (ícone, texto, borda de alerta)."
+ },
+ "empresax.claro.warning-foreground": {
+  "v": "#FFFFFF",
+  "raw": "{primitivo.cor.branco}",
+  "t": "color",
+  "d": "Texto sobre warning."
+ },
+ "empresax.claro.info": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.azul-empresax}",
+  "t": "color",
+  "d": "Informação."
+ },
+ "empresax.claro.info-foreground": {
+  "v": "#FFFFFF",
+  "raw": "{primitivo.cor.branco}",
+  "t": "color",
+  "d": "Texto sobre info."
+ },
+ "empresax.claro.serie-seq-1": {
+  "v": "#092340",
+  "raw": "{primitivo.cor.serie-seq.claro.1}",
+  "t": "color",
+  "d": "Escala sequencial 1 — maior valor (série com ordem)."
+ },
+ "empresax.claro.serie-seq-2": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.serie-seq.claro.2}",
+  "t": "color",
+  "d": "Escala sequencial 2 — azul EMPRESAX."
+ },
+ "empresax.claro.serie-seq-3": {
+  "v": "#5590CC",
+  "raw": "{primitivo.cor.serie-seq.claro.3}",
+  "t": "color",
+  "d": "Escala sequencial 3."
+ },
+ "empresax.claro.serie-seq-4": {
+  "v": "#A9C6E8",
+  "raw": "{primitivo.cor.serie-seq.claro.4}",
+  "t": "color",
+  "d": "Escala sequencial 4 — menor valor; só com contorno ou rótulo (< 3:1)."
+ },
+ "empresax.escuro.status-vencida": {
+  "v": "#C35557",
+  "raw": "{primitivo.cor.status.escuro.vencida.grafico}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.status-vencida-texto": {
+  "v": "#F29CA0",
+  "raw": "{primitivo.cor.status.escuro.vencida.texto}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.status-vencida-fundo": {
+  "v": "#40333D",
+  "raw": "{primitivo.cor.status.escuro.vencida.fundo}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.status-esta-semana": {
+  "v": "#F9D691",
+  "raw": "{primitivo.cor.status.escuro.esta-semana.grafico}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.status-esta-semana-texto": {
+  "v": "#EBC26E",
+  "raw": "{primitivo.cor.status.escuro.esta-semana.texto}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.status-esta-semana-fundo": {
+  "v": "#4B4C48",
+  "raw": "{primitivo.cor.status.escuro.esta-semana.fundo}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.status-ate-30": {
+  "v": "#D4932C",
+  "raw": "{primitivo.cor.status.escuro.ate-30.grafico}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.status-ate-30-texto": {
+  "v": "#EBC26E",
+  "raw": "{primitivo.cor.status.escuro.ate-30.texto}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.status-ate-30-fundo": {
+  "v": "#433F34",
+  "raw": "{primitivo.cor.status.escuro.ate-30.fundo}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.status-em-dia": {
+  "v": "#64B496",
+  "raw": "{primitivo.cor.status.escuro.em-dia.grafico}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.status-em-dia-texto": {
+  "v": "#74D3B0",
+  "raw": "{primitivo.cor.status.escuro.em-dia.texto}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.status-em-dia-fundo": {
+  "v": "#2D4649",
+  "raw": "{primitivo.cor.status.escuro.em-dia.fundo}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.status-sem-data": {
+  "v": "#737F89",
+  "raw": "{primitivo.cor.status.escuro.sem-data.grafico}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.status-sem-data-texto": {
+  "v": "#B9C3CA",
+  "raw": "{primitivo.cor.status.escuro.sem-data.texto}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.status-sem-data-fundo": {
+  "v": "#303B47",
+  "raw": "{primitivo.cor.status.escuro.sem-data.fundo}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.success": {
+  "v": "#74D3B0",
+  "raw": "{primitivo.cor.status.escuro.em-dia.texto}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.success-foreground": {
+  "v": "#17202A",
+  "raw": "{primitivo.cor.escuro.fundo}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.warning": {
+  "v": "#EBC26E",
+  "raw": "{primitivo.cor.status.escuro.esta-semana.texto}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.warning-foreground": {
+  "v": "#17202A",
+  "raw": "{primitivo.cor.escuro.fundo}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.info": {
+  "v": "#7FB0EA",
+  "raw": "{primitivo.cor.escuro.azul}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.info-foreground": {
+  "v": "#17202A",
+  "raw": "{primitivo.cor.escuro.fundo}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.serie-seq-1": {
+  "v": "#D3E3F6",
+  "raw": "{primitivo.cor.serie-seq.escuro.1}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.serie-seq-2": {
+  "v": "#8DB6E8",
+  "raw": "{primitivo.cor.serie-seq.escuro.2}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.serie-seq-3": {
+  "v": "#4F82C4",
+  "raw": "{primitivo.cor.serie-seq.escuro.3}",
+  "t": "color",
+  "d": ""
+ },
+ "empresax.escuro.serie-seq-4": {
+  "v": "#2D5486",
+  "raw": "{primitivo.cor.serie-seq.escuro.4}",
+  "t": "color",
+  "d": ""
+ },
+ "tipografia.familia.oficial": {
+  "v": "Helvetica",
+  "raw": "Helvetica",
+  "t": "fontFamily",
+  "d": "Família institucional [manual p. 3]. Gráfica e peças institucionais."
+ },
+ "tipografia.familia.substituta": {
+  "v": "Arial",
+  "raw": "Arial",
+  "t": "fontFamily",
+  "d": "Substituta declarada para Word, PowerPoint, Excel e Power BI (instalada em todo Windows; mesmas larguras) [decisão 23/10, decisão 4]. Não é a fonte oficial; registrar com a Comunicação (pergunta 2)."
+ },
+ "tipografia.familia.sans": {
+  "v": [
+   "Helvetica",
+   "Arial",
+   "sans-serif"
+  ],
+  "raw": [
+   "Helvetica",
+   "Arial",
+   "sans-serif"
+  ],
+  "t": "fontFamily",
+  "d": "Pilha para web/HTML e shadcn: Helvetica onde existir, Arial como substituta (decisão 4). Sem carregamento externo de fonte."
+ },
+ "tipografia.familia.mono": {
+  "v": [
+   "Consolas",
+   "Cascadia Mono",
+   "Courier New",
+   "monospace"
+  ],
+  "raw": [
+   "Consolas",
+   "Cascadia Mono",
+   "Courier New",
+   "monospace"
+  ],
+  "t": "fontFamily",
+  "d": "Código e valores técnicos [inferido]."
+ },
+ "tipografia.peso.regular": {
+  "v": 400,
+  "raw": 400,
+  "t": "fontWeight",
+  "d": "Texto, rótulos."
+ },
+ "tipografia.peso.negrito": {
+  "v": 700,
+  "raw": 700,
+  "t": "fontWeight",
+  "d": "Títulos, números-chave, rótulos em caixa alta."
+ },
+ "tipografia.entrelinha.corpo": {
+  "v": 1.45,
+  "raw": 1.45,
+  "t": "number",
+  "d": "Texto corrido."
+ },
+ "tipografia.entrelinha.titulo": {
+  "v": 1.15,
+  "raw": 1.15,
+  "t": "number",
+  "d": "Títulos e números grandes."
+ },
+ "tipografia.rotulo.espacamento": {
+  "v": "0.08em",
+  "raw": "0.08em",
+  "t": "dimension",
+  "d": "Espaçamento de letras do rótulo em caixa alta (só rótulos curtos)."
+ },
+ "tipografia.escala.tela-px.nota": {
+  "v": "14px",
+  "raw": "14px",
+  "t": "dimension",
+  "d": "Metadados: legenda, eixo, data de corte, selo (mínimo)."
+ },
+ "tipografia.escala.tela-px.corpo": {
+  "v": "16px",
+  "raw": "16px",
+  "t": "dimension",
+  "d": "Conteúdo principal."
+ },
+ "tipografia.escala.tela-px.titulo-3": {
+  "v": "20px",
+  "raw": "20px",
+  "t": "dimension",
+  "d": "Título de visual/cartão."
+ },
+ "tipografia.escala.tela-px.titulo-2": {
+  "v": "24px",
+  "raw": "24px",
+  "t": "dimension",
+  "d": "Título de seção [inferido]."
+ },
+ "tipografia.escala.tela-px.titulo-1": {
+  "v": "32px",
+  "raw": "32px",
+  "t": "dimension",
+  "d": "Título de página [inferido]."
+ },
+ "tipografia.escala.tela-px.numero": {
+  "v": "40px",
+  "raw": "40px",
+  "t": "dimension",
+  "d": "Número de destaque (KPI) [dashboard]."
+ },
+ "tipografia.escala.impressao-pt.rotulo": {
+  "v": 7.5,
+  "raw": 7.5,
+  "t": "number",
+  "d": "Rótulo curto, negrito, caixa alta."
+ },
+ "tipografia.escala.impressao-pt.nota": {
+  "v": 8,
+  "raw": 8,
+  "t": "number",
+  "d": "Fonte, data de corte, legenda (mínimo)."
+ },
+ "tipografia.escala.impressao-pt.corpo": {
+  "v": 10,
+  "raw": 10,
+  "t": "number",
+  "d": "Texto corrido e tabela; entrelinha 1,45."
+ },
+ "tipografia.escala.impressao-pt.titulo-3": {
+  "v": 11,
+  "raw": 11,
+  "t": "number",
+  "d": "Bloco, título de gráfico."
+ },
+ "tipografia.escala.impressao-pt.titulo-2": {
+  "v": 14,
+  "raw": 14,
+  "t": "number",
+  "d": "Seção."
+ },
+ "tipografia.escala.impressao-pt.titulo-1": {
+  "v": 22,
+  "raw": 22,
+  "t": "number",
+  "d": "Título de página."
+ },
+ "tipografia.escala.impressao-pt.numero": {
+  "v": 28,
+  "raw": 28,
+  "t": "number",
+  "d": "Número-chave de cartão."
+ },
+ "tipografia.escala.impressao-pt.display": {
+  "v": 32,
+  "raw": 32,
+  "t": "number",
+  "d": "Capa."
+ },
+ "tipografia.escala.slides-pt.rotulo": {
+  "v": 12,
+  "raw": 12,
+  "t": "number",
+  "d": "Rótulo curto em caixa alta (sobretítulo)."
+ },
+ "tipografia.escala.slides-pt.nota": {
+  "v": 11,
+  "raw": 11,
+  "t": "number",
+  "d": "Fonte, data de corte, número do slide."
+ },
+ "tipografia.escala.slides-pt.corpo-compacto": {
+  "v": 14,
+  "raw": 14,
+  "t": "number",
+  "d": "Tabela, legenda de gráfico (mínimo projetado)."
+ },
+ "tipografia.escala.slides-pt.corpo": {
+  "v": 18,
+  "raw": 18,
+  "t": "number",
+  "d": "Texto e tópicos."
+ },
+ "tipografia.escala.slides-pt.subtitulo": {
+  "v": 20,
+  "raw": 20,
+  "t": "number",
+  "d": "Subtítulo / título de bloco."
+ },
+ "tipografia.escala.slides-pt.titulo": {
+  "v": 28,
+  "raw": 28,
+  "t": "number",
+  "d": "Título do slide (frase com a conclusão)."
+ },
+ "tipografia.escala.slides-pt.capa": {
+  "v": 40,
+  "raw": 40,
+  "t": "number",
+  "d": "Título da capa."
+ },
+ "tipografia.escala.slides-pt.numero": {
+  "v": 54,
+  "raw": 54,
+  "t": "number",
+  "d": "Número de destaque."
+ },
+ "tipografia.escala.powerbi-pt.nota": {
+  "v": 10.5,
+  "raw": 10.5,
+  "t": "number",
+  "d": "Metadados, eixos, rótulos de dados (mínimo)."
+ },
+ "tipografia.escala.powerbi-pt.corpo": {
+  "v": 12,
+  "raw": 12,
+  "t": "number",
+  "d": "Conteúdo principal, itens de segmentador."
+ },
+ "tipografia.escala.powerbi-pt.titulo": {
+  "v": 15,
+  "raw": 15,
+  "t": "number",
+  "d": "Título de visual."
+ },
+ "tipografia.escala.powerbi-pt.numero": {
+  "v": 30,
+  "raw": 30,
+  "t": "number",
+  "d": "Número de cartão (40 px)."
+ },
+ "marca.assinatura.largura-min-mm": {
+  "v": 30,
+  "raw": 30,
+  "t": "number",
+  "d": "Largura mínima impressa [manual p. 10]."
+ },
+ "marca.assinatura.largura-min-tela-px": {
+  "v": 113,
+  "raw": 113,
+  "t": "number",
+  "d": "Largura mínima na página 1600 × 900 a 100% (30 mm a 96 ppi) [decisão 23/10, decisão 6]."
+ },
+ "marca.assinatura.area-x": {
+  "v": 0.1668,
+  "raw": 0.1668,
+  "t": "number",
+  "d": "Respiro X = altura do A ÷ largura da assinatura [manual p. 8] [medido]."
+ },
+ "marca.assinatura.proporcao": {
+  "v": 1.482,
+  "raw": 1.482,
+  "t": "number",
+  "d": "Largura ÷ altura (266,8 × 180 pt) [medido]."
+ },
+ "marca.traco.cor": {
+  "v": "#C5D8EA",
+  "raw": "{primitivo.cor.traco-marca}",
+  "t": "color",
+  "d": "#C5D8EA [decisão 23/10, decisão 8]; diverge do manual (K30)."
+ },
+ "marca.traco.largura": {
+  "v": "1px",
+  "raw": "1px",
+  "t": "dimension",
+  "d": "1 px na tela (0,75 pt no papel)."
+ },
+ "marca.traco.altura-relativa": {
+  "v": 0.86,
+  "raw": 0.86,
+  "t": "number",
+  "d": "Altura do traço ÷ altura da assinatura: mais baixo que ela (dashboard: 48 px com logo de 56)."
+ },
+ "marca.nome-area.cor": {
+  "v": "#135B93",
+  "raw": "{primitivo.cor.azul-descritor}",
+  "t": "color",
+  "d": "#135B93 (7,13:1 sobre branco)."
+ },
+ "marca.nome-area.peso": {
+  "v": 700,
+  "raw": "{tipografia.peso.negrito}",
+  "t": "fontWeight",
+  "d": ""
+ },
+ "marca.nome-area.linhas": {
+  "v": 2,
+  "raw": 2,
+  "t": "number",
+  "d": "Até 2 linhas."
+ },
+ "espaco.0": {
+  "v": "0px",
+  "raw": "0px",
+  "t": "dimension",
+  "d": ""
+ },
+ "espaco.1": {
+  "v": "4px",
+  "raw": "4px",
+  "t": "dimension",
+  "d": ""
+ },
+ "espaco.2": {
+  "v": "8px",
+  "raw": "8px",
+  "t": "dimension",
+  "d": ""
+ },
+ "espaco.3": {
+  "v": "12px",
+  "raw": "12px",
+  "t": "dimension",
+  "d": ""
+ },
+ "espaco.4": {
+  "v": "16px",
+  "raw": "16px",
+  "t": "dimension",
+  "d": ""
+ },
+ "espaco.6": {
+  "v": "24px",
+  "raw": "24px",
+  "t": "dimension",
+  "d": ""
+ },
+ "espaco.8": {
+  "v": "32px",
+  "raw": "32px",
+  "t": "dimension",
+  "d": ""
+ },
+ "espaco.12": {
+  "v": "48px",
+  "raw": "48px",
+  "t": "dimension",
+  "d": ""
+ },
+ "espaco.16": {
+  "v": "64px",
+  "raw": "64px",
+  "t": "dimension",
+  "d": ""
+ },
+ "raio.base": {
+  "v": "0.375rem",
+  "raw": "0.375rem",
+  "t": "dimension",
+  "d": "6 px. --radius."
+ },
+ "raio.sm": {
+  "v": "2px",
+  "raw": "2px",
+  "t": "dimension",
+  "d": "Selo, código, tag."
+ },
+ "raio.md": {
+  "v": "4px",
+  "raw": "4px",
+  "t": "dimension",
+  "d": "Botão, campo, badge."
+ },
+ "raio.lg": {
+  "v": "6px",
+  "raw": "6px",
+  "t": "dimension",
+  "d": "Cartão, alerta, popover."
+ },
+ "raio.xl": {
+  "v": "10px",
+  "raw": "10px",
+  "t": "dimension",
+  "d": "Painel grande, diálogo."
+ },
+ "raio.full": {
+  "v": "9999px",
+  "raw": "9999px",
+  "t": "dimension",
+  "d": "Avatar, switch, pílula."
+ },
+ "sombra.xs": {
+  "v": {
+   "color": "#221F1F0D",
+   "offsetX": "0px",
+   "offsetY": "1px",
+   "blur": "2px",
+   "spread": "0px"
+  },
+  "raw": {
+   "color": "#221F1F0D",
+   "offsetX": "0px",
+   "offsetY": "1px",
+   "blur": "2px",
+   "spread": "0px"
+  },
+  "t": "shadow",
+  "d": "Controles (Input, Select, botão outline)."
+ },
+ "sombra.sm": {
+  "v": [
+   {
+    "color": "#221F1F1A",
+    "offsetX": "0px",
+    "offsetY": "1px",
+    "blur": "3px",
+    "spread": "0px"
+   },
+   {
+    "color": "#221F1F1A",
+    "offsetX": "0px",
+    "offsetY": "1px",
+    "blur": "2px",
+    "spread": "-1px"
+   }
+  ],
+  "raw": [
+   {
+    "color": "#221F1F1A",
+    "offsetX": "0px",
+    "offsetY": "1px",
+    "blur": "3px",
+    "spread": "0px"
+   },
+   {
+    "color": "#221F1F1A",
+    "offsetX": "0px",
+    "offsetY": "1px",
+    "blur": "2px",
+    "spread": "-1px"
+   }
+  ],
+  "t": "shadow",
+  "d": "Tooltip."
+ },
+ "sombra.md": {
+  "v": [
+   {
+    "color": "#221F1F1A",
+    "offsetX": "0px",
+    "offsetY": "4px",
+    "blur": "6px",
+    "spread": "-1px"
+   },
+   {
+    "color": "#221F1F1A",
+    "offsetX": "0px",
+    "offsetY": "2px",
+    "blur": "4px",
+    "spread": "-2px"
+   }
+  ],
+  "raw": [
+   {
+    "color": "#221F1F1A",
+    "offsetX": "0px",
+    "offsetY": "4px",
+    "blur": "6px",
+    "spread": "-1px"
+   },
+   {
+    "color": "#221F1F1A",
+    "offsetX": "0px",
+    "offsetY": "2px",
+    "blur": "4px",
+    "spread": "-2px"
+   }
+  ],
+  "t": "shadow",
+  "d": "Popover, lista do Select."
+ },
+ "meio.pptx.cor.dk1": {
+  "v": "#221F1F",
+  "raw": "{primitivo.cor.preto}",
+  "t": "color",
+  "d": "Texto/fundo escuro 1 — texto do corpo."
+ },
+ "meio.pptx.cor.lt1": {
+  "v": "#FFFFFF",
+  "raw": "{primitivo.cor.branco}",
+  "t": "color",
+  "d": "Texto/fundo claro 1 — fundo do slide."
+ },
+ "meio.pptx.cor.dk2": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.azul-empresax}",
+  "t": "color",
+  "d": "Texto/fundo escuro 2 — títulos e filete."
+ },
+ "meio.pptx.cor.lt2": {
+  "v": "#F1F2F2",
+  "raw": "{primitivo.cor.cinza.k05}",
+  "t": "color",
+  "d": "Texto/fundo claro 2 — fundo de bloco/caixa de KPI."
+ },
+ "meio.pptx.cor.accent1": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.serie.claro.azul}",
+  "t": "color",
+  "d": "Ênfase 1 = chart-1."
+ },
+ "meio.pptx.cor.accent2": {
+  "v": "#3795BE",
+  "raw": "{primitivo.cor.serie.claro.ceu}",
+  "t": "color",
+  "d": "Ênfase 2 = chart-2."
+ },
+ "meio.pptx.cor.accent3": {
+  "v": "#A98C70",
+  "raw": "{primitivo.cor.serie.claro.areia}",
+  "t": "color",
+  "d": "Ênfase 3 = chart-3."
+ },
+ "meio.pptx.cor.accent4": {
+  "v": "#B36A8F",
+  "raw": "{primitivo.cor.serie.claro.malva}",
+  "t": "color",
+  "d": "Ênfase 4 = chart-4."
+ },
+ "meio.pptx.cor.accent5": {
+  "v": "#1F3A4D",
+  "raw": "{primitivo.cor.serie.claro.petroleo}",
+  "t": "color",
+  "d": "Ênfase 5 = chart-5."
+ },
+ "meio.pptx.cor.accent6": {
+  "v": "#4A3B2A",
+  "raw": "{primitivo.cor.serie.claro.cafe}",
+  "t": "color",
+  "d": "Ênfase 6 — café (só no Office/Power BI)."
+ },
+ "meio.pptx.cor.hlink": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.azul-empresax}",
+  "t": "color",
+  "d": "Hiperlink."
+ },
+ "meio.pptx.cor.folHlink": {
+  "v": "#135B93",
+  "raw": "{primitivo.cor.azul-descritor}",
+  "t": "color",
+  "d": "Hiperlink visitado (azul do descritor, p. 16)."
+ },
+ "meio.pptx.fonte.major": {
+  "v": "Arial",
+  "raw": "{tipografia.familia.substituta}",
+  "t": "fontFamily",
+  "d": "Fonte de títulos (a:majorFont/a:latin): Arial, substituta declarada da Helvetica (decisão 4). A Helvetica não vem no Windows e não deve ser incorporada sem licença."
+ },
+ "meio.pptx.fonte.minor": {
+  "v": "Arial",
+  "raw": "{tipografia.familia.substituta}",
+  "t": "fontFamily",
+  "d": "Fonte do corpo (a:minorFont/a:latin)."
+ },
+ "meio.pptx.slide.largura": {
+  "v": 13.333,
+  "raw": 13.333,
+  "t": "number",
+  "d": "Polegadas (33,867 cm) — 16:9."
+ },
+ "meio.pptx.slide.altura": {
+  "v": 7.5,
+  "raw": 7.5,
+  "t": "number",
+  "d": "Polegadas (19,05 cm)."
+ },
+ "meio.pptx.slide.margem": {
+  "v": 0.5,
+  "raw": 0.5,
+  "t": "number",
+  "d": "Polegadas nas quatro bordas [inferido]; a assinatura respeita a área X."
+ },
+ "meio.pptx.slide.colunas": {
+  "v": 12,
+  "raw": 12,
+  "t": "number",
+  "d": "Colunas da grade [inferido]."
+ },
+ "meio.pptx.slide.medianiz": {
+  "v": 0.167,
+  "raw": 0.167,
+  "t": "number",
+  "d": "Polegadas (≈ 4 mm, 12 pt) [inferido]."
+ },
+ "meio.dashboard.cor.texto": {
+  "v": "#163247",
+  "raw": "{primitivo.cor.dashboard.texto}",
+  "t": "color",
+  "d": "Texto principal, números dos cartões."
+ },
+ "meio.dashboard.cor.texto-secundario": {
+  "v": "#566978",
+  "raw": "{primitivo.cor.dashboard.texto-secundario}",
+  "t": "color",
+  "d": "Metadados, eixos, data de corte."
+ },
+ "meio.dashboard.cor.pagina": {
+  "v": "#F3F7F9",
+  "raw": "{primitivo.cor.dashboard.pagina}",
+  "t": "color",
+  "d": "Fundo da página."
+ },
+ "meio.dashboard.cor.cartao": {
+  "v": "#FFFFFF",
+  "raw": "{primitivo.cor.dashboard.cartao}",
+  "t": "color",
+  "d": "Fundo dos visuais e cartões."
+ },
+ "meio.dashboard.cor.borda": {
+  "v": "#E3EBF0",
+  "raw": "{primitivo.cor.dashboard.borda}",
+  "t": "color",
+  "d": "Borda decorativa dos cartões."
+ },
+ "meio.dashboard.cor.primary": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.azul-empresax}",
+  "t": "color",
+  "d": "Marca, títulos, selecionado, série única."
+ },
+ "meio.dashboard.cor.traco": {
+  "v": "#C5D8EA",
+  "raw": "{marca.traco.cor}",
+  "t": "color",
+  "d": "Traço entre a assinatura e o nome da área."
+ },
+ "meio.dashboard.cor.nome-area": {
+  "v": "#135B93",
+  "raw": "{marca.nome-area.cor}",
+  "t": "color",
+  "d": "'Central de / Balanças'."
+ },
+ "meio.dashboard.pagina.largura": {
+  "v": 1600,
+  "raw": 1600,
+  "t": "number",
+  "d": "px."
+ },
+ "meio.dashboard.pagina.altura": {
+  "v": 900,
+  "raw": 900,
+  "t": "number",
+  "d": "px."
+ },
+ "meio.dashboard.pagina.margem": {
+  "v": 24,
+  "raw": 24,
+  "t": "number",
+  "d": "px nas quatro bordas [dashboard]."
+ },
+ "meio.dashboard.pagina.espaco": {
+  "v": 12,
+  "raw": 12,
+  "t": "number",
+  "d": "px entre blocos [dashboard]."
+ },
+ "meio.powerbi.dataColors.1": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.serie.claro.azul}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.powerbi.dataColors.2": {
+  "v": "#3795BE",
+  "raw": "{primitivo.cor.serie.claro.ceu}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.powerbi.dataColors.3": {
+  "v": "#A98C70",
+  "raw": "{primitivo.cor.serie.claro.areia}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.powerbi.dataColors.4": {
+  "v": "#B36A8F",
+  "raw": "{primitivo.cor.serie.claro.malva}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.powerbi.dataColors.5": {
+  "v": "#1F3A4D",
+  "raw": "{primitivo.cor.serie.claro.petroleo}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.powerbi.dataColors.6": {
+  "v": "#4A3B2A",
+  "raw": "{primitivo.cor.serie.claro.cafe}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.powerbi.cor.background": {
+  "v": "#FFFFFF",
+  "raw": "{primitivo.cor.dashboard.cartao}",
+  "t": "color",
+  "d": "Fundo dos visuais (branco)."
+ },
+ "meio.powerbi.cor.foreground": {
+  "v": "#163247",
+  "raw": "{primitivo.cor.dashboard.texto}",
+  "t": "color",
+  "d": "Texto (azul-escuro do dashboard, decisão 1)."
+ },
+ "meio.powerbi.cor.tableAccent": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.azul-empresax}",
+  "t": "color",
+  "d": "Destaque de tabela/matriz."
+ },
+ "meio.powerbi.cor.good": {
+  "v": "#239874",
+  "raw": "{primitivo.cor.status.claro.em-dia.grafico}",
+  "t": "color",
+  "d": "Bom = em dia."
+ },
+ "meio.powerbi.cor.neutral": {
+  "v": "#C2820F",
+  "raw": "{primitivo.cor.status.claro.ate-30.grafico}",
+  "t": "color",
+  "d": "Neutro/atenção = até 30 dias."
+ },
+ "meio.powerbi.cor.bad": {
+  "v": "#D84A52",
+  "raw": "{primitivo.cor.status.claro.vencida.grafico}",
+  "t": "color",
+  "d": "Ruim = vencida."
+ },
+ "meio.powerbi.cor.maximum": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.serie-seq.claro.2}",
+  "t": "color",
+  "d": "Gradiente sequencial — máximo (serie-seq-2, azul EMPRESAX). A interpolação RGB do Power BI entre seq-4 e seq-2 passa pelo seq-3 (meio ≈ #548EC6); o seq-1 (#092340) fica para séries discretas."
+ },
+ "meio.powerbi.cor.center": {
+  "v": "#5590CC",
+  "raw": "{primitivo.cor.serie-seq.claro.3}",
+  "t": "color",
+  "d": "Gradiente — centro (serie-seq-3), em escala de 3 cores."
+ },
+ "meio.powerbi.cor.minimum": {
+  "v": "#A9C6E8",
+  "raw": "{primitivo.cor.serie-seq.claro.4}",
+  "t": "color",
+  "d": "Gradiente sequencial — mínimo (serie-seq-4; abaixo de 3:1 com o branco: usar com rótulo ou borda)."
+ },
+ "meio.powerbi.cor.null": {
+  "v": "#808284",
+  "raw": "{primitivo.cor.cinza.k60}",
+  "t": "color",
+  "d": "Sem dado."
+ },
+ "meio.powerbi.fonte": {
+  "v": "Arial",
+  "raw": "{tipografia.familia.substituta}",
+  "t": "fontFamily",
+  "d": "fontFace de todas as textClasses."
+ },
+ "meio.powerbi.textClasses.label": {
+  "v": 10.5,
+  "raw": "{tipografia.escala.powerbi-pt.nota}",
+  "t": "number",
+  "d": "Rótulos, eixos, legendas."
+ },
+ "meio.powerbi.textClasses.header": {
+  "v": 12,
+  "raw": "{tipografia.escala.powerbi-pt.corpo}",
+  "t": "number",
+  "d": "Cabeçalhos de tabela, segmentadores."
+ },
+ "meio.powerbi.textClasses.title": {
+  "v": 15,
+  "raw": "{tipografia.escala.powerbi-pt.titulo}",
+  "t": "number",
+  "d": "Título de visual."
+ },
+ "meio.powerbi.textClasses.callout": {
+  "v": 30,
+  "raw": "{tipografia.escala.powerbi-pt.numero}",
+  "t": "number",
+  "d": "Número do cartão."
+ },
+ "meio.word.pagina.margem-superior": {
+  "v": 18,
+  "raw": 18,
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.pagina.margem-inferior": {
+  "v": 20,
+  "raw": 20,
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.pagina.margem-esquerda": {
+  "v": 16,
+  "raw": 16,
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.pagina.margem-direita": {
+  "v": 16,
+  "raw": 16,
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.pagina.colunas": {
+  "v": 12,
+  "raw": 12,
+  "t": "number",
+  "d": "Grade de 12 colunas, medianiz 4 mm (área útil 178 × 259 mm)."
+ },
+ "meio.word.estilo.normal.fonte": {
+  "v": "Arial",
+  "raw": "{tipografia.familia.substituta}",
+  "t": "fontFamily",
+  "d": ""
+ },
+ "meio.word.estilo.normal.tamanho": {
+  "v": 10,
+  "raw": "{tipografia.escala.impressao-pt.corpo}",
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.estilo.normal.cor": {
+  "v": "#221F1F",
+  "raw": "{primitivo.cor.preto}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.word.estilo.normal.entrelinha": {
+  "v": 1.45,
+  "raw": "{tipografia.entrelinha.corpo}",
+  "t": "number",
+  "d": "Múltiplos."
+ },
+ "meio.word.estilo.normal.espaco-depois": {
+  "v": 6,
+  "raw": 6,
+  "t": "number",
+  "d": "pt."
+ },
+ "meio.word.estilo.titulo.tamanho": {
+  "v": 32,
+  "raw": "{tipografia.escala.impressao-pt.display}",
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.estilo.titulo.peso": {
+  "v": 700,
+  "raw": "{tipografia.peso.negrito}",
+  "t": "fontWeight",
+  "d": ""
+ },
+ "meio.word.estilo.titulo.cor": {
+  "v": "#221F1F",
+  "raw": "{primitivo.cor.preto}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.word.estilo.titulo.entrelinha": {
+  "v": 1.15,
+  "raw": "{tipografia.entrelinha.titulo}",
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.estilo.subtitulo.tamanho": {
+  "v": 14,
+  "raw": "{tipografia.escala.impressao-pt.titulo-2}",
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.estilo.subtitulo.cor": {
+  "v": "#57585A",
+  "raw": "{primitivo.cor.cinza.k80}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.word.estilo.titulo-1.tamanho": {
+  "v": 22,
+  "raw": "{tipografia.escala.impressao-pt.titulo-1}",
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.estilo.titulo-1.peso": {
+  "v": 700,
+  "raw": "{tipografia.peso.negrito}",
+  "t": "fontWeight",
+  "d": ""
+ },
+ "meio.word.estilo.titulo-1.cor": {
+  "v": "#221F1F",
+  "raw": "{primitivo.cor.preto}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.word.estilo.titulo-1.cor-filete": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.azul-empresax}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.word.estilo.titulo-1.espaco-antes": {
+  "v": 24,
+  "raw": 24,
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.estilo.titulo-1.espaco-depois": {
+  "v": 12,
+  "raw": 12,
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.estilo.titulo-2.tamanho": {
+  "v": 14,
+  "raw": "{tipografia.escala.impressao-pt.titulo-2}",
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.estilo.titulo-2.peso": {
+  "v": 700,
+  "raw": "{tipografia.peso.negrito}",
+  "t": "fontWeight",
+  "d": ""
+ },
+ "meio.word.estilo.titulo-2.cor": {
+  "v": "#221F1F",
+  "raw": "{primitivo.cor.preto}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.word.estilo.titulo-2.espaco-antes": {
+  "v": 18,
+  "raw": 18,
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.estilo.titulo-2.espaco-depois": {
+  "v": 6,
+  "raw": 6,
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.estilo.titulo-3.tamanho": {
+  "v": 11,
+  "raw": "{tipografia.escala.impressao-pt.titulo-3}",
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.estilo.titulo-3.peso": {
+  "v": 700,
+  "raw": "{tipografia.peso.negrito}",
+  "t": "fontWeight",
+  "d": ""
+ },
+ "meio.word.estilo.titulo-3.cor": {
+  "v": "#221F1F",
+  "raw": "{primitivo.cor.preto}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.word.estilo.titulo-3.espaco-antes": {
+  "v": 12,
+  "raw": 12,
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.estilo.titulo-3.espaco-depois": {
+  "v": 4,
+  "raw": 4,
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.estilo.rotulo.tamanho": {
+  "v": 7.5,
+  "raw": "{tipografia.escala.impressao-pt.rotulo}",
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.estilo.rotulo.peso": {
+  "v": 700,
+  "raw": "{tipografia.peso.negrito}",
+  "t": "fontWeight",
+  "d": ""
+ },
+ "meio.word.estilo.rotulo.cor": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.azul-empresax}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.word.estilo.legenda.tamanho": {
+  "v": 8,
+  "raw": "{tipografia.escala.impressao-pt.nota}",
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.estilo.legenda.cor": {
+  "v": "#57585A",
+  "raw": "{primitivo.cor.cinza.k80}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.word.estilo.nota.tamanho": {
+  "v": 8,
+  "raw": "{tipografia.escala.impressao-pt.nota}",
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.estilo.nota.cor": {
+  "v": "#57585A",
+  "raw": "{primitivo.cor.cinza.k80}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.word.estilo.aviso.fundo": {
+  "v": "#F1F2F2",
+  "raw": "{primitivo.cor.cinza.k05}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.word.estilo.aviso.cor-borda": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.azul-empresax}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.word.estilo.hiperlink.cor": {
+  "v": "#0057A5",
+  "raw": "{primitivo.cor.azul-empresax}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.word.estilo.tabela.cabecalho-tamanho": {
+  "v": 8,
+  "raw": "{tipografia.escala.impressao-pt.nota}",
+  "t": "number",
+  "d": ""
+ },
+ "meio.word.estilo.tabela.cabecalho-cor": {
+  "v": "#57585A",
+  "raw": "{primitivo.cor.cinza.k80}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.word.estilo.tabela.linha": {
+  "v": "#E6E7E8",
+  "raw": "{primitivo.cor.cinza.k10}",
+  "t": "color",
+  "d": ""
+ },
+ "meio.word.estilo.tabela.regua": {
+  "v": "#221F1F",
+  "raw": "{primitivo.cor.preto}",
+  "t": "color",
+  "d": ""
+ }
+}

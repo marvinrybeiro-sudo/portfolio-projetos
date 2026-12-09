@@ -1,0 +1,62 @@
+/// Registros da rotina. Grão: 1 registro × pessoa × indicador × data (D-2: uma inspeção com risco crítico = SIM gera 1 AST e 1 RC). Só participantes, na vigência e no período de carga.
+table fRegistroRotina
+	lineageTag: 0d5bca2d-5f09-4d1f-92b9-49455b9ea3af
+
+	column ChavePessoa
+		dataType: string
+		isHidden
+		lineageTag: 82a28961-ce16-42a6-8e65-5be7ceae739d
+		summarizeBy: none
+		sourceColumn: ChavePessoa
+
+		annotation SummarizationSetBy = User
+
+	column Data
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: b6dd7f66-9f26-4ca1-896b-2acabb505c04
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = User
+
+	column Indicador
+		dataType: string
+		isHidden
+		lineageTag: 0af8e8bb-0105-4710-b31a-81a71a592a90
+		summarizeBy: none
+		sourceColumn: Indicador
+
+		annotation SummarizationSetBy = User
+
+	/// Lista ou arquivo de onde veio o registro.
+	column Origem
+		dataType: string
+		lineageTag: 231df001-7cfa-43a7-9f19-9463368e24b2
+		summarizeBy: none
+		sourceColumn: Origem
+
+		annotation SummarizationSetBy = User
+
+	/// Data de modificação do arquivo lido (vazio para listas).
+	column DataArquivo
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 4078f347-c28f-4449-880b-fe43f75ca5c2
+		summarizeBy: none
+		sourceColumn: DataArquivo
+
+		annotation SummarizationSetBy = User
+
+	partition fRegistroRotina = m
+		mode: import
+		queryGroup: Modelo
+		source =
+				let
+				    Juntas = Table.Combine({stgDDS, stgInspecao, stgATP, stgTM, stgCCFV, stgInova, stgNotifPare}),
+				    Final = Table.TransformColumnTypes(Juntas, {{"ChavePessoa", type text}, {"Data", type date}, {"Indicador", type text}, {"Origem", type text}, {"DataArquivo", type date}})
+				in
+				    Final
+
+	annotation PBI_ResultType = Table

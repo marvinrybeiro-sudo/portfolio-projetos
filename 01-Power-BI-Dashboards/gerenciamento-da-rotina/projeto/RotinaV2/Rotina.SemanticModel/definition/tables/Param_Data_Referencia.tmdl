@@ -1,0 +1,17 @@
+/// Data de referência para QA ("como estava em"): desconectada; sem seleção, as medidas usam hoje. Não salvar seleção em página publicada.
+table Param_Data_Referencia
+	lineageTag: 435093cc-3d1d-498b-84a1-7a6f9ec22e0d
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 704dc626-77bf-4a7f-9c20-b990198826cf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Data]
+
+		annotation SummarizationSetBy = User
+
+	partition Param_Data_Referencia = calculated
+		mode: import
+		source = SELECTCOLUMNS ( dCalendario, "Data", dCalendario[Data] )

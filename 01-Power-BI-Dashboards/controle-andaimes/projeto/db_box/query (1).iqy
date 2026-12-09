@@ -1,0 +1,16 @@
+WEB
+1
+https://contoso.sharepoint.com/teams/TIMEPLAN/_vti_bin/owssvr.dll?XMLDATA=1&List=1b7309a8-b6c6-4879-7ae4-b81ca62a5ed6&View=DE98F605-A36F-4AB6-3FC9-FA0DA6B1E46F&RowLimit=0&RootFolder=
+
+Selection=1b7309a8-b6c6-4879-7ae4-b81ca62a5ed6-DE98F605-A36F-4AB6-3FC9-FA0DA6B1E46F
+EditWebPage=
+Formatting=None
+PreFormattedTextToColumns=True
+ConsecutiveDelimitersAsOne=True
+SingleBlockTextImport=False
+DisableDateRecognition=False
+DisableRedirections=False
+SharePointApplication=https://contoso.sharepoint.com/teams/TIMEPLAN/_vti_bin
+SharePointListView=DE98F605-A36F-4AB6-3FC9-FA0DA6B1E46F
+SharePointListName=1b7309a8-b6c6-4879-7ae4-b81ca62a5ed6
+RootFolder=

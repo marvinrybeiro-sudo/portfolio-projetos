@@ -1,0 +1,12 @@
+﻿DIRETORIA;AREA;E-MAIL GR JR;E- MAIL GR SR;GERENTE EXECUTIVO;ID
+REFINARIA;PRECIPITAÇÃO A;gerente.jr01@exemplo.com;gerente.sr01@exemplo.com;;1
+REFINARIA;DIGESTÃO PROCESSO;gerente.jr02@exemplo.com;gerente.sr01@exemplo.com;;2
+REFINARIA;UTILIDADES OPERAÇÃO;gerente.jr03@exemplo.com;gerente.sr02@exemplo.com;;3
+REFINARIA;CALCINAÇÃO MANUTENÇÃO;gerente.jr04@exemplo.com;gerente.sr02@exemplo.com;;4
+PORTO;CC: 0101 - MANUTENÇÃO;gerente.jr05@exemplo.com;gerente.sr03@exemplo.com;;5
+PORTO;CC: 0101 - PCM;gerente.jr06@exemplo.com;gerente.sr03@exemplo.com;;6
+PORTO;CC: 0303 - RETROPORTO OPERAÇÃO;gerente.jr07@exemplo.com;gerente.sr03@exemplo.com;;7
+REDUÇÃO;ELETRODOS;gerente.jr08@exemplo.com;gerente.sr04@exemplo.com;;8
+REDUÇÃO;LINGOTAMENTO;gerente.jr09@exemplo.com;gerente.sr04@exemplo.com;;9
+PAE;ALMOXARIFADO;gerente.jr10@exemplo.com;gerente.sr05@exemplo.com;;10
+REFINARIA;PRECIPITAÇÃO;gerente.jr01@exemplo.com;gerente.sr01@exemplo.com;;11

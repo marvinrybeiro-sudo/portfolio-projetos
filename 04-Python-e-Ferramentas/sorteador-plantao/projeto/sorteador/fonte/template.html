@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorteador de Plantão PC&amp;S 2027 · EMPRESAX</title>
+<style>
+/*TOKENS*/
+/*APP_CSS*/
+</style>
+</head>
+<body>
+<header class="topo">
+  <img src="{{LOGO}}" alt="EMPRESAX">
+  <div class="sep"></div>
+  <div>
+    <div class="descritor">Planejamento PC&amp;S</div>
+    <h1>Sorteador de Plantão 2027</h1>
+  </div>
+  <div class="acoes">
+    <button class="btn" id="btImportar" title="Carregar a planilha da escala depois de editada no Excel">Importar Excel editado</button>
+    <button class="btn" id="btImprimir">Imprimir</button>
+    <button class="btn primario" id="btExportar">Baixar Excel</button>
+  </div>
+</header>
+<nav class="abas" id="abas">
+  <button data-aba="escala" class="ativa">Escala</button>
+  <button data-aba="painel">Calendário</button>
+  <button data-aba="resumo">Resumo por pessoa</button>
+  <button data-aba="equipe">Equipe e férias</button>
+  <button data-aba="calendario">Feriados</button>
+  <button data-aba="regras">Regras</button>
+</nav>
+<main id="app"></main>
+<footer>Sorteador de Plantão PC&amp;S · versão de {{GERADO}} · funciona sem internet, os dados ficam só neste computador</footer>
+<input type="file" id="arqPlano" accept=".xlsx" hidden>
+<input type="file" id="arqFerias" accept=".xlsx" hidden>
+<div id="toast"></div>
+<div id="carregando"><div class="giro"></div><div id="carregandoTxt">Sorteando…</div></div>
+<script>
+/*DADOS*/
+/*XLSX*/
+/*MOTOR*/
+/*UI*/
+</script>
+</body>
+</html>

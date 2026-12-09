@@ -1,0 +1,66 @@
+table TMProdutividade
+	lineageTag: ff910d82-8e3b-4318-b0e8-28341bdcdacc
+
+	column email
+		dataType: string
+		lineageTag: f36a0b93-a03e-4b9e-b722-e0faf3b1b4db
+		summarizeBy: none
+		sourceColumn: email
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição da Atividade'
+		dataType: string
+		lineageTag: 21d4820d-6322-4db4-8748-f9bdd1fc4cad
+		summarizeBy: none
+		sourceColumn: Descrição da Atividade
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2d3995c7-76e6-42ec-a4d0-1df3c2fe3fe2
+		summarizeBy: none
+		sourceColumn: Data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f883988-35ae-4846-8a37-a28379af34ce
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TMProdutividade = m
+		mode: import
+		queryGroup: 'GerenciamentoRotina [Produtividade]'
+		source =
+				let
+				    Fonte = SharePoint.Tables("https://contoso.sharepoint.com/teams/TIMEPLAN/", [Implementation="2.0", ViewMode="All"]),
+				    #"4c2ae453-a896-5f31-a02d-92a5547dd096" = Fonte{[Id="4c2ae453-a896-5f31-a02d-92a5547dd096"]}[Items],
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"4c2ae453-a896-5f31-a02d-92a5547dd096",{"Descrição da Atividade", "Data de Inicio", "Created By"}),
+				    #"Created By Expandido2" = Table.ExpandListColumn(#"Outras Colunas Removidas1", "Created By"),
+				    #"Created By Expandido3" = Table.ExpandRecordColumn(#"Created By Expandido2", "Created By", {"email"}, {"email"}),
+				    #"Data Extraída1" = Table.TransformColumns(#"Created By Expandido3",{{"Data de Inicio", DateTime.Date, type date}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Data Extraída1",{{"Data de Inicio", "Data"}}),
+				    #"Ano Inserido" = Table.AddColumn(#"Colunas Renomeadas", "Ano", each Date.Year([Data]), Int64.Type),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Ano Inserido", each ([Ano] = AnoAnalise))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

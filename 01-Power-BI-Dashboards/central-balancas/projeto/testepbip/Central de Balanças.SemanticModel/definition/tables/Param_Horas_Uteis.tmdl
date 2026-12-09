@@ -1,0 +1,17 @@
+/// Horas por dia de segunda a sexta, por técnico (0 a 12, de meia em meia hora). Sem seleção, 7.
+table Param_Horas_Uteis
+	lineageTag: 2c0aad34-d180-4e20-bf71-92a15ada3989
+
+	column Horas
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: c74950ad-ac5f-466a-9488-907a50b4d30c
+		summarizeBy: none
+		sourceColumn: [Horas]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Param_Horas_Uteis = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0, 12, 0.5), "Horas", [Value])
+

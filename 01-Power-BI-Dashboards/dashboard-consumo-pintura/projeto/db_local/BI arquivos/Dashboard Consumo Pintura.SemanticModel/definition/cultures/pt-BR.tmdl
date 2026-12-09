@@ -1,0 +1,954 @@
+cultureInfo pt-BR
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "d_area.arearotulo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_area",
+			          "ConceptualProperty": "AreaRotulo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Área": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.frase_resumo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Frase Resumo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Frase": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.tag_kpi_consumo_vs_media": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Tag KPI Consumo vs Media"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "TagKPI1": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.tag_area_selecionada": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Tag Area Selecionada"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "TagArea": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.kpi1_valor": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "KPI1 Valor"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Val1": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.kpi1_linha_1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "KPI1 Linha 1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ref1": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.kpi1_linha_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "KPI1 Linha 2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Var1": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.kpi2_valor": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "KPI2 Valor"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Val2": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.kpi2_linha_1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "KPI2 Linha 1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ref2": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.kpi2_linha_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "KPI2 Linha 2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Var2": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.kpi3_valor": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "KPI3 Valor"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Val3": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.kpi3_linha_1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "KPI3 Linha 1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ref3": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.kpi3_linha_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "KPI3 Linha 2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Var3": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.kpi4_valor": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "KPI4 Valor"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Val4": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.kpi4_linha_1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "KPI4 Linha 1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ref4": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.kpi4_linha_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "KPI4 Linha 2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Var4": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.executado_todas_areas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Executado Todas Areas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tot": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.valor_executado_informado": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Valor Executado Informado"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Parte": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Executado": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.media_mensal_contrato": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Media Mensal Contrato"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Media": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.pct_da_media_mes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Pct da Media Mes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pct": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.texto_pct_da_media": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Texto Pct da Media"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "PctTxt": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.flag_ultimo_mes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Flag Ultimo Mes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Flag": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.fechamentos_de_os": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Fechamentos de OS"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fech": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.metragem_informada": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Metragem Informada"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "M2": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "m²": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.executado_por_m2_informado": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Executado por m2 Informado"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Custo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Custo por m²": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.titulo_grafico_mes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Titulo Grafico Mes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sub": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.executado_area_mes_ref": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Executado Area Mes Ref"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Val": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.pct_do_mes_por_area": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Pct do Mes por Area"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pct": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.rank_area_mes_ref": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Rank Area Mes Ref"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rank": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.flag_area_selecionada": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Flag Area Selecionada"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Flag": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.titulo_grafico_area": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Titulo Grafico Area"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Titulo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.rotulo_mes_referencia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Rotulo Mes Referencia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rot": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.fechamentos_mes_ref": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Fechamentos Mes Ref"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fech": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.metragem_mes_ref": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Metragem Mes Ref"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "M2": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.os": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "OS"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "OS": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.woexibicao": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "WOExibicao"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "WO": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.tag": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Tag"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tag": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.descricao": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Descricao"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Descrição do orçamento": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_os_fechamento.texto_rodape_dados": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_os_fechamento",
+			          "ConceptualProperty": "Texto Rodape Dados"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Linha1": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_calendario.mesrotulo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_calendario",
+			          "ConceptualProperty": "MesRotulo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rot": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Mês": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_calendario.anomes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_calendario",
+			          "ConceptualProperty": "AnoMes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "AnoMes": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_calendario.data": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_calendario",
+			          "ConceptualProperty": "Data"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Período": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "p_area.arearotulo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "p_area",
+			          "ConceptualProperty": "AreaRotulo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Area": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

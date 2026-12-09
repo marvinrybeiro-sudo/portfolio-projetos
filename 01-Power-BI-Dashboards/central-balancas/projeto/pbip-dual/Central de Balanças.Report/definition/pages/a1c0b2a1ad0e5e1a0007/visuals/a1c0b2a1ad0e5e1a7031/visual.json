@@ -1,0 +1,592 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "a1c0b2a1ad0e5e1a7031",
+  "position": {
+    "x": 244,
+    "y": 264,
+    "z": 20,
+    "height": 556,
+    "width": 1332,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hierarquia_Ativos"
+                    }
+                  },
+                  "Property": "Unidade"
+                }
+              },
+              "queryRef": "Hierarquia_Ativos.Unidade",
+              "nativeQueryRef": "Ativo",
+              "displayName": "Ativo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hierarquia_Ativos"
+                    }
+                  },
+                  "Property": "TipoUnidade"
+                }
+              },
+              "queryRef": "Hierarquia_Ativos.TipoUnidade",
+              "nativeQueryRef": "TipoUnidade",
+              "displayName": "TipoUnidade"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hierarquia_Ativos"
+                    }
+                  },
+                  "Property": "UnidadeDescricao"
+                }
+              },
+              "queryRef": "Hierarquia_Ativos.UnidadeDescricao",
+              "nativeQueryRef": "Descricao",
+              "displayName": "Descricao"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Ativos no Escopo dos Certificados"
+                }
+              },
+              "queryRef": "_Medidas.Ativos no Escopo dos Certificados",
+              "nativeQueryRef": "Ativos",
+              "displayName": "Ativos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Última Calibração"
+                }
+              },
+              "queryRef": "_Medidas.Última Calibração",
+              "nativeQueryRef": "Ultima",
+              "displayName": "Ultima"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Próxima Calibração"
+                }
+              },
+              "queryRef": "_Medidas.Próxima Calibração",
+              "nativeQueryRef": "Prazo",
+              "displayName": "Prazo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Próxima WO Released"
+                }
+              },
+              "queryRef": "_Medidas.Próxima WO Released",
+              "nativeQueryRef": "ProxWO",
+              "displayName": "ProxWO"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Número da Próxima WO"
+                }
+              },
+              "queryRef": "_Medidas.Número da Próxima WO",
+              "nativeQueryRef": "NumWO",
+              "displayName": "NumWO"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Dias até a Calibração"
+                }
+              },
+              "queryRef": "_Medidas.Dias até a Calibração",
+              "nativeQueryRef": "Dias",
+              "displayName": "Dias"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Situação da Unidade"
+                }
+              },
+              "queryRef": "_Medidas.Situação da Unidade",
+              "nativeQueryRef": "Situacao",
+              "displayName": "Situacao"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Nº do Último Certificado"
+                }
+              },
+              "queryRef": "_Medidas.Nº do Último Certificado",
+              "nativeQueryRef": "Numero",
+              "displayName": "Numero"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tipo do Último Certificado"
+                }
+              },
+              "queryRef": "_Medidas.Tipo do Último Certificado",
+              "nativeQueryRef": "Tipo",
+              "displayName": "Tipo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Data do Último Certificado"
+                }
+              },
+              "queryRef": "_Medidas.Data do Último Certificado",
+              "nativeQueryRef": "Calibrado",
+              "displayName": "Calibrado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Conferência (Texto)"
+                }
+              },
+              "queryRef": "_Medidas.Conferência (Texto)",
+              "nativeQueryRef": "Arquivamento",
+              "displayName": "Arquivamento"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Link do Último Certificado"
+                }
+              },
+              "queryRef": "_Medidas.Link do Último Certificado",
+              "nativeQueryRef": "PDF",
+              "displayName": "PDF"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Hierarquia_Ativos"
+                  }
+                },
+                "Property": "Unidade"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega/v5.json\",\n  \"description\": \"Lista de certificados por balança ou rota de pesos, idêntica ao protótipo prototipos/certificados/ (05/12/2026): cartão branco com resumo, cabeçalho clicável que ordena, linhas de 36 px, selo de Situação pelo prazo da planilha (Vencido, Vence em breve, Em dia), Prazo (planilha) e Próx. WO (Released futura; vazio = sem WO), selo Pendente de arquivar, ícone do PDF que abre o link em nova aba, rolagem e entrada animada (duracaoEntrada; 0 = estado final). Campos: Ativo, TipoUnidade, Descricao, Ativos, Ultima, Prazo, ProxWO, NumWO, Dias, Situacao, Numero, Tipo, Calibrado, Arquivamento, PDF. Sem filtro cruzado: só recebe os filtros da página (cartões de situação, Diretoria/Área, busca, conferência).\",\n  \"width\": {\n    \"signal\": \"pbiContainerWidth\"\n  },\n  \"height\": {\n    \"signal\": \"pbiContainerHeight\"\n  },\n  \"autosize\": {\n    \"type\": \"none\"\n  },\n  \"padding\": 0,\n  \"background\": \"#FFFFFF\",\n  \"signals\": [\n    {\n      \"name\": \"duracaoEntrada\",\n      \"value\": 600\n    },\n    {\n      \"name\": \"passoEntrada\",\n      \"value\": 25\n    },\n    {\n      \"name\": \"t0\",\n      \"init\": \"now()\"\n    },\n    {\n      \"name\": \"t\",\n      \"init\": \"now()\",\n      \"on\": [\n        {\n          \"events\": {\n            \"type\": \"timer\",\n            \"throttle\": 40\n          },\n          \"update\": \"t - t0 < duracaoEntrada + 80 ? now() : t\"\n        }\n      ]\n    },\n    {\n      \"name\": \"entrada\",\n      \"update\": \"duracaoEntrada > 0 ? t - t0 : 1e9\"\n    },\n    {\n      \"name\": \"duracaoLinha\",\n      \"update\": \"max(1, duracaoEntrada - 12 * passoEntrada)\"\n    },\n    {\n      \"name\": \"topo\",\n      \"value\": 76\n    },\n    {\n      \"name\": \"alturaLinha\",\n      \"value\": 36\n    },\n    {\n      \"name\": \"larguraDesc\",\n      \"update\": \"max(60, width - 1216)\"\n    },\n    {\n      \"name\": \"ordemCampo\",\n      \"value\": \"Dias\",\n      \"on\": [\n        {\n          \"events\": \"@cabecalho:click\",\n          \"update\": \"datum.k == ''PDF'' ? ordemCampo : datum.k\"\n        }\n      ]\n    },\n    {\n      \"name\": \"ordemDir\",\n      \"value\": \"ascending\",\n      \"on\": [\n        {\n          \"events\": \"@cabecalho:click\",\n          \"update\": \"datum.k == ''PDF'' ? ordemDir : (ordemCampo == datum.k ? (ordemDir == ''ascending'' ? ''descending'' : ''ascending'') : ''ascending'')\"\n        }\n      ]\n    },\n    {\n      \"name\": \"totalLinhas\",\n      \"update\": \"length(data(''lista''))\"\n    },\n    {\n      \"name\": \"rolagemMax\",\n      \"update\": \"max(0, totalLinhas * alturaLinha - (height - topo) + 2)\"\n    },\n    {\n      \"name\": \"alturaBarra\",\n      \"update\": \"max(24, (height - topo - 8) * (height - topo) / max(1, totalLinhas * alturaLinha + 2))\"\n    },\n    {\n      \"name\": \"rolagem\",\n      \"value\": 0,\n      \"on\": [\n        {\n          \"events\": \"wheel!\",\n          \"force\": true,\n          \"update\": \"clamp(rolagem + event.deltaY, 0, rolagemMax)\"\n        },\n        {\n          \"events\": {\n            \"signal\": \"rolagemMax\"\n          },\n          \"update\": \"clamp(rolagem, 0, rolagemMax)\"\n        }\n      ]\n    },\n    {\n      \"name\": \"x0\",\n      \"update\": \"8\"\n    },\n    {\n      \"name\": \"w0\",\n      \"update\": \"176\"\n    },\n    {\n      \"name\": \"x1\",\n      \"update\": \"184\"\n    },\n    {\n      \"name\": \"w1\",\n      \"update\": \"larguraDesc\"\n    },\n    {\n      \"name\": \"x2\",\n      \"update\": \"184 + larguraDesc\"\n    },\n    {\n      \"name\": \"w2\",\n      \"update\": \"56\"\n    },\n    {\n      \"name\": \"x3\",\n      \"update\": \"240 + larguraDesc\"\n    },\n    {\n      \"name\": \"w3\",\n      \"update\": \"112\"\n    },\n    {\n      \"name\": \"x4\",\n      \"update\": \"352 + larguraDesc\"\n    },\n    {\n      \"name\": \"w4\",\n      \"update\": \"124\"\n    },\n    {\n      \"name\": \"x5\",\n      \"update\": \"476 + larguraDesc\"\n    },\n    {\n      \"name\": \"w5\",\n      \"update\": \"100\"\n    },\n    {\n      \"name\": \"x6\",\n      \"update\": \"576 + larguraDesc\"\n    },\n    {\n      \"name\": \"w6\",\n      \"update\": \"50\"\n    },\n    {\n      \"name\": \"x7\",\n      \"update\": \"626 + larguraDesc\"\n    },\n    {\n      \"name\": \"w7\",\n      \"update\": \"120\"\n    },\n    {\n      \"name\": \"x8\",\n      \"update\": \"746 + larguraDesc\"\n    },\n    {\n      \"name\": \"w8\",\n      \"update\": \"108\"\n    },\n    {\n      \"name\": \"x9\",\n      \"update\": \"854 + larguraDesc\"\n    },\n    {\n      \"name\": \"w9\",\n      \"update\": \"100\"\n    },\n    {\n      \"name\": \"x10\",\n      \"update\": \"954 + larguraDesc\"\n    },\n    {\n      \"name\": \"w10\",\n      \"update\": \"102\"\n    },\n    {\n      \"name\": \"x11\",\n      \"update\": \"1056 + larguraDesc\"\n    },\n    {\n      \"name\": \"w11\",\n      \"update\": \"108\"\n    },\n    {\n      \"name\": \"x12\",\n      \"update\": \"1164 + larguraDesc\"\n    },\n    {\n      \"name\": \"w12\",\n      \"update\": \"44\"\n    }\n  ],\n  \"data\": [\n    {\n      \"name\": \"dataset\"\n    },\n    {\n      \"name\": \"lista\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"isValid(datum.Ativo)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"Ativos\",\n          \"expr\": \"isValid(datum.Ativos) ? datum.Ativos : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"Descricao\",\n          \"expr\": \"datum.Descricao || ''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"Numero\",\n          \"expr\": \"datum.Numero || ''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"Tipo\",\n          \"expr\": \"datum.Tipo || ''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"Arquivamento\",\n          \"expr\": \"datum.Arquivamento || ''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"pend\",\n          \"expr\": \"datum.Arquivamento == ''Pendente''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"pdfOk\",\n          \"expr\": \"isValid(datum.PDF) && datum.PDF != ''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"tUltima\",\n          \"expr\": \"isValid(datum.Ultima) ? time(toDate(datum.Ultima)) : null\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"tPrazo\",\n          \"expr\": \"isValid(datum.Prazo) ? time(toDate(datum.Prazo)) : null\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"tProxWO\",\n          \"expr\": \"isValid(datum.ProxWO) ? time(toDate(datum.ProxWO)) : null\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"tCalibrado\",\n          \"expr\": \"isValid(datum.Calibrado) ? time(toDate(datum.Calibrado)) : null\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"oSit\",\n          \"expr\": \"datum.Situacao == ''Vencido'' ? 0 : datum.Situacao == ''Vence em breve'' ? 1 : datum.Situacao == ''Em dia'' ? 2 : 3\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"kN\",\n          \"expr\": \"isValid(ordemCampo == ''Ativos'' ? datum.Ativos : ordemCampo == ''Dias'' ? datum.Dias : ordemCampo == ''Ultima'' ? datum.tUltima : ordemCampo == ''Prazo'' ? datum.tPrazo : ordemCampo == ''ProxWO'' ? datum.tProxWO : ordemCampo == ''Calibrado'' ? datum.tCalibrado : ordemCampo == ''Situacao'' ? datum.oSit : 0) ? ordemCampo == ''Ativos'' ? datum.Ativos : ordemCampo == ''Dias'' ? datum.Dias : ordemCampo == ''Ultima'' ? datum.tUltima : ordemCampo == ''Prazo'' ? datum.tPrazo : ordemCampo == ''ProxWO'' ? datum.tProxWO : ordemCampo == ''Calibrado'' ? datum.tCalibrado : ordemCampo == ''Situacao'' ? datum.oSit : 0 : (ordemDir == ''ascending'' ? 1e15 : -1e15)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"kS\",\n          \"expr\": \"indexof([''Ativo'',''Descricao'',''Numero'',''Tipo'',''Arquivamento''], ordemCampo) < 0 ? '''' : (datum[ordemCampo] == '''' ? (ordemDir == ''ascending'' ? ''￿'' : '''') : lower(datum[ordemCampo]))\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"kD\",\n          \"expr\": \"isValid(datum.Dias) ? datum.Dias : 1e9\"\n        },\n        {\n          \"type\": \"collect\",\n          \"sort\": {\n            \"field\": [\n              \"kS\",\n              \"kN\",\n              \"kD\"\n            ],\n            \"order\": [\n              {\n                \"signal\": \"ordemDir\"\n              },\n              {\n                \"signal\": \"ordemDir\"\n              },\n              \"ascending\"\n            ]\n          }\n        },\n        {\n          \"type\": \"window\",\n          \"ops\": [\n            \"row_number\"\n          ],\n          \"as\": [\n            \"linhaN\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"y0\",\n          \"expr\": \"(datum.linhaN - 1) * alturaLinha\"\n        }\n      ]\n    },\n    {\n      \"name\": \"comPdf\",\n      \"source\": \"lista\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.pdfOk\"\n        }\n      ]\n    },\n    {\n      \"name\": \"resumo\",\n      \"source\": \"lista\",\n      \"transform\": [\n        {\n          \"type\": \"formula\",\n          \"as\": \"eB\",\n          \"expr\": \"datum.TipoUnidade == ''Balança'' ? 1 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"eR\",\n          \"expr\": \"datum.TipoUnidade == ''Rota de pesos'' ? 1 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"eP\",\n          \"expr\": \"datum.TipoUnidade == ''Rota de pesos'' ? datum.Ativos : 0\"\n        },\n        {\n          \"type\": \"aggregate\",\n          \"fields\": [\n            \"eB\",\n            \"eR\",\n            \"eP\"\n          ],\n          \"ops\": [\n            \"sum\",\n            \"sum\",\n            \"sum\"\n          ],\n          \"as\": [\n            \"nB\",\n            \"nR\",\n            \"nP\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"texto\",\n          \"expr\": \"datum.nB + (datum.nB == 1 ? '' balança'' : '' balanças'') + '' · '' + datum.nR + (datum.nR == 1 ? '' rota'' : '' rotas'') + '' ('' + format(datum.nP, '',d'') + (datum.nP == 1 ? '' peso)'' : '' pesos)'')\"\n        }\n      ]\n    },\n    {\n      \"name\": \"colunas\",\n      \"values\": [\n        {\n          \"k\": \"Ativo\",\n          \"rotulo\": \"Ativo\",\n          \"i\": 0,\n          \"dir\": false,\n          \"x0\": null\n        },\n        {\n          \"k\": \"Descricao\",\n          \"rotulo\": \"Descrição\",\n          \"i\": 1,\n          \"dir\": false,\n          \"x0\": null\n        },\n        {\n          \"k\": \"Ativos\",\n          \"rotulo\": \"Ativos\",\n          \"i\": 2,\n          \"dir\": true,\n          \"x0\": null\n        },\n        {\n          \"k\": \"Ultima\",\n          \"rotulo\": \"Últ. calibração\",\n          \"i\": 3,\n          \"dir\": false,\n          \"x0\": null\n        },\n        {\n          \"k\": \"Prazo\",\n          \"rotulo\": \"Prazo (planilha)\",\n          \"i\": 4,\n          \"dir\": false,\n          \"x0\": null\n        },\n        {\n          \"k\": \"ProxWO\",\n          \"rotulo\": \"Próx. WO\",\n          \"i\": 5,\n          \"dir\": false,\n          \"x0\": null\n        },\n        {\n          \"k\": \"Dias\",\n          \"rotulo\": \"Dias\",\n          \"i\": 6,\n          \"dir\": true,\n          \"x0\": null\n        },\n        {\n          \"k\": \"Situacao\",\n          \"rotulo\": \"Situação\",\n          \"i\": 7,\n          \"dir\": false,\n          \"x0\": null\n        },\n        {\n          \"k\": \"Numero\",\n          \"rotulo\": \"Nº certificado\",\n          \"i\": 8,\n          \"dir\": false,\n          \"x0\": null\n        },\n        {\n          \"k\": \"Tipo\",\n          \"rotulo\": \"Tipo\",\n          \"i\": 9,\n          \"dir\": false,\n          \"x0\": null\n        },\n        {\n          \"k\": \"Calibrado\",\n          \"rotulo\": \"Calibrado em\",\n          \"i\": 10,\n          \"dir\": false,\n          \"x0\": null\n        },\n        {\n          \"k\": \"Arquivamento\",\n          \"rotulo\": \"Arquivamento\",\n          \"i\": 11,\n          \"dir\": false,\n          \"x0\": null\n        },\n        {\n          \"k\": \"PDF\",\n          \"rotulo\": \"PDF\",\n          \"i\": 12,\n          \"dir\": true,\n          \"x0\": null\n        }\n      ],\n      \"transform\": [\n        {\n          \"type\": \"formula\",\n          \"as\": \"x\",\n          \"expr\": \"[x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12][datum.i]\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"w\",\n          \"expr\": \"[w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11,w12][datum.i]\"\n        }\n      ]\n    }\n  ],\n  \"marks\": [\n    {\n      \"type\": \"rect\",\n      \"name\": \"fundo\",\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 0\n          },\n          \"y\": {\n            \"value\": 0\n          },\n          \"width\": {\n            \"signal\": \"width\"\n          },\n          \"height\": {\n            \"signal\": \"height\"\n          },\n          \"fill\": {\n            \"value\": \"#FFFFFF\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 12\n          },\n          \"y\": {\n            \"value\": 20.0\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"align\": {\n            \"value\": \"left\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 16\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"value\": \"#163247\"\n          },\n          \"text\": {\n            \"signal\": \"totalLinhas + (totalLinhas == 1 ? '' item'' : '' itens'')\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"resumo\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"12 + length('''' + totalLinhas) * 8.9 + 50 + 14\"\n          },\n          \"y\": {\n            \"value\": 20.0\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fill\": {\n            \"value\": \"#566978\"\n          },\n          \"text\": {\n            \"signal\": \"datum.texto\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"width - 12\"\n          },\n          \"y\": {\n            \"value\": 20.0\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"align\": {\n            \"value\": \"right\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fontWeight\": {\n            \"value\": \"normal\"\n          },\n          \"fill\": {\n            \"value\": \"#566978\"\n          },\n          \"text\": {\n            \"value\": \"Pesos de uma rota são calibrados juntos · clique no cabeçalho para ordenar\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"rule\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 0\n          },\n          \"x2\": {\n            \"signal\": \"width\"\n          },\n          \"y\": {\n            \"value\": 39.5\n          },\n          \"stroke\": {\n            \"value\": \"#E3EBF0\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 0\n          },\n          \"y\": {\n            \"value\": 40\n          },\n          \"width\": {\n            \"signal\": \"width\"\n          },\n          \"height\": {\n            \"value\": 36\n          },\n          \"fill\": {\n            \"value\": \"#E6EFF8\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"name\": \"cabecalho\",\n      \"from\": {\n        \"data\": \"colunas\"\n      },\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"datum.x - 2\"\n          },\n          \"y\": {\n            \"value\": 40\n          },\n          \"width\": {\n            \"signal\": \"datum.w + 4\"\n          },\n          \"height\": {\n            \"value\": 36\n          },\n          \"fill\": {\n            \"value\": \"transparent\"\n          },\n          \"cursor\": {\n            \"signal\": \"datum.k == ''PDF'' ? ''default'' : ''pointer''\"\n          }\n        },\n        \"hover\": {\n          \"fill\": {\n            \"signal\": \"datum.k == ''PDF'' ? ''transparent'' : ''#D6E4F2''\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"colunas\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"datum.dir ? datum.x + datum.w - 6 : datum.x + 6\"\n          },\n          \"y\": {\n            \"value\": 58.0\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"align\": {\n            \"signal\": \"datum.dir ? ''right'' : ''left''\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"value\": \"#123E60\"\n          },\n          \"text\": {\n            \"signal\": \"datum.rotulo + (ordemCampo == datum.k ? (ordemDir == ''ascending'' ? '' ▲'' : '' ▼'') : '''')\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"group\",\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 0\n          },\n          \"y\": {\n            \"signal\": \"topo\"\n          },\n          \"width\": {\n            \"signal\": \"width\"\n          },\n          \"height\": {\n            \"signal\": \"height - topo\"\n          },\n          \"clip\": {\n            \"value\": true\n          }\n        }\n      },\n      \"marks\": [\n        {\n          \"type\": \"rect\",\n          \"name\": \"linha\",\n          \"from\": {\n            \"data\": \"lista\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 0\n              },\n              \"width\": {\n                \"signal\": \"width\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"height\": {\n                \"signal\": \"alturaLinha\"\n              },\n              \"fill\": {\n                \"value\": \"#FFFFFF\"\n              },\n              \"tooltip\": {\n                \"signal\": \"{''Ativo'': datum.Ativo + (datum.TipoUnidade == ''Rota de pesos'' ? '' · '' + datum.Ativos + (datum.Ativos == 1 ? '' peso'' : '' pesos'') : ''''), ''Descrição'': datum.Descricao || ''—'', ''Calibração (planilha)'': ''última em '' + (isValid(datum.Ultima) ? timeFormat(time(toDate(datum.Ultima)) + 43200000, ''%d/%m/%Y'') : ''—'') + '' · próxima em '' + (isValid(datum.Prazo) ? timeFormat(time(toDate(datum.Prazo)) + 43200000, ''%d/%m/%Y'') : ''—'') + '' (regra da Visão Operacional)'', ''Próxima WO'': isValid(datum.ProxWO) ? (isValid(datum.ProxWO) ? timeFormat(time(toDate(datum.ProxWO)) + 43200000, ''%d/%m/%Y'') : ''—'') + '' · WO '' + datum.NumWO : ''sem WO Released futura'', ''Último certificado'': datum.Numero ? datum.Tipo + '' '' + datum.Numero + '' · calibrado em '' + (isValid(datum.Calibrado) ? timeFormat(time(toDate(datum.Calibrado)) + 43200000, ''%d/%m/%Y'') : ''—'') : ''nenhum arquivado'', ''Arquivamento'': datum.pend ? ''Pendente: a planilha registra calibração em '' + (isValid(datum.Ultima) ? timeFormat(time(toDate(datum.Ultima)) + 43200000, ''%d/%m/%Y'') : ''—'') + '', mais nova que o último certificado'' : ''Arquivado''}\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            },\n            \"hover\": {\n              \"fill\": {\n                \"value\": \"#F3F8FC\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rule\",\n          \"from\": {\n            \"data\": \"lista\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 0\n              },\n              \"x2\": {\n                \"signal\": \"width\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + alturaLinha - 0.5\"\n              },\n              \"stroke\": {\n                \"value\": \"#E3EBF0\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"from\": {\n            \"data\": \"lista\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"x7\"\n              },\n              \"width\": {\n                \"signal\": \"w7\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"height\": {\n                \"signal\": \"alturaLinha - 1\"\n              },\n              \"fill\": {\n                \"signal\": \"datum.Situacao == ''Vencido'' ? ''#FBEAEB'' : datum.Situacao == ''Vence em breve'' ? ''#FDF3DC'' : datum.Situacao == ''Em dia'' ? ''#E4F4EE'' : ''#EEF2F5''\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"lista\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"x0 + 6\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"align\": {\n                \"value\": \"left\"\n              },\n              \"text\": {\n                \"signal\": \"datum.Ativo\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"value\": \"bold\"\n              },\n              \"fill\": {\n                \"signal\": \"''#163247''\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              },\n              \"limit\": {\n                \"signal\": \"w0 - 12\"\n              },\n              \"ellipsis\": {\n                \"value\": \"…\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"lista\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"x1 + 6\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"align\": {\n                \"value\": \"left\"\n              },\n              \"text\": {\n                \"signal\": \"datum.Descricao\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"value\": \"normal\"\n              },\n              \"fill\": {\n                \"signal\": \"''#566978''\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              },\n              \"limit\": {\n                \"signal\": \"w1 - 12\"\n              },\n              \"ellipsis\": {\n                \"value\": \"…\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"lista\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"x2 + w2 - 6\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"align\": {\n                \"value\": \"right\"\n              },\n              \"text\": {\n                \"signal\": \"datum.Ativos\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"value\": \"normal\"\n              },\n              \"fill\": {\n                \"signal\": \"''#163247''\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"lista\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"x3 + 6\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"align\": {\n                \"value\": \"left\"\n              },\n              \"text\": {\n                \"signal\": \"(isValid(datum.Ultima) ? timeFormat(time(toDate(datum.Ultima)) + 43200000, ''%d/%m/%Y'') : ''—'')\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"value\": \"normal\"\n              },\n              \"fill\": {\n                \"signal\": \"''#163247''\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"lista\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"x4 + 6\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"align\": {\n                \"value\": \"left\"\n              },\n              \"text\": {\n                \"signal\": \"(isValid(datum.Prazo) ? timeFormat(time(toDate(datum.Prazo)) + 43200000, ''%d/%m/%Y'') : ''—'')\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"value\": \"normal\"\n              },\n              \"fill\": {\n                \"signal\": \"''#163247''\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"lista\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"x5 + 6\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"align\": {\n                \"value\": \"left\"\n              },\n              \"text\": {\n                \"signal\": \"isValid(datum.ProxWO) ? (isValid(datum.ProxWO) ? timeFormat(time(toDate(datum.ProxWO)) + 43200000, ''%d/%m/%Y'') : ''—'') : ''sem WO''\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"value\": \"normal\"\n              },\n              \"fill\": {\n                \"signal\": \"isValid(datum.ProxWO) ? ''#163247'' : ''#566978''\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"lista\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"x6 + w6 - 6\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"align\": {\n                \"value\": \"right\"\n              },\n              \"text\": {\n                \"signal\": \"isValid(datum.Dias) ? (datum.Dias < 0 ? ''−'' + format(-datum.Dias, '',d'') : format(datum.Dias, '',d'')) : ''—''\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"signal\": \"datum.Situacao == ''Vencido'' || datum.Situacao == ''Vence em breve'' ? ''bold'' : ''normal''\"\n              },\n              \"fill\": {\n                \"signal\": \"datum.Situacao == ''Vencido'' ? ''#B83740'' : datum.Situacao == ''Vence em breve'' ? ''#8A5A00'' : ''#163247''\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"lista\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"x7 + 6\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"align\": {\n                \"value\": \"left\"\n              },\n              \"text\": {\n                \"signal\": \"datum.Situacao || ''—''\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"value\": \"bold\"\n              },\n              \"fill\": {\n                \"signal\": \"datum.Situacao == ''Vencido'' ? ''#B83740'' : datum.Situacao == ''Vence em breve'' ? ''#8A5A00'' : datum.Situacao == ''Em dia'' ? ''#17694F'' : ''#566978''\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              },\n              \"limit\": {\n                \"signal\": \"w7 - 12\"\n              },\n              \"ellipsis\": {\n                \"value\": \"…\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"lista\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"x8 + 6\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"align\": {\n                \"value\": \"left\"\n              },\n              \"text\": {\n                \"signal\": \"datum.Numero || ''—''\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"value\": \"normal\"\n              },\n              \"fill\": {\n                \"signal\": \"''#163247''\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              },\n              \"limit\": {\n                \"signal\": \"w8 - 12\"\n              },\n              \"ellipsis\": {\n                \"value\": \"…\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"lista\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"x9 + 6\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"align\": {\n                \"value\": \"left\"\n              },\n              \"text\": {\n                \"signal\": \"datum.Tipo || ''—''\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"value\": \"normal\"\n              },\n              \"fill\": {\n                \"signal\": \"''#163247''\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              },\n              \"limit\": {\n                \"signal\": \"w9 - 12\"\n              },\n              \"ellipsis\": {\n                \"value\": \"…\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"lista\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"x10 + 6\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"align\": {\n                \"value\": \"left\"\n              },\n              \"text\": {\n                \"signal\": \"(isValid(datum.Calibrado) ? timeFormat(time(toDate(datum.Calibrado)) + 43200000, ''%d/%m/%Y'') : ''—'')\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"value\": \"normal\"\n              },\n              \"fill\": {\n                \"signal\": \"datum.pend ? ''#566978'' : ''#163247''\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"from\": {\n            \"data\": \"lista\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"x11 + 6\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 5\"\n              },\n              \"width\": {\n                \"signal\": \"w11 - 12\"\n              },\n              \"height\": {\n                \"value\": 26\n              },\n              \"cornerRadius\": {\n                \"value\": 4\n              },\n              \"fill\": {\n                \"signal\": \"datum.pend ? ''#E6EFF8'' : ''transparent''\"\n              },\n              \"stroke\": {\n                \"signal\": \"datum.pend ? ''#C5D8EA'' : ''transparent''\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"from\": {\n            \"data\": \"lista\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"x11 + 6 + 8\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0\"\n              },\n              \"baseline\": {\n                \"value\": \"middle\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"signal\": \"datum.pend ? ''bold'' : ''normal''\"\n              },\n              \"fill\": {\n                \"signal\": \"datum.pend ? ''#0057A5'' : ''#566978''\"\n              },\n              \"text\": {\n                \"signal\": \"datum.pend ? ''Pendente'' : (datum.Arquivamento || ''—'')\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"path\",\n          \"from\": {\n            \"data\": \"comPdf\"\n          },\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"path\": {\n                \"value\": \"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z M14 3v5h5 M9 14h6 M9 17h4\"\n              },\n              \"x\": {\n                \"signal\": \"x12 + w12 - 6 - 22\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 7\"\n              },\n              \"scaleX\": {\n                \"value\": 0.9166666666666666\n              },\n              \"scaleY\": {\n                \"value\": 0.9166666666666666\n              },\n              \"fill\": {\n                \"value\": null\n              },\n              \"stroke\": {\n                \"value\": \"#0057A5\"\n              },\n              \"strokeWidth\": {\n                \"value\": 2\n              },\n              \"strokeCap\": {\n                \"value\": \"round\"\n              },\n              \"strokeJoin\": {\n                \"value\": \"round\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"name\": \"pdf\",\n          \"from\": {\n            \"data\": \"comPdf\"\n          },\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"x12 + w12 - 6 - 27\"\n              },\n              \"y\": {\n                \"signal\": \"(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 3\"\n              },\n              \"width\": {\n                \"value\": 32\n              },\n              \"height\": {\n                \"value\": 30\n              },\n              \"cornerRadius\": {\n                \"value\": 4\n              },\n              \"fill\": {\n                \"value\": \"transparent\"\n              },\n              \"cursor\": {\n                \"value\": \"pointer\"\n              },\n              \"href\": {\n                \"field\": \"PDF\"\n              },\n              \"tooltip\": {\n                \"signal\": \"''Abrir o PDF de '' + datum.Ativo + '' (nova aba)''\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            },\n            \"hover\": {\n              \"fill\": {\n                \"value\": \"#E6EFF8\"\n              }\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"type\": \"text\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"width / 2\"\n          },\n          \"y\": {\n            \"signal\": \"topo + 60\"\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 20\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"value\": \"#163247\"\n          },\n          \"text\": {\n            \"signal\": \"totalLinhas == 0 ? ''Nenhum certificado com estes filtros'' : ''''\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"width / 2\"\n          },\n          \"y\": {\n            \"signal\": \"topo + 90\"\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 16\n          },\n          \"fontWeight\": {\n            \"value\": \"normal\"\n          },\n          \"fill\": {\n            \"value\": \"#566978\"\n          },\n          \"text\": {\n            \"signal\": \"totalLinhas == 0 ? ''Limpe os filtros ou escolha outra situação.'' : ''''\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"width - 6\"\n          },\n          \"width\": {\n            \"value\": 4\n          },\n          \"cornerRadius\": {\n            \"value\": 2\n          },\n          \"y\": {\n            \"signal\": \"topo + 4 + (rolagemMax > 0 ? rolagem / rolagemMax * (height - topo - 8 - alturaBarra) : 0)\"\n          },\n          \"height\": {\n            \"signal\": \"rolagemMax > 0 ? alturaBarra : 0\"\n          },\n          \"fill\": {\n            \"value\": \"#C5D8EA\"\n          }\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"autosize\": {\n    \"type\": \"none\"\n  }\n}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'advanced'"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "554D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1330D"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"Ativo\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"TipoUnidade\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Descricao\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Ativos\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Ultima\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Prazo\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"ProxWO\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"NumWO\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Dias\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Situacao\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Numero\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Tipo\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Calibrado\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Arquivamento\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"PDF\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E3EBF0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lista de balanças e rotas de pesos com situação do prazo pela planilha, próxima WO, último certificado (número, tipo, data, ícone do PDF que abre o link) e conferência de arquivamento. Clique no cabeçalho para ordenar.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "filtro_unidade",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Unidade no Filtro"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "m",
+              "Entity": "_Medidas",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "Comparison": {
+                      "ComparisonKind": 0,
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "m"
+                            }
+                          },
+                          "Property": "Unidade no Filtro"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "null"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

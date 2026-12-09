@@ -1,0 +1,22 @@
+﻿indicador;antes_baseline;eam_balanceado
+HH no horizonte (c/ semanal);1116,5;1499,0
+HH no horizonte (s/ semanal);1116,5;1149,0
+Semanas acima de 35 HH (c/ semanal);9;0
+Semanas acima de 35 HH (s/ semanal);9;0
+Pico semanal HH (c/ semanal);77,0;35,0
+Pico semanal HH (s/ semanal);77,0;28,0
+Semana do pico (n, 1=14/12/2026);39;12
+HH acima de 35 somado (c/ semanal);251,0;0
+Media semanal HH (c/ semanal);21,47;28,83
+Dias uteis acima de 7 HH (c/ semanal);40;15
+Dias uteis acima de 7 HH (s/ semanal);40;5
+Pico diario HH;31,5;14,0
+Dias de fim de semana com carga;7;0
+HH em fim de semana;52,0;0
+Atividades atrasadas em 23/11 (n);36;0
+Atrasadas HH;205,5;0
+Ocorrencias no horizonte;206;257
+Semanas acima de 40 HH;9;0
+HH acima de 40 somado;206,0;0
+WOs lancadas no horizonte;0;139
+HH com WO;0;780,5

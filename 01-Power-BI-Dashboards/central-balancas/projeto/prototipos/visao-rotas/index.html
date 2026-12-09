@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rota do peso na Visão Operacional — protótipo</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra-prototipo" id="barra">
+  <div class="barra-linha">
+    <strong>Protótipo para aprovação</strong>
+    <span class="meta">Rota do peso na dica da árvore, na lista e na dica da agenda · árvore sem nível novo · 1600 × 900 ajustado à janela</span>
+    <div class="grupo" role="group" aria-label="Versão">
+      <span class="rot">Versão</span>
+      <button type="button" data-versao="proposta">Proposta</button>
+      <button type="button" data-versao="atual">Atual (hoje)</button>
+    </div>
+    <a class="ir-rodape" href="#rodape">O que vira Deneb e nativo, campos do modelo ↓</a>
+  </div>
+  <div class="barra-linha">
+    <div class="grupo" id="exemplos" role="group" aria-label="Exemplos"><span class="rot">Exemplos</span></div>
+  </div>
+  <div class="barra-linha nota-exemplo" id="notaExemplo" aria-live="polite"></div>
+</header>
+
+<main class="palco-externo" id="palcoExterno">
+  <div class="palco" id="palco" aria-label="Página Visão Operacional, 1600 por 900">
+    <!-- Menu lateral = imagem de fundo da página (deneb/fundos/menu-visao.png); no PBI os botões são nativos transparentes -->
+    <div class="v assinatura" style="left:244px;top:24px;width:114px;height:77px"><img src="img/empresax-assinatura-cor-456.png" alt="Assinatura EMPRESAX"></div>
+    <div class="v traco" style="left:368px;top:30px;width:1px;height:66px"></div>
+    <div class="v descritor" style="left:379px;top:24px;width:124px;height:77px"><span>Central de</span><span>Balanças</span></div>
+    <div class="v nome-pagina" style="left:534px;top:24px;width:262px;height:77px">Visão Operacional</div>
+
+    <div class="v seg" style="left:812px;top:30px;width:176px;height:64px">
+      <label class="t" for="fDiretoria">Diretoria</label>
+      <select class="c" id="fDiretoria"><option value="">Todos</option></select>
+    </div>
+    <div class="v seg" style="left:1000px;top:30px;width:176px;height:64px">
+      <label class="t" for="fArea">Área</label>
+      <select class="c" id="fArea"><option value="">Todos</option></select>
+    </div>
+    <div class="v seg" style="left:1188px;top:30px;width:228px;height:64px">
+      <label class="t" for="fTag">Buscar TAG</label>
+      <input class="c" id="fTag" list="tags" placeholder="TAG de balança ou peso" autocomplete="off">
+      <datalist id="tags"></datalist>
+    </div>
+    <button type="button" class="v botao-contorno" id="limpar" style="left:1428px;top:38px;width:148px;height:48px">Limpar filtros</button>
+
+    <div class="v" id="vCartoes" style="left:244px;top:120px;width:1332px;height:132px"></div>
+    <div class="v cartao-branco" id="vArvore" style="left:244px;top:264px;width:690px;height:612px"></div>
+
+    <div class="v bloco-azul" style="left:946px;top:264px;width:630px;height:612px">
+      <div class="b1">Agenda e lista: filtradas pelo período</div>
+      <div class="b2">O período não altera os cartões nem a árvore.</div>
+    </div>
+    <div class="v seg" style="left:1268px;top:272px;width:300px;height:56px">
+      <div class="t">Próxima calibração entre</div>
+      <div class="c falso">Todas as datas</div>
+    </div>
+    <div class="v cartao-branco" id="vAgenda" style="left:954px;top:336px;width:614px;height:220px"></div>
+    <div class="v cartao-branco" id="vLista" style="left:954px;top:564px;width:614px;height:304px"></div>
+  </div>
+</main>
+
+<div class="dica" id="dica" role="tooltip" hidden></div>
+
+<footer class="rodape" id="rodape">
+  <section>
+    <h2>O que vira o quê no Power BI</h2>
+    <table>
+      <thead><tr><th>Parte da página</th><th>Vira</th><th>Mudança</th></tr></thead>
+      <tbody>
+        <tr><td>Árvore de ativos</td><td><strong>Deneb</strong> (Vega): <code>deneb/arvore-ativos.json</code></td><td>Só a <strong>dica do peso</strong> ganha "Rota" (código · rótulo do eAM) e "Próx. execução da rota" (data · intervalo). Estrutura, linhas, selos e totais <strong>iguais</strong> (Diretoria › Área › Balança › Peso). <strong>Nó "Pesos não vinculados"</strong> (pesos sem balança): selo âmbar contornado "CORRIGIR NO eAM" no lugar do "N venc.", à direita só "N pesos", dica com as TAGs e a ação — tudo calculado na própria spec (sem campo novo)</td></tr>
+        <tr><td>Próximas calibrações e atrasos</td><td><strong>Deneb</strong>: <code>deneb/proximas-calibracoes.json</code></td><td>Linha do peso: 2ª linha passa a ser "balança • rota AR-..." (ou "• sem rota"). Limite do texto vai até 4 px do selo de prazo. Dica do peso com "Balança", "Rota" e "Próx. execução da rota". Linha da balança igual</td></tr>
+        <tr><td>Agenda semanal</td><td><strong>Deneb</strong>: <code>deneb/agenda-semanal.json</code></td><td>Só a dica: "Pesos: 42 em 1 rota" na coluna e "Rotas: N" na barra de pesos. Barras, cores e cliques iguais</td></tr>
+        <tr><td>Cartões de situação</td><td><strong>Deneb</strong>: <code>deneb/cartoes-situacao.json</code></td><td>Nenhuma (rota não é ativo, não conta em total nenhum)</td></tr>
+        <tr><td>Menu lateral, marca, nome da página, Diretoria, Área, Buscar TAG, período e Limpar filtros</td><td><strong>Nativo</strong> (fundo da página + botões, segmentadores, botão)</td><td>Nenhuma. O período é só desenho aqui</td></tr>
+        <tr><td>Barra de exemplos, Proposta/Atual, esta seção</td><td>Só no protótipo</td><td>Não vão para o Power BI</td></tr>
+      </tbody>
+    </table>
+    <p>Os 4 visuais deste protótipo <strong>são as specs Vega</strong> (as atuais de <code>deneb/</code> e os rascunhos em <code>prototipos/visao-rotas/deneb/</code>, gerados por patch pequeno com <code>gera_specs.py</code>), não imitações. O protótipo faz só o papel do Power BI: calcula as linhas e aplica os filtros.</p>
+  </section>
+
+  <section>
+    <h2>Campos novos e mudança no modelo (pedir ao especialista-dados)</h2>
+    <table>
+      <thead><tr><th>Campo no Deneb</th><th>Visual</th><th>Origem proposta</th><th>Exemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>Rota</code></td><td>Árvore, lista</td><td><strong>Coluna nova</strong> <code>Hierarquia_Ativos[Rota]</code> = <code>Fato_Peso_Calibracao[AssetRoute]</code> nos pesos; vazia nas balanças. A coluna da fato já existe (vem de <code>PESOS - GERAL[Asset Route]</code>)</td><td>AR-LC01-INST-Z01-001</td></tr>
+        <tr><td><code>RotaTexto</code></td><td>Árvore, lista (dica)</td><td><strong>Coluna nova</strong> <code>Hierarquia_Ativos[RotaTexto]</code> = <code>LOOKUPVALUE(Dim_Atividade_eAM[RotuloAtividade], Dim_Atividade_eAM[AssetNumber], Rota)</code>; sem a rota no eAM, <code>Fato_Peso_Calibracao[AssetRouteDesc]</code>. Não há relação entre as duas tabelas, então não cria dependência circular (a confirmar). Ajuste proposto na regra do rótulo (M): "DAS BALANCAS C13 E C14" → "Pesos das balanças C13 e C14" (hoje cai nos 40 primeiros caracteres da descrição)</td><td>Pesos da balança B17</td></tr>
+        <tr><td><code>RotaServicoTexto</code></td><td>Árvore, lista (dica)</td><td><strong>Coluna nova</strong> <code>Hierarquia_Ativos[RotaServicoTexto]</code> = <code>Dim_Atividade_eAM[ProximoServico]</code> (Próxima Execução do Quasar) em dd/mm/aaaa + " · a cada " + <code>[PeriodicidadeDias]</code> + " dias". Não depende da data de referência: pode ser coluna</td><td>15/04/2027 · a cada 336 dias</td></tr>
+        <tr><td><code>Rotas</code></td><td>Agenda (dica)</td><td><strong>Medida nova</strong> <code>[Rotas na Agenda]</code>: rotas distintas (<code>Fato_Peso_Calibracao[AssetRoute]</code>) dos pesos contados em <code>[Pesos na Agenda]</code> na semana (mesma regra de situação)</td><td>1</td></tr>
+        <tr><td><code>RotasAtraso</code></td><td>Agenda (dica)</td><td><strong>Medida nova</strong> <code>[Rotas Atrasadas na Agenda]</code>: rotas distintas dos pesos vencidos, <strong>sem</strong> o filtro da semana (a coluna Atrasadas soma as semanas; contagem distinta não se soma)</td><td>0 hoje</td></tr>
+      </tbody>
+    </table>
+    <p>Depois: incluir os 3 campos na projeção da árvore e da lista e os 2 da agenda em <code>gerar_pagina.py</code> (<code>visuais()</code>), copiar os rascunhos para <code>deneb/</code> e regerar com o Desktop fechado.</p>
+  </section>
+
+  <section>
+    <h2>Decisões deste protótipo e cortes</h2>
+    <table>
+      <thead><tr><th>Caso</th><th>Neste protótipo</th><th>Alternativa</th></tr></thead>
+      <tbody>
+        <tr><td>Rótulo na lista</td><td><strong>Código AR-...</strong>: é único, é o que se procura no eAM e cabe sem cortar. O rótulo ("Pesos da balança B17") fica na dica</td><td>Rótulo no lugar do código (repete a balança que já está na linha)</td></tr>
+        <tr><td>Lugar da rota na lista</td><td>Texto secundário da 2ª linha (cinza, 14 px), sem selo: o único selo da linha continua sendo o prazo, que é o que pede ação</td><td>Selo com contorno: brigaria com o selo de prazo e tiraria espaço do nome do peso</td></tr>
+        <tr><td>Próxima execução da rota</td><td>Só na dica, com o nome "execução da rota" para não confundir com a "próxima calibração" do peso (validade do certificado)</td><td>Na linha: não cabe e são duas datas diferentes lado a lado</td></tr>
+        <tr><td>Rota na agenda</td><td>Só na dica: quantas rotas (serviços) estão por trás dos pesos da semana</td><td>Não mostrar: a dica da agenda fica como hoje</td></tr>
+        <tr><td>Peso sem rota</td><td>"sem rota" na 2ª linha (mesmo cinza, sem cor de status) e "Rota: sem rota" na dica. Hoje são 0 (exemplo simulado na barra)</td><td>—</td></tr>
+        <tr><td>Balança</td><td>Nada de rota (rota é sempre dos pesos)</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Cortado por redundância, só nas linhas de peso da lista (tudo continua na dica):</strong> a <strong>área</strong> (o peso fica na área da balança, que vem na mesma linha, e a área segue no filtro), a <strong>última calibração</strong> (a data que pede ação é a próxima, à esquerda), o "da" antes da balança e, no peso compartilhado, o "compartilhado:" e o começo das TAGs ("A-1 e A-2" no lugar de "Z16-BL-011 (A-1) e Z16-BL-021 (A-2)": duas balanças na linha já dizem que é compartilhado). Medido com Arial 14 px: assim o código da rota cabe inteiro nos 326 pesos (maior linha 334 px de 342). Linhas de balança sem mudança; árvore sem mudança visível.</p>
+  </section>
+
+  <section>
+    <h2>Conferência</h2>
+    <p id="conferencia"></p>
+    <p id="fonte"></p>
+    <p><strong>Só o Power BI Desktop confirma:</strong> as colunas novas no modelo, a dica do Deneb (lista chave–valor como aqui) e o desempenho.</p>
+  </section>
+</footer>
+
+<script src="vendor/vega-bundle.js"></script>
+<script src="dados.js"></script>
+<script src="specs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

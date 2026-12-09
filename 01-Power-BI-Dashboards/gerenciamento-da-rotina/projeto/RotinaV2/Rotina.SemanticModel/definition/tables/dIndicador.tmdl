@@ -1,0 +1,109 @@
+/// Indicadores da rotina (config/Metas.xlsx, aba Indicadores). Grão: 1 indicador. Código em Indicador; MetaVigente descreve a meta válida hoje.
+table dIndicador
+	lineageTag: 03ac58bb-e94d-4f88-bba6-f1a1d857adb1
+
+	/// Código: ATP, AST, RC, CCFV, DDS, TM, INOVA, NOTIF, PARE, TREIN, FERIAS.
+	column Indicador
+		dataType: string
+		isKey
+		lineageTag: 9caa0043-41ab-4b45-a9d8-96fb0d498ba5
+		summarizeBy: none
+		sourceColumn: Indicador
+
+		annotation SummarizationSetBy = User
+
+	column Nome
+		dataType: string
+		lineageTag: 8c583881-1f18-45d4-b7ee-e7aadc3f8062
+		summarizeBy: none
+		sourceColumn: Nome
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = User
+
+	column Grupo
+		dataType: string
+		lineageTag: 14826d8f-060d-4e27-89cd-a87ae6fbf90c
+		summarizeBy: none
+		sourceColumn: Grupo
+
+		annotation SummarizationSetBy = User
+
+	/// Contagem (registros) ou Percentual (Treinamento, Férias).
+	column Tipo
+		dataType: string
+		lineageTag: b7a4b717-9912-4805-bc9f-4c7f038d9dde
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = User
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1919d2c9-3cbc-46b3-acea-d9a3cf596fe2
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = User
+
+	column FonteRealizado
+		dataType: string
+		lineageTag: 3d78c5d7-1faa-47bf-b677-257f58a45ba5
+		summarizeBy: none
+		sourceColumn: FonteRealizado
+
+		annotation SummarizationSetBy = User
+
+	column RegraContagem
+		dataType: string
+		lineageTag: 2d653672-35d9-4fa4-a07d-18dff73e93ad
+		summarizeBy: none
+		sourceColumn: RegraContagem
+
+		annotation SummarizationSetBy = User
+
+	/// Avisos para a tela (regra de transição D-2, meta antes de 30/03/2026).
+	column Observacao
+		dataType: string
+		lineageTag: 339b2a67-806e-4723-ad62-bed56b5013d3
+		summarizeBy: none
+		sourceColumn: Observacao
+
+		annotation SummarizationSetBy = User
+
+	column MetaVigente
+		dataType: string
+		lineageTag: b458be6f-b320-446a-b8cc-c73249ed1ad7
+		summarizeBy: none
+		sourceColumn: MetaVigente
+
+		annotation SummarizationSetBy = User
+
+	column TemMeta
+		dataType: string
+		lineageTag: 8902dad9-0e7b-4624-ae31-f8b55ec7dabd
+		summarizeBy: none
+		sourceColumn: TemMeta
+
+		annotation SummarizationSetBy = User
+
+	partition dIndicador = m
+		mode: import
+		queryGroup: Modelo
+		source =
+				let
+				    Fonte = stgIndicadores,
+				    Hoje = PeriodoCarga[Hoje],
+				    Metas = stgMetas,
+				    ComMeta = Table.AddColumn(Fonte, "MetaVigente", (i) =>
+				        let Vigentes = Table.SelectRows(Metas, each [Indicador] = i[Indicador] and ([VigenciaInicio] = null or [VigenciaInicio] <= Hoje) and ([VigenciaFim] = null or [VigenciaFim] >= Hoje)),
+				            Texto = Text.Combine(List.Transform(Table.ToRecords(Vigentes), each Text.From([Quantidade], "pt-BR") & (if [Tipo] = "Percentual" then " (100%)" else "") & " · " & Text.Lower([Cadencia] ?? "") & " · " & ([Publico] ?? "")), " / ")
+				        in if Texto = "" then "Sem meta (só contagem)" else Texto, type text),
+				    ComFlag = Table.AddColumn(ComMeta, "TemMeta", (i) => if List.Contains(Metas[Indicador], i[Indicador]) then "Sim" else "Não", type text),
+				    Final = Table.TransformColumnTypes(ComFlag, {{"Indicador", type text}, {"Nome", type text}, {"Grupo", type text}, {"Tipo", type text}, {"Ordem", Int64.Type}, {"FonteRealizado", type text}, {"RegraContagem", type text}, {"Observacao", type text}})
+				in
+				    Final
+
+	annotation PBI_ResultType = Table

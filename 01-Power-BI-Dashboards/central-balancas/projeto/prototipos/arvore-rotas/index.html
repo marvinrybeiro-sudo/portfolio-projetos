@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Árvore de ativos com rotas — protótipo</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra-prototipo" id="barra">
+  <div class="barra-linha">
+    <strong>Protótipo para aprovação</strong>
+    <span class="meta">Árvore: Diretoria › Área › Balança › Rota › Peso · 1600 × 900, ajustado à janela</span>
+    <div class="grupo" role="group" aria-label="Rótulo da rota">
+      <span class="rot">Rótulo da rota</span>
+      <button type="button" data-rotulo="codigo">Código</button>
+      <button type="button" data-rotulo="texto">Texto</button>
+    </div>
+    <div class="grupo" role="group" aria-label="Versão da árvore">
+      <span class="rot">Árvore</span>
+      <button type="button" data-versao="nova">Nova</button>
+      <button type="button" data-versao="atual">Atual (hoje)</button>
+    </div>
+    <a class="ir-rodape" href="#rodape">O que vira Deneb e nativo, e o que decidir ↓</a>
+  </div>
+  <div class="barra-linha">
+    <div class="grupo exemplos" id="exemplos" role="group" aria-label="Exemplos"><span class="rot">Exemplos</span></div>
+  </div>
+  <div class="barra-linha nota-exemplo" id="notaExemplo" aria-live="polite"></div>
+</header>
+
+<main class="palco-externo" id="palcoExterno">
+  <div class="palco" id="palco" aria-label="Página Visão Operacional, 1600 por 900">
+    <div class="v assinatura" style="left:24px;top:24px;width:114px;height:77px"><img src="img/empresax-assinatura-cor-456.png" alt="Assinatura EMPRESAX"></div>
+    <div class="v traco" style="left:148px;top:30px;width:1px;height:66px"></div>
+    <div class="v descritor" style="left:159px;top:24px;width:124px;height:77px"><span>Central de</span><span>Balanças</span></div>
+    <div class="v nome-pagina" style="left:300px;top:24px;width:196px;height:77px">Visão Operacional</div>
+
+    <div class="v seg" style="left:510px;top:30px;width:260px;height:64px">
+      <label class="t" for="fDiretoria">Diretoria</label>
+      <select class="c" id="fDiretoria"><option value="">Todos</option></select>
+    </div>
+    <div class="v seg" style="left:782px;top:30px;width:260px;height:64px">
+      <label class="t" for="fArea">Área</label>
+      <select class="c" id="fArea"><option value="">Todos</option></select>
+    </div>
+    <div class="v seg" style="left:1054px;top:30px;width:336px;height:64px">
+      <label class="t" for="fTag">Buscar TAG</label>
+      <input class="c" id="fTag" list="tags" placeholder="TAG de balança, de peso ou código AR-..." autocomplete="off">
+      <datalist id="tags"></datalist>
+    </div>
+    <button type="button" class="v botao-contorno" id="limpar" style="left:1416px;top:38px;width:160px;height:48px">Limpar filtros</button>
+
+    <div class="v" id="vCartoes" style="left:24px;top:120px;width:1552px;height:132px"></div>
+    <div class="v cartao-branco" id="vArvore" style="left:24px;top:264px;width:770px;height:612px"></div>
+
+    <div class="v bloco-azul" style="left:806px;top:264px;width:770px;height:612px">
+      <div class="b1">Agenda e lista: filtradas pelo período</div>
+      <div class="b2">O período não altera os cartões nem a árvore.</div>
+    </div>
+    <div class="v seg" style="left:1238px;top:272px;width:330px;height:56px">
+      <div class="t">Próxima calibração entre</div>
+      <div class="c falso">Todas as datas</div>
+    </div>
+    <div class="v cartao-branco" id="vAgenda" style="left:814px;top:336px;width:754px;height:220px"></div>
+    <div class="v cartao-branco" id="vLista" style="left:814px;top:564px;width:754px;height:304px"></div>
+  </div>
+</main>
+
+<div class="dica" id="dica" role="tooltip" hidden></div>
+
+<footer class="rodape" id="rodape">
+  <section>
+    <h2>O que vira o quê no Power BI</h2>
+    <table>
+      <thead><tr><th>Parte da página</th><th>Vira</th><th>Mudança</th></tr></thead>
+      <tbody>
+        <tr><td>Árvore de ativos</td><td><strong>Deneb</strong> (Vega): <code>arvore-ativos.json</code></td><td>Nível de rota, recuo 20 px, colunas 36 px à direita. O protótipo roda o próprio rascunho em Vega (<code>deneb/arvore-ativos.json</code>), não uma imitação</td></tr>
+        <tr><td>Cartões, agenda e lista</td><td><strong>Deneb</strong>: specs atuais</td><td>Nenhuma. Aqui rodam as specs em vigor, com dados calculados pelo protótipo no lugar das medidas</td></tr>
+        <tr><td>Marca, traço, títulos, Diretoria, Área, período e Limpar filtros</td><td><strong>Nativo</strong></td><td>Nenhuma. O período é só desenho aqui</td></tr>
+        <tr><td>Buscar TAG</td><td><strong>Nativo</strong>: segmentador em <code>Busca_Tag[Tag]</code></td><td>Passa a achar também o código AR-... (traz os pesos da rota)</td></tr>
+        <tr><td>Barra de exemplos, Código/Texto, Nova/Atual, esta seção</td><td>Só no protótipo</td><td>Não vão para o Power BI</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Como cada caso foi tratado: decida ou ajuste</h2>
+    <table>
+      <thead><tr><th>Caso</th><th>Neste protótipo</th><th>Alternativa</th></tr></thead>
+      <tbody>
+        <tr><td>Rótulo da rota</td><td><strong>Código AR-...</strong> na linha e descrição na dica: é único, é o que está na aba ATIVIDADES e é o que se busca. O texto vem de campo livre: a rota da A-1 diz só "A1" embora 16 pesos sejam "A1 e A2", e a da Z10-BL-A9 diz "Z10-BL-09"</td><td>Botão Texto, acima: mais fácil de ler e mostra anual/semestral</td></tr>
+        <tr><td>Rota com 1 peso (16 das 35)</td><td>Mantém o nível: toda balança abre do mesmo jeito</td><td>Pular a rota e mostrar o peso direto sob a balança: menos cliques, estrutura variável</td></tr>
+        <tr><td>Totais e cartões</td><td>Rota não conta. Os totais continuam em balanças e pesos</td><td>—</td></tr>
+        <tr><td>Situação da rota</td><td>Barra e "N venc." vêm das calibrações dos pesos, como em Diretoria e Área. <code>Próx. Serviço</code> só na dica, avisando que é outra data</td><td>Mostrar a rota atrasada na própria linha</td></tr>
+        <tr><td>Rota compartilhada</td><td>Aparece sob cada balança, marcada "(compartilhada)". Sob A-2, só os 16 de 32 pesos que se aplicam. Os pesos contam uma vez</td><td>—</td></tr>
+        <tr><td>Marca no peso</td><td>"compart." só na rota mista (sob A-1); sob A-2 e C-13/C-14 a linha da rota já diz</td><td>Marcar sempre</td></tr>
+        <tr><td>Pesos das C-13 e C-14 (10)</td><td><strong>Mudança proposta:</strong> ficam na área da balança (RETROPORTO). Na planilha estão em PORTO, e a árvore de hoje conta esses pesos em PORTO mas os mostra em RETROPORTO</td><td>Corrigir a coluna ÁREA na planilha</td></tr>
+        <tr><td>Pesos sem balança (13, LINGOTAMENTO)</td><td>"Pesos não vinculados" da área › Rota › Peso. São 13 rotas de 1 peso</td><td>—</td></tr>
+        <tr><td>Clique na rota</td><td>Seleciona os pesos dela naquela balança; novo clique limpa. Vale para cartões, agenda e lista</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Cortado por redundância:</strong> o prefixo "Peso · " de cada linha (o círculo P já diz, e os nomes longos deixam de ser cortados) e o "(compartilhado)" repetido nos pesos quando a rota inteira já está marcada.</p>
+  </section>
+
+  <section>
+    <h2>Conferência</h2>
+    <p id="conferencia"></p>
+    <p id="fonte"></p>
+    <p><strong>Só o Power BI Desktop confirma:</strong> os dados da árvore vêm de colunas novas no modelo, a busca por código AR-... no segmentador nativo e o filtro cruzado com os dados fictícios. Aqui a seleção é aplicada pelo protótipo, com a mesma expressão que a spec envia ao Deneb.</p>
+  </section>
+</footer>
+
+<script src="vendor/vega-bundle.js"></script>
+<script src="dados.js"></script>
+<script src="specs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "_leia": "Configuração do flowlint. dominios_internos: domínios da empresa; quem estiver fora gera PA209. desligar/niveis: use só com motivo registrado em ADR.",
+  "dominios_internos": [
+    "empresax.com"
+  ],
+  "desligar": [],
+  "niveis": {}
+}

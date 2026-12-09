@@ -1,0 +1,127 @@
+/// Calendário de fechamento (grão: 1 linha = 1 fechamento de 21 a 20; rótulo = mês do dia 20: 2026-11 = 21/10 a 20/11). Dinâmico: do menor ao maior fechamento das fatos, incluindo o fechamento de hoje (UTC−3). Sem lacunas. Não é marcado como tabela de datas (grão mensal; nenhuma medida usa inteligência de tempo).
+table Dim_Periodo
+	lineageTag: 26baa25b-e978-407b-9fc0-64a1647058d5
+
+	/// Fechamento AAAA-MM (chave).
+	column Periodo_Fech
+		dataType: string
+		lineageTag: a9ce1a40-bcf8-4708-8e62-21ac9af58eb4
+		summarizeBy: none
+		sourceColumn: Periodo_Fech
+
+		annotation SummarizationSetBy = User
+
+	/// Rótulo curto do fechamento (ex.: nov/2026).
+	column Rotulo
+		dataType: string
+		lineageTag: 8e998049-364e-4720-b0de-b867aaabb95b
+		summarizeBy: none
+		sourceColumn: Rotulo
+		sortByColumn: Periodo_Ordem
+
+		annotation SummarizationSetBy = User
+
+	/// Ano do fechamento (ano do dia 20). Visão anualizada.
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 198168d3-49f7-44fe-a650-c7f750a78a4a
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = User
+
+	/// Mês do fechamento (mês do dia 20).
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: ad54a7cb-490a-43f8-b133-aa8896719389
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = User
+
+	/// Mês abreviado (jan…dez).
+	column Mes_Nome
+		dataType: string
+		lineageTag: 2ce5dac3-03f7-4309-b435-d01f3a0d2adc
+		summarizeBy: none
+		sourceColumn: Mes_Nome
+		sortByColumn: Mes
+
+		annotation SummarizationSetBy = User
+
+	/// Primeiro dia do fechamento (dia 21 do mês anterior).
+	column Data_Inicio
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 1e523ad4-9e7d-468b-8090-610105db1a79
+		summarizeBy: none
+		sourceColumn: Data_Inicio
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Último dia do fechamento (dia 20).
+	column Data_Fim
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 1d798396-56ca-4e64-8587-52a9e695251c
+		summarizeBy: none
+		sourceColumn: Data_Fim
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Ano × 12 + mês: ordena e acumula (saldo até o fechamento).
+	column Periodo_Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4aa9b1d0-f145-4828-9f91-cb9935956f85
+		summarizeBy: none
+		sourceColumn: Periodo_Ordem
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Ano e Fechamento'
+		lineageTag: a80b844a-9ce8-48a4-af24-2747e499312a
+
+		level Ano
+			lineageTag: ab74f553-84a4-4e20-9257-bd33cfdfcddb
+			column: Ano
+
+		level Rotulo
+			lineageTag: 4e2d1641-9e76-459c-9cb5-bc1e765ce38d
+			column: Rotulo
+
+	partition Dim_Periodo = m
+		mode: import
+		source =
+				let
+				    Hoje = Date.From(DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.UtcNow(), -3))),
+				    MesHoje = if Date.Day(Hoje) > 20 then Date.AddMonths(Hoje, 1) else Hoje,
+				    PeriodoHoje = Text.From(Date.Year(MesHoje)) & "-" & Text.PadStart(Text.From(Date.Month(MesHoje)), 2, "0"),
+				    Encontrados = List.Buffer(List.Distinct(List.RemoveNulls(
+				        Fato_Execucao[Periodo_Fech] & Fato_TT[Periodo_Fech] & Fato_HJ[Periodo_Fech]
+				            & Fato_Medicao[Periodo_Fech] & Fato_Metas[Periodo_Fech] & {PeriodoHoje}
+				    ))),
+				    Numeros = List.Transform(Encontrados, each Number.From(Text.Start(_, 4)) * 12 + Number.From(Text.End(_, 2))),
+				    Sequencia = {List.Min(Numeros)..List.Max(Numeros)},
+				    Base = Table.FromList(Sequencia, Splitter.SplitByNothing(), type table [Periodo_Ordem = Int64.Type]),
+				    ComAno = Table.AddColumn(Base, "Ano", each Number.IntegerDivide([Periodo_Ordem] - 1, 12), Int64.Type),
+				    ComMes = Table.AddColumn(ComAno, "Mes", each Number.Mod([Periodo_Ordem] - 1, 12) + 1, Int64.Type),
+				    ComPeriodo = Table.AddColumn(ComMes, "Periodo_Fech", each Text.From([Ano]) & "-" & Text.PadStart(Text.From([Mes]), 2, "0"), type text),
+				    Meses = {"jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"},
+				    ComNome = Table.AddColumn(ComPeriodo, "Mes_Nome", each Meses{[Mes] - 1}, type text),
+				    ComRotulo = Table.AddColumn(ComNome, "Rotulo", each [Mes_Nome] & "/" & Text.From([Ano]), type text),
+				    ComFim = Table.AddColumn(ComRotulo, "Data_Fim", each #date([Ano], [Mes], 20), type date),
+				    ComInicio = Table.AddColumn(ComFim, "Data_Inicio", each Date.AddDays(Date.AddMonths([Data_Fim], -1), 1), type date),
+				    Saida = Table.SelectColumns(ComInicio, {"Periodo_Fech", "Rotulo", "Ano", "Mes", "Mes_Nome", "Data_Inicio", "Data_Fim", "Periodo_Ordem"})
+				in
+				    Saida
+
+	annotation PBI_ResultType = Table
+

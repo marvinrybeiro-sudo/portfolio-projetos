@@ -1,0 +1,8 @@
+{"fileKey":"2rBKg8vnF7IH0u2PyX1tsk","session":"3bd554f9-477c-4520-8b3c-8b021766ee97",
+"pages":{"Design System":"0:1","Dashboard & Slides":"2:2","App mobile":"2:3"},
+"sections":{"Capa":"5:2","Cores":"5:3","Tipografia":"5:4","Espaço & raio":"5:5","Marca":"5:6","Componentes":"5:7","Modo escuro":"5:8"},
+"collections":{"Primitivos":"VariableCollectionId:2:4 (101)","Tema":"VariableCollectionId:3:2 (39)","Tema escuro":"VariableCollectionId:3:42 (64)","EMPRESAX status & séries":"VariableCollectionId:3:107 (27)","Dashboard":"VariableCollectionId:3:135 (13)"},
+"components":{"Button":"5:383","Badge":"6:35","Card":"7:12","KPI":"7:191","Alert":"8:104","Input + Label":"8:125","Select":"8:154","Checkbox":"9:102","Switch":"9:119","Tabs/Gatilho":"9:124","Tabs":"9:125","Tooltip":"9:132","Separator":"9:139","Breadcrumb":"11:84","Progress":"11:114","Avatar":"11:121","Table/Célula":"11:140","Table":"11:141","Cabeçalho EMPRESAX":"12:150","Botão de menu":"12:166","Nav inferior/Item":"12:179","Barra de navegação inferior":"12:180","Top app bar":"12:247","Gráfico/Barras":"14:176","Gráfico/Linha":"14:198","Gráfico/Rosca de status":"14:219","Gráfico/Barra empilhada de status":"14:246"},
+"icons":{"Chevron baixo":"5:13","Chevron direita":"5:17","Check":"5:21","Mais":"5:25","Fechar":"5:29","Voltar":"5:33","Menu":"5:37","Busca":"5:42","Info":"5:47","Alerta":"5:52","Sucesso":"5:57","Início":"5:61","Agenda":"5:66","Gráfico":"5:70","Lista":"5:74","Baixar":"5:78","Filtro":"5:82","Pessoa":"5:87","Mais opções":"5:91"},
+"symbols":{"Vencida":"5:96","Esta semana":"5:100","Até 30 dias":"5:104","Em dia":"5:108","Sem data":"5:112"},
+"done":["pages","variables","styles","components","docs","dark","capa"]}

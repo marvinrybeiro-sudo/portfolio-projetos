@@ -1,0 +1,5 @@
+- [Usar agentes](usar-agentes.md) — delegar as tarefas a agentes especialistas, pelo tipo de tarefa
+- [Prévia antes do fluxo](previa-antes-do-fluxo.md) — mensagem ou saída visível passa por prévia aprovada antes de ser construída
+- [Nada muda sem confirmação](nada-muda-sem-confirmacao.md) — agente prepara; importar, ligar, enviar ou compartilhar só com pedido explícito
+- [Sem inventar regras](sem-inventar-regras.md) — nunca inventar regra, destinatário, prazo, limite ou causa; falta vira pergunta com recomendação
+- [Falha visível](falha-visivel.md) — tratamento de erro e reexecução segura são requisitos, mesmo sem pedido

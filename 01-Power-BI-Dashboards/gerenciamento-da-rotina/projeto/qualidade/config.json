@@ -1,0 +1,402 @@
+{
+  "_leia": "Configuração REAL do Gerenciamento da Rotina (02/12/2026). Uma entrada por fonte em 'fontes' (id = tabela do modelo). 'obrigatorias' = colunas que as consultas M exigem (SelectColumns / TransformColumnTypes / PromoteHeaders); se faltar uma, a atualização quebra. Caminhos relativos à raiz do projeto; bases reais ficam em contextocorporativo/ (somente leitura). Cadastro (dResponsavel) e filtros fixos (exclusões, gestores) são lidos do próprio TMDL, não copiados aqui. Script: python -I qualidade/scripts/perfil_rotina.py [--snapshot]. 'abas' fica vazio de propósito: perfil.py/drift.py genéricos são de um arquivo só; para o drift use o snapshot gravado por perfil_rotina.py (mesmo formato: abas -> cabecalho, linhas_com_chave, chaves).",
+  "ano_alvo": 2026,
+  "ano_min": 2000,
+  "anos_a_frente": 1,
+  "volume_variacao_pct": 20,
+  "modelo": {
+    "tabelas": "_backup/SemanticModel-2026-12-02/definition/tables",
+    "cadastro": "dResponsavel.tmdl",
+    "cadastro_colunas": [
+      "Nome",
+      "Área",
+      "Função",
+      "Email",
+      "login",
+      "Visão Semanal",
+      "ID",
+      "EMPRESA"
+    ],
+    "_nota": "Referência = backup intacto de 02/12/2026 (o PBIP vivo está em edição). Trocar para ProjetoPbipGR/... quando as consultas M estabilizarem."
+  },
+  "abas": {},
+  "fontes": {
+    "CCFV": {
+      "arquivo": "contextocorporativo/Bases/safetyincidentselfreport (51).xls",
+      "aba": "{0}",
+      "fonte_modelo": "F08 · S2 · nome contém 'safetyincidentselfreport', 1º arquivo, 1º objeto",
+      "linha_cabecalho": 1,
+      "chave": "SelfReportingNumber",
+      "remove_por_posicao": [
+        1,
+        5,
+        8,
+        9
+      ],
+      "obrigatorias": [
+        "Entity",
+        "Description of Activity",
+        "CreatedBy",
+        "DateOccurred",
+        "Event Report Type"
+      ],
+      "posicoes_esperadas": {
+        "SelfReportingNumber": 1,
+        "Entity": 2,
+        "Description of Activity": 3,
+        "CreatedBy": 4,
+        "Person Reporting": 5,
+        "DateOccurred": 6,
+        "Event Report Type": 7,
+        "Contractor Location": 8,
+        "Contractor Company": 9
+      },
+      "datas": [
+        "DateOccurred"
+      ],
+      "filtro": {
+        "coluna": "Event Report Type",
+        "igual": "CCFV - Critical Control Field Verification"
+      },
+      "dominios": {
+        "Event Report Type": [
+          "CCFV - Critical Control Field Verification"
+        ]
+      },
+      "vinculo_cadastro": {
+        "coluna": "CreatedBy",
+        "cadastro": "Email",
+        "tipo": "merge_inner",
+        "transformacao_m": "lower"
+      },
+      "filtro_ano": "DateOccurred"
+    },
+    "InovEmpresaX/Atitude": {
+      "arquivo": "contextocorporativo/Bases/REPORT_INOVEMPRESAX_-_CADASTRO_DE_INICIATIVAS_-_01-01-2026..30-11-2026.xlsx",
+      "aba": "Sheet1",
+      "fonte_modelo": "F09 · S2 · prefixo REPORT_INOVEMPRESAX_-_CADASTRO_DE_INICIATIVAS_-_, mais recente por Date created",
+      "linha_cabecalho": 2,
+      "remove_linhas_coluna1": "Formulário",
+      "max_colunas_expandidas": 29,
+      "chave": "Código",
+      "obrigatorias": [
+        "Código",
+        "Remetente",
+        "Data Envio",
+        "Status",
+        "Iniciativa já implementada?"
+      ],
+      "datas": [
+        "Data Envio"
+      ],
+      "exclui": {
+        "coluna": "Status",
+        "valores": [
+          "Cancelado",
+          "Rascunho"
+        ]
+      },
+      "dominios": {
+        "Status": [
+          "Aprovado",
+          "Pendente",
+          "Devolvido",
+          "Cancelado",
+          "Rascunho"
+        ],
+        "Iniciativa já implementada?": [
+          "Sim",
+          "Não",
+          ""
+        ]
+      },
+      "vinculo_cadastro": {
+        "coluna": "Remetente",
+        "cadastro": "Email",
+        "tipo": "merge_inner",
+        "transformacao_m": "nenhuma (Text.Lower só depois do merge)"
+      }
+    },
+    "notificacao/pare": {
+      "arquivo": "contextocorporativo/Bases/PARE e NOTIFICAÇÃO .xlsx",
+      "aba": "Export",
+      "fonte_modelo": "F10 · S3 · 'Notificação de Perigo e PARE 3.xlsx' / OfficeForms.Table — o arquivo local é OUTRO extrato (aba Export); colunas mapeadas por sinônimo",
+      "linha_cabecalho": 1,
+      "chave": "",
+      "chave_composta": [
+        "ID",
+        "Nome",
+        "Data",
+        "Hora",
+        "Ferramenta",
+        "Descrição"
+      ],
+      "obrigatorias_modelo": [
+        "ID1",
+        "Nome",
+        "Contratada - Observador",
+        "Start time",
+        "Perigo de Fatalidade",
+        "Ferramenta"
+      ],
+      "obrigatorias": [
+        "ID1|ID",
+        "Nome",
+        "Contratada - Observador",
+        "Start time|Data",
+        "Perigo de Fatalidade",
+        "Ferramenta"
+      ],
+      "datas": [
+        "Data"
+      ],
+      "dominios": {
+        "Ferramenta": [
+          "Notificação de Perigo",
+          "PARE"
+        ],
+        "Perigo de Fatalidade": [
+          "Sim",
+          "Não"
+        ]
+      },
+      "vinculo_cadastro": {
+        "coluna": "ID",
+        "cadastro": "ID",
+        "tipo": "merge_inner",
+        "transformacao_m": "texto"
+      },
+      "filtro_ano": "Data"
+    },
+    "Treinamento": {
+      "arquivo": "contextocorporativo/Bases/Tabela de Treinamentos Vencidos ou Perto do Vencimento.xlsx",
+      "aba": "Export",
+      "fonte_modelo": "F07 · S1 · Folder Path contém TREINAMENTOS e nome contém 'Perto' — TODOS os arquivos que casarem são empilhados",
+      "linha_cabecalho": 1,
+      "chave": "",
+      "chave_composta": [
+        "ID",
+        "Treinamentos",
+        "Realização",
+        "Dia, Mês e Ano"
+      ],
+      "obrigatorias": [
+        "ID",
+        "Colaborador",
+        "Centro de Custo",
+        "Escala",
+        "Cargo",
+        "Gestor",
+        "Treinamentos",
+        "Realização",
+        "Dia, Mês e Ano",
+        "Situação",
+        "Diretoria",
+        "Gerência",
+        "Departamento",
+        "Metodologia",
+        "Classificação",
+        "Elegível"
+      ],
+      "max_colunas_expandidas": 16,
+      "datas": [
+        "Realização",
+        "Dia, Mês e Ano"
+      ],
+      "coluna_ultima": "Realização",
+      "coluna_proxima": "Dia, Mês e Ano",
+      "dominios": {
+        "Situação": [
+          "OK",
+          "A Vencer 7 dias",
+          "A Vencer 30 dias",
+          "A Vencer 60 dias",
+          "A Vencer 90 dias",
+          "Vencido"
+        ],
+        "Elegível": [
+          "TODOS OS EMPREGADOS",
+          "ATIVIDADES",
+          "LOCAL",
+          "LOCAL E ATIVIDADE",
+          "CARGO"
+        ]
+      },
+      "filtro_gestores_do_tmdl": "Treinamento.tmdl",
+      "copias_conhecidas_no_site": 3,
+      "anos_extra": {
+        "Dia, Mês e Ano": 5
+      }
+    },
+    "JustificativaGerenciamento": {
+      "arquivo": "contextocorporativo/DMS e planejamento/Gerenciamento da Rotina.xlsx",
+      "aba": "{0}",
+      "fonte_modelo": "F06 · S1 · 'Gerenciamento da Rotina.xlsx', 1º objeto do livro; remove Column1 (coluna A vazia); 365 colunas dd/mm/2026",
+      "linha_cabecalho": 2,
+      "coluna_inicial": 2,
+      "chave": "Email",
+      "obrigatorias": [
+        "Área",
+        "Função",
+        "Email"
+      ],
+      "colunas_data_ano": 2026,
+      "colunas_data_esperadas": 365,
+      "dominios": {
+        "Área": [
+          "Redução",
+          "Refinaria",
+          "Porto"
+        ],
+        "Função": [
+          "Coordenador",
+          "Planejador",
+          "Analista"
+        ]
+      },
+      "vinculo_cadastro": {
+        "coluna": "Email",
+        "cadastro": "Email",
+        "tipo": "relacionamento",
+        "transformacao_m": "nenhuma"
+      }
+    },
+    "Ferias": {
+      "arquivo": "contextocorporativo/Bases/Controle de férias PC&S 2026.xlsx",
+      "aba": "Férias",
+      "fonte_modelo": "F05 · S1 · nome contém 'Controle de férias PC&S 2026' + Folder Path exato; aba Férias; PromoteHeaders na 1ª linha",
+      "linha_cabecalho": 1,
+      "linha_cabecalho_real": 2,
+      "chave": "Nome",
+      "obrigatorias": [
+        "Nome",
+        "Cargo",
+        "Centro operacional",
+        "Status",
+        "Cenário",
+        "Início",
+        "Dias",
+        "Fim"
+      ],
+      "datas": [
+        "Saída",
+        "Retorno"
+      ],
+      "coluna_ultima": "Saída",
+      "coluna_proxima": "Retorno",
+      "dominios": {}
+    },
+    "DDS": {
+      "arquivo": "contextocorporativo/Bases/Controle de DDS.xlsx",
+      "aba": "BD",
+      "fonte_modelo": "F02 · lista SharePoint 346e3ec5… (export local da lista)",
+      "linha_cabecalho": 1,
+      "chave": "ID",
+      "obrigatorias": [
+        "Created By.email|email",
+        "DATA DO DDS",
+        "CONTRATADA",
+        "CONTRATO",
+        "DIRETORIA",
+        "TAREFA",
+        "TEMA DO DDS COM FOCO NA TARD DO DIA",
+        "OBSERVAÇÃO"
+      ],
+      "datas": [
+        "DATA DO DDS",
+        "Created"
+      ],
+      "dominios": {
+        "DIRETORIA": [
+          "REDUÇÃO",
+          "REFINARIA",
+          "PORTO",
+          "PAE",
+          "SERVIÇOS TECNICOS"
+        ],
+        "TEMA DO DDS COM FOCO NA TARD DO DIA": [
+          "SIM",
+          "NÃO",
+          ""
+        ]
+      },
+      "vinculo_cadastro": {
+        "coluna": "Created By.email",
+        "cadastro": "Email",
+        "tipo": "relacionamento",
+        "transformacao_m": "nenhuma"
+      },
+      "filtro_ano": "DATA DO DDS"
+    },
+    "InspeçãodeAtividades": {
+      "arquivo": "contextocorporativo/Bases/Inspeção de Atividades.xlsx",
+      "aba": "Inspeção de Atividades",
+      "fonte_modelo": "F03 · lista SharePoint 56d0a625… (export local da lista)",
+      "linha_cabecalho": 1,
+      "chave": "ID",
+      "obrigatorias": [
+        "Created By.email|Created By",
+        "CONTRATADA",
+        "DATA DA INSPECAO",
+        "OPORTUNIDADE CPT",
+        "OPORTUNIDADE ATP",
+        "RISCO CRÍTICO IDENTIFICADO"
+      ],
+      "datas": [
+        "DATA DA INSPECAO",
+        "Created"
+      ],
+      "dominios": {
+        "OPORTUNIDADE CPT": [
+          "SIM",
+          "NÃO",
+          "NA"
+        ],
+        "OPORTUNIDADE ATP": [
+          "SIM",
+          "NÃO",
+          "NA"
+        ],
+        "RISCO CRÍTICO IDENTIFICADO": [
+          "SIM",
+          "NÃO",
+          "NA"
+        ]
+      },
+      "vinculo_cadastro": {
+        "coluna": "Created By.email",
+        "cadastro": "Email",
+        "tipo": "relacionamento",
+        "transformacao_m": "nenhuma"
+      },
+      "filtro_ano": "DATA DA INSPECAO"
+    },
+    "Organograma": {
+      "arquivo": "contextocorporativo/DMS e planejamento/Projeto Gerencial PC&S.xlsx",
+      "aba": "Organograma",
+      "fonte_modelo": "não usada no modelo — candidato a cadastro mestre (D12/D13)",
+      "linha_cabecalho": 2,
+      "coluna_inicial": 3,
+      "chave": "Nome",
+      "obrigatorias": [
+        "Nome",
+        "Área",
+        "Função"
+      ],
+      "dominios": {
+        "Área": [
+          "Redução",
+          "Refinaria",
+          "Porto"
+        ],
+        "Função": [
+          "Coordenador",
+          "Planejador",
+          "Analista",
+          "Gerente"
+        ]
+      }
+    }
+  },
+  "data_das_bases": "2026-12-02"
+}

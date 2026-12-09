@@ -1,0 +1,24 @@
+COORDENADAS DO MOUSE PARA O DATALOAD
+====================================
+Caixa que acompanha o cursor mostrando X e Y, e tecla que copia o clique no formato *ML(x,y).
+
+USO RAPIDO
+1. Dois cliques em coordenadas-mouse.bat (abre o script escondido; nao precisa instalar nada).
+2. F8  = mostra/oculta a caixa com as coordenadas.
+3. F9  = copia *ML(x,y) do ponto atual (cole com Ctrl+V).
+4. F10 = fecha o script.
+
+As coordenadas seguem a escala do Windows (mesma do Dataload). Mapeie e rode a carga na mesma resolucao e escala.
+
+ATENCAO: enquanto o script roda, F8/F9/F10 nao chegam aos outros programas
+(no Oracle Forms o F10 costuma ser "Salvar"). Feche o script antes de voltar ao trabalho normal.
+
+ARQUIVOS
+- Guia-Coordenadas-Dataload.pdf  guia com prints e passo a passo
+- guia.html                      fonte do guia
+- coordenadas-mouse.bat/.ps1     o script (PowerShell, sem instalacao)
+- coordenadas-mouse.ahk          alternativa para quem tem AutoHotkey v2
+- img/                           prints e assinatura usados no guia
+
+Se o .bat for bloqueado:
+powershell -STA -ExecutionPolicy Bypass -File .\coordenadas-mouse.ps1

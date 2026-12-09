@@ -1,0 +1,2 @@
+Nesta pasta consta a base dados e a cópia backup do app do dia 25/08/2026.
+para instalar em caso de perca do app, basta criar um ambiente sandbox no power apps e subir o arquivo .msapp e conectar as bases ao excel que contém varias tabelas

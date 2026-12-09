@@ -1,0 +1,276 @@
+/// Site do SharePoint onde ficam os relatórios do Orbit/eAM (outro site da planilha de controle: a credencial do SharePoint é por site).
+expression Orbit_Site = "https://contoso.sharepoint.com/sites/RelatoriosEAM" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 10dced92-60c9-4c17-ae16-0f8c3fad1c7c
+
+	annotation PBI_ResultType = Text
+
+/// Pasta (biblioteca Shared Documents) com os relatórios do Orbit: quasar_atividades_contratada_c_cs_calib.xlsx e WOs_contratada_c_cs_calib.xlsx. Sem parâmetros de rastreio da URL.
+expression Orbit_Pasta = "https://contoso.sharepoint.com/sites/RelatoriosEAM/Shared Documents/SOA-PROD/EAM/" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: f92307f6-e77b-4f30-ae5b-c6613cb8bb1b
+
+	annotation PBI_ResultType = Text
+
+/// Activity do eAM que as balanças do laboratório Z26 usavam antes das atividades CS-CALIB (Y1ZSCALE-IN-INSPSCALE-OFCEL001). As WOs ABERTAS dela nos mesmos ativos são duplicatas (Fato_WO_Duplicata).
+expression Orbit_Atividade_Antiga = "Y1ZSCALE-IN-INSPSCALE-OFCEL001" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: b591ba56-751b-41bd-b423-44802a2ed275
+
+	annotation PBI_ResultType = Text
+
+/// Consulta de apoio (não carregada): lê WOs_contratada_c_cs_calib.xlsx uma vez e entrega, já tipadas, as WOs das atividades da Quasar e da activity antiga do Z26. Fato_WO e Fato_WO_Duplicata partem dela.
+expression WOs_Base =
+		let
+		  // Staging (não carregada no modelo): lê WOs_contratada_c_cs_calib.xlsx UMA vez (22 MB, ~80 mil linhas), guarda só as WOs das
+		  // atividades da Quasar (Dim_Atividade_eAM) e as da activity antiga das balanças do Z26, já tipadas. Fato_WO e
+		  // Fato_WO_Duplicata são filtros desta consulta.
+		  Site = Orbit_Site,
+		  Pasta = Orbit_Pasta,
+		  NomeArquivo = "WOs_contratada_c_cs_calib.xlsx",
+		  // Web.Contents direto na URL do arquivo: a biblioteca Shared Documents do RelatoriosEAM tem >5.000 itens e
+		  // SharePoint.Contents falha com HTTP 500 (list view threshold).
+		  ConteudoArquivo = Web.Contents("https://contoso.sharepoint.com/sites/RelatoriosEAM/Shared Documents/SOA-PROD/EAM/WOs_contratada_c_cs_calib.xlsx"),
+		  PastaDeTrabalho = Excel.Workbook(ConteudoArquivo, null, true),
+		  Saida = PastaDeTrabalho{[Item = "ReportOutput", Kind = "Sheet"]}[Data],
+		  Detalhes = PastaDeTrabalho{[Item = "ReportDetails", Kind = "Sheet"]}[Data],
+		  // "Generated Date" do relatório (ex.: 23-Nov-2026): data da extração do eAM.
+		  LinhaGerado = Table.SelectRows(Detalhes, each Text.Trim(Text.From([Column1])) = "Generated Date"),
+		  BrutoGerado = if Table.RowCount(LinhaGerado) > 0 then LinhaGerado{0}[Column2] else null,
+		  DataExtracao = if BrutoGerado = null then null
+		        else if Value.Is(BrutoGerado, type datetime) or Value.Is(BrutoGerado, type date) then Date.From(BrutoGerado)
+		        else try Date.FromText(Text.Trim(Text.From(BrutoGerado)), [Format = "dd-MMM-yyyy", Culture = "en-US"]) otherwise null,
+		  // Lista em memória (consultada 1 vez por linha): as atividades da Quasar (CS-CALIB) e a activity antiga do Z26.
+		  CodigosAtividade = List.Buffer(List.RemoveNulls(Dim_Atividade_eAM[Atividade] & {Orbit_Atividade_Antiga})),
+		  Cabecalhos = Table.TransformColumnNames(
+		        Table.PromoteHeaders(Saida, [PromoteAllScalars = true]),
+		        each Text.Trim(_)
+		    ),
+		  ColunasObrigatorias = {"Work Order No", "Asset Activity", "Asset Number", "Status", "Sched Start Date", "Sched Completion Date", "Completion Date", "Total Estimated Hours", "Total Actual Hours", "Cycle Id", "WO Create Date", "WO Creator", "Work Order Type", "Owning Department", "Activity Type"},
+		  // Opcional (03/12/2026): data da grade sugerida pelo PM do eAM; casa a WO cancelada com a data da grade em
+		  // Atividade_Ocorrencia. Fora da trava: sem a coluna no relatório, PmSugerida vem vazia (reserva = ciclo calculado).
+		  ColunasOpcionais = {"Pm Suggested Start Date"},
+		  ColunasFaltando = List.Difference(ColunasObrigatorias, Table.ColumnNames(Cabecalhos)),
+		  CabecalhosValidados = if List.IsEmpty(ColunasFaltando) then
+		            Cabecalhos
+		        else
+		            error Error.Record(
+		                "ColunasObrigatorias",
+		                "O relatório de WOs não tem a(s) coluna(s): " & Text.Combine(ColunasFaltando, ", ")
+		                    & ". Confira se o relatório do Orbit mudou de layout.",
+		                [Arquivo = NomeArquivo]
+		            ),
+		  // Seleciona as colunas e filtra as linhas logo depois de ler (61 colunas, ~80 mil linhas).
+		  Colunas = Table.SelectColumns(CabecalhosValidados, ColunasObrigatorias & ColunasOpcionais, MissingField.UseNull),
+		  DaLista = Table.SelectRows(Colunas, each [Asset Activity] <> null and List.Contains(CodigosAtividade, [Asset Activity])),
+		  Renomeadas = Table.RenameColumns(DaLista, {{"Work Order No", "WorkOrder"}, {"Asset Activity", "Atividade"}, {"Asset Number", "AssetNumber"}, {"Sched Start Date", "SchedInicio"}, {"Sched Completion Date", "SchedFim"}, {"Completion Date", "Conclusao"}, {"Total Estimated Hours", "HHEstimado"}, {"Total Actual Hours", "HHReal"}, {"Cycle Id", "Ciclo"}, {"WO Create Date", "Criacao"}, {"WO Creator", "Criador"}, {"Work Order Type", "TipoWO"}, {"Owning Department", "DepartamentoWO"}, {"Activity Type", "TipoAtividadeWO"}, {"Pm Suggested Start Date", "PmSugerida"}}),
+		  Texto = (Valor as any) as nullable text =>
+		        if Valor = null then null
+		        else
+		            let T = Text.Trim(Text.From(Valor)) in if T = "" then null else T,
+		  // "RAFAELA CAMPOS," -> "RAFAELA CAMPOS"
+		  SemVirgula = (Valor as any) as nullable text =>
+		        let T = Texto(Valor) in if T = null then null else Texto(Text.Trim(T, {" ", ","})),
+		  // O relatório traz número ou texto ("1.5" ou "1,5"): aceita os dois.
+		  Numero = (Valor as any) as nullable number =>
+		        if Valor = null then null
+		        else if Value.Is(Valor, type number) then Valor
+		        else try Number.From(Text.Replace(Text.Trim(Text.From(Valor)), ",", "."), "en-US") otherwise null,
+		  ParaData = (Valor as any) as nullable date =>
+		        if Valor = null or (Value.Is(Valor, type text) and List.Contains({"", "-"}, Text.Trim(Valor)))
+		        then null
+		        else try Date.From(Valor, "pt-BR") otherwise null,
+		  // Data e hora (InicioWO/FimWO): o relatório traz datetime; texto ou número de série também são aceitos.
+		  ParaDataHora = (Valor as any) as nullable datetime =>
+		        if Valor = null or (Value.Is(Valor, type text) and List.Contains({"", "-"}, Text.Trim(Valor))) then null
+		        else if Value.Is(Valor, type datetime) then Valor
+		        else if Value.Is(Valor, type date) then DateTime.From(Valor)
+		        else try DateTime.From(Valor, "pt-BR") otherwise null,
+		  // Família do código da atividade (Y1Z + SCAL/ROUT/BLDG).
+		  Familia = (Codigo as nullable text) as nullable text =>
+		        if Codigo = null then null
+		        else
+		            let Prefixo = Text.BeforeDelimiter(Codigo, "-") in
+		                if Text.Length(Prefixo) > 3 then Text.Range(Prefixo, 3) else null,
+		  // Cancelada (Cancelled, Cancelled By PM) fica fora da Simulação; concluída = Complete, Complete - No Charges, Closed;
+		  // qualquer outro status (Released, Unreleased, Draft...) é aberta.
+		  GrupoStatus = (Valor as nullable text) as text =>
+		        let T = if Valor = null then "" else Text.Lower(Text.Trim(Valor)) in
+		            if Text.StartsWith(T, "cancel") then "Cancelada"
+		            else if List.Contains({"complete", "complete - no charges", "closed"}, T) then "Concluída"
+		            else "Aberta",
+		  // Guarda a hora da Sched antes de virar data (dicas das WOs, 02/12/2026): InicioWO/FimWO com data e hora.
+		  ComHorario = Table.DuplicateColumn(Table.DuplicateColumn(Renomeadas, "SchedInicio", "InicioWO"), "SchedFim", "FimWO"),
+		  Tratadas = Table.TransformColumns(
+		        ComHorario,
+		        {
+		            {"WorkOrder", Texto, type text},
+		            {"Atividade", Texto, type text},
+		            {"AssetNumber", Texto, type text},
+		            {"Status", Texto, type text},
+		            {"SchedInicio", ParaData, type date},
+		            {"SchedFim", ParaData, type date},
+		            {"PmSugerida", ParaData, type date},
+		            {"InicioWO", ParaDataHora, type nullable datetime},
+		            {"FimWO", ParaDataHora, type nullable datetime},
+		            {"Conclusao", ParaData, type date},
+		            {"HHEstimado", Numero, type number},
+		            {"HHReal", Numero, type number},
+		            {"Ciclo", Texto, type text},
+		            {"Criacao", ParaData, type date},
+		            {"Criador", SemVirgula, type text},
+		            {"TipoWO", Texto, type text},
+		            {"DepartamentoWO", Texto, type text},
+		            {"TipoAtividadeWO", Texto, type text}
+		        }
+		    ),
+		  ComGrupo = Table.AddColumn(Tratadas, "StatusGrupo", each GrupoStatus([Status]), type text),
+		  ComCicloNumero = Table.AddColumn(ComGrupo, "CicloNumero", each let N = Numero([Ciclo]) in if N = null then null else Int64.From(N), Int64.Type),
+		  // Ciclo extra = 2º ciclo ou posterior numa atividade que NÃO é o atendimento semanal (BLDG, que gera um ciclo por semana).
+		  ComCicloExtra = Table.AddColumn(ComCicloNumero, "CicloExtra", each if [CicloNumero] <> null and [CicloNumero] > 1 and Familia([Atividade]) <> "BLDG" then "Sim" else "Não", type text),
+		  ComExtracao = Table.AddColumn(ComCicloExtra, "ExtracaoEAM", each DataExtracao, type nullable date),
+		  Personalizar = Table.Buffer(ComExtracao)
+		in
+		  Personalizar
+	lineageTag: 97d4d425-77a4-462e-ac64-32772e3656e7
+
+	annotation PBI_ResultType = Table
+
+/// Consulta de apoio (não carregada): lê a pasta Certificados (Documentos do site TIMEPLAN) uma vez pela API REST do SharePoint e entrega um arquivo por linha, com caminho, link e as colunas da biblioteca. Fato_Certificado e Certificado_Ativo partem dela.
+expression Certificados_Base =
+		let
+		  // Pasta Certificados (biblioteca Documentos do site TIMEPLAN): <Área>/<BALANÇAS|PESOS-PADRÃO>/<Ano>/arquivo.pdf.
+		  // UMA chamada GET à API REST, com a URL completa literal (fonte estática no Serviço; lição do Orbit, 27/11):
+		  // a pasta e 3 níveis de subpastas expandidos, com os arquivos e as colunas da biblioteca (ListItemAllFields).
+		  // Lê só a pasta Certificados (a biblioteca Documentos pode ter mais de 5.000 itens) e não abre os PDFs.
+		  // Caminho decodificado: /teams/TIMEPLAN/Shared Documents/PC&S REF/02. Planejamento/Ações de melhoria  planejamento/Calibração de balança/Certificados
+		  // Credencial: Conta organizacional em https://contoso.sharepoint.com/teams/TIMEPLAN (site diferente da planilha).
+		  Resposta = Json.Document(
+		        Web.Contents(
+		            "https://contoso.sharepoint.com/teams/TIMEPLAN/_api/web/GetFolderByServerRelativePath(decodedurl=@p)/Folders?@p='%2Fteams%2FTIMEPLAN%2FShared%20Documents%2FPC%26S%20REF%2F02.%20Planejamento%2FA%C3%A7%C3%B5es%20de%20melhoria%20%20planejamento%2FCalibra%C3%A7%C3%A3o%20de%20balan%C3%A7a%2FCertificados'&$expand=Folders/Folders/Files/ListItemAllFields",
+		            [Headers = [Accept = "application/json;odata=nometadata"]]
+		        )
+		    ),
+		  Areas = Resposta[value],
+		  // Área > tipo > ano > arquivo: só os arquivos no 3º nível entram (fora da estrutura não aparecem; ver data-model-tmpl.md).
+		  Arquivos = List.Combine(
+		        List.Transform(
+		            Areas,
+		            (A) => List.Combine(
+		                List.Transform(
+		                    Record.FieldOrDefault(A, "Folders", {}),
+		                    (T) => List.Combine(
+		                        List.Transform(
+		                            Record.FieldOrDefault(T, "Folders", {}),
+		                            (Y) => List.Transform(
+		                                Record.FieldOrDefault(Y, "Files", {}),
+		                                (F) => [Area = A[Name], Tipo = T[Name], AnoPasta = Y[Name], Arquivo = F]
+		                            )
+		                        )
+		                    )
+		                )
+		            )
+		        )
+		    ),
+		  // Trava: coluna da biblioteca renomeada (nome interno diferente) chegaria vazia sem aviso. Observacao é opcional.
+		  ColunasObrigatorias = {"TAGs", "DataCalibracao", "NumeroCertificado", "TipoDocumento"},
+		  ColunasNaBiblioteca = List.Distinct(
+		        List.Combine(List.Transform(Arquivos, each Record.FieldNames(Record.FieldOrDefault([Arquivo], "ListItemAllFields", []))))
+		    ),
+		  ColunasFaltando = if List.IsEmpty(Arquivos) then {} else List.Difference(ColunasObrigatorias, ColunasNaBiblioteca),
+		  Validados =
+		        if List.IsEmpty(ColunasFaltando) then
+		            Arquivos
+		        else
+		            error Error.Record(
+		                "ColunasObrigatorias",
+		                "A pasta Certificados (Documentos do TIMEPLAN) não traz a(s) coluna(s): " & Text.Combine(ColunasFaltando, ", ")
+		                    & ". Confira o nome interno das colunas da biblioteca (criar sem acento e só depois renomear).",
+		                [Pasta = "/teams/TIMEPLAN/Shared Documents/PC&S REF/02. Planejamento/Ações de melhoria  planejamento/Calibração de balança/Certificados"]
+		            ),
+		  Texto = (Valor as any) as nullable text =>
+		        if Valor = null then null
+		        else
+		            let T = Text.Trim(Text.Replace(Text.From(Valor), "#(00A0)", " ")) in if T = "" then null else T,
+		  // Várias linhas de texto: se a coluna estiver como texto avançado, o SharePoint devolve HTML; quebra de linha vira ";".
+		  SemHtml = (Valor as nullable text) as nullable text =>
+		        if Valor = null or not Text.Contains(Valor, "<") then Valor
+		        else
+		            Text.Replace(
+		                Text.Combine(
+		                    List.Transform(
+		                        Text.Split(Text.Replace(Text.Replace(Text.Replace(Valor, "<br>", ";"), "</div>", ";"), "</p>", ";"), "<"),
+		                        each if Text.Contains(_, ">") then Text.AfterDelimiter(_, ">") else _
+		                    ),
+		                    ""
+		                ),
+		                "&nbsp;",
+		                " "
+		            ),
+		  // Data sem hora: o SharePoint grava 00:00 do fuso do site em UTC (ex.: 10/04/2026 -> 2026-04-10T03:00:00Z).
+		  // +12 h no UTC devolve o dia certo para qualquer fuso entre -12 e +12, sem depender do fuso de quem atualiza.
+		  ParaData = (Valor as any) as nullable date =>
+		        if Valor = null then null
+		        else if Value.Is(Valor, type date) then Valor
+		        else
+		            let Z = try DateTimeZone.From(Valor) otherwise null in
+		                if Z = null then (try Date.From(Valor, "pt-BR") otherwise null)
+		                else Date.From(DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(Z, 0)) + #duration(0, 12, 0, 0)),
+		  // Modificado: hora de Brasília (UTC-3, sem horário de verão desde 2019).
+		  ParaDataHora = (Valor as any) as nullable datetime =>
+		        let Z = if Valor = null then null else try DateTimeZone.From(Valor) otherwise null in
+		            if Z = null then null else DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(Z, -3)),
+		  // TAGs: Asset Numbers separados por "; " (aceita também vírgula e quebra de linha), aparados, sem repetição.
+		  ListaTags = (Valor as nullable text) as list =>
+		        if Valor = null then {}
+		        else
+		            List.Distinct(
+		                List.Select(List.Transform(Text.SplitAny(Valor, ";,#(cr)#(lf)"), Text.Trim), each _ <> ""),
+		                Comparer.OrdinalIgnoreCase
+		            ),
+		  Linhas = List.Transform(
+		        Validados,
+		        (L) =>
+		            let
+		                F = L[Arquivo],
+		                C = Record.FieldOrDefault(F, "ListItemAllFields", []),
+		                Caminho = F[ServerRelativeUrl],
+		                Lista = ListaTags(SemHtml(Texto(Record.FieldOrDefault(C, "TAGs", null)))),
+		                Data = ParaData(Record.FieldOrDefault(C, "DataCalibracao", null)),
+		                Pendencias = List.RemoveNulls(
+		                    {if List.IsEmpty(Lista) then "sem TAGs" else null, if Data = null then "sem data" else null}
+		                )
+		            in
+		                [
+		                    IdCertificado = Record.FieldOrDefault(C, "Id", null),
+		                    Nome = F[Name],
+		                    CaminhoServidor = Caminho,
+		                    Area = Texto(L[Area]),
+		                    Tipo = Texto(L[Tipo]),
+		                    Ano = try Int64.From(L[AnoPasta]) otherwise null,
+		                    // Link do PDF: cada trecho do caminho codificado (espaço, "&", acentos).
+		                    Url = "https://contoso.sharepoint.com" & Text.Combine(List.Transform(Text.Split(Caminho, "/"), Uri.EscapeDataString), "/"),
+		                    Modificado = ParaDataHora(Record.FieldOrDefault(F, "TimeLastModified", null)),
+		                    TAGs = if List.IsEmpty(Lista) then null else Text.Combine(Lista, "; "),
+		                    QuantidadeTags = List.Count(Lista),
+		                    DataCalibracao = Data,
+		                    NumeroCertificado = Texto(Record.FieldOrDefault(C, "NumeroCertificado", null)),
+		                    TipoDocumento = Texto(Record.FieldOrDefault(C, "TipoDocumento", null)),
+		                    Observacao = Texto(SemHtml(Texto(Record.FieldOrDefault(C, "Observacao", null)))),
+		                    Pendencia = if List.IsEmpty(Pendencias) then null else Text.Combine(Pendencias, " e "),
+		                    ListaTags = Lista
+		                ]
+		    ),
+		  Tabela = Table.FromRecords(
+		        Linhas,
+		        type table [
+		            IdCertificado = Int64.Type, Nome = text, CaminhoServidor = text, Area = text, Tipo = text, Ano = Int64.Type,
+		            Url = text, Modificado = nullable datetime, TAGs = nullable text, QuantidadeTags = Int64.Type,
+		            DataCalibracao = nullable date, NumeroCertificado = nullable text, TipoDocumento = nullable text,
+		            Observacao = nullable text, Pendencia = nullable text, ListaTags = list
+		        ]
+		    ),
+		  Personalizar = Table.Buffer(Tabela)
+		in
+		  Personalizar
+	lineageTag: 9f1aad73-b2cc-4a27-9233-b28d7eed7e5a
+
+	annotation PBI_ResultType = Table
+

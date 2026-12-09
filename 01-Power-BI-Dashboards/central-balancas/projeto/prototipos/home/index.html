@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Início — balança integradora de correia — protótipo</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra">
+  <span><strong>Protótipo para aprovação</strong> · página Início · nova animação: balança integradora de correia transportadora · 1600 × 900, ajustado à janela</span>
+  <label><input type="checkbox" id="animar" checked> Animar (animarIlustracao)</label>
+  <label><input type="checkbox" id="entrada" checked> Entrada animada (duracaoEntrada &gt; 0)</label>
+  <button type="button" id="rever">Rever entrada</button>
+  <label><input type="checkbox" id="tipos"> Destacar nativo / Deneb</label>
+  <details class="notas" open>
+    <summary>Notas</summary>
+    <div>
+      <p><strong>O que a animação mostra:</strong> o material cai do alimentador na correia, desliza sobre a ponte de pesagem (as duas células de carga piscam ao pesar) e o sinal segue pelo fio tracejado até o totalizador, cujo valor acumulado (t) sobe sem parar. O valor do totalizador é ilustrativo, não vem do modelo.</p>
+      <p><strong>Cortado em relação à animação anterior:</strong> peso padrão, visor de kg, check verde e o fade de entrada/saída do loop (a ilustração agora é contínua, sem pausa).</p>
+    </div>
+  </details>
+</header>
+<main class="externo" id="externo"><div class="palco" id="palco"></div></main>
+<footer class="rodape">
+  <strong>Vira Deneb:</strong> o corpo da Início inteiro (herói com fundo azul, textos, botão visual, ilustração, painéis e cartões) numa só spec <code>home.json</code>; a ilustração são marks simples (rect, symbol, path, rule, area) movidos por <code>t0</code>/<code>t</code> (timer de 40 ms); <code>animarIlustracao</code> = false deixa o quadro parado (totalizador em 12.480,0 t); <code>duracaoEntrada</code> = 0 = estado final. Rascunho da spec testado com vl-convert: <code>deneb/ilustracao-balanca.json</code>.<br>
+  <strong>Vira nativo:</strong> assinatura (imagem com link), traço, descritor, menu (4 botões) e os botões transparentes sobre o botão do herói e os cartões (navegação). Números do herói e dos painéis: referência de 29/10/2026 (60 balanças, 326 pesos ativos).
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

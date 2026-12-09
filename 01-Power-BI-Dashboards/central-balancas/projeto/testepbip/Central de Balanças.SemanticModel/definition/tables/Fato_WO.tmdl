@@ -1,0 +1,264 @@
+/// Ordens de serviço (WOs) do eAM das atividades da Quasar (Asset Activity ∈ Dim_Atividade_eAM): uma linha por WO. Inclui as canceladas (StatusGrupo = Cancelada), que a Simulação ignora e o aviso conta.
+/// Tabela isolada, sem relacionamentos (a união com a grade da Quasar acontece em Atividade_Ocorrencia). Fonte: WOs_contratada_c_cs_calib.xlsx no SharePoint do Orbit; sem a lista das atividades entram ~80 mil linhas.
+table Fato_WO
+	lineageTag: 65ae61f6-deae-46cd-b5b1-1b85c556749b
+
+	/// Work Order No.
+	column WorkOrder
+		dataType: string
+		lineageTag: 72205bfe-3662-4989-967e-5af4438dd0cf
+		summarizeBy: none
+		sourceColumn: WorkOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Asset Activity da WO (código da atividade; liga à Dim_Atividade_eAM).
+	column Atividade
+		dataType: string
+		lineageTag: f4cf3103-6f56-41b8-a36d-286776844398
+		summarizeBy: none
+		sourceColumn: Atividade
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Asset Number da WO.
+	column AssetNumber
+		dataType: string
+		lineageTag: 0f37da6c-027a-4098-a4f5-a1a804a789bd
+		summarizeBy: none
+		sourceColumn: AssetNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Status da WO no eAM (Released, Unreleased, Draft, Complete, Closed, Cancelled...).
+	column Status
+		dataType: string
+		lineageTag: df4733a6-3654-46ab-a445-2ca69b2caf3d
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Aberta, Concluída (Complete, Complete - No Charges, Closed) ou Cancelada (Cancelled, Cancelled By PM).
+	column StatusGrupo
+		dataType: string
+		lineageTag: 9a6d0ab5-a8e8-4c9f-ac3c-050dd0ca320b
+		summarizeBy: none
+		sourceColumn: StatusGrupo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sched Start Date: a data que o eAM usa para atualizar a série.
+	column SchedInicio
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ff1e77be-2ea2-4f14-9a02-7643672e6c0c
+		summarizeBy: none
+		sourceColumn: SchedInicio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Sched Completion Date.
+	column SchedFim
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: bebfe1c3-7ed9-486b-9a90-5521c46b1b4c
+		summarizeBy: none
+		sourceColumn: SchedFim
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Completion Date (vazia enquanto a WO não foi concluída).
+	column Conclusao
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 417765b8-f4e4-4f79-82b1-3524d2a8ccce
+		summarizeBy: none
+		sourceColumn: Conclusao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Total Estimated Hours (= HH da atividade na Quasar).
+	column HHEstimado
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: b5831e1d-a0b4-46c6-9431-7f2c65da5337
+		summarizeBy: sum
+		sourceColumn: HHEstimado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Total Actual Hours (vazio sem conclusão; a Simulação não usa).
+	column HHReal
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 6b332136-6c62-421f-8f1c-59d2170eb43f
+		summarizeBy: none
+		sourceColumn: HHReal
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Cycle Id da geração das WOs.
+	column Ciclo
+		dataType: string
+		lineageTag: fef0586f-3800-4670-a188-d1d0505fbd23
+		summarizeBy: none
+		sourceColumn: Ciclo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// WO Create Date.
+	column Criacao
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8e3e8baa-99f9-427c-a144-b375c12a5881
+		summarizeBy: none
+		sourceColumn: Criacao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// WO Creator.
+	column Criador
+		dataType: string
+		lineageTag: 4f390929-1b45-491d-8aa5-98a71ed5ceb9
+		summarizeBy: none
+		sourceColumn: Criador
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Generated Date do relatório de WOs (ReportDetails).
+	column ExtracaoEAM
+		dataType: dateTime
+		formatString: Short Date
+		isHidden
+		lineageTag: 6d90228e-d86c-4018-9159-3499b817472d
+		summarizeBy: none
+		sourceColumn: ExtracaoEAM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Fato_WO = m
+		mode: import
+		source =
+				let
+				    Site = Orbit_Site,
+				    Pasta = Orbit_Pasta,
+				    NomeArquivo = "WOs_contratada_c_cs_calib.xlsx",
+				    // Web.Contents direto na URL do arquivo: a biblioteca Shared Documents do RelatoriosEAM tem >5.000 itens e
+				    // SharePoint.Contents falha com HTTP 500 (list view threshold).
+				    ConteudoArquivo = Web.Contents(Text.TrimEnd(Pasta, "/") & "/" & NomeArquivo),
+				
+				    PastaDeTrabalho = Excel.Workbook(ConteudoArquivo, null, true),
+				    Saida = PastaDeTrabalho{[Item = "ReportOutput", Kind = "Sheet"]}[Data],
+				    Detalhes = PastaDeTrabalho{[Item = "ReportDetails", Kind = "Sheet"]}[Data],
+				    // "Generated Date" do relatório (ex.: 23-Nov-2026): data da extração do eAM.
+				    LinhaGerado = Table.SelectRows(Detalhes, each Text.Trim(Text.From([Column1])) = "Generated Date"),
+				    BrutoGerado = if Table.RowCount(LinhaGerado) > 0 then LinhaGerado{0}[Column2] else null,
+				    DataExtracao =
+				        if BrutoGerado = null then null
+				        else if Value.Is(BrutoGerado, type datetime) or Value.Is(BrutoGerado, type date) then Date.From(BrutoGerado)
+				        else try Date.FromText(Text.Trim(Text.From(BrutoGerado)), [Format = "dd-MMM-yyyy", Culture = "en-US"]) otherwise null,
+				
+				    // Só as WOs das atividades da Quasar (CS-CALIB): o relatório traz ~80 mil WOs. Lista em memória (consultada 1 vez por linha).
+				    CodigosAtividade = List.Buffer(List.RemoveNulls(Dim_Atividade_eAM[Atividade])),
+				
+				    Cabecalhos = Table.TransformColumnNames(
+				        Table.PromoteHeaders(Saida, [PromoteAllScalars = true]),
+				        each Text.Trim(_)
+				    ),
+				    ColunasObrigatorias = {
+				        "Work Order No", "Asset Activity", "Asset Number", "Status", "Sched Start Date", "Sched Completion Date",
+				        "Completion Date", "Total Estimated Hours", "Total Actual Hours", "Cycle Id", "WO Create Date", "WO Creator"
+				    },
+				    ColunasFaltando = List.Difference(ColunasObrigatorias, Table.ColumnNames(Cabecalhos)),
+				    CabecalhosValidados =
+				        if List.IsEmpty(ColunasFaltando) then
+				            Cabecalhos
+				        else
+				            error Error.Record(
+				                "ColunasObrigatorias",
+				                "O relatório de WOs não tem a(s) coluna(s): " & Text.Combine(ColunasFaltando, ", ")
+				                    & ". Confira se o relatório do Orbit mudou de layout.",
+				                [Arquivo = NomeArquivo]
+				            ),
+				    // Seleciona as colunas e filtra as linhas logo depois de ler (61 colunas, ~80 mil linhas).
+				    Colunas = Table.SelectColumns(CabecalhosValidados, ColunasObrigatorias),
+				    DaLista = Table.SelectRows(
+				        Colunas,
+				        each [#"Asset Activity"] <> null and List.Contains(CodigosAtividade, [#"Asset Activity"])
+				    ),
+				    Renomeadas = Table.RenameColumns(
+				        DaLista,
+				        {
+				            {"Work Order No", "WorkOrder"},
+				            {"Asset Activity", "Atividade"},
+				            {"Asset Number", "AssetNumber"},
+				            {"Sched Start Date", "SchedInicio"},
+				            {"Sched Completion Date", "SchedFim"},
+				            {"Completion Date", "Conclusao"},
+				            {"Total Estimated Hours", "HHEstimado"},
+				            {"Total Actual Hours", "HHReal"},
+				            {"Cycle Id", "Ciclo"},
+				            {"WO Create Date", "Criacao"},
+				            {"WO Creator", "Criador"}
+				        }
+				    ),
+				
+				    Texto = (Valor as any) as nullable text =>
+				        if Valor = null then null
+				        else
+				            let T = Text.Trim(Text.From(Valor)) in if T = "" then null else T,
+				    // O relatório traz número ou texto ("1.5" ou "1,5"): aceita os dois.
+				    Numero = (Valor as any) as nullable number =>
+				        if Valor = null then null
+				        else if Value.Is(Valor, type number) then Valor
+				        else try Number.From(Text.Replace(Text.Trim(Text.From(Valor)), ",", "."), "en-US") otherwise null,
+				    ParaData = (Valor as any) as nullable date =>
+				        if Valor = null or (Value.Is(Valor, type text) and List.Contains({"", "-"}, Text.Trim(Valor)))
+				        then null
+				        else try Date.From(Valor, "pt-BR") otherwise null,
+				
+				    // Cancelada (Cancelled, Cancelled By PM) fica fora da Simulação; concluída = Complete, Complete - No Charges, Closed;
+				    // qualquer outro status (Released, Unreleased, Draft...) é aberta.
+				    GrupoStatus = (Valor as nullable text) as text =>
+				        let T = if Valor = null then "" else Text.Lower(Text.Trim(Valor)) in
+				            if Text.StartsWith(T, "cancel") then "Cancelada"
+				            else if List.Contains({"complete", "complete - no charges", "closed"}, T) then "Concluída"
+				            else "Aberta",
+				
+				    Tratadas = Table.TransformColumns(
+				        Renomeadas,
+				        {
+				            {"WorkOrder", Texto, type text},
+				            {"Atividade", Texto, type text},
+				            {"AssetNumber", Texto, type text},
+				            {"Status", Texto, type text},
+				            {"SchedInicio", ParaData, type date},
+				            {"SchedFim", ParaData, type date},
+				            {"Conclusao", ParaData, type date},
+				            {"HHEstimado", Numero, type number},
+				            {"HHReal", Numero, type number},
+				            {"Ciclo", Texto, type text},
+				            {"Criacao", ParaData, type date},
+				            {"Criador", Texto, type text}
+				        }
+				    ),
+				    ComGrupo = Table.AddColumn(Tratadas, "StatusGrupo", each GrupoStatus([Status]), type text),
+				    ComExtracao = Table.AddColumn(ComGrupo, "ExtracaoEAM", each DataExtracao, type nullable date)
+				in
+				    ComExtracao
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

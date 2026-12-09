@@ -1,0 +1,77 @@
+/// Foto do controle de férias. Grão: 1 pessoa × período de férias × data da foto (1 arquivo por ano, o mais recente). Sem medida: a fórmula do 100% de férias não foi definida (D-7).
+table fFeriasFoto
+	lineageTag: 2d538463-132e-49a4-a77d-e3ef15b8a090
+
+	column DataFoto
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d3fdba9b-e6b3-40f9-8763-6fcee5d93985
+		summarizeBy: none
+		sourceColumn: DataFoto
+
+		annotation SummarizationSetBy = User
+
+	column ChavePessoa
+		dataType: string
+		isHidden
+		lineageTag: 58ee8359-4815-4eab-b021-2026cbd2ab59
+		summarizeBy: none
+		sourceColumn: ChavePessoa
+
+		annotation SummarizationSetBy = User
+
+	column Saida
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 487c07f8-8419-484a-bf8f-d2da81fa8538
+		summarizeBy: none
+		sourceColumn: Saida
+
+		annotation SummarizationSetBy = User
+
+	column Dias
+		dataType: int64
+		formatString: 0
+		lineageTag: feef66e5-1a42-4c16-8de0-d7045a5abe83
+		summarizeBy: none
+		sourceColumn: Dias
+
+		annotation SummarizationSetBy = User
+
+	column Retorno
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6dce14e3-541b-4ded-85fd-7531c1fb0fc7
+		summarizeBy: none
+		sourceColumn: Retorno
+
+		annotation SummarizationSetBy = User
+
+	partition fFeriasFoto = m
+		mode: import
+		queryGroup: Modelo
+		source =
+				let
+				    Pasta = fnPasta(SP_TIMEPLAN, Pasta_Ferias, "Pasta_Ferias"),
+				    Prefixo = "controle de férias pc&s ",
+				    Arquivos = Table.SelectRows(Pasta, each Value.Is([Content], type binary) and Text.StartsWith(Text.Lower([Name]), Prefixo) and not Text.StartsWith([Name], "~$")),
+				    ComAno = Table.AddColumn(Arquivos, "AnoArquivo", each try Number.From(Text.Middle([Name], Text.Length(Prefixo), 4)) otherwise null),
+				    NoPeriodo = Table.SelectRows(ComAno, each [AnoArquivo] <> null and [AnoArquivo] >= Date.Year(PeriodoCarga[Inicio]) and [AnoArquivo] <= Date.Year(PeriodoCarga[Fim])),
+				    MaisRecente = Table.Group(NoPeriodo, {"AnoArquivo"}, {{"Arquivo", each Table.First(Table.Sort(_, {{"Date modified", Order.Descending}}))}}),
+				    Mapa = MatriculaParaChave,
+				    Ler = (f as record) as table =>
+				        let
+				            Aba = fnCabecalho(fnAba(f[Content], "Férias", "Sheet", "Férias " & f[Name]), "Saída", "Férias " & f[Name]),
+				            Trava = fnTrava(Aba, {"ID", "Saída", "Dias", "Retorno"}, "Férias " & f[Name] & " > Férias"),
+				            Colunas = Table.FillDown(Table.SelectColumns(Trava, {"ID", "Saída", "Dias", "Retorno"}), {"ID"}),
+				            Base = Table.FromColumns({List.Transform(Colunas[ID], each let m = fnTexto(_) in if m = null then null else Record.FieldOrDefault(Mapa, m, null)), List.Transform(Colunas[Saída], fnData), List.Transform(Colunas[Dias], each try Number.From(_) otherwise null), List.Transform(Colunas[Retorno], fnData)}, {"ChavePessoa", "Saida", "Dias", "Retorno"}),
+				            Validas = Table.SelectRows(Base, each [ChavePessoa] <> null and [Saida] <> null)
+				        in
+				            Table.AddColumn(Validas, "DataFoto", each Date.From(f[Date modified])),
+				    Juntas = if Table.IsEmpty(MaisRecente) then #table({"ChavePessoa", "Saida", "Dias", "Retorno", "DataFoto"}, {}) else Table.Combine(List.Transform(MaisRecente[Arquivo], Ler)),
+				    Ativos = Table.SelectRows(Juntas, each fnAtivo([ChavePessoa], [DataFoto])),
+				    Final = Table.TransformColumnTypes(Table.SelectColumns(Ativos, {"DataFoto", "ChavePessoa", "Saida", "Dias", "Retorno"}), {{"DataFoto", type date}, {"ChavePessoa", type text}, {"Saida", type date}, {"Dias", Int64.Type}, {"Retorno", type date}})
+				in
+				    Final
+
+	annotation PBI_ResultType = Table

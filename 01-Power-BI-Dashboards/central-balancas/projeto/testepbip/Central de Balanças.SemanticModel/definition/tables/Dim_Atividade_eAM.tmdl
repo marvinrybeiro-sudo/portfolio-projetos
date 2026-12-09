@@ -1,0 +1,514 @@
+/// Cadastro das atividades de calibração do eAM (relatório Quasar, Recurso CS-CALIB): uma linha por atividade (dimensão; as WOs estão em Fato_WO e as ocorrências em Atividade_Ocorrencia).
+/// Último serviço = Dt Ultimo Serviço da Quasar; vazio (nenhuma WO concluída ainda) = Próxima Execução − Intervalo ("Estimado"). Fonte: SharePoint do Orbit (parâmetros Orbit_Site e Orbit_Pasta).
+table Dim_Atividade_eAM
+	lineageTag: aa425cc6-bca5-4c48-bf22-b934ae712a63
+
+	/// Código da atividade no eAM (Asset Activity), ex.: Y1ZSCAL-CA-CONTRATADAC-PAE-INST001. Chave da dimensão.
+	column Atividade
+		dataType: string
+		lineageTag: 6f6916f3-9189-4080-aa7f-47f8c3a13e25
+		summarizeBy: none
+		sourceColumn: Atividade
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Número do Ativo da Quasar: Asset Number da balança, rota de pesos (AR-...) ou prédio do atendimento semanal.
+	column AssetNumber
+		dataType: string
+		lineageTag: 9997878c-4233-41fc-ab03-4eb71575a79b
+		summarizeBy: none
+		sourceColumn: AssetNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Balança (SCAL), Rota (ROUT) ou Apoio (BLDG, atendimento semanal no prédio), pela família do código da atividade. Vazio = família desconhecida, denunciada no aviso da Simulação.
+	column TipoAtivo
+		dataType: string
+		lineageTag: 9eda2414-2ad6-46b0-9513-5ae3bccbcc3b
+		summarizeBy: none
+		sourceColumn: TipoAtivo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Família do código da atividade (SCAL, ROUT, BLDG).
+	column FamiliaCodigo
+		dataType: string
+		isHidden
+		lineageTag: f83cf9ff-5d93-44e8-a312-3b115ac3ee42
+		summarizeBy: none
+		sourceColumn: FamiliaCodigo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sigla da diretoria no código da atividade (RED, REF, POR, PAE).
+	column SiglaCodigo
+		dataType: string
+		lineageTag: 761d6c79-9dc8-4843-8233-8b78fd887612
+		summarizeBy: none
+		sourceColumn: SiglaCodigo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Diretoria indicada pela sigla do código. Só conferência: a simulação usa a Diretoria do modelo (área da balança, da rota ou REFINARIA no atendimento semanal).
+	column DiretoriaCodigo
+		dataType: string
+		lineageTag: acae38d5-fe3f-4b12-935d-39fc30ed6aac
+		summarizeBy: none
+		sourceColumn: DiretoriaCodigo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Intervalo em Dias da Quasar (7, 84, 168 ou 336).
+	column PeriodicidadeDias
+		dataType: int64
+		formatString: 0
+		lineageTag: 56cab828-8305-4147-bc74-1e5575b8ecd3
+		summarizeBy: none
+		sourceColumn: PeriodicidadeDias
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Recurso da operação na Quasar (CS-CALIB).
+	column Recurso
+		dataType: string
+		lineageTag: 547304b1-3c9a-489c-87de-0afa2f02efd3
+		summarizeBy: none
+		sourceColumn: Recurso
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Qtde Técnicos da Quasar.
+	column Pessoas
+		dataType: int64
+		formatString: 0
+		lineageTag: 9bcb31e1-7964-41bf-8b48-86720e54cac3
+		summarizeBy: none
+		sourceColumn: Pessoas
+
+		annotation SummarizationSetBy = Automatic
+
+	/// HH ÷ técnicos (a Quasar não traz duração).
+	column DuracaoHoras
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 0cfcc7b1-917a-4946-8ecb-aba1e95cdb44
+		summarizeBy: none
+		sourceColumn: DuracaoHoras
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Horas-homem da atividade na Quasar (= Usage do Activity Routing).
+	column HH
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: ad3575ea-492d-4f99-8b8f-a6832123e02f
+		summarizeBy: sum
+		sourceColumn: HH
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Dt Ultimo Serviço da Quasar (vazia enquanto nenhuma WO foi concluída).
+	column UltimoServicoEAM
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 33ce600d-5123-4225-93c5-4cad61ed3fbb
+		summarizeBy: none
+		sourceColumn: UltimoServicoEAM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Âncora da grade: Dt Ultimo Serviço da Quasar quando existe; senão ESTIMADO = Próxima Execução − Intervalo.
+	column UltimoServico
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 91f886d5-b699-44e0-b4d1-c9b4a2ec8fca
+		summarizeBy: none
+		sourceColumn: UltimoServico
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// "eAM" (veio da Quasar) ou "Estimado" (Próxima Execução − Intervalo). Quando a Quasar trouxer a data, a estimativa deixa de ser usada.
+	column UltimoServicoOrigem
+		dataType: string
+		lineageTag: adf18d0d-131a-4e77-a498-de2d08a2a3c0
+		summarizeBy: none
+		sourceColumn: UltimoServicoOrigem
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Próxima Execução da Quasar.
+	column ProximoServico
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 64356537-d391-4906-a354-6cbecf67dcaa
+		summarizeBy: none
+		sourceColumn: ProximoServico
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// 1ª data da grade = último serviço + 1 intervalo (= Próxima Execução enquanto o último é estimado).
+	column PrimeiraData
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ba324cfc-d0cb-4c8e-a039-401efbb2250d
+		summarizeBy: none
+		sourceColumn: PrimeiraData
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Generated Date do relatório da Quasar (ReportDetails).
+	column ExtracaoEAM
+		dataType: dateTime
+		formatString: Short Date
+		isHidden
+		lineageTag: 45297027-2367-443a-acf9-2627f11994c2
+		summarizeBy: none
+		sourceColumn: ExtracaoEAM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// TAG da balança (BALANÇAS - GERAL); nas rotas e no atendimento semanal, o Número do Ativo.
+	column TagAtivo
+		dataType: string
+		lineageTag: 3e139f42-86df-4fc6-8d41-e5e90a18fd84
+		summarizeBy: none
+		sourceColumn: TagAtivo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Chave da balança cujo Asset Number = Número do Ativo (exatamente uma); vazia nas rotas e no semanal.
+	column ChaveAtivo
+		dataType: string
+		isHidden
+		lineageTag: 6e9ab4af-d61a-472e-abcd-881853563e6b
+		summarizeBy: none
+		sourceColumn: ChaveAtivo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Área, nos valores de Dim_Area_Diretoria: a da balança; na rota, a única área dos pesos; no atendimento semanal, REFINARIA (área reservada em Dim_Area_Diretoria, Diretoria REFINARIA). É por aqui que os filtros de Diretoria e Área chegam à Simulação.
+	column Area
+		dataType: string
+		isHidden
+		lineageTag: de8a7194-c262-4005-bbe0-20c7aa1faf38
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Rota de pesos da linha: a própria rota ou a Rota dos pesos da balança. Vazia = sem rota.
+	column RotaPesos
+		dataType: string
+		isHidden
+		lineageTag: 2ad9cffb-0bfc-4c07-bc8f-71ed16459fad
+		summarizeBy: none
+		sourceColumn: RotaPesos
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Validade do certificado da rota da linha: a menor ValidadeCertificado entre os pesos ativos da rota.
+	column ValidadeCertificado
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 162f495a-4e2d-46c9-89e8-b310e7f75339
+		summarizeBy: none
+		sourceColumn: ValidadeCertificado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// 1ª data da grade da rota de pesos da linha (alerta: a rota renova o certificado 10 dias depois dela).
+	column PrimeiraDataRota
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e5e4e4ed-d9ae-43db-bd17-078943b33795
+		summarizeBy: none
+		sourceColumn: PrimeiraDataRota
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Dim_Atividade_eAM = m
+		mode: import
+		source =
+				let
+				    Site = Orbit_Site,
+				    Pasta = Orbit_Pasta,
+				    NomeArquivo = "quasar_atividades_contratada_c_cs_calib.xlsx",
+				    // Web.Contents direto na URL do arquivo: a biblioteca Shared Documents do RelatoriosEAM tem >5.000 itens e
+				    // SharePoint.Contents falha com HTTP 500 (list view threshold).
+				    ConteudoArquivo = Web.Contents(Text.TrimEnd(Pasta, "/") & "/" & NomeArquivo),
+				
+				    PastaDeTrabalho = Excel.Workbook(ConteudoArquivo, null, true),
+				    Saida = PastaDeTrabalho{[Item = "ReportOutput", Kind = "Sheet"]}[Data],
+				    Detalhes = PastaDeTrabalho{[Item = "ReportDetails", Kind = "Sheet"]}[Data],
+				    // "Generated Date" do relatório (ex.: 23-Nov-2026): data da extração do eAM.
+				    LinhaGerado = Table.SelectRows(Detalhes, each Text.Trim(Text.From([Column1])) = "Generated Date"),
+				    BrutoGerado = if Table.RowCount(LinhaGerado) > 0 then LinhaGerado{0}[Column2] else null,
+				    DataExtracao =
+				        if BrutoGerado = null then null
+				        else if Value.Is(BrutoGerado, type datetime) or Value.Is(BrutoGerado, type date) then Date.From(BrutoGerado)
+				        else try Date.FromText(Text.Trim(Text.From(BrutoGerado)), [Format = "dd-MMM-yyyy", Culture = "en-US"]) otherwise null,
+				
+				    // Só as atividades do recurso de calibração (CS-CALIB): a Quasar traz as atividades de todos os recursos (38 mil linhas).
+				    RecursoCalibracao = "CS-CALIB",
+				    Cabecalhos = Table.TransformColumnNames(
+				        Table.PromoteHeaders(Saida, [PromoteAllScalars = true]),
+				        each Text.Trim(_)
+				    ),
+				    // Cabeçalho renomeado no relatório chegaria vazio sem aviso: melhor parar a atualização.
+				    ColunasObrigatorias = {"Atividade", "Número do Ativo", "Recurso", "Qtde Técnicos", "HH", "Intervalo em Dias", "Próxima Execução"},
+				    ColunasFaltando = List.Difference(ColunasObrigatorias, Table.ColumnNames(Cabecalhos)),
+				    CabecalhosValidados =
+				        if List.IsEmpty(ColunasFaltando) then
+				            Cabecalhos
+				        else
+				            error Error.Record(
+				                "ColunasObrigatorias",
+				                "O relatório da Quasar não tem a(s) coluna(s): " & Text.Combine(ColunasFaltando, ", ")
+				                    & ". Confira se o relatório do Orbit mudou de layout.",
+				                [Arquivo = NomeArquivo]
+				            ),
+				    // Data do último serviço é opcional (vazia enquanto nenhuma WO foi concluída); aceita com ou sem acento.
+				    NomeUltimoServico = List.First(
+				        List.Intersect({Table.ColumnNames(CabecalhosValidados), {"Dt Ultimo Serviço", "Dt Último Serviço"}}),
+				        null
+				    ),
+				    Colunas = Table.SelectColumns(
+				        CabecalhosValidados,
+				        List.RemoveNulls(ColunasObrigatorias & {NomeUltimoServico})
+				    ),
+				    SoCalibracao = Table.SelectRows(
+				        Colunas,
+				        each [Recurso] <> null and Text.Trim(Text.From([Recurso])) = RecursoCalibracao
+				    ),
+				    Renomeadas = Table.RenameColumns(
+				        SoCalibracao,
+				        {
+				            {"Número do Ativo", "AssetNumber"},
+				            {"Qtde Técnicos", "Pessoas"},
+				            {"Intervalo em Dias", "PeriodicidadeDias"},
+				            {"Próxima Execução", "ProximoServico"}
+				        }
+				            & (if NomeUltimoServico = null then {} else {{NomeUltimoServico, "UltimoServicoEAM"}})
+				    ),
+				    ComUltimoEAM =
+				        if NomeUltimoServico = null then
+				            Table.AddColumn(Renomeadas, "UltimoServicoEAM", each null)
+				        else
+				            Renomeadas,
+				
+				    Texto = (Valor as any) as nullable text =>
+				        if Valor = null then null
+				        else
+				            let T = Text.Trim(Text.From(Valor)) in if T = "" then null else T,
+				    // O relatório traz número ou texto ("1.5" ou "1,5"): aceita os dois.
+				    Numero = (Valor as any) as nullable number =>
+				        if Valor = null then null
+				        else if Value.Is(Valor, type number) then Valor
+				        else try Number.From(Text.Replace(Text.Trim(Text.From(Valor)), ",", "."), "en-US") otherwise null,
+				    ParaData = (Valor as any) as nullable date =>
+				        if Valor = null or (Value.Is(Valor, type text) and List.Contains({"", "-"}, Text.Trim(Valor)))
+				        then null
+				        else try Date.From(Valor, "pt-BR") otherwise null,
+				
+				    Tratadas = Table.TransformColumns(
+				        ComUltimoEAM,
+				        {
+				            {"Atividade", Texto, type text},
+				            {"AssetNumber", Texto, type text},
+				            {"Recurso", Texto, type text},
+				            {"Pessoas", each let N = Numero(_) in if N = null then null else Int64.From(N), Int64.Type},
+				            {"HH", Numero, type number},
+				            {"PeriodicidadeDias", each let N = Numero(_) in if N = null then null else Int64.From(N), Int64.Type},
+				            {"ProximoServico", ParaData, type date},
+				            {"UltimoServicoEAM", ParaData, type date}
+				        }
+				    ),
+				    // Uma linha por atividade (cadastro); a Quasar repete a linha por operação/recurso.
+				    Unicas = Table.Distinct(Table.SelectRows(Tratadas, each [Atividade] <> null), {"Atividade"}),
+				
+				    // Família do código (Y1Z + SCAL/ROUT/BLDG) e sigla da diretoria (4º trecho: RED, REF, POR, PAE).
+				    Familia = (Codigo as nullable text) as nullable text =>
+				        if Codigo = null then null
+				        else
+				            let Prefixo = Text.BeforeDelimiter(Codigo, "-") in
+				                if Text.Length(Prefixo) > 3 then Text.Range(Prefixo, 3) else null,
+				    Sigla = (Codigo as nullable text) as nullable text =>
+				        if Codigo = null then null
+				        else
+				            let Partes = Text.Split(Codigo, "-") in
+				                if List.Count(Partes) >= 4 then Text.Upper(Text.Trim(Partes{3})) else null,
+				    DiretoriaDaSigla = [RED = "REDUÇÃO", REF = "REFINARIA", POR = "PORTO", PAE = "PAE"],
+				    // Área do atendimento semanal (prédio, sem balança): REFINARIA, linha reservada em Dim_Area_Diretoria (decisão do usuário, 23/11/2026).
+				    AreaSemanal = "REFINARIA",
+				
+				    ComFamilia = Table.AddColumn(Unicas, "FamiliaCodigo", each Familia([Atividade]), type text),
+				    ComSigla = Table.AddColumn(ComFamilia, "SiglaCodigo", each Sigla([Atividade]), type text),
+				    ComTipo = Table.AddColumn(
+				        ComSigla,
+				        "TipoAtivo",
+				        each
+				            if [FamiliaCodigo] = "SCAL" then "Balança"
+				            else if [FamiliaCodigo] = "ROUT" then "Rota"
+				            else if [FamiliaCodigo] = "BLDG" then "Apoio"
+				            else null,
+				        type text
+				    ),
+				    ComDiretoriaCodigo = Table.AddColumn(
+				        ComTipo,
+				        "DiretoriaCodigo",
+				        each if [SiglaCodigo] = null then null else Record.FieldOrDefault(DiretoriaDaSigla, [SiglaCodigo], null),
+				        type text
+				    ),
+				
+				    // Último serviço: o da Quasar quando existe; senão ESTIMADO = Próxima Execução - Intervalo (nenhuma WO foi concluída ainda).
+				    // Quando a Quasar passar a trazer Dt Ultimo Serviço, ele vale e a estimativa deixa de ser usada.
+				    ComUltimo = Table.AddColumn(
+				        ComDiretoriaCodigo,
+				        "UltimoServico",
+				        each
+				            if [UltimoServicoEAM] <> null then [UltimoServicoEAM]
+				            else if [ProximoServico] <> null and [PeriodicidadeDias] <> null then Date.AddDays([ProximoServico], -[PeriodicidadeDias])
+				            else null,
+				        type nullable date
+				    ),
+				    ComOrigem = Table.AddColumn(
+				        ComUltimo,
+				        "UltimoServicoOrigem",
+				        each if [UltimoServicoEAM] <> null then "eAM" else if [UltimoServico] <> null then "Estimado" else null,
+				        type text
+				    ),
+				    // 1ª data da grade da Quasar = último serviço + 1 intervalo.
+				    ComPrimeira = Table.AddColumn(
+				        ComOrigem,
+				        "PrimeiraData",
+				        each
+				            if [UltimoServico] <> null and [PeriodicidadeDias] <> null and [PeriodicidadeDias] > 0
+				            then Date.AddDays([UltimoServico], [PeriodicidadeDias])
+				            else null,
+				        type nullable date
+				    ),
+				    ComDuracao = Table.AddColumn(
+				        ComPrimeira,
+				        "DuracaoHoras",
+				        each if [Pessoas] <> null and [Pessoas] > 0 and [HH] <> null then [HH] / [Pessoas] else null,
+				        type nullable number
+				    ),
+				    ComExtracao = Table.AddColumn(ComDuracao, "ExtracaoEAM", each DataExtracao, type nullable date),
+				
+				    // Balança: Asset Number = Tag_eAM de exatamente UMA balança do modelo (Fato_Balanca_Calibracao já sem Manutenível = 0).
+				    BalancasAgrupadas = Table.Group(
+				        Table.SelectRows(
+				            Table.SelectColumns(Fato_Balanca_Calibracao, {"Tag_eAM", "ChaveAtivo", "Area", "RotaPesos", "TagProcedimento"}),
+				            each [Tag_eAM] <> null
+				        ),
+				        {"Tag_eAM"},
+				        {
+				            {"QtdBalancas", each Table.RowCount(_), Int64.Type},
+				            {"ChaveBalanca", each List.First([ChaveAtivo]), type nullable text},
+				            {"AreaBalanca", each List.First([Area]), type nullable text},
+				            {"RotaBalanca", each List.First([RotaPesos]), type nullable text},
+				            {"TagBalanca", each List.First([TagProcedimento]), type nullable text}
+				        }
+				    ),
+				    BalancasUnicas = Table.RenameColumns(
+				        Table.RemoveColumns(Table.SelectRows(BalancasAgrupadas, each [QtdBalancas] = 1), {"QtdBalancas"}),
+				        {{"Tag_eAM", "JoinAsset"}}
+				    ),
+				    ComBalanca = Table.Join(ComExtracao, {"AssetNumber"}, BalancasUnicas, {"JoinAsset"}, JoinKind.LeftOuter),
+				
+				    // Rota dos pesos da linha: a própria rota (atividade de rota) ou a Rota dos pesos da balança.
+				    ComRota = Table.AddColumn(
+				        ComBalanca,
+				        "RotaPesos",
+				        each
+				            if [TipoAtivo] = "Rota" then [AssetNumber]
+				            else if [TipoAtivo] = "Balança" then [RotaBalanca]
+				            else null,
+				        type text
+				    ),
+				    // Pesos ativos da rota: a única área deles (vazia se não há peso ou se há mais de uma) e a menor validade de certificado.
+				    PesosDaRota = Table.SelectRows(
+				        Table.SelectColumns(Fato_Peso_Calibracao, {"AssetRoute", "Area", "ValidadeCertificado", "StatusCadastro"}),
+				        each [AssetRoute] <> null and [StatusCadastro] = "Ativo"
+				    ),
+				    RotasResumo = Table.RenameColumns(
+				        Table.Group(
+				            PesosDaRota,
+				            {"AssetRoute"},
+				            {
+				                {"AreaRota", each let A = List.Distinct(List.RemoveNulls([Area])) in if List.Count(A) = 1 then A{0} else null, type nullable text},
+				                {"ValidadeRota", each List.Min([ValidadeCertificado]), type nullable date}
+				            }
+				        ),
+				        {{"AssetRoute", "JoinRota"}}
+				    ),
+				    ComResumoRota = Table.Join(ComRota, {"RotaPesos"}, RotasResumo, {"JoinRota"}, JoinKind.LeftOuter),
+				    // 1ª data da grade da rota (alerta de certificado: a rota renova o certificado 10 dias depois dela).
+				    RotasAtividade = Table.RenameColumns(
+				        Table.SelectColumns(
+				            Table.Distinct(
+				                Table.SelectRows(ComRota, each [TipoAtivo] = "Rota" and [PrimeiraData] <> null),
+				                {"AssetNumber"}
+				            ),
+				            {"AssetNumber", "PrimeiraData"}
+				        ),
+				        {{"AssetNumber", "JoinRotaAtividade"}, {"PrimeiraData", "PrimeiraDataRota"}}
+				    ),
+				    ComPrimeiraRota = Table.Join(ComResumoRota, {"RotaPesos"}, RotasAtividade, {"JoinRotaAtividade"}, JoinKind.LeftOuter),
+				
+				    ComArea = Table.AddColumn(
+				        ComPrimeiraRota,
+				        "Area",
+				        each
+				            if [TipoAtivo] = "Balança" then [AreaBalanca]
+				            else if [TipoAtivo] = "Rota" then [AreaRota]
+				            else if [TipoAtivo] = "Apoio" then AreaSemanal
+				            else null,
+				        type text
+				    ),
+				    ComChave = Table.AddColumn(ComArea, "ChaveAtivo", each if [TipoAtivo] = "Balança" then [ChaveBalanca] else null, type text),
+				    ComTag = Table.AddColumn(
+				        ComChave,
+				        "TagAtivo",
+				        each if [TipoAtivo] = "Balança" and [TagBalanca] <> null then [TagBalanca] else [AssetNumber],
+				        type text
+				    ),
+				    ComValidade = Table.AddColumn(ComTag, "ValidadeCertificado", each [ValidadeRota], type nullable date),
+				
+				    Final = Table.SelectColumns(
+				        ComValidade,
+				        {
+				            "Atividade", "AssetNumber", "TipoAtivo", "FamiliaCodigo", "SiglaCodigo", "DiretoriaCodigo", "PeriodicidadeDias", "Recurso",
+				            "Pessoas", "DuracaoHoras", "HH", "UltimoServicoEAM", "UltimoServico", "UltimoServicoOrigem", "ProximoServico",
+				            "PrimeiraData", "ExtracaoEAM", "TagAtivo", "ChaveAtivo", "Area", "RotaPesos", "ValidadeCertificado", "PrimeiraDataRota"
+				        }
+				    ),
+				    Tipos = Table.TransformColumnTypes(
+				        Final,
+				        {
+				            {"UltimoServicoEAM", type date}, {"UltimoServico", type date}, {"ProximoServico", type date}, {"PrimeiraData", type date},
+				            {"ExtracaoEAM", type date}, {"ValidadeCertificado", type date}, {"PrimeiraDataRota", type date}, {"ChaveAtivo", type text},
+				            {"Area", type text}, {"RotaPesos", type text}
+				        }
+				    )
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,26 @@
+# Portfólio: dados fictícios (gerados por dados-ficticios/gerar_dados_ficticios.py) são versionados de propósito.
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+
+# --- Central de BalanÃ§as: dados internos e arquivos pesados ---
+*.pbix
+_backup/
+_arquivo/
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/unappliedChanges.json
+__pycache__/
+.venv/
+venv/
+*.pyc
+*.log
+node_modules/
+.claude/settings.local.json
+# PDFs e pacotes grandes (regenerÃ¡veis ou de terceiros)
+*.pdf
+*.zip
+# Dados reais (TAGs) usados sÃ³ nos protÃ³tipos; regenerar com gera_dados.py
+
+# Pacotes Python baixados (wheels)
+*.whl

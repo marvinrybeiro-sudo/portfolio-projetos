@@ -1,0 +1,150 @@
+/// WOs ABERTAS da activity antiga das balanças do Z26 (Orbit_Atividade_Antiga) nos ativos das balanças: duplicatas das atividades CS-CALIB (hoje 10: 9 nas atividades e 1 fora do escopo).
+/// Tabela isolada e pequena, sem relacionamentos; vem de WOs_Base (o arquivo de WOs de 22 MB é lido uma vez). Alimenta o alerta "duplicatas abertas" da página Atividades eAM.
+table Fato_WO_Duplicata
+	lineageTag: b1ccfe59-1921-44d6-851a-e6ac472e5c6b
+
+	/// Work Order No da WO aberta da activity antiga.
+	column WorkOrder
+		dataType: string
+		lineageTag: 16521a02-5676-4f2c-ade9-69c98eed776f
+		summarizeBy: none
+		sourceColumn: WorkOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Asset Activity da WO (Y1ZSCALE-IN-INSPSCALE-OFCEL001).
+	column AtividadeAntiga
+		dataType: string
+		lineageTag: 41b7798d-65bf-4ea6-91d2-bab27300d753
+		summarizeBy: none
+		sourceColumn: AtividadeAntiga
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Asset Number da WO (balança do laboratório Z26 e outras).
+	column AssetNumber
+		dataType: string
+		lineageTag: 7b2a4eb5-db0d-48cf-bff6-e781b76b85ce
+		summarizeBy: none
+		sourceColumn: AssetNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Status da WO no eAM (Unreleased, Released, Draft...).
+	column Status
+		dataType: string
+		lineageTag: 36e008f5-5c5b-413d-9cc9-bb46cbb70efa
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sched Start Date da WO duplicata.
+	column SchedInicio
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: bcbb449b-8463-4193-9041-17b51f772ecd
+		summarizeBy: none
+		sourceColumn: SchedInicio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Atividade CS-CALIB da balança com esse Asset Number (Dim_Atividade_eAM); vazia quando a balança está fora das 95 atividades. Liga à Dim_Atividade_eAM sem relacionamento (as medidas usam TREATAS).
+	column Atividade
+		dataType: string
+		lineageTag: aca39315-0676-4bdb-94ff-bbf0578b21f6
+		summarizeBy: none
+		sourceColumn: Atividade
+
+		annotation SummarizationSetBy = Automatic
+
+	/// TAG da balança no modelo (Dim_Atividade_eAM[TagAtivo]); vazia fora do escopo.
+	column TagAtivo
+		dataType: string
+		lineageTag: ddd0ae9c-35eb-487d-aa4f-874f12f1fc96
+		summarizeBy: none
+		sourceColumn: TagAtivo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Asset Number sem o prefixo SCAL-xxx- (ex.: Z26-BL-031), para a dica.
+	column AtivoCurto
+		dataType: string
+		lineageTag: 81a5b5bc-7120-4daa-85e8-50f9bd94dbe3
+		summarizeBy: none
+		sourceColumn: AtivoCurto
+
+		annotation SummarizationSetBy = Automatic
+
+	/// "Sim" = o ativo é uma das balanças das atividades CS-CALIB; "Não" = fora do escopo (hoje 1: Z26-BL-031).
+	column NoEscopo
+		dataType: string
+		lineageTag: 0fa66c6e-59af-4fbd-981f-3f4f28d3f06c
+		summarizeBy: none
+		sourceColumn: NoEscopo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Generated Date do relatório de WOs.
+	column ExtracaoEAM
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: aa0e4178-4131-42e2-b6be-640f7deaeba6
+		summarizeBy: none
+		sourceColumn: ExtracaoEAM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Fato_WO_Duplicata = m
+		mode: import
+		source =
+				let
+				    // WOs ABERTAS da activity antiga (Orbit_Atividade_Antiga) nos ativos das balanças: duplicatas das atividades CS-CALIB.
+				    // Sai de WOs_Base (já filtrada e tipada; o arquivo de WOs não é lido de novo). Tabela pequena, sem relacionamentos.
+				    Abertas = Table.SelectRows(
+				        WOs_Base,
+				        each [Atividade] = Orbit_Atividade_Antiga and [StatusGrupo] = "Aberta"
+				    ),
+				    Colunas = Table.RenameColumns(
+				        Table.SelectColumns(Abertas, {"WorkOrder", "Atividade", "AssetNumber", "Status", "SchedInicio", "ExtracaoEAM"}),
+				        {{"Atividade", "AtividadeAntiga"}}
+				    ),
+				    // Balanças das atividades CS-CALIB (59 linhas): Asset Number -> atividade e TAG.
+				    Escopo = Table.RenameColumns(
+				        Table.Distinct(
+				            Table.SelectColumns(
+				                Table.SelectRows(Dim_Atividade_eAM, each [TipoAtivo] = "Balança" and [AssetNumber] <> null),
+				                {"AssetNumber", "Atividade", "TagAtivo"}
+				            ),
+				            {"AssetNumber"}
+				        ),
+				        {{"AssetNumber", "JoinAsset"}}
+				    ),
+				    ComEscopo = Table.Join(Colunas, {"AssetNumber"}, Escopo, {"JoinAsset"}, JoinKind.LeftOuter),
+				    ComCurto = Table.AddColumn(
+				        ComEscopo,
+				        "AtivoCurto",
+				        each
+				            if [AssetNumber] = null then null
+				            else
+				                let Partes = Text.Split([AssetNumber], "-") in
+				                    if List.Count(Partes) >= 3 and Partes{0} = "SCAL" then Text.Combine(List.Skip(Partes, 2), "-") else [AssetNumber],
+				        type text
+				    ),
+				    ComNoEscopo = Table.AddColumn(ComCurto, "NoEscopo", each if [Atividade] <> null then "Sim" else "Não", type text),
+				    Final = Table.SelectColumns(
+				        ComNoEscopo,
+				        {"WorkOrder", "AtividadeAntiga", "AssetNumber", "Status", "SchedInicio", "Atividade", "TagAtivo", "AtivoCurto", "NoEscopo", "ExtracaoEAM"}
+				    )
+				in
+				    Final
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,35 @@
+{
+  "_leia": "Copie o bloco inputs.retryPolicy para a ação que acessa um serviço externo. Limites do serviço: até 90 tentativas, atraso mínimo de 5 s e máximo de 1 dia. Em ação que envia ou grava, confirme antes que repetir é seguro: uma repetição pode duplicar o efeito.",
+  "actions": {
+    "Ler_tabela_com_repeticao": {
+      "type": "OpenApiConnection",
+      "runAfter": {},
+      "inputs": {
+        "host": {
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+          "connectionName": "shared_excelonlinebusiness",
+          "operationId": "GetItems"
+        },
+        "parameters": {
+          "source": "<ORIGEM>",
+          "drive": "<DRIVE>",
+          "file": "<ARQUIVO>",
+          "table": "<TABELA>",
+          "dateTimeFormat": "ISO 8601"
+        },
+        "retryPolicy": {
+          "type": "exponential",
+          "count": 4,
+          "interval": "PT1M",
+          "minimumInterval": "PT1M",
+          "maximumInterval": "PT10M"
+        }
+      },
+      "runtimeConfiguration": {
+        "paginationPolicy": {
+          "minimumItemCount": 5000
+        }
+      }
+    }
+  }
+}

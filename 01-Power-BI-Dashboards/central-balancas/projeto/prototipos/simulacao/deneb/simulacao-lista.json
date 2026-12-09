@@ -1,0 +1,836 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Lista das ocorrências da simulação: atrasadas no topo (Próx. Serviço antes da data de referência), depois as do horizonte por data. Filtrada pelo clique no gráfico de HH por semana. Rolagem com a roda do mouse. Campos: Data, Ordem, AssetNumber, TagAtivo, Recurso, Pessoas, DuracaoHoras (Atividade_Ocorrencia), Area, Diretoria (Dim_Area_Diretoria), HH ([HH no Horizonte]), HHAtraso ([HH Atrasado]), Dias ([Dias até a Ocorrência]). Entrada ao carregar: linhas em fade/deslize escalonado (até 12 linhas); duracaoEntrada = 0 desliga.",
+  "width": {
+    "signal": "pbiContainerWidth"
+  },
+  "height": {
+    "signal": "pbiContainerHeight"
+  },
+  "autosize": {
+    "type": "none"
+  },
+  "padding": 0,
+  "signals": [
+    {
+      "name": "duracaoEntrada",
+      "value": 600
+    },
+    {
+      "name": "passoEntrada",
+      "value": 25
+    },
+    {
+      "name": "t0",
+      "init": "now()"
+    },
+    {
+      "name": "t",
+      "init": "now()",
+      "on": [
+        {
+          "events": {
+            "type": "timer",
+            "throttle": 40
+          },
+          "update": "t - t0 < duracaoEntrada + 80 ? now() : t"
+        }
+      ]
+    },
+    {
+      "name": "entrada",
+      "update": "duracaoEntrada > 0 ? t - t0 : 1e9"
+    },
+    {
+      "name": "duracaoLinha",
+      "update": "max(1, duracaoEntrada - 12 * passoEntrada)"
+    },
+    {
+      "name": "pEntrada",
+      "update": "(1 - pow(1 - clamp(entrada / duracaoEntrada, 0, 1), 3))"
+    },
+    {
+      "name": "topo",
+      "value": 72
+    },
+    {
+      "name": "alturaLinha",
+      "value": 52
+    },
+    {
+      "name": "res",
+      "update": "length(data('resumo')) ? data('resumo')[0] : {}"
+    },
+    {
+      "name": "nA",
+      "update": "res.nA || 0"
+    },
+    {
+      "name": "nH",
+      "update": "res.nH || 0"
+    },
+    {
+      "name": "hhA",
+      "update": "res.hhA || 0"
+    },
+    {
+      "name": "hhH",
+      "update": "res.hhH || 0"
+    },
+    {
+      "name": "totalSlots",
+      "update": "nA + nH + (nA > 0 ? 1 : 0) + (nH > 0 ? 1 : 0)"
+    },
+    {
+      "name": "rolagemMax",
+      "update": "max(0, totalSlots * alturaLinha - (height - topo) + 6)"
+    },
+    {
+      "name": "alturaBarraRolagem",
+      "update": "max(18, (height - topo - 8) * (height - topo) / max(1, totalSlots * alturaLinha + 6))"
+    },
+    {
+      "name": "rolagem",
+      "value": 0,
+      "on": [
+        {
+          "events": "wheel!",
+          "force": true,
+          "update": "clamp(rolagem + event.deltaY, 0, rolagemMax)"
+        },
+        {
+          "events": {
+            "signal": "rolagemMax"
+          },
+          "update": "clamp(rolagem, 0, rolagemMax)"
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "linhas",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.HH > 0 || datum.HHAtraso > 0"
+        },
+        {
+          "type": "formula",
+          "as": "data",
+          "expr": "time(toDate(datum.Data)) + 43200000"
+        },
+        {
+          "type": "formula",
+          "as": "grupo",
+          "expr": "datum.HHAtraso > 0 ? 0 : 1"
+        },
+        {
+          "type": "formula",
+          "as": "hh",
+          "expr": "datum.grupo == 0 ? datum.HHAtraso : datum.HH"
+        },
+        {
+          "type": "formula",
+          "as": "isA",
+          "expr": "datum.grupo == 0 ? 1 : 0"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": [
+              "grupo",
+              "data",
+              "TagAtivo"
+            ]
+          }
+        },
+        {
+          "type": "window",
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "n"
+          ]
+        },
+        {
+          "type": "joinaggregate",
+          "ops": [
+            "sum"
+          ],
+          "fields": [
+            "isA"
+          ],
+          "as": [
+            "nAtr"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "slot",
+          "expr": "datum.grupo == 0 ? datum.n : datum.n + (datum.nAtr > 0 ? 1 : 0)"
+        }
+      ]
+    },
+    {
+      "name": "resumo",
+      "source": "linhas",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "hA",
+          "expr": "datum.grupo == 0 ? datum.hh : 0"
+        },
+        {
+          "type": "formula",
+          "as": "hH",
+          "expr": "datum.grupo == 1 ? datum.hh : 0"
+        },
+        {
+          "type": "formula",
+          "as": "iH",
+          "expr": "datum.grupo == 1 ? 1 : 0"
+        },
+        {
+          "type": "aggregate",
+          "ops": [
+            "sum",
+            "sum",
+            "sum",
+            "sum"
+          ],
+          "fields": [
+            "isA",
+            "iH",
+            "hA",
+            "hH"
+          ],
+          "as": [
+            "nA",
+            "nH",
+            "hhA",
+            "hhH"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "secoes",
+      "values": [
+        {
+          "g": 0
+        },
+        {
+          "g": 1
+        }
+      ],
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.g == 0 ? nA > 0 : nH > 0"
+        },
+        {
+          "type": "formula",
+          "as": "slot",
+          "expr": "datum.g == 0 ? 0 : (nA > 0 ? nA + 1 : 0)"
+        },
+        {
+          "type": "formula",
+          "as": "titulo",
+          "expr": "datum.g == 0 ? 'ATRASADAS (' + nA + ')' : 'NO HORIZONTE (' + nH + ')'"
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "width": {
+            "signal": "width"
+          },
+          "height": {
+            "signal": "height"
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "cornerRadius": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 30
+          },
+          "text": {
+            "signal": "'Ocorrências'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 20
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#123E60"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 54
+          },
+          "text": {
+            "signal": "nH + ' no horizonte · ' + replace(replace(replace(format(hhH, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + (nA > 0 ? ' · ' + nA + ' atrasadas' : '')"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "x2": {
+            "signal": "width"
+          },
+          "y": {
+            "signal": "topo - 0.5"
+          },
+          "stroke": {
+            "value": "#E3EBF0"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width / 2"
+          },
+          "y": {
+            "signal": "topo + 60"
+          },
+          "text": {
+            "signal": "totalSlots == 0 ? 'Nenhuma ocorrência no horizonte' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "group",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "signal": "topo"
+          },
+          "width": {
+            "signal": "width"
+          },
+          "height": {
+            "signal": "height - topo"
+          },
+          "clip": {
+            "value": true
+          }
+        }
+      },
+      "marks": [
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 16
+              },
+              "y": {
+                "signal": "datum.slot * alturaLinha - rolagem + 32"
+              },
+              "text": {
+                "signal": "datum.titulo"
+              },
+              "font": {
+                "value": "Arial"
+              },
+              "fontSize": {
+                "value": 14
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "fill": {
+                "signal": "datum.g == 0 ? '#B83740' : '#0057A5'"
+              },
+              "align": {
+                "value": "left"
+              },
+              "baseline": {
+                "value": "alphabetic"
+              },
+              "opacity": {
+                "signal": "pEntrada"
+              }
+            }
+          },
+          "from": {
+            "data": "secoes"
+          }
+        },
+        {
+          "type": "rule",
+          "from": {
+            "data": "secoes"
+          },
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 16
+              },
+              "x2": {
+                "signal": "width - 16"
+              },
+              "y": {
+                "signal": "datum.slot * alturaLinha - rolagem + 42"
+              },
+              "stroke": {
+                "signal": "datum.g == 0 ? '#B83740' : '#0057A5'"
+              },
+              "strokeWidth": {
+                "value": 1.5
+              },
+              "opacity": {
+                "signal": "pEntrada"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "interactive": true,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 0
+              },
+              "y": {
+                "signal": "datum.slot * alturaLinha - rolagem + (1 - (1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8"
+              },
+              "width": {
+                "signal": "width"
+              },
+              "height": {
+                "signal": "alturaLinha"
+              },
+              "fill": {
+                "value": "#FFFFFF"
+              },
+              "cornerRadius": {
+                "value": 0
+              },
+              "tooltip": {
+                "signal": "{'TAG': datum.TagAtivo, 'Asset Number': datum.AssetNumber, 'Data': timeFormat(datum.data, '%d/%m/%Y'), 'Área': datum.Area || '—', 'Diretoria': datum.Diretoria || '—', 'Recurso': datum.Recurso || '—', 'Pessoas × duração': (datum.Pessoas || '—') + ' × ' + replace(replace(replace(format(datum.DuracaoHoras || 0, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' h', 'HH': replace(replace(replace(format(datum.hh, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.')}"
+              },
+              "opacity": {
+                "signal": "(1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+              }
+            },
+            "hover": {
+              "fill": {
+                "value": "#F3F7F9"
+              }
+            }
+          },
+          "name": "linha",
+          "from": {
+            "data": "linhas"
+          }
+        },
+        {
+          "type": "rect",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 0
+              },
+              "y": {
+                "signal": "datum.slot * alturaLinha - rolagem + 8 + (1 - (1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8"
+              },
+              "width": {
+                "value": 3
+              },
+              "height": {
+                "signal": "alturaLinha - 16"
+              },
+              "fill": {
+                "signal": "datum.grupo == 0 ? '#D84A52' : '#C5D8EA'"
+              },
+              "cornerRadius": {
+                "value": 0
+              },
+              "opacity": {
+                "signal": "(1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+              }
+            }
+          },
+          "from": {
+            "data": "linhas"
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 16
+              },
+              "y": {
+                "signal": "datum.slot * alturaLinha - rolagem + 22 + (1 - (1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8"
+              },
+              "text": {
+                "signal": "datum.TagAtivo"
+              },
+              "font": {
+                "value": "Arial"
+              },
+              "fontSize": {
+                "value": 16
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "fill": {
+                "value": "#163247"
+              },
+              "align": {
+                "value": "left"
+              },
+              "baseline": {
+                "value": "alphabetic"
+              },
+              "opacity": {
+                "signal": "(1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+              },
+              "limit": {
+                "signal": "width - 130"
+              }
+            }
+          },
+          "from": {
+            "data": "linhas"
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 16
+              },
+              "y": {
+                "signal": "datum.slot * alturaLinha - rolagem + 42 + (1 - (1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8"
+              },
+              "text": {
+                "signal": "['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][day(datum.data)] + ' ' + timeFormat(datum.data, '%d/%m/%Y') + ' · ' + (datum.Diretoria || 'sem diretoria') + (datum.Area && datum.Area != datum.Diretoria ? ' · ' + datum.Area : '')"
+              },
+              "font": {
+                "value": "Arial"
+              },
+              "fontSize": {
+                "value": 14
+              },
+              "fontWeight": {
+                "value": "normal"
+              },
+              "fill": {
+                "value": "#566978"
+              },
+              "align": {
+                "value": "left"
+              },
+              "baseline": {
+                "value": "alphabetic"
+              },
+              "opacity": {
+                "signal": "(1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+              },
+              "limit": {
+                "signal": "width - 128"
+              }
+            }
+          },
+          "from": {
+            "data": "linhas"
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "width - 16"
+              },
+              "y": {
+                "signal": "datum.slot * alturaLinha - rolagem + 22 + (1 - (1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8"
+              },
+              "text": {
+                "signal": "replace(replace(replace(format(datum.hh, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH'"
+              },
+              "font": {
+                "value": "Arial"
+              },
+              "fontSize": {
+                "value": 16
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "fill": {
+                "value": "#163247"
+              },
+              "align": {
+                "value": "right"
+              },
+              "baseline": {
+                "value": "alphabetic"
+              },
+              "opacity": {
+                "signal": "(1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+              }
+            }
+          },
+          "from": {
+            "data": "linhas"
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "width - 16"
+              },
+              "y": {
+                "signal": "datum.slot * alturaLinha - rolagem + 42 + (1 - (1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8"
+              },
+              "text": {
+                "signal": "datum.grupo == 0 ? 'há ' + abs(datum.Dias) + (abs(datum.Dias) == 1 ? ' dia' : ' dias') : datum.Dias == 0 ? 'hoje' : 'em ' + datum.Dias + (datum.Dias == 1 ? ' dia' : ' dias')"
+              },
+              "font": {
+                "value": "Arial"
+              },
+              "fontSize": {
+                "value": 14
+              },
+              "fontWeight": {
+                "value": "normal"
+              },
+              "fill": {
+                "signal": "datum.grupo == 0 ? '#B83740' : '#566978'"
+              },
+              "align": {
+                "value": "right"
+              },
+              "baseline": {
+                "value": "alphabetic"
+              },
+              "opacity": {
+                "signal": "(1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+              }
+            }
+          },
+          "from": {
+            "data": "linhas"
+          }
+        },
+        {
+          "type": "rule",
+          "from": {
+            "data": "linhas"
+          },
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 16
+              },
+              "x2": {
+                "signal": "width - 16"
+              },
+              "y": {
+                "signal": "datum.slot * alturaLinha - rolagem + alturaLinha - 0.5"
+              },
+              "stroke": {
+                "value": "#EEF2F5"
+              },
+              "opacity": {
+                "signal": "(1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 6"
+          },
+          "y": {
+            "signal": "topo + 4"
+          },
+          "width": {
+            "value": 3
+          },
+          "height": {
+            "signal": "height - topo - 8"
+          },
+          "fill": {
+            "value": "#E3EBF0"
+          },
+          "cornerRadius": {
+            "value": 2
+          },
+          "opacity": {
+            "signal": "rolagemMax > 0 ? 1 : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 6"
+          },
+          "y": {
+            "signal": "topo + 4 + (rolagemMax > 0 ? rolagem / rolagemMax * (height - topo - 8 - alturaBarraRolagem) : 0)"
+          },
+          "width": {
+            "value": 3
+          },
+          "height": {
+            "signal": "alturaBarraRolagem"
+          },
+          "fill": {
+            "value": "#0057A5"
+          },
+          "cornerRadius": {
+            "value": 2
+          },
+          "opacity": {
+            "signal": "rolagemMax > 0 ? 1 : 0"
+          }
+        }
+      }
+    }
+  ]
+}

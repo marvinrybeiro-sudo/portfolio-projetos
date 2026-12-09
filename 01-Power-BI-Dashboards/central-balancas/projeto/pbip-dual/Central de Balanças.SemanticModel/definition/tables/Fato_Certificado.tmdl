@@ -1,0 +1,166 @@
+/// Certificados de calibração arquivados na pasta Certificados do SharePoint (Documentos do site TIMEPLAN): uma linha por arquivo (PDF; não é aberto).
+/// Área, tipo e ano vêm do caminho (área › BALANÇAS | PESOS-PADRÃO › ano); TAGs, data, nº, tipo de documento e observação vêm das colunas da biblioteca. A ligação com os ativos é pela ponte Certificado_Ativo.
+table Fato_Certificado
+	lineageTag: 30929181-7581-4b2c-8d81-b9ee5eb9bfbc
+
+	/// ID do item na biblioteca Documentos (único). Chave da ponte Certificado_Ativo.
+	column IdCertificado
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e247667f-7f49-47df-b563-b26b22d83436
+		summarizeBy: none
+		sourceColumn: IdCertificado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nome do arquivo (ex.: LAUDO 001_2026 - BALANÇA A3.pdf).
+	column Nome
+		dataType: string
+		isHidden
+		lineageTag: e32772f7-f28f-4c6f-9eb3-a40cc4c02e05
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Caminho do arquivo no servidor (/teams/TIMEPLAN/Shared Documents/.../Certificados/Área/Tipo/Ano/arquivo.pdf).
+	column CaminhoServidor
+		dataType: string
+		isHidden
+		lineageTag: 6e791572-1ca4-4fac-b443-e08ff4459519
+		summarizeBy: none
+		sourceColumn: CaminhoServidor
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Pasta de área (1º nível de Certificados), com os nomes da coluna ÁREA do cadastro. Só conferência: os filtros de Diretoria/Área chegam aos ativos pela ponte.
+	column Area
+		dataType: string
+		lineageTag: cbcc6051-6716-441b-9ff4-edbd57ccf321
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Pasta de tipo (2º nível): BALANÇAS ou PESOS-PADRÃO.
+	column Tipo
+		dataType: string
+		lineageTag: 1d95a6ec-8939-4ae7-978e-4e1f1a8cf639
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Pasta de ano (3º nível); vazio se o nome da pasta não for um número.
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 3850414c-544c-4fcb-a96e-c1b4f10dce21
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Link para abrir o PDF (caminho codificado). Categoria URL da Web.
+	column Url
+		dataType: string
+		lineageTag: 5e5af4d6-28ba-45db-8726-6667ac258cd0
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Url
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Data e hora da última modificação do arquivo no SharePoint (horário de Brasília). Desempate do último certificado.
+	column Modificado
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 72ac7b9f-16ee-443c-824d-f802afebab78
+		summarizeBy: none
+		sourceColumn: Modificado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Coluna TAGs da biblioteca, aparada e sem repetição: Asset Numbers separados por "; ". Vazia = arquivo para completar.
+	column TAGs
+		dataType: string
+		lineageTag: 1f2b0c35-9beb-4493-9ff6-d511406101d6
+		summarizeBy: none
+		sourceColumn: TAGs
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Quantidade de TAGs distintas do arquivo.
+	column QuantidadeTags
+		dataType: int64
+		formatString: 0
+		lineageTag: cd2b3cb7-903b-4034-a5f6-00c6708e5625
+		summarizeBy: sum
+		sourceColumn: QuantidadeTags
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Data da calibração ou verificação (coluna DataCalibracao da biblioteca). Vazia = arquivo para completar.
+	column DataCalibracao
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 9bcccd69-77e1-408e-9152-1f9f08ae9b33
+		summarizeBy: none
+		sourceColumn: DataCalibracao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Nº do certificado, relatório ou laudo (coluna NumeroCertificado).
+	column NumeroCertificado
+		dataType: string
+		lineageTag: 0a6883bb-57ba-4271-a325-ec46638d9c5c
+		summarizeBy: none
+		sourceColumn: NumeroCertificado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Certificado, Relatório ou Laudo de verificação (coluna TipoDocumento; todos contam como certificado, P9).
+	column TipoDocumento
+		dataType: string
+		lineageTag: 23f76152-6ccd-45c6-a6f9-22a34261796c
+		summarizeBy: none
+		sourceColumn: TipoDocumento
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Coluna Observacao da biblioteca (opcional).
+	column Observacao
+		dataType: string
+		isHidden
+		lineageTag: eaa85f22-1d52-4c96-9b27-71a09918b141
+		summarizeBy: none
+		sourceColumn: Observacao
+
+		annotation SummarizationSetBy = Automatic
+
+	/// "sem TAGs", "sem data" ou "sem TAGs e sem data"; vazia = arquivo completo. Alimenta [Arquivos para Completar].
+	column Pendencia
+		dataType: string
+		isHidden
+		lineageTag: 78589379-f12e-42cc-92de-dc01a49f799e
+		summarizeBy: none
+		sourceColumn: Pendencia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fato_Certificado = m
+		mode: import
+		source =
+				let
+				    // Um arquivo por linha: Certificados_Base sem a lista de TAGs (a ponte Certificado_Ativo tem uma linha por TAG).
+				    Arquivos = Table.RemoveColumns(Certificados_Base, {"ListaTags"})
+				in
+				    Arquivos
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,27 @@
+# Power BI: cache e configurações locais
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+
+# Dados internos e arquivos pesados
+# Versão de portfólio: os dados deste repositório são FICTÍCIOS (gerados por
+# dados-ficticios/gerar_dados_ficticios.py), por isso planilhas, CSVs, dados.js e
+# relatórios de qualidade são versionados. No projeto real estas linhas excluíam
+# *.xlsx, *.xlsm, *.xls, *.csv, dados-locais/, dados.js e qualidade/relatorios/.
+*.pbix
+_backup/
+_arquivo/
+# PDFs e pacotes grandes (regeneráveis ou de terceiros)
+*.pdf
+*.zip
+*.whl
+# Ambientes e lixo
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+*.log
+.claude/settings.local.json
+# Snapshots locais da qualidade
+qualidade/snapshots/

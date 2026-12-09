@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Departamento dono da WO — protótipo (Horizonte e Programação)</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra-prototipo" id="barra">
+  <span><strong>Protótipo para aprovação</strong> · departamento dono da WO · 1600 × 900, ajustada à janela</span>
+  <div class="grupo" role="group" aria-label="Página">
+    <span>Página</span>
+    <div class="alterna">
+      <button type="button" data-pagina="horizonte" aria-pressed="true">Horizonte de Atividades</button>
+      <button type="button" data-pagina="programacao" aria-pressed="false">Programação semanal</button>
+    </div>
+  </div>
+  <div class="grupo" role="group" aria-label="Versão">
+    <span>Versão</span>
+    <div class="alterna">
+      <button type="button" data-modo="proposta" aria-pressed="true">Proposta</button>
+      <button type="button" data-modo="atual" aria-pressed="false">Atual</button>
+    </div>
+  </div>
+  <a href="#" id="abrirSo" target="_blank" rel="noopener">Abrir só a página ↗</a>
+  <a href="#rodape">Notas do protótipo ↓</a>
+</header>
+
+<iframe class="quadro" id="quadro" title="Página do relatório"></iframe>
+
+<footer class="rodape" id="rodape">
+  <section>
+    <h2>O que muda</h2>
+    <table>
+      <thead><tr><th>Página</th><th>Proposta</th><th>No Power BI</th></tr></thead>
+      <tbody>
+        <tr><td>Horizonte de Atividades · lista de ocorrências</td>
+          <td>Nas linhas com WO (visão Planejado), o código do <strong>departamento dono da WO</strong> em cinza (Arial 14, <code>#566978</code>), à esquerda do selo com o número da WO. A dica ganha a linha "Departamento da WO". "a lançar", "sem WO" e a visão Ideal não têm departamento. A lista passa de <strong>400 para 420 px</strong> (o gráfico, de 920 para 900): com 400 px, 20 das 138 WOs reais não cabem sem cortar a diretoria. Linha de WO reagendada fica sem o dia da semana ("30/12 · reagendada de 23/12"): com o dia, o texto em negrito (214,6 px) já era cortado hoje.</td>
+          <td><strong>Deneb</strong> · <code>simulacao-lista.json</code> (rascunho em <code>deneb/simulacao-lista.json</code> desta pasta). <code>LARG_LISTA_SIM</code> 400 → 420 no gerador.</td></tr>
+        <tr><td>Programação semanal · grade</td>
+          <td>Coluna WO com o departamento ao lado do número, em cinza (Arial 14), e cabeçalho "Depto.". A coluna WO passa de 96 para 192 px (departamento em x = 92); para caber em 1332 px: Recurso 92 → 84 px (cabe "CS-CALIB", 73,7 px), cada dia 80 → 68 px (cabe "qua · hoje", 62,4 px) e descrição 280 → 264 px. Recurso continua (decisão de 25/11). Dica com "Departamento da WO".</td>
+          <td><strong>Deneb</strong> · <code>programacao-semanal.json</code> (rascunho em <code>deneb/programacao-semanal.json</code>).</td></tr>
+        <tr><td>Programação semanal · exportação</td>
+          <td>Coluna "Departamento da WO" depois de "WO" na tabela de exportação (botão Exportar).</td>
+          <td><strong>Nativo</strong> · tabela (tableEx) da mesma página: mais uma coluna no gerador.</td></tr>
+        <tr><td>Resto das duas páginas</td><td>Sem mudança.</td><td>Segmentadores, botões, cabeçalho, gráfico do Horizonte: como estão.</td></tr>
+      </tbody>
+    </table>
+    <p class="nota"><strong>Teste das specs:</strong> <code>deneb/teste.html?v=lista</code> e <code>?v=prog</code> desenham, com o mesmo Vega do vl-convert, a spec atual e o rascunho lado a lado com dados fictícios (as 12 WOs com a linha mais longa; semana 2026-S52). Os rascunhos são gerados por <code>python -I prototipos/depto-wo/deneb/rascunho.py</code> a partir de <code>deneb/</code>, sem alterá-lo.</p>
+    <p class="nota">O Horizonte aqui usa o cabeçalho e o gráfico de 1120 px do protótipo aprovado em 23/11 (antes do menu lateral). No PBIP de hoje a página tem o menu lateral e o gráfico de 920 px; só a lista muda.</p>
+  </section>
+
+  <section>
+    <h2>Campo do modelo (mudança necessária)</h2>
+    <p>O departamento já existe em <code>Fato_WO[DepartamentoWO]</code> (Owning Department do relatório de WOs), mas <code>Fato_WO</code> é isolada (sem relação). As duas consultas leem <code>Atividade_Ocorrencia</code>; projetar uma coluna de <code>Fato_WO</code> nelas faria produto cruzado. Não há medida por linha com o departamento.</p>
+    <p><strong>Pedido ao especialista-dados:</strong> coluna <code>Atividade_Ocorrencia[DepartamentoWO]</code> (texto, nula nas linhas da grade), feita na própria consulta M, igual a <code>StatusWO</code>:</p>
+    <pre>WOsValidas  : incluir "DepartamentoWO" em Table.SelectColumns(Fato_WO, {...})
+ColunasSaida: incluir "DepartamentoWO"
+GradeCompleta: Table.AddColumn(..., "DepartamentoWO", each null, type nullable text)
+WOsLinhas   : a coluna já vem de WOsValidas (cada WO tem um departamento só)</pre>
+    <p>Não muda a granularidade (a WO define o departamento) nem os totais. Alternativa pior: medida <code>[Departamento da WO (Linha)]</code> com LOOKUPVALUE pela WO, guardada por <code>[HH Previsto]</code>/<code>[HH da Semana]</code>; seria calculada a cada linha e cada filtro. Depois do modelo: projetar <code>coluna(OC, "DepartamentoWO", "DeptWO")</code> nos dois visuais Deneb e na tabela de exportação.</p>
+  </section>
+
+  <section>
+    <h2>Larguras medidas (Arial, fonte do Windows)</h2>
+    <table>
+      <thead><tr><th>Texto</th><th class="n">px</th><th>Observação</th></tr></thead>
+      <tbody>
+        <tr><td>Departamento mais largo: 134G-MANUT (14 px, normal)</td><td class="n">88,8</td><td>12 departamentos: de 62,3 (148A-DIG) a 88,8. A spec estima 8,9 px por caractere (10 caracteres = 89).</td></tr>
+        <tr><td>Número da WO, 8 dígitos, 14 px negrito (selo)</td><td class="n">62,4</td><td>Selo = 8 × 7,6 + 14 = 74,8 px (regra da spec desde 25/11)</td></tr>
+        <tr><td>Número da WO, 8 dígitos, 16 px (Programação)</td><td class="n">71,3</td><td>termina em x = 85,3; departamento começa em x = 92 e tem até 94 px antes do "Número do ativo" (x = 192): sobram ≥ 11 px</td></tr>
+        <tr><td>Texto da esquerda mais largo da lista (qua 25/08 · 168 d · REFINARIA)</td><td class="n">197,1</td><td>com 420 px: 16 + 197,1 + 10 + 88,8 + 6 + 74,8 + 16 = 409,7 ≤ 420. Com 400 px não cabe (20 linhas reais).</td></tr>
+        <tr><td>"qua · hoje" (14 px), cabeçalho do dia na Programação</td><td class="n">62,4</td><td>coluna do dia de 68 px</td></tr>
+      </tbody>
+    </table>
+    <p class="nota">Contraste do cinza <code>#566978</code>: 5,69:1 sobre branco, 5,28:1 sobre <code>#F3F7F9</code> (linha com o mouse) e 4,90:1 sobre <code>#E6EFF8</code> (medido com <code>paleta.py</code>).</p>
+  </section>
+
+  <section>
+    <h2>Conferência: WOs por departamento</h2>
+    <div id="conferencia"></div>
+    <p class="nota" id="notaDados"></p>
+  </section>
+
+  <section>
+    <h2>Cortado ou deixado de fora</h2>
+    <ul>
+      <li>Nenhuma cor, ícone ou alerta para o departamento: muda com frequência no eAM e é normal (decisão de 29/11). Também não vira filtro nem legenda.</li>
+      <li>Descrição do departamento ("RED - MANUTENÇÃO ELETRODOS 232"): o relatório de 30/11 tem, mas o modelo não lê; o código basta na linha. Se quiser na dica, é outra coluna no modelo.</li>
+      <li>"Departamento" por extenso no cabeçalho da Programação: não cabe; fica "Depto." e a dica escreve por extenso.</li>
+      <li>Dia da semana na linha de WO reagendada (Horizonte): a data e "reagendada de" bastam; a dica mantém o dia.</li>
+    </ul>
+    <h2>Perguntas</h2>
+    <ol>
+      <li>Lista do Horizonte com 420 px (gráfico 900 px) está bem? A alternativa é cortar a diretoria com reticências em 20 linhas.</li>
+      <li>Na Programação, tirar 12 px de cada dia e 14 px da descrição está bem? A alternativa é pôr o departamento numa 2ª linha da célula da WO (a linha de 40 px fica apertada).</li>
+      <li>Incluir o departamento na tabela de exportação?</li>
+    </ol>
+  </section>
+</footer>
+
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

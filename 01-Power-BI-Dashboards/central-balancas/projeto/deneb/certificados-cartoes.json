@@ -1,0 +1,539 @@
+{
+ "$schema": "https://vega.github.io/schema/vega/v5.json",
+ "description": "Três cartões clicáveis da página Certificados (Vencidas, Vence em breve, Em dia), mesma regra da Visão Operacional (próxima calibração da planilha, janela de 30 dias). Clique filtra a página por Situacao_Certificado; novo clique limpa. Mostra ativos na faixa, balanças e pesos e o intervalo de datas a partir de [Data de Referência]. Campos: Situacao (Situacao_Certificado), Balancas ([Balanças na Faixa]), Pesos ([Pesos na Faixa]), Ref ([Data de Referência]). Os totais ('de N') somam as faixas do dataset. Escala: 14 px metadados, 16 px títulos, 40 px números; altura 132. Entrada: fade/deslize escalonado e números contando (duracaoEntrada; 0 = estado final).",
+ "width": {
+  "signal": "pbiContainerWidth"
+ },
+ "height": {
+  "signal": "pbiContainerHeight"
+ },
+ "autosize": {
+  "type": "none"
+ },
+ "padding": 0,
+ "signals": [
+  {
+   "name": "duracaoEntrada",
+   "value": 600
+  },
+  {
+   "name": "t0",
+   "init": "now()"
+  },
+  {
+   "name": "t",
+   "init": "now()",
+   "on": [
+    {
+     "events": {
+      "type": "timer",
+      "throttle": 40
+     },
+     "update": "t - t0 < duracaoEntrada + 80 ? now() : t"
+    }
+   ]
+  },
+  {
+   "name": "entrada",
+   "update": "duracaoEntrada > 0 ? t - t0 : 1e9"
+  },
+  {
+   "name": "espaco",
+   "value": 12
+  },
+  {
+   "name": "larguraCartao",
+   "update": "(width - 2 * espaco) / 3"
+  },
+  {
+   "name": "selecionada",
+   "value": "",
+   "on": [
+    {
+     "events": "@cartao:click",
+     "update": "datum.sel ? (pbiCrossFilterClear() ? '' : '') : (pbiCrossFilterApply(event, 'datum.Situacao == _{Situacao}_', {limit: 2500}) ? datum.Situacao : datum.Situacao)"
+    },
+    {
+     "events": "@fundo:click",
+     "update": "pbiCrossFilterClear() ? '' : ''"
+    }
+   ]
+  },
+  {
+   "name": "algumSel",
+   "update": "length(data('cartoesSel')) > 0"
+  }
+ ],
+ "data": [
+  {
+   "name": "dataset",
+   "transform": [
+    {
+     "type": "formula",
+     "as": "qB0",
+     "expr": "isValid(datum.Balancas) ? datum.Balancas : 0"
+    },
+    {
+     "type": "formula",
+     "as": "qP0",
+     "expr": "isValid(datum.Pesos) ? datum.Pesos : 0"
+    },
+    {
+     "type": "joinaggregate",
+     "fields": [
+      "qB0",
+      "qP0"
+     ],
+     "ops": [
+      "sum",
+      "sum"
+     ],
+     "as": [
+      "totB",
+      "totP"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "estilo",
+   "values": [
+    {
+     "Situacao": "Vencido",
+     "pos": 1,
+     "titulo": "Vencidas",
+     "cor": "#D84A52",
+     "corTexto": "#B83740"
+    },
+    {
+     "Situacao": "Vence em breve",
+     "pos": 2,
+     "titulo": "Vence em breve",
+     "cor": "#C2820F",
+     "corTexto": "#8A5A00"
+    },
+    {
+     "Situacao": "Em dia",
+     "pos": 3,
+     "titulo": "Em dia",
+     "cor": "#239874",
+     "corTexto": "#17694F"
+    }
+   ]
+  },
+  {
+   "name": "cartoes",
+   "source": "dataset",
+   "transform": [
+    {
+     "type": "lookup",
+     "from": "estilo",
+     "key": "Situacao",
+     "fields": [
+      "Situacao"
+     ],
+     "values": [
+      "pos",
+      "titulo",
+      "cor",
+      "corTexto"
+     ]
+    },
+    {
+     "type": "filter",
+     "expr": "isValid(datum.titulo)"
+    },
+    {
+     "type": "formula",
+     "as": "x0",
+     "expr": "(datum.pos - 1) * (larguraCartao + espaco)"
+    },
+    {
+     "type": "formula",
+     "as": "ref",
+     "expr": "isValid(datum.Ref) ? time(toDate(datum.Ref)) + 43200000 : null"
+    },
+    {
+     "type": "formula",
+     "as": "qT",
+     "expr": "datum.qB0 + datum.qP0"
+    },
+    {
+     "type": "formula",
+     "as": "numTexto",
+     "expr": "format(datum.qT, ',d')"
+    },
+    {
+     "type": "formula",
+     "as": "rotuloT",
+     "expr": "'  de ' + format(datum.totB + datum.totP, ',d') + ' ativos'"
+    },
+    {
+     "type": "formula",
+     "as": "linhaB",
+     "expr": "datum.qB0 + ' de ' + datum.totB + (datum.totB == 1 ? ' balança' : ' balanças') + ' · ' + format(datum.qP0, ',d') + ' de ' + format(datum.totP, ',d') + (datum.totP == 1 ? ' peso' : ' pesos')"
+    },
+    {
+     "type": "formula",
+     "as": "intervalo",
+     "expr": "!isValid(datum.ref) ? '' : datum.Situacao == 'Vencido' ? 'próx. calibração antes de ' + timeFormat(datum.ref, '%d/%m/%Y') : datum.Situacao == 'Vence em breve' ? 'de ' + timeFormat(datum.ref, '%d/%m/%Y') + ' a ' + timeFormat(datum.ref + 30 * 86400000, '%d/%m/%Y') : 'próx. calibração após ' + timeFormat(datum.ref + 30 * 86400000, '%d/%m/%Y')"
+    },
+    {
+     "type": "formula",
+     "as": "sel",
+     "expr": "datum.__selected__ == 'on' || selecionada == datum.Situacao"
+    }
+   ]
+  },
+  {
+   "name": "cartoesSel",
+   "source": "cartoes",
+   "transform": [
+    {
+     "type": "filter",
+     "expr": "datum.sel"
+    }
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "type": "rect",
+   "name": "fundo",
+   "encode": {
+    "update": {
+     "x": {
+      "value": 0
+     },
+     "y": {
+      "value": 0
+     },
+     "width": {
+      "signal": "width"
+     },
+     "height": {
+      "signal": "height"
+     },
+     "fill": {
+      "value": "transparent"
+     }
+    }
+   }
+  },
+  {
+   "type": "rect",
+   "name": "cartao",
+   "from": {
+    "data": "cartoes"
+   },
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "datum.x0 + 1"
+     },
+     "y": {
+      "signal": "1 + (1 - (1 - pow(1 - clamp((entrada - (datum.pos - 1) * 60) / max(1, duracaoEntrada - 120), 0, 1), 3))) * 8"
+     },
+     "width": {
+      "signal": "larguraCartao - 2"
+     },
+     "height": {
+      "signal": "height - 2"
+     },
+     "cornerRadius": {
+      "value": 6
+     },
+     "fill": {
+      "signal": "datum.sel ? datum.corTexto : '#FFFFFF'"
+     },
+     "stroke": {
+      "signal": "datum.sel ? datum.corTexto : '#E3EBF0'"
+     },
+     "strokeWidth": {
+      "signal": "datum.sel ? 2 : 1"
+     },
+     "cursor": {
+      "value": "pointer"
+     },
+     "tooltip": {
+      "signal": "datum.sel ? 'Clique para remover o filtro' : 'Clique para filtrar a lista: ' + datum.titulo"
+     },
+     "opacity": {
+      "signal": "(1 - pow(1 - clamp((entrada - (datum.pos - 1) * 60) / max(1, duracaoEntrada - 120), 0, 1), 3))"
+     }
+    },
+    "hover": {
+     "fill": {
+      "signal": "datum.sel ? datum.corTexto : '#F3F7F9'"
+     }
+    }
+   }
+  },
+  {
+   "type": "rect",
+   "from": {
+    "data": "cartoes"
+   },
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "datum.x0 + 1"
+     },
+     "y": {
+      "signal": "1 + (1 - (1 - pow(1 - clamp((entrada - (datum.pos - 1) * 60) / max(1, duracaoEntrada - 120), 0, 1), 3))) * 8"
+     },
+     "width": {
+      "value": 6
+     },
+     "height": {
+      "signal": "height - 2"
+     },
+     "cornerRadiusTopLeft": {
+      "value": 6
+     },
+     "cornerRadiusBottomLeft": {
+      "value": 6
+     },
+     "fill": {
+      "signal": "datum.sel ? '#FFFFFF' : datum.cor"
+     },
+     "opacity": {
+      "signal": "(!algumSel || datum.sel ? 1 : 0.6) * (1 - pow(1 - clamp((entrada - (datum.pos - 1) * 60) / max(1, duracaoEntrada - 120), 0, 1), 3))"
+     }
+    }
+   }
+  },
+  {
+   "type": "text",
+   "from": {
+    "data": "cartoes"
+   },
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "datum.x0 + 22"
+     },
+     "y": {
+      "signal": "26 + (1 - (1 - pow(1 - clamp((entrada - (datum.pos - 1) * 60) / max(1, duracaoEntrada - 120), 0, 1), 3))) * 8"
+     },
+     "baseline": {
+      "value": "middle"
+     },
+     "text": {
+      "signal": "datum.titulo"
+     },
+     "font": {
+      "value": "Arial"
+     },
+     "fontSize": {
+      "value": 16
+     },
+     "fontWeight": {
+      "value": "bold"
+     },
+     "fill": {
+      "signal": "datum.sel ? '#FFFFFF' : datum.corTexto"
+     },
+     "opacity": {
+      "signal": "(!algumSel || datum.sel ? 1 : 0.6) * (1 - pow(1 - clamp((entrada - (datum.pos - 1) * 60) / max(1, duracaoEntrada - 120), 0, 1), 3))"
+     }
+    }
+   }
+  },
+  {
+   "type": "text",
+   "from": {
+    "data": "cartoes"
+   },
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "datum.x0 + larguraCartao - 16"
+     },
+     "y": {
+      "signal": "26 + (1 - (1 - pow(1 - clamp((entrada - (datum.pos - 1) * 60) / max(1, duracaoEntrada - 120), 0, 1), 3))) * 8"
+     },
+     "baseline": {
+      "value": "middle"
+     },
+     "text": {
+      "signal": "datum.sel ? 'clique para limpar' : 'clique para filtrar'"
+     },
+     "font": {
+      "value": "Arial"
+     },
+     "fontSize": {
+      "value": 14
+     },
+     "fontWeight": {
+      "value": "normal"
+     },
+     "fill": {
+      "signal": "datum.sel ? '#FFFFFF' : '#566978'"
+     },
+     "opacity": {
+      "signal": "(!algumSel || datum.sel ? 1 : 0.6) * (1 - pow(1 - clamp((entrada - (datum.pos - 1) * 60) / max(1, duracaoEntrada - 120), 0, 1), 3))"
+     },
+     "align": {
+      "value": "right"
+     }
+    }
+   }
+  },
+  {
+   "type": "text",
+   "from": {
+    "data": "cartoes"
+   },
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "datum.x0 + 21"
+     },
+     "y": {
+      "signal": "70 + (1 - (1 - pow(1 - clamp((entrada - (datum.pos - 1) * 60) / max(1, duracaoEntrada - 120), 0, 1), 3))) * 8"
+     },
+     "baseline": {
+      "value": "middle"
+     },
+     "text": {
+      "signal": "format(round(datum.qT * (1 - pow(1 - clamp((entrada - (datum.pos - 1) * 60) / max(1, duracaoEntrada - 120), 0, 1), 3))), ',d')"
+     },
+     "font": {
+      "value": "Arial"
+     },
+     "fontSize": {
+      "value": 40
+     },
+     "fontWeight": {
+      "value": "bold"
+     },
+     "fill": {
+      "signal": "datum.sel ? '#FFFFFF' : (datum.qT > 0 ? '#163247' : '#566978')"
+     },
+     "opacity": {
+      "signal": "(!algumSel || datum.sel ? 1 : 0.6) * (1 - pow(1 - clamp((entrada - (datum.pos - 1) * 60) / max(1, duracaoEntrada - 120), 0, 1), 3))"
+     }
+    }
+   }
+  },
+  {
+   "type": "text",
+   "from": {
+    "data": "cartoes"
+   },
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "datum.x0 + 21 + length(datum.numTexto) * 22.5 + 6"
+     },
+     "y": {
+      "signal": "76 + (1 - (1 - pow(1 - clamp((entrada - (datum.pos - 1) * 60) / max(1, duracaoEntrada - 120), 0, 1), 3))) * 8"
+     },
+     "baseline": {
+      "value": "middle"
+     },
+     "text": {
+      "signal": "datum.rotuloT"
+     },
+     "font": {
+      "value": "Arial"
+     },
+     "fontSize": {
+      "value": 16
+     },
+     "fontWeight": {
+      "value": "normal"
+     },
+     "fill": {
+      "signal": "datum.sel ? '#FFFFFF' : '#566978'"
+     },
+     "opacity": {
+      "signal": "(!algumSel || datum.sel ? 1 : 0.6) * (1 - pow(1 - clamp((entrada - (datum.pos - 1) * 60) / max(1, duracaoEntrada - 120), 0, 1), 3))"
+     }
+    }
+   }
+  },
+  {
+   "type": "text",
+   "from": {
+    "data": "cartoes"
+   },
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "datum.x0 + 22"
+     },
+     "y": {
+      "signal": "103 + (1 - (1 - pow(1 - clamp((entrada - (datum.pos - 1) * 60) / max(1, duracaoEntrada - 120), 0, 1), 3))) * 8"
+     },
+     "baseline": {
+      "value": "middle"
+     },
+     "text": {
+      "signal": "datum.linhaB"
+     },
+     "font": {
+      "value": "Arial"
+     },
+     "fontSize": {
+      "value": 14
+     },
+     "fontWeight": {
+      "value": "normal"
+     },
+     "fill": {
+      "signal": "datum.sel ? '#FFFFFF' : '#566978'"
+     },
+     "opacity": {
+      "signal": "(!algumSel || datum.sel ? 1 : 0.6) * (1 - pow(1 - clamp((entrada - (datum.pos - 1) * 60) / max(1, duracaoEntrada - 120), 0, 1), 3))"
+     }
+    }
+   }
+  },
+  {
+   "type": "text",
+   "from": {
+    "data": "cartoes"
+   },
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "datum.x0 + 22"
+     },
+     "y": {
+      "signal": "121 + (1 - (1 - pow(1 - clamp((entrada - (datum.pos - 1) * 60) / max(1, duracaoEntrada - 120), 0, 1), 3))) * 8"
+     },
+     "baseline": {
+      "value": "middle"
+     },
+     "text": {
+      "signal": "datum.intervalo"
+     },
+     "font": {
+      "value": "Arial"
+     },
+     "fontSize": {
+      "value": 14
+     },
+     "fontWeight": {
+      "value": "normal"
+     },
+     "fill": {
+      "signal": "datum.sel ? '#FFFFFF' : '#566978'"
+     },
+     "opacity": {
+      "signal": "(!algumSel || datum.sel ? 1 : 0.6) * (1 - pow(1 - clamp((entrada - (datum.pos - 1) * 60) / max(1, duracaoEntrada - 120), 0, 1), 3))"
+     }
+    }
+   }
+  }
+ ]
+}

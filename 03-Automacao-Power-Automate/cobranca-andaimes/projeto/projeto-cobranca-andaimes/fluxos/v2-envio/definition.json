@@ -1,0 +1,1367 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "$authentication": {
+      "defaultValue": {},
+      "type": "SecureObject"
+    },
+    "$connections": {
+      "defaultValue": {},
+      "type": "Object"
+    }
+  },
+  "triggers": {
+    "Recorrencia_mensal": {
+      "type": "Recurrence",
+      "recurrence": {
+        "frequency": "Month",
+        "interval": 1,
+        "startTime": "2026-12-10T09:00:00",
+        "timeZone": "E. South America Standard Time"
+      }
+    }
+  },
+  "actions": {
+    "Configuracao": {
+      "type": "Compose",
+      "runAfter": {},
+      "inputs": {
+        "_leia": "Ponto único de configuração: edite só os valores. modo_teste = true: todos os e-mails vão só para email_dono, sem Cc, com [TESTE] no assunto, e o registro usa a chave 'TESTE | ...'. Para produção, troque para false (sem aspas). lista_registro: A CONFIRMAR, a lista ainda não existe (pendência 5).",
+        "modo_teste": true,
+        "email_dono": "usuario@exemplo.com",
+        "copias": "usuario@exemplo.com;usuario@exemplo.com;usuario@exemplo.com;usuario@exemplo.com;usuario@exemplo.com;usuario@exemplo.com;usuario@exemplo.com;usuario@exemplo.com",
+        "caixa_envio": "usuario@exemplo.com",
+        "site_registro": "https://contoso.sharepoint.com/teams/TIMEPLAN",
+        "lista_registro": "Registro de envios cobrança andaimes"
+      }
+    },
+    "Parametros_da_execucao": {
+      "type": "Compose",
+      "runAfter": {
+        "Configuracao": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "teste": "@not(equals(toLower(string(outputs('Configuracao')?['modo_teste'])), 'false'))",
+        "prefixo": "@if(not(equals(toLower(string(outputs('Configuracao')?['modo_teste'])), 'false')), '[TESTE] ', '')",
+        "data_execucao": "@convertFromUtc(utcNow(), 'E. South America Standard Time', 'dd/MM/yyyy')",
+        "hora_execucao": "@convertFromUtc(utcNow(), 'E. South America Standard Time', 'HH:mm')",
+        "fechamento": "@formatDateTime(addDays(startOfMonth(convertFromUtc(utcNow(), 'E. South America Standard Time')), -1), 'yyyy-MM')",
+        "fechamento_rotulo": "@formatDateTime(addDays(startOfMonth(convertFromUtc(utcNow(), 'E. South America Standard Time')), -1), 'MM/yyyy')",
+        "link_execucao": "@concat('https://make.powerautomate.com/environments/', workflow()?['tags']?['environmentName'], '/flows/', workflow()?['name'], '/runs/', workflow()?['run']?['name'])"
+      }
+    },
+    "Iniciar_enviados": {
+      "type": "InitializeVariable",
+      "runAfter": {
+        "Parametros_da_execucao": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "variables": [
+          {
+            "name": "enviados",
+            "type": "array",
+            "value": []
+          }
+        ]
+      }
+    },
+    "Iniciar_linhas_enviadas": {
+      "type": "InitializeVariable",
+      "runAfter": {
+        "Iniciar_enviados": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "variables": [
+          {
+            "name": "linhas_enviadas",
+            "type": "integer",
+            "value": 0
+          }
+        ]
+      }
+    },
+    "Iniciar_falhas_html": {
+      "type": "InitializeVariable",
+      "runAfter": {
+        "Iniciar_linhas_enviadas": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "variables": [
+          {
+            "name": "falhas_html",
+            "type": "string",
+            "value": ""
+          }
+        ]
+      }
+    },
+    "Iniciar_linhas_com_falha": {
+      "type": "InitializeVariable",
+      "runAfter": {
+        "Iniciar_falhas_html": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "variables": [
+          {
+            "name": "linhas_com_falha",
+            "type": "integer",
+            "value": 0
+          }
+        ]
+      }
+    },
+    "Iniciar_registros_pendentes": {
+      "type": "InitializeVariable",
+      "runAfter": {
+        "Iniciar_linhas_com_falha": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "variables": [
+          {
+            "name": "registros_pendentes",
+            "type": "string",
+            "value": ""
+          }
+        ]
+      }
+    },
+    "Iniciar_ja_enviados": {
+      "type": "InitializeVariable",
+      "runAfter": {
+        "Iniciar_registros_pendentes": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "variables": [
+          {
+            "name": "ja_enviados",
+            "type": "integer",
+            "value": 0
+          }
+        ]
+      }
+    },
+    "Iniciar_grupos_com_falha": {
+      "type": "InitializeVariable",
+      "runAfter": {
+        "Iniciar_ja_enviados": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "variables": [
+          {
+            "name": "grupos_com_falha",
+            "type": "integer",
+            "value": 0
+          }
+        ]
+      }
+    },
+    "Iniciar_nao_enviados_html": {
+      "type": "InitializeVariable",
+      "runAfter": {
+        "Iniciar_grupos_com_falha": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "variables": [
+          {
+            "name": "nao_enviados_html",
+            "type": "string",
+            "value": ""
+          }
+        ]
+      }
+    },
+    "Iniciar_etapa": {
+      "type": "InitializeVariable",
+      "runAfter": {
+        "Iniciar_nao_enviados_html": [
+          "Succeeded"
+        ]
+      },
+      "inputs": {
+        "variables": [
+          {
+            "name": "etapa",
+            "type": "string",
+            "value": "Iniciar"
+          }
+        ]
+      }
+    },
+    "Executar_envio": {
+      "type": "Scope",
+      "runAfter": {
+        "Iniciar_etapa": [
+          "Succeeded"
+        ]
+      },
+      "actions": {
+        "Marcar_etapa_leitura": {
+          "type": "SetVariable",
+          "runAfter": {},
+          "inputs": {
+            "name": "etapa",
+            "value": "Ler a aba REPORT EMAIL"
+          }
+        },
+        "Ler_REPORT_EMAIL": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "Marcar_etapa_leitura": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "01FICTICIO200311B9340379B2D0969FF0": "/PLAN-REF/Planejamento/Andaimes/Fechamento/Contratada-C 2026/Base de Dados/PLANILHA FINANCEIRA ANDAIME.xlsx",
+            "tableId": "{DDAF9660-65B0-4D91-C279-88483FEE8C74}"
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+              "connectionName": "shared_excelonlinebusiness-1",
+              "operationId": "GetItems"
+            },
+            "parameters": {
+              "source": "groups/6057a3e1-1281-419a-2331-e12778585edf",
+              "drive": "b!ID-FICTICIO-DO-DRIVE-0000000000000000000000000000000000000",
+              "file": "01FICTICIO200311B9340379B2D0969FF0",
+              "table": "{DDAF9660-65B0-4D91-C279-88483FEE8C74}",
+              "dateTimeFormat": "ISO 8601",
+              "extractSensitivityLabel": false,
+              "fetchSensitivityLabelMetadata": false
+            },
+            "retryPolicy": {
+              "type": "exponential",
+              "count": 4,
+              "interval": "PT1M",
+              "minimumInterval": "PT1M",
+              "maximumInterval": "PT10M"
+            }
+          },
+          "runtimeConfiguration": {
+            "paginationPolicy": {
+              "minimumItemCount": 5000
+            }
+          }
+        },
+        "Colunas_ausentes": {
+          "type": "Query",
+          "runAfter": {
+            "Ler_REPORT_EMAIL": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@createArray('FECHAMENTO', 'AREA', 'TAG', 'CLASSIFICAÇÃO', 'EMAIL DO ENVIO ', 'STATUS COORDENAÇÃO', 'TIPO DE ANDAIME', 'DATA DE MONTAGEM 2', 'VIGÊNCIA', 'RECORRÊNCIA', 'SOLICITANTE', 'DESCRIÇÃO', 'STATUS', 'METRAGEM (ml)', 'VALOR (R$)')",
+            "where": "@and(not(empty(outputs('Ler_REPORT_EMAIL')?['body/value'])), not(contains(if(empty(outputs('Ler_REPORT_EMAIL')?['body/value']), json('{}'), first(outputs('Ler_REPORT_EMAIL')?['body/value'])), item())))"
+          }
+        },
+        "Faltam_colunas": {
+          "type": "If",
+          "runAfter": {
+            "Colunas_ausentes": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "greater": [
+                  "@length(body('Colunas_ausentes'))",
+                  0
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Nomes_das_colunas_ausentes": {
+              "type": "Select",
+              "runAfter": {},
+              "inputs": {
+                "from": "@body('Colunas_ausentes')",
+                "select": "@concat('\"', item(), '\"')"
+              }
+            },
+            "Montar_aviso_de_colunas": {
+              "type": "Compose",
+              "runAfter": {
+                "Nomes_das_colunas_ausentes": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "@concat('<div style=\"font-family:Arial,sans-serif;color:#222\"><p style=\"font-size:15px;line-height:1.45;margin:0 0 6px\"><b>A tabela REPORT_EMAIL não tem ', if(equals(length(body('Colunas_ausentes')), 1), 'esta coluna: ', 'estas colunas: '), join(body('Nomes_das_colunas_ausentes'), ', '), '.</b> Nenhum e-mail foi enviado aos gerentes.</p><p style=\"font-size:13px;line-height:1.45;margin:0 0 8px;color:#444\">Crie a coluna ou corrija o cabeçalho com o nome exato, como está entre aspas acima (o EMAIL DO ENVIO termina com um espaço), e execute o fluxo de novo. Renomear um cabeçalho quebra o fluxo (ADR-001).</p>', '<p style=\"font-size:12px;color:#555;margin:16px 0 0\">Execução de ', outputs('Parametros_da_execucao')?['data_execucao'], ' às ', outputs('Parametros_da_execucao')?['hora_execucao'], '. Link da execução: ', '<a href=\"', outputs('Parametros_da_execucao')?['link_execucao'], '\">', outputs('Parametros_da_execucao')?['link_execucao'], '</a>', '.</p></div>')"
+            },
+            "Avisar_colunas_ausentes": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "Montar_aviso_de_colunas": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2"
+                },
+                "parameters": {
+                  "emailMessage/To": "@outputs('Configuracao')?['email_dono']",
+                  "emailMessage/Subject": "@concat(outputs('Parametros_da_execucao')?['prefixo'], '[Andaimes Contratada-C] FALHA no fechamento ', outputs('Parametros_da_execucao')?['fechamento_rotulo'], ': faltam colunas na aba REPORT EMAIL')",
+                  "emailMessage/Body": "@outputs('Montar_aviso_de_colunas')",
+                  "emailMessage/Importance": "Normal"
+                }
+              }
+            },
+            "Encerrar_por_colunas_ausentes": {
+              "type": "Terminate",
+              "runAfter": {
+                "Avisar_colunas_ausentes": [
+                  "Succeeded",
+                  "Failed",
+                  "TimedOut"
+                ]
+              },
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "ColunaAusente",
+                  "message": "Faltam colunas obrigatórias na tabela REPORT_EMAIL: ver o e-mail enviado ao dono."
+                }
+              }
+            }
+          }
+        },
+        "Marcar_etapa_selecao": {
+          "type": "SetVariable",
+          "runAfter": {
+            "Faltam_colunas": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "name": "etapa",
+            "value": "Selecionar as linhas do fechamento"
+          }
+        },
+        "Normalizar_linhas": {
+          "type": "Select",
+          "runAfter": {
+            "Marcar_etapa_selecao": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@outputs('Ler_REPORT_EMAIL')?['body/value']",
+            "select": {
+              "fech": "@trim(if(equals(item()?['FECHAMENTO'], null), '', string(item()?['FECHAMENTO'])))",
+              "fech_pad": "@concat(trim(if(equals(item()?['FECHAMENTO'], null), '', string(item()?['FECHAMENTO']))), 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX')",
+              "area": "@trim(if(equals(item()?['AREA'], null), '', string(item()?['AREA'])))",
+              "area_chave": "@concat(if(or(contains(if(equals(item()?['AREA'], null), '', string(item()?['AREA'])), decodeUriComponent('%0A')), contains(if(equals(item()?['AREA'], null), '', string(item()?['AREA'])), decodeUriComponent('%0D'))), '¬', ''), toUpper(trim(replace(replace(replace(replace(replace(replace(replace(replace(replace(if(equals(item()?['AREA'], null), '', string(item()?['AREA'])), decodeUriComponent('%C2%A0'), ' '), decodeUriComponent('%09'), ' '), '  ', ' '), '  ', ' '), '  ', ' '), '  ', ' '), '  ', ' '), '  ', ' '), '  ', ' '))))",
+              "area_html": "@replace(replace(replace(trim(if(equals(item()?['AREA'], null), '', string(item()?['AREA']))), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')",
+              "os_html": "@replace(replace(replace(trim(if(equals(item()?['N° OS'], null), '', string(item()?['N° OS']))), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')",
+              "tag_html": "@replace(replace(replace(trim(if(equals(item()?['TAG'], null), '', string(item()?['TAG']))), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')",
+              "classif": "@concat(if(or(contains(if(equals(item()?['CLASSIFICAÇÃO'], null), '', string(item()?['CLASSIFICAÇÃO'])), decodeUriComponent('%0A')), contains(if(equals(item()?['CLASSIFICAÇÃO'], null), '', string(item()?['CLASSIFICAÇÃO'])), decodeUriComponent('%0D'))), '¬', ''), toUpper(trim(replace(replace(replace(replace(replace(replace(replace(replace(replace(if(equals(item()?['CLASSIFICAÇÃO'], null), '', string(item()?['CLASSIFICAÇÃO'])), decodeUriComponent('%C2%A0'), ' '), decodeUriComponent('%09'), ' '), '  ', ' '), '  ', ' '), '  ', ' '), '  ', ' '), '  ', ' '), '  ', ' '), '  ', ' '))))",
+              "classif_html": "@replace(replace(replace(trim(if(equals(item()?['CLASSIFICAÇÃO'], null), '', string(item()?['CLASSIFICAÇÃO']))), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')",
+              "status_coord": "@concat(if(or(contains(if(equals(item()?['STATUS COORDENAÇÃO'], null), '', string(item()?['STATUS COORDENAÇÃO'])), decodeUriComponent('%0A')), contains(if(equals(item()?['STATUS COORDENAÇÃO'], null), '', string(item()?['STATUS COORDENAÇÃO'])), decodeUriComponent('%0D'))), '¬', ''), toUpper(trim(replace(replace(replace(replace(replace(replace(replace(replace(replace(if(equals(item()?['STATUS COORDENAÇÃO'], null), '', string(item()?['STATUS COORDENAÇÃO'])), decodeUriComponent('%C2%A0'), ' '), decodeUriComponent('%09'), ' '), '  ', ' '), '  ', ' '), '  ', ' '), '  ', ' '), '  ', ' '), '  ', ' '), '  ', ' '))))",
+              "status_coord_html": "@replace(replace(replace(trim(if(equals(item()?['STATUS COORDENAÇÃO'], null), '', string(item()?['STATUS COORDENAÇÃO']))), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')",
+              "email": "@toLower(trim(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(if(equals(item()?['EMAIL DO ENVIO '], null), '', string(item()?['EMAIL DO ENVIO '])), decodeUriComponent('%C2%A0'), ' '), decodeUriComponent('%09'), ' '), '  ', ' '), '  ', ' '), '  ', ' '), '  ', ' '), '  ', ' '), '  ', ' '), '  ', ' '), ' ;', ';'), '; ', ';')))",
+              "email_bruto": "@trim(replace(replace(if(equals(item()?['EMAIL DO ENVIO '], null), '', string(item()?['EMAIL DO ENVIO '])), decodeUriComponent('%C2%A0'), ' '), decodeUriComponent('%09'), ' '))",
+              "email_html": "@replace(replace(replace(trim(replace(replace(if(equals(item()?['EMAIL DO ENVIO '], null), '', string(item()?['EMAIL DO ENVIO '])), decodeUriComponent('%C2%A0'), ' '), decodeUriComponent('%09'), ' ')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')",
+              "tipo": "@replace(replace(replace(trim(if(equals(item()?['TIPO DE ANDAIME'], null), '', string(item()?['TIPO DE ANDAIME']))), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')",
+              "data_montagem": "@replace(replace(replace(trim(if(equals(item()?['DATA DE MONTAGEM 2'], null), '', string(item()?['DATA DE MONTAGEM 2']))), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')",
+              "vigencia": "@replace(replace(replace(trim(if(equals(item()?['VIGÊNCIA'], null), '', string(item()?['VIGÊNCIA']))), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')",
+              "rec_txt": "@trim(if(equals(item()?['RECORRÊNCIA'], null), '', string(item()?['RECORRÊNCIA'])))",
+              "rec_html": "@replace(replace(replace(trim(if(equals(item()?['RECORRÊNCIA'], null), '', string(item()?['RECORRÊNCIA']))), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')",
+              "solicitante": "@replace(replace(replace(trim(if(equals(item()?['SOLICITANTE'], null), '', string(item()?['SOLICITANTE']))), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')",
+              "descricao": "@replace(replace(replace(trim(if(equals(item()?['DESCRIÇÃO'], null), '', string(item()?['DESCRIÇÃO']))), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')",
+              "status": "@replace(replace(replace(trim(if(equals(item()?['STATUS'], null), '', string(item()?['STATUS']))), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')",
+              "metragem": "@replace(replace(replace(trim(if(equals(item()?['METRAGEM (ml)'], null), '', string(item()?['METRAGEM (ml)']))), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')",
+              "valor_txt": "@trim(if(equals(item()?['VALOR (R$)'], null), '', string(item()?['VALOR (R$)'])))",
+              "valor_html": "@replace(replace(replace(trim(if(equals(item()?['VALOR (R$)'], null), '', string(item()?['VALOR (R$)']))), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')"
+            }
+          }
+        },
+        "Separar_fechamento": {
+          "type": "Select",
+          "runAfter": {
+            "Normalizar_linhas": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('Normalizar_linhas')",
+            "select": "@addProperty(addProperty(addProperty(addProperty(addProperty(addProperty(addProperty(addProperty(addProperty(addProperty(item(), 'fech_serie_ok', and(not(empty(first(split(item()?['fech'], '.')))), lessOrEquals(length(first(split(item()?['fech'], '.'))), 6), lessOrEquals(length(split(item()?['fech'], '.')), 2), not(endsWith(item()?['fech'], '.')), empty(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(item()?['fech'], '.', ''), '0', ''), '1', ''), '2', ''), '3', ''), '4', ''), '5', ''), '6', ''), '7', ''), '8', ''), '9', '')))), 'f_y', substring(item()?['fech_pad'], 0, 4)), 'f_mo', substring(item()?['fech_pad'], 5, 2)), 'f_dd', substring(item()?['fech_pad'], 8, 2)), 'f_dig', empty(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(concat(substring(item()?['fech_pad'], 0, 4), substring(item()?['fech_pad'], 5, 2), substring(item()?['fech_pad'], 8, 2)), '0', ''), '1', ''), '2', ''), '3', ''), '4', ''), '5', ''), '6', ''), '7', ''), '8', ''), '9', ''))), 'f_tracos', and(greaterOrEquals(length(item()?['fech']), 10), equals(substring(item()?['fech_pad'], 4, 1), '-'), equals(substring(item()?['fech_pad'], 7, 1), '-'))), 'f_z', endsWith(substring(item()?['fech_pad'], 10, max(0, sub(length(item()?['fech']), 10))), 'Z')), 'f_mascara', replace(replace(replace(replace(replace(replace(replace(replace(replace(substring(concat(substring(item()?['fech_pad'], 10, max(0, sub(length(item()?['fech']), 10))), 'X'), 0, if(endsWith(substring(item()?['fech_pad'], 10, max(0, sub(length(item()?['fech']), 10))), 'Z'), sub(length(substring(item()?['fech_pad'], 10, max(0, sub(length(item()?['fech']), 10)))), 1), length(substring(item()?['fech_pad'], 10, max(0, sub(length(item()?['fech']), 10)))))), '0', '9'), '1', '9'), '2', '9'), '3', '9'), '4', '9'), '5', '9'), '6', '9'), '7', '9'), '8', '9')), 'valor_ok', and(not(empty(if(startsWith(item()?['valor_txt'], '-'), substring(concat(item()?['valor_txt'], ' '), 1, max(0, sub(length(item()?['valor_txt']), 1))), item()?['valor_txt']))), empty(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(if(startsWith(item()?['valor_txt'], '-'), substring(concat(item()?['valor_txt'], ' '), 1, max(0, sub(length(item()?['valor_txt']), 1))), item()?['valor_txt']), '.', ''), '0', ''), '1', ''), '2', ''), '3', ''), '4', ''), '5', ''), '6', ''), '7', ''), '8', ''), '9', '')), lessOrEquals(length(split(if(startsWith(item()?['valor_txt'], '-'), substring(concat(item()?['valor_txt'], ' '), 1, max(0, sub(length(item()?['valor_txt']), 1))), item()?['valor_txt']), '.')), 2), not(startsWith(if(startsWith(item()?['valor_txt'], '-'), substring(concat(item()?['valor_txt'], ' '), 1, max(0, sub(length(item()?['valor_txt']), 1))), item()?['valor_txt']), '.')), not(endsWith(if(startsWith(item()?['valor_txt'], '-'), substring(concat(item()?['valor_txt'], ' '), 1, max(0, sub(length(item()?['valor_txt']), 1))), item()?['valor_txt']), '.')))), 'rec_ok', and(not(empty(if(startsWith(item()?['rec_txt'], '-'), substring(concat(item()?['rec_txt'], ' '), 1, max(0, sub(length(item()?['rec_txt']), 1))), item()?['rec_txt']))), empty(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(if(startsWith(item()?['rec_txt'], '-'), substring(concat(item()?['rec_txt'], ' '), 1, max(0, sub(length(item()?['rec_txt']), 1))), item()?['rec_txt']), '.', ''), '0', ''), '1', ''), '2', ''), '3', ''), '4', ''), '5', ''), '6', ''), '7', ''), '8', ''), '9', '')), lessOrEquals(length(split(if(startsWith(item()?['rec_txt'], '-'), substring(concat(item()?['rec_txt'], ' '), 1, max(0, sub(length(item()?['rec_txt']), 1))), item()?['rec_txt']), '.')), 2), not(startsWith(if(startsWith(item()?['rec_txt'], '-'), substring(concat(item()?['rec_txt'], ' '), 1, max(0, sub(length(item()?['rec_txt']), 1))), item()?['rec_txt']), '.')), not(endsWith(if(startsWith(item()?['rec_txt'], '-'), substring(concat(item()?['rec_txt'], ' '), 1, max(0, sub(length(item()?['rec_txt']), 1))), item()?['rec_txt']), '.'))))"
+          }
+        },
+        "Validar_formatos": {
+          "type": "Select",
+          "runAfter": {
+            "Separar_fechamento": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('Separar_fechamento')",
+            "select": "@addProperty(item(), 'fech_iso_ok', and(item()?['f_tracos'], item()?['f_dig'], greaterOrEquals(int(if(item()?['f_dig'], item()?['f_y'], '0')), 1), and(greaterOrEquals(int(if(item()?['f_dig'], item()?['f_mo'], '0')), 1), lessOrEquals(int(if(item()?['f_dig'], item()?['f_mo'], '0')), 12)), greaterOrEquals(int(if(item()?['f_dig'], item()?['f_dd'], '0')), 1), lessOrEquals(int(if(item()?['f_dig'], item()?['f_dd'], '0')), dayOfMonth(addDays(addToTime(concat(if(and(item()?['f_dig'], greaterOrEquals(int(if(item()?['f_dig'], item()?['f_y'], '0')), 1), and(greaterOrEquals(int(if(item()?['f_dig'], item()?['f_mo'], '0')), 1), lessOrEquals(int(if(item()?['f_dig'], item()?['f_mo'], '0')), 12))), concat(item()?['f_y'], '-', item()?['f_mo']), '2000-01'), '-01T00:00:00Z'), 1, 'Month'), -1))), or(and(empty(item()?['f_mascara']), not(item()?['f_z'])), equals(item()?['f_mascara'], 'T99:99'), equals(item()?['f_mascara'], 'T99:99:99'), and(startsWith(item()?['f_mascara'], 'T99:99:99.'), greater(length(item()?['f_mascara']), 10), empty(replace(substring(concat(item()?['f_mascara'], 'XXXXXXXXXXX'), 10, max(0, sub(length(item()?['f_mascara']), 10))), '9', ''))))))"
+          }
+        },
+        "Classificar_linhas": {
+          "type": "Select",
+          "runAfter": {
+            "Validar_formatos": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('Validar_formatos')",
+            "select": "@addProperty(addProperty(addProperty(addProperty(addProperty(addProperty(addProperty(item(), 'mes', if(item()?['fech_serie_ok'], addDays('1899-12-30T00:00:00Z', int(if(item()?['fech_serie_ok'], first(split(item()?['fech'], '.')), '0')), 'yyyy-MM'), if(item()?['fech_iso_ok'], substring(concat(item()?['fech'], 'XXXXXXX'), 0, 7), ''))), 'classif_sit', if(or(empty(item()?['classif']), equals(item()?['classif'], 'FIXO'), equals(item()?['classif'], 'HH')), 'fora', if(contains(createArray('HR NORMAL', 'HR EXTRA', 'PER.NOTURNO EX', 'RECOBRANÇA', 'HORA NORMAL', 'HORA EXTRA', 'NOTURNO', 'NOTURNO EX'), item()?['classif']), 'entra', 'desconhecido'))), 'status_sit', if(empty(item()?['status_coord']), 'sem analise', if(equals(item()?['status_coord'], 'ENVIAR'), 'enviar', if(equals(item()?['status_coord'], 'NAO ENVIAR'), 'nao enviar', 'desconhecido')))), 'email_vazio', empty(replace(replace(item()?['email'], ';', ''), ' ', ''))), 'valor', if(empty(item()?['valor_txt']), '—', if(item()?['valor_ok'], concat('R$ ', formatNumber(float(if(item()?['valor_ok'], item()?['valor_txt'], '0')), 'N2', 'pt-BR')), '—'))), 'recorrencia', if(empty(item()?['rec_txt']), '—', if(item()?['rec_ok'], formatNumber(float(if(item()?['rec_ok'], item()?['rec_txt'], '0')), '0'), '—'))), 'numero_invalido', or(and(not(empty(item()?['valor_txt'])), not(item()?['valor_ok'])), and(not(empty(item()?['rec_txt'])), not(item()?['rec_ok']))))"
+          }
+        },
+        "Linhas_do_fechamento": {
+          "type": "Query",
+          "runAfter": {
+            "Classificar_linhas": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('Classificar_linhas')",
+            "where": "@equals(item()?['mes'], outputs('Parametros_da_execucao')?['fechamento'])"
+          }
+        },
+        "Linhas_de_outro_fechamento": {
+          "type": "Query",
+          "runAfter": {
+            "Linhas_do_fechamento": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('Classificar_linhas')",
+            "where": "@not(equals(item()?['mes'], outputs('Parametros_da_execucao')?['fechamento']))"
+          }
+        },
+        "Rotulos_de_outro_fechamento": {
+          "type": "Select",
+          "runAfter": {
+            "Linhas_de_outro_fechamento": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('Linhas_de_outro_fechamento')",
+            "select": "@replace(replace(replace(if(empty(item()?['mes']), if(empty(item()?['fech']), 'vazio', concat('\"', item()?['fech'], '\"')), concat(substring(concat(item()?['mes'], '0000000'), 5, 2), '/', substring(concat(item()?['mes'], '0000000'), 0, 4))), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')"
+          }
+        },
+        "Fechamentos_ignorados": {
+          "type": "Compose",
+          "runAfter": {
+            "Rotulos_de_outro_fechamento": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "@join(union(body('Rotulos_de_outro_fechamento'), body('Rotulos_de_outro_fechamento')), ', ')"
+        },
+        "Identificar_ignoradas": {
+          "type": "Select",
+          "runAfter": {
+            "Fechamentos_ignorados": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('Linhas_de_outro_fechamento')",
+            "select": "@concat(if(empty(item()?['tag_html']), '—', item()?['tag_html']), ' · ', if(empty(item()?['os_html']), '—', concat('OS ', item()?['os_html'])))"
+          }
+        },
+        "Montar_secao_de_ignoradas": {
+          "type": "Compose",
+          "runAfter": {
+            "Identificar_ignoradas": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "@if(greater(length(body('Linhas_de_outro_fechamento')), 0), concat('<h3 style=\"font-size:14px;margin:16px 0 6px\">Ignoradas: outro fechamento</h3><p style=\"font-size:13px;line-height:1.45;margin:0\">', string(length(body('Linhas_de_outro_fechamento'))), if(equals(length(body('Linhas_de_outro_fechamento')), 1), ' linha do fechamento ', ' linhas do fechamento '), outputs('Fechamentos_ignorados'), if(equals(length(body('Linhas_de_outro_fechamento')), 1), ' sobrou na aba REPORT EMAIL e não foi enviada: ', ' sobraram na aba REPORT EMAIL e não foram enviadas: '), join(body('Identificar_ignoradas'), ', '), '.</p>'), '')"
+        },
+        "Fechamento_esta_na_aba": {
+          "type": "If",
+          "runAfter": {
+            "Montar_secao_de_ignoradas": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "greater": [
+                  "@length(body('Linhas_do_fechamento'))",
+                  0
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Linhas_elegiveis": {
+              "type": "Query",
+              "runAfter": {},
+              "inputs": {
+                "from": "@body('Linhas_do_fechamento')",
+                "where": "@not(equals(item()?['classif_sit'], 'fora'))"
+              }
+            },
+            "Linhas_marcadas_ENVIAR": {
+              "type": "Query",
+              "runAfter": {
+                "Linhas_elegiveis": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@body('Linhas_elegiveis')",
+                "where": "@equals(item()?['status_sit'], 'enviar')"
+              }
+            },
+            "Emails_das_linhas_ENVIAR": {
+              "type": "Select",
+              "runAfter": {
+                "Linhas_marcadas_ENVIAR": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@body('Linhas_marcadas_ENVIAR')",
+                "select": "@item()?['email']"
+              }
+            },
+            "Emails_unicos": {
+              "type": "Compose",
+              "runAfter": {
+                "Emails_das_linhas_ENVIAR": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "@union(body('Emails_das_linhas_ENVIAR'), body('Emails_das_linhas_ENVIAR'))"
+            },
+            "Separar_partes_dos_emails": {
+              "type": "Select",
+              "runAfter": {
+                "Emails_unicos": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@outputs('Emails_unicos')",
+                "select": "@concat(item(), '¦', replace(item(), ';', concat('¶', item(), '¦')))"
+              }
+            },
+            "Partes_dos_emails": {
+              "type": "Select",
+              "runAfter": {
+                "Separar_partes_dos_emails": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@split(join(body('Separar_partes_dos_emails'), '¶'), '¶')",
+                "select": {
+                  "email": "@first(split(item(), '¦'))",
+                  "parte": "@trim(last(split(item(), '¦')))"
+                }
+              }
+            },
+            "Partes_invalidas": {
+              "type": "Query",
+              "runAfter": {
+                "Partes_dos_emails": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@body('Partes_dos_emails')",
+                "where": "@and(not(empty(item()?['parte'])), not(and(equals(length(split(item()?['parte'], '@')), 2), not(empty(first(split(item()?['parte'], '@')))), not(contains(item()?['parte'], ' ')), not(contains(item()?['parte'], ',')), not(contains(item()?['parte'], decodeUriComponent('%09'))), contains(substring(concat(last(split(item()?['parte'], '@')), 'xx'), 1, max(0, sub(length(last(split(item()?['parte'], '@'))), 2))), '.'))))"
+              }
+            },
+            "Emails_invalidos": {
+              "type": "Select",
+              "runAfter": {
+                "Partes_invalidas": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@body('Partes_invalidas')",
+                "select": "@item()?['email']"
+              }
+            },
+            "Linhas_para_envio": {
+              "type": "Query",
+              "runAfter": {
+                "Emails_invalidos": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@body('Linhas_marcadas_ENVIAR')",
+                "where": "@and(equals(item()?['classif_sit'], 'entra'), not(item()?['email_vazio']), not(contains(body('Emails_invalidos'), item()?['email'])))"
+              }
+            },
+            "Linhas_que_precisam_de_acao": {
+              "type": "Query",
+              "runAfter": {
+                "Linhas_para_envio": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@body('Linhas_elegiveis')",
+                "where": "@or(equals(item()?['status_sit'], 'desconhecido'), and(equals(item()?['status_sit'], 'enviar'), or(equals(item()?['classif_sit'], 'desconhecido'), item()?['email_vazio'], contains(body('Emails_invalidos'), item()?['email']))))"
+              }
+            },
+            "Montar_precisa_de_acao": {
+              "type": "Select",
+              "runAfter": {
+                "Linhas_que_precisam_de_acao": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@body('Linhas_que_precisam_de_acao')",
+                "select": "@concat('<tr>', '<td style=\"border:1px solid #666;padding:5px\">', if(empty(item()?['os_html']), '—', item()?['os_html']), '</td>', '<td style=\"border:1px solid #666;padding:5px\">', if(empty(item()?['tag_html']), '—', item()?['tag_html']), '</td>', '<td style=\"border:1px solid #666;padding:5px\">', item()?['area_html'], '</td>', '<td style=\"border:1px solid #666;padding:5px\">', if(equals(item()?['status_sit'], 'desconhecido'), concat('STATUS COORDENAÇÃO fora da lista: \"', item()?['status_coord_html'], '\"'), if(equals(item()?['classif_sit'], 'desconhecido'), concat('Classificação desconhecida: \"', item()?['classif_html'], '\" (fora da lista e das equivalências)'), if(item()?['email_vazio'], 'EMAIL DO ENVIO vazio', if(contains(item()?['email'], '@'), concat('E-mail inválido em EMAIL DO ENVIO: \"', item()?['email_html'], '\"'), concat('EMAIL DO ENVIO = \"', item()?['email_html'], '\"'))))), '</td>', '<td style=\"border:1px solid #666;padding:5px\">', if(equals(item()?['status_sit'], 'desconhecido'), 'Marcar ENVIAR ou NAO ENVIAR em STATUS COORDENAÇÃO na aba REPORT EMAIL e executar de novo', if(equals(item()?['classif_sit'], 'desconhecido'), 'Corrigir a CLASSIFICAÇÃO na aba REPORT EMAIL para uma opção da lista e executar de novo', if(item()?['email_vazio'], 'Conferir a fórmula do EMAIL DO ENVIO na aba REPORT EMAIL e executar de novo', if(equals(item()?['email'], 'área/diretoria não cadastrada'), 'Cadastrar a área na lista do SharePoint, atualizar a consulta da aba LISTS EMAILS e executar de novo', if(equals(item()?['email'], 'informe a diretoria'), 'Preencher a DIRETORIA da linha na aba REPORT EMAIL e executar de novo', if(equals(item()?['email'], 'gr jr sem e-mail cadastrado'), 'Cadastrar o e-mail do GR JR da área na lista do SharePoint, atualizar a consulta da aba LISTS EMAILS e executar de novo', if(contains(item()?['email'], '@'), 'Corrigir o e-mail na lista do SharePoint, atualizar a consulta da aba LISTS EMAILS e executar de novo', 'Conferir a fórmula do EMAIL DO ENVIO na aba REPORT EMAIL e executar de novo'))))))), '</td>', '</tr>')"
+              }
+            },
+            "Linhas_com_status_fora_da_lista": {
+              "type": "Query",
+              "runAfter": {
+                "Montar_precisa_de_acao": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@body('Linhas_elegiveis')",
+                "where": "@equals(item()?['status_sit'], 'desconhecido')"
+              }
+            },
+            "Linhas_com_numero_invalido": {
+              "type": "Query",
+              "runAfter": {
+                "Linhas_com_status_fora_da_lista": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@body('Linhas_elegiveis')",
+                "where": "@item()?['numero_invalido']"
+              }
+            },
+            "Identificar_numero_invalido": {
+              "type": "Select",
+              "runAfter": {
+                "Linhas_com_numero_invalido": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@body('Linhas_com_numero_invalido')",
+                "select": "@concat(concat(if(empty(item()?['tag_html']), '—', item()?['tag_html']), ' · ', if(empty(item()?['os_html']), '—', concat('OS ', item()?['os_html']))), ' (', if(and(not(empty(item()?['valor_txt'])), not(item()?['valor_ok'])), concat('VALOR \"', item()?['valor_html'], '\"'), ''), if(and(not(empty(item()?['valor_txt'])), not(item()?['valor_ok']), not(empty(item()?['rec_txt'])), not(item()?['rec_ok'])), ', ', ''), if(and(not(empty(item()?['rec_txt'])), not(item()?['rec_ok'])), concat('RECORRÊNCIA \"', item()?['rec_html'], '\"'), ''), ')')"
+              }
+            },
+            "Linhas_nao_enviadas": {
+              "type": "Query",
+              "runAfter": {
+                "Identificar_numero_invalido": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@body('Linhas_elegiveis')",
+                "where": "@or(equals(item()?['status_sit'], 'nao enviar'), equals(item()?['status_sit'], 'sem analise'))"
+              }
+            },
+            "Areas_nao_enviadas": {
+              "type": "Select",
+              "runAfter": {
+                "Linhas_nao_enviadas": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@body('Linhas_nao_enviadas')",
+                "select": "@item()?['area_chave']"
+              }
+            },
+            "Areas_nao_enviadas_unicas": {
+              "type": "Compose",
+              "runAfter": {
+                "Areas_nao_enviadas": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "@union(body('Areas_nao_enviadas'), body('Areas_nao_enviadas'))"
+            },
+            "Para_cada_area_nao_enviada": {
+              "type": "Foreach",
+              "runAfter": {
+                "Areas_nao_enviadas_unicas": [
+                  "Succeeded"
+                ]
+              },
+              "foreach": "@outputs('Areas_nao_enviadas_unicas')",
+              "actions": {
+                "Linhas_da_area_nao_enviada": {
+                  "type": "Query",
+                  "runAfter": {},
+                  "inputs": {
+                    "from": "@body('Linhas_nao_enviadas')",
+                    "where": "@equals(item()?['area_chave'], items('Para_cada_area_nao_enviada'))"
+                  }
+                },
+                "Sem_analise_da_area": {
+                  "type": "Query",
+                  "runAfter": {
+                    "Linhas_da_area_nao_enviada": [
+                      "Succeeded"
+                    ]
+                  },
+                  "inputs": {
+                    "from": "@body('Linhas_da_area_nao_enviada')",
+                    "where": "@equals(item()?['status_sit'], 'sem analise')"
+                  }
+                },
+                "Identificar_sem_analise_da_area": {
+                  "type": "Select",
+                  "runAfter": {
+                    "Sem_analise_da_area": [
+                      "Succeeded"
+                    ]
+                  },
+                  "inputs": {
+                    "from": "@body('Sem_analise_da_area')",
+                    "select": "@concat(if(empty(item()?['tag_html']), '—', item()?['tag_html']), ' · ', if(empty(item()?['os_html']), '—', concat('OS ', item()?['os_html'])))"
+                  }
+                },
+                "Guardar_area_nao_enviada": {
+                  "type": "AppendToStringVariable",
+                  "runAfter": {
+                    "Identificar_sem_analise_da_area": [
+                      "Succeeded"
+                    ]
+                  },
+                  "inputs": {
+                    "name": "nao_enviados_html",
+                    "value": "@concat('<tr>', '<td style=\"border:1px solid #666;padding:5px\">', first(body('Linhas_da_area_nao_enviada'))?['area_html'], '</td>', '<td style=\"border:1px solid #666;padding:5px;text-align:right\">', string(sub(length(body('Linhas_da_area_nao_enviada')), length(body('Sem_analise_da_area')))), '</td>', '<td style=\"border:1px solid #666;padding:5px;text-align:right\">', string(length(body('Sem_analise_da_area'))), '</td>', '<td style=\"border:1px solid #666;padding:5px\">', if(empty(body('Identificar_sem_analise_da_area')), '—', join(body('Identificar_sem_analise_da_area'), ', ')), '</td>', '</tr>')"
+                  }
+                }
+              },
+              "runtimeConfiguration": {
+                "concurrency": {
+                  "repetitions": 1
+                }
+              }
+            },
+            "Listar_grupos": {
+              "type": "Select",
+              "runAfter": {
+                "Para_cada_area_nao_enviada": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@body('Linhas_para_envio')",
+                "select": {
+                  "area_chave": "@item()?['area_chave']",
+                  "email": "@item()?['email']"
+                }
+              }
+            },
+            "Grupos_unicos": {
+              "type": "Compose",
+              "runAfter": {
+                "Listar_grupos": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "@union(body('Listar_grupos'), body('Listar_grupos'))"
+            },
+            "Marcar_etapa_envio": {
+              "type": "SetVariable",
+              "runAfter": {
+                "Grupos_unicos": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "name": "etapa",
+                "value": "Enviar os e-mails aos gerentes"
+              }
+            },
+            "Para_cada_grupo": {
+              "type": "Foreach",
+              "runAfter": {
+                "Marcar_etapa_envio": [
+                  "Succeeded"
+                ]
+              },
+              "foreach": "@outputs('Grupos_unicos')",
+              "actions": {
+                "Linhas_do_grupo": {
+                  "type": "Query",
+                  "runAfter": {},
+                  "inputs": {
+                    "from": "@body('Linhas_para_envio')",
+                    "where": "@and(equals(item()?['area_chave'], items('Para_cada_grupo')?['area_chave']), equals(item()?['email'], items('Para_cada_grupo')?['email']))"
+                  }
+                },
+                "Destinatarios_do_grupo": {
+                  "type": "Query",
+                  "runAfter": {
+                    "Linhas_do_grupo": [
+                      "Succeeded"
+                    ]
+                  },
+                  "inputs": {
+                    "from": "@split(items('Para_cada_grupo')?['email'], ';')",
+                    "where": "@not(empty(trim(item())))"
+                  }
+                },
+                "Dados_do_grupo": {
+                  "type": "Compose",
+                  "runAfter": {
+                    "Destinatarios_do_grupo": [
+                      "Succeeded"
+                    ]
+                  },
+                  "inputs": {
+                    "area": "@first(body('Linhas_do_grupo'))?['area']",
+                    "area_html": "@first(body('Linhas_do_grupo'))?['area_html']",
+                    "para": "@join(union(body('Destinatarios_do_grupo'), body('Destinatarios_do_grupo')), ';')",
+                    "chave": "@concat(if(outputs('Parametros_da_execucao')?['teste'], 'TESTE | ', ''), outputs('Parametros_da_execucao')?['fechamento'], ' | ', items('Para_cada_grupo')?['area_chave'], ' | ', items('Para_cada_grupo')?['email'])",
+                    "linhas": "@length(body('Linhas_do_grupo'))"
+                  }
+                },
+                "Buscar_registro_do_envio": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {
+                    "Dados_do_grupo": [
+                      "Succeeded"
+                    ]
+                  },
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "GetItems"
+                    },
+                    "parameters": {
+                      "dataset": "@outputs('Configuracao')?['site_registro']",
+                      "table": "@outputs('Configuracao')?['lista_registro']",
+                      "$filter": "@concat('Title eq ''', replace(outputs('Dados_do_grupo')?['chave'], '''', ''''''), '''')",
+                      "$top": 1
+                    }
+                  }
+                },
+                "Ainda_nao_enviado": {
+                  "type": "If",
+                  "runAfter": {
+                    "Buscar_registro_do_envio": [
+                      "Succeeded"
+                    ]
+                  },
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@length(outputs('Buscar_registro_do_envio')?['body/value'])",
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  "actions": {
+                    "Montar_linhas_da_tabela": {
+                      "type": "Select",
+                      "runAfter": {},
+                      "inputs": {
+                        "from": "@body('Linhas_do_grupo')",
+                        "select": "@concat('<tr>', '<td style=\"border:1px solid #000000;padding:5px\">', item()?['area_html'], '</td>', '<td style=\"border:1px solid #000000;padding:5px\">', item()?['tag_html'], '</td>', '<td style=\"border:1px solid #000000;padding:5px\">', item()?['tipo'], '</td>', '<td style=\"border:1px solid #000000;padding:5px\">', item()?['data_montagem'], '</td>', '<td style=\"border:1px solid #000000;padding:5px\">', item()?['vigencia'], '</td>', '<td style=\"border:1px solid #000000;padding:5px\">', item()?['recorrencia'], '</td>', '<td style=\"border:1px solid #000000;padding:5px\">', item()?['solicitante'], '</td>', '<td style=\"border:1px solid #000000;padding:5px\">', item()?['descricao'], '</td>', '<td style=\"border:1px solid #000000;padding:5px\">', item()?['status'], '</td>', '<td style=\"border:1px solid #000000;padding:5px\">', item()?['metragem'], '</td>', '<td style=\"border:1px solid #000000;padding:5px\">', item()?['valor'], '</td>', '<td style=\"border:1px solid #000000;padding:5px\"></td>', '</tr>')"
+                      }
+                    },
+                    "Montar_tabela_do_grupo": {
+                      "type": "Compose",
+                      "runAfter": {
+                        "Montar_linhas_da_tabela": [
+                          "Succeeded"
+                        ]
+                      },
+                      "inputs": "<table style=\"border:3px solid #000000;width:100%;border-collapse:collapse\"><thead><tr><th style=\"background:#CFCFCF;border:1px solid #000000;padding:5px;font-weight:bold\">Área</th><th style=\"background:#CFCFCF;border:1px solid #000000;padding:5px;font-weight:bold\">TAG</th><th style=\"background:#CFCFCF;border:1px solid #000000;padding:5px;font-weight:bold\">Tipo</th><th style=\"background:#CFCFCF;border:1px solid #000000;padding:5px;font-weight:bold\">Data de Montagem</th><th style=\"background:#CFCFCF;border:1px solid #000000;padding:5px;font-weight:bold\">Vigência (dias)</th><th style=\"background:#CFCFCF;border:1px solid #000000;padding:5px;font-weight:bold\">Recorrência</th><th style=\"background:#CFCFCF;border:1px solid #000000;padding:5px;font-weight:bold\">Solicitante</th><th style=\"background:#CFCFCF;border:1px solid #000000;padding:5px;font-weight:bold\">Descrição</th><th style=\"background:#CFCFCF;border:1px solid #000000;padding:5px;font-weight:bold\">Status</th><th style=\"background:#CFCFCF;border:1px solid #000000;padding:5px;font-weight:bold\">Metragem (ml)</th><th style=\"background:#CFCFCF;border:1px solid #000000;padding:5px;font-weight:bold\">Valor</th><th style=\"background:#CFCFCF;border:1px solid #000000;padding:5px;font-weight:bold\">Observações</th></tr></thead><tbody>@{join(body('Montar_linhas_da_tabela'), '')}</tbody></table>"
+                    },
+                    "Enviar_cobranca_ao_gerente": {
+                      "type": "OpenApiConnection",
+                      "runAfter": {
+                        "Montar_tabela_do_grupo": [
+                          "Succeeded"
+                        ]
+                      },
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                          "connectionName": "shared_office365",
+                          "operationId": "SharedMailboxSendEmailV2"
+                        },
+                        "parameters": {
+                          "emailMessage/MailboxAddress": "@outputs('Configuracao')?['caixa_envio']",
+                          "emailMessage/To": "@if(outputs('Parametros_da_execucao')?['teste'], outputs('Configuracao')?['email_dono'], outputs('Dados_do_grupo')?['para'])",
+                          "emailMessage/Subject": "@{outputs('Parametros_da_execucao')?['prefixo']}ALERTA DESMONTAGEM DE ANDAIMES DA Contratada-C -  @{outputs('Dados_do_grupo')?['area']}",
+                          "emailMessage/Body": "<p class=\"editor-paragraph\">Prezados,<br><br>Segue a relação de andaimes montados com duração igual ou superior a 20 dias.<br><br>Conforme item contratual, a vigência do andaime é de 30 dias a partir da data de montagem e a desmontagem precisa ser realizada imediatamente após o encerramento da vigência.<br><br>⚠️ Atenção: Caso haja algum impedimento ou necessidade da utilização do andaime após o encerramento da vigência, responda este e-mail na coluna de observação com a justificativa para recobrança.<br><br>⚠️ Importante: Caso não haja manifestação até o dia 16, entenderemos que o andaime está liberado para desmontagem.</p><br><p class=\"editor-paragraph\"><br>@{outputs('Montar_tabela_do_grupo')}<br></p><br><p class=\"editor-paragraph\">Qualquer dúvida, estou à disposição!!!</p>",
+                          "emailMessage/Cc": "@if(outputs('Parametros_da_execucao')?['teste'], '', outputs('Configuracao')?['copias'])",
+                          "emailMessage/Importance": "Normal"
+                        }
+                      }
+                    },
+                    "Guardar_enviado": {
+                      "type": "AppendToArrayVariable",
+                      "runAfter": {
+                        "Enviar_cobranca_ao_gerente": [
+                          "Succeeded"
+                        ]
+                      },
+                      "inputs": {
+                        "name": "enviados",
+                        "value": {
+                          "area_html": "@outputs('Dados_do_grupo')?['area_html']",
+                          "para": "@outputs('Dados_do_grupo')?['para']",
+                          "linhas": "@outputs('Dados_do_grupo')?['linhas']"
+                        }
+                      }
+                    },
+                    "Somar_linhas_enviadas": {
+                      "type": "IncrementVariable",
+                      "runAfter": {
+                        "Guardar_enviado": [
+                          "Succeeded"
+                        ]
+                      },
+                      "inputs": {
+                        "name": "linhas_enviadas",
+                        "value": "@outputs('Dados_do_grupo')?['linhas']"
+                      }
+                    },
+                    "Registrar_envio": {
+                      "type": "OpenApiConnection",
+                      "runAfter": {
+                        "Somar_linhas_enviadas": [
+                          "Succeeded"
+                        ]
+                      },
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                          "connectionName": "shared_sharepointonline",
+                          "operationId": "PostItem"
+                        },
+                        "parameters": {
+                          "dataset": "@outputs('Configuracao')?['site_registro']",
+                          "table": "@outputs('Configuracao')?['lista_registro']",
+                          "item/Title": "@outputs('Dados_do_grupo')?['chave']",
+                          "item/Mes": "@outputs('Parametros_da_execucao')?['fechamento']",
+                          "item/Area": "@outputs('Dados_do_grupo')?['area']",
+                          "item/Email": "@outputs('Dados_do_grupo')?['para']",
+                          "item/Linhas": "@outputs('Dados_do_grupo')?['linhas']",
+                          "item/EnviadoEm": "@utcNow()",
+                          "item/Execucao": "@outputs('Parametros_da_execucao')?['link_execucao']"
+                        }
+                      }
+                    },
+                    "Guardar_registro_pendente": {
+                      "type": "AppendToStringVariable",
+                      "runAfter": {
+                        "Registrar_envio": [
+                          "Failed",
+                          "TimedOut"
+                        ]
+                      },
+                      "inputs": {
+                        "name": "registros_pendentes",
+                        "value": "@concat('<li>', outputs('Dados_do_grupo')?['area_html'], ' (', replace(replace(replace(replace(outputs('Dados_do_grupo')?['para'], ';', '; '), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), '): Título <b>', replace(replace(replace(outputs('Dados_do_grupo')?['chave'], '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), '</b></li>')"
+                      }
+                    },
+                    "Montar_linhas_da_falha": {
+                      "type": "Select",
+                      "runAfter": {
+                        "Enviar_cobranca_ao_gerente": [
+                          "Failed",
+                          "TimedOut",
+                          "Skipped"
+                        ]
+                      },
+                      "inputs": {
+                        "from": "@body('Linhas_do_grupo')",
+                        "select": "@concat('<tr>', '<td style=\"border:1px solid #666;padding:5px\">', if(empty(item()?['os_html']), '—', item()?['os_html']), '</td>', '<td style=\"border:1px solid #666;padding:5px\">', if(empty(item()?['tag_html']), '—', item()?['tag_html']), '</td>', '<td style=\"border:1px solid #666;padding:5px\">', item()?['area_html'], '</td>', '<td style=\"border:1px solid #666;padding:5px\">', if(equals(actions('Enviar_cobranca_ao_gerente')?['status'], 'Skipped'), concat('Falha ao montar o e-mail para ', replace(replace(replace(replace(outputs('Dados_do_grupo')?['para'], ';', '; '), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), concat('Falha no envio para ', replace(replace(replace(replace(outputs('Dados_do_grupo')?['para'], ';', '; '), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), ' (erro do Outlook)')), '</td>', '<td style=\"border:1px solid #666;padding:5px\">', 'Executar de novo: o que já foi enviado não se repete', '</td>', '</tr>')"
+                      }
+                    },
+                    "Guardar_falha_de_envio": {
+                      "type": "AppendToStringVariable",
+                      "runAfter": {
+                        "Montar_linhas_da_falha": [
+                          "Succeeded"
+                        ]
+                      },
+                      "inputs": {
+                        "name": "falhas_html",
+                        "value": "@join(body('Montar_linhas_da_falha'), '')"
+                      }
+                    },
+                    "Somar_linhas_com_falha": {
+                      "type": "IncrementVariable",
+                      "runAfter": {
+                        "Guardar_falha_de_envio": [
+                          "Succeeded"
+                        ]
+                      },
+                      "inputs": {
+                        "name": "linhas_com_falha",
+                        "value": "@outputs('Dados_do_grupo')?['linhas']"
+                      }
+                    },
+                    "Contar_grupo_com_falha": {
+                      "type": "IncrementVariable",
+                      "runAfter": {
+                        "Somar_linhas_com_falha": [
+                          "Succeeded"
+                        ]
+                      },
+                      "inputs": {
+                        "name": "grupos_com_falha",
+                        "value": 1
+                      }
+                    },
+                    "Fim_do_grupo": {
+                      "type": "Compose",
+                      "runAfter": {
+                        "Guardar_registro_pendente": [
+                          "Succeeded",
+                          "Skipped",
+                          "Failed",
+                          "TimedOut"
+                        ],
+                        "Contar_grupo_com_falha": [
+                          "Succeeded",
+                          "Skipped"
+                        ]
+                      },
+                      "inputs": "@outputs('Dados_do_grupo')?['chave']"
+                    }
+                  },
+                  "else": {
+                    "actions": {
+                      "Contar_ja_enviado": {
+                        "type": "IncrementVariable",
+                        "runAfter": {},
+                        "inputs": {
+                          "name": "ja_enviados",
+                          "value": 1
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "runtimeConfiguration": {
+                "concurrency": {
+                  "repetitions": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Enviar_resumo": {
+      "type": "Scope",
+      "runAfter": {
+        "Executar_envio": [
+          "Succeeded"
+        ]
+      },
+      "actions": {
+        "Marcar_etapa_resumo": {
+          "type": "SetVariable",
+          "runAfter": {},
+          "inputs": {
+            "name": "etapa",
+            "value": "Montar e enviar o resumo ao dono"
+          }
+        },
+        "Fechamento_foi_encontrado": {
+          "type": "If",
+          "runAfter": {
+            "Marcar_etapa_resumo": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "greater": [
+                  "@length(body('Linhas_do_fechamento'))",
+                  0
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Listar_enviados": {
+              "type": "Select",
+              "runAfter": {},
+              "inputs": {
+                "from": "@variables('enviados')",
+                "select": "@concat('<tr>', '<td style=\"border:1px solid #666;padding:5px\">', item()?['area_html'], '</td>', '<td style=\"border:1px solid #666;padding:5px\">', replace(replace(replace(replace(item()?['para'], ';', '; '), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), '</td>', '<td style=\"border:1px solid #666;padding:5px;text-align:right\">', string(item()?['linhas']), '</td>', '</tr>')"
+              }
+            },
+            "Montar_secoes_do_resumo": {
+              "type": "Compose",
+              "runAfter": {
+                "Listar_enviados": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "titulo": "@if(greater(add(length(body('Montar_precisa_de_acao')), variables('linhas_com_falha')), 0), concat('<p style=\"font-size:15px;line-height:1.45;margin:0 0 6px\"><b>', trim(concat(if(greater(sub(add(length(body('Montar_precisa_de_acao')), variables('linhas_com_falha')), length(body('Linhas_com_status_fora_da_lista'))), 0), concat(string(sub(add(length(body('Montar_precisa_de_acao')), variables('linhas_com_falha')), length(body('Linhas_com_status_fora_da_lista')))), if(equals(sub(add(length(body('Montar_precisa_de_acao')), variables('linhas_com_falha')), length(body('Linhas_com_status_fora_da_lista'))), 1), ' linha do fechamento ', ' linhas do fechamento '), outputs('Parametros_da_execucao')?['fechamento_rotulo'], if(equals(sub(add(length(body('Montar_precisa_de_acao')), variables('linhas_com_falha')), length(body('Linhas_com_status_fora_da_lista'))), 1), ' marcada ENVIAR não foi enviada. ', ' marcadas ENVIAR não foram enviadas. ')), ''), if(greater(length(body('Linhas_com_status_fora_da_lista')), 0), concat(string(length(body('Linhas_com_status_fora_da_lista'))), if(equals(length(body('Linhas_com_status_fora_da_lista')), 1), ' linha do fechamento ', ' linhas do fechamento '), outputs('Parametros_da_execucao')?['fechamento_rotulo'], if(equals(length(body('Linhas_com_status_fora_da_lista')), 1), ' está com STATUS COORDENAÇÃO fora da lista e não foi enviada.', ' estão com STATUS COORDENAÇÃO fora da lista e não foram enviadas.')), ''))), '</b> Corrija conforme \"Precisa de ação\" e execute o fluxo de novo: o que já foi enviado não se repete.</p>'), if(equals(length(body('Linhas_marcadas_ENVIAR')), 0), concat('<p style=\"font-size:15px;line-height:1.45;margin:0 0 6px\"><b>Nenhuma linha do fechamento ', outputs('Parametros_da_execucao')?['fechamento_rotulo'], ' está marcada ENVIAR.</b></p>'), concat('<p style=\"font-size:15px;line-height:1.45;margin:0 0 6px\"><b>Todas as linhas do fechamento ', outputs('Parametros_da_execucao')?['fechamento_rotulo'], ' marcadas ENVIAR foram enviadas.</b></p>')))",
+                "numeros": "@if(empty(body('Linhas_com_numero_invalido')), '', concat('<h3 style=\"font-size:14px;margin:16px 0 6px\">Valor ou recorrência não numérico</h3><p style=\"font-size:13px;line-height:1.45;margin:0\">', string(length(body('Linhas_com_numero_invalido'))), if(equals(length(body('Linhas_com_numero_invalido')), 1), ' linha aparece', ' linhas aparecem'), ' com \"—\" na tabela, porque o valor da planilha não é um número: ', join(body('Identificar_numero_invalido'), ', '), '. Corrija na aba REPORT EMAIL, se for o caso.</p>'))",
+                "contexto": "@concat('<p style=\"font-size:13px;line-height:1.45;margin:0 0 8px;color:#444\">Fechamento enviado: <b>', outputs('Parametros_da_execucao')?['fechamento_rotulo'], '</b> · Execução: ', outputs('Parametros_da_execucao')?['data_execucao'], ' às ', outputs('Parametros_da_execucao')?['hora_execucao'], ' · Enviados: ', string(length(variables('enviados'))), if(equals(length(variables('enviados')), 1), ' e-mail, ', ' e-mails, '), string(variables('linhas_enviadas')), if(equals(variables('linhas_enviadas'), 1), ' linha.', ' linhas.'), '</p>')",
+                "registros": "@if(empty(variables('registros_pendentes')), '', concat('<h3 style=\"font-size:14px;margin:16px 0 6px\">Enviados sem registro</h3><p style=\"font-size:13px;line-height:1.45;margin:0\">Estes e-mails saíram, mas o registro não foi gravado na lista \"', replace(replace(replace(outputs('Configuracao')?['lista_registro'], '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), '\". Uma nova execução os reenviaria. Antes de executar de novo, crie na lista um item com o Título indicado.</p><ul>', variables('registros_pendentes'), '</ul>'))",
+                "precisa": "@if(greater(add(length(body('Montar_precisa_de_acao')), variables('linhas_com_falha')), 0), concat('<h3 style=\"font-size:14px;margin:16px 0 6px\">Precisa de ação</h3><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;width:100%;font-size:13px\"><tr><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:left\">N° OS</th><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:left\">TAG</th><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:left\">Área</th><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:left\">Motivo</th><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:left\">O que fazer</th></tr>', join(body('Montar_precisa_de_acao'), ''), variables('falhas_html'), '</table></div>'), '')",
+                "enviados": "@concat('<h3 style=\"font-size:14px;margin:16px 0 6px\">Enviados</h3>', if(greater(length(variables('enviados')), 0), concat('<table style=\"border-collapse:collapse;width:100%;font-size:13px\"><tr><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:left\">Área</th><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:left\">Destinatário (gerente jr)</th><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:right\">Linhas</th></tr>', join(body('Listar_enviados'), ''), '</table>'), '<p style=\"font-size:13px;line-height:1.45;margin:0\">Nenhum e-mail enviado nesta execução.</p>'))",
+                "nao_enviados": "@if(empty(variables('nao_enviados_html')), '', concat('<h3 style=\"font-size:14px;margin:16px 0 6px\">Não enviados por decisão ou falta de análise</h3><table style=\"border-collapse:collapse;width:100%;font-size:13px\"><tr><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:left\">Área</th><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:right\">NAO ENVIAR</th><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:right\">Sem análise</th><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:left\">Linhas sem análise (TAG · N° OS)</th></tr>', variables('nao_enviados_html'), '</table>'))",
+                "teste": "@if(outputs('Parametros_da_execucao')?['teste'], '<p style=\"font-size:12px;color:#555;margin:16px 0 0\">Modo de teste ligado: os e-mails desta execução foram só para o dono, sem cópias. A coluna Destinatário mostra quem receberia em produção.</p>', '')",
+                "rodape": "@concat('<p style=\"font-size:12px;color:#555;margin:16px 0 0\">Execução de ', outputs('Parametros_da_execucao')?['data_execucao'], ' às ', outputs('Parametros_da_execucao')?['hora_execucao'], ', fechamento ', outputs('Parametros_da_execucao')?['fechamento_rotulo'], '. Já enviados antes neste mês e pulados: ', string(variables('ja_enviados')), '. Linhas lidas da aba REPORT EMAIL: ', string(length(outputs('Ler_REPORT_EMAIL')?['body/value'])), ', sendo ', string(length(body('Linhas_do_fechamento'))), ' do fechamento ', outputs('Parametros_da_execucao')?['fechamento_rotulo'], ' (', string(sub(length(body('Linhas_do_fechamento')), length(body('Linhas_elegiveis')))), ' delas fora da classificação: FIXO, HH ou vazio) e ', string(length(body('Linhas_de_outro_fechamento'))), ' ignoradas de outro fechamento. Link da execução: ', '<a href=\"', outputs('Parametros_da_execucao')?['link_execucao'], '\">', outputs('Parametros_da_execucao')?['link_execucao'], '</a>', '.</p>')",
+                "grupos": "@if(equals(length(outputs('Grupos_unicos')), add(add(length(variables('enviados')), variables('ja_enviados')), variables('grupos_com_falha'))), '', concat('<h3 style=\"font-size:14px;margin:16px 0 6px\">Grupos sem resultado</h3><p style=\"font-size:13px;line-height:1.45;margin:0\">', string(sub(length(outputs('Grupos_unicos')), add(add(length(variables('enviados')), variables('ja_enviados')), variables('grupos_com_falha')))), ' de ', string(length(outputs('Grupos_unicos'))), if(equals(sub(length(outputs('Grupos_unicos')), add(add(length(variables('enviados')), variables('ja_enviados')), variables('grupos_com_falha'))), 1), ' grupo não foi enviado, nem pulado como já enviado, nem registrado como falha: ', ' grupos não foram enviados, nem pulados como já enviados, nem registrados como falha: '), 'um passo do grupo falhou sem aviso. Confira o histórico da execução antes de executar de novo.</p>'))"
+              }
+            },
+            "Montar_resumo": {
+              "type": "Compose",
+              "runAfter": {
+                "Montar_secoes_do_resumo": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "assunto": "@concat(outputs('Parametros_da_execucao')?['prefixo'], if(and(empty(variables('registros_pendentes')), equals(length(outputs('Grupos_unicos')), add(add(length(variables('enviados')), variables('ja_enviados')), variables('grupos_com_falha')))), concat('[Andaimes Contratada-C] Fechamento ', outputs('Parametros_da_execucao')?['fechamento_rotulo'], ': ', string(length(variables('enviados'))), if(equals(length(variables('enviados')), 1), ' e-mail enviado, ', ' e-mails enviados, '), string(add(length(body('Montar_precisa_de_acao')), variables('linhas_com_falha'))), if(equals(add(length(body('Montar_precisa_de_acao')), variables('linhas_com_falha')), 1), ' linha precisa de ação', ' linhas precisam de ação')), concat('[Andaimes Contratada-C] FALHA no fechamento ', outputs('Parametros_da_execucao')?['fechamento_rotulo'])))",
+                "corpo": "@concat('<div style=\"font-family:Arial,sans-serif;color:#222\">', outputs('Montar_secoes_do_resumo')?['titulo'], outputs('Montar_secoes_do_resumo')?['contexto'], outputs('Montar_secoes_do_resumo')?['grupos'], outputs('Montar_secoes_do_resumo')?['registros'], outputs('Montar_secoes_do_resumo')?['precisa'], outputs('Montar_secoes_do_resumo')?['enviados'], outputs('Montar_secoes_do_resumo')?['nao_enviados'], outputs('Montar_secoes_do_resumo')?['numeros'], outputs('Montar_secao_de_ignoradas'), outputs('Montar_secoes_do_resumo')?['teste'], outputs('Montar_secoes_do_resumo')?['rodape'], '</div>')"
+              }
+            },
+            "Enviar_resumo_ao_dono": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "Montar_resumo": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2"
+                },
+                "parameters": {
+                  "emailMessage/To": "@outputs('Configuracao')?['email_dono']",
+                  "emailMessage/Subject": "@outputs('Montar_resumo')?['assunto']",
+                  "emailMessage/Body": "@outputs('Montar_resumo')?['corpo']",
+                  "emailMessage/Importance": "Normal"
+                }
+              }
+            },
+            "Houve_falha_no_envio": {
+              "type": "If",
+              "runAfter": {
+                "Enviar_resumo_ao_dono": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "or": [
+                  {
+                    "greater": [
+                      "@variables('linhas_com_falha')",
+                      0
+                    ]
+                  },
+                  {
+                    "not": {
+                      "equals": [
+                        "@empty(variables('registros_pendentes'))",
+                        true
+                      ]
+                    }
+                  },
+                  {
+                    "not": {
+                      "equals": [
+                        "@length(outputs('Grupos_unicos'))",
+                        "@add(add(length(variables('enviados')), variables('ja_enviados')), variables('grupos_com_falha'))"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "actions": {
+                "Encerrar_com_falha_no_envio": {
+                  "type": "Terminate",
+                  "runAfter": {},
+                  "inputs": {
+                    "runStatus": "Failed",
+                    "runError": {
+                      "code": "EnvioIncompleto",
+                      "message": "Houve falha de envio, de registro ou grupo sem resultado: ver o resumo enviado ao dono."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Montar_aviso_sem_fechamento": {
+                "type": "Compose",
+                "runAfter": {},
+                "inputs": {
+                  "assunto": "@concat(outputs('Parametros_da_execucao')?['prefixo'], '[Andaimes Contratada-C] Fechamento ', outputs('Parametros_da_execucao')?['fechamento_rotulo'], ' não está na aba REPORT EMAIL: nada enviado')",
+                  "corpo": "@concat('<div style=\"font-family:Arial,sans-serif;color:#222\"><p style=\"font-size:15px;line-height:1.45;margin:0 0 6px\"><b>Copie o fechamento ', outputs('Parametros_da_execucao')?['fechamento_rotulo'], ' para a aba REPORT EMAIL e execute o fluxo de novo. Nenhum e-mail foi enviado aos gerentes.</b></p>', '<p style=\"font-size:13px;line-height:1.45;margin:0 0 8px;color:#444\">A aba REPORT EMAIL não tem o fechamento esperado (', outputs('Parametros_da_execucao')?['fechamento_rotulo'], '). Cole os valores dentro da tabela existente, depois de limpar as linhas do mês anterior. Não apague nem recrie a tabela: o fluxo a identifica pelo ID e pararia de funcionar. O mês passado não é reenviado.</p>', outputs('Montar_secao_de_ignoradas'), if(outputs('Parametros_da_execucao')?['teste'], '<p style=\"font-size:12px;color:#555;margin:16px 0 0\">Modo de teste ligado.</p>', ''), '<p style=\"font-size:12px;color:#555;margin:16px 0 0\">Execução de ', outputs('Parametros_da_execucao')?['data_execucao'], ' às ', outputs('Parametros_da_execucao')?['hora_execucao'], ', fechamento esperado ', outputs('Parametros_da_execucao')?['fechamento_rotulo'], '. Linhas lidas da aba REPORT EMAIL: ', string(length(outputs('Ler_REPORT_EMAIL')?['body/value'])), ', nenhuma do fechamento esperado. Link da execução: ', '<a href=\"', outputs('Parametros_da_execucao')?['link_execucao'], '\">', outputs('Parametros_da_execucao')?['link_execucao'], '</a>', '.</p></div>')"
+                }
+              },
+              "Enviar_aviso_sem_fechamento": {
+                "type": "OpenApiConnection",
+                "runAfter": {
+                  "Montar_aviso_sem_fechamento": [
+                    "Succeeded"
+                  ]
+                },
+                "inputs": {
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                    "connectionName": "shared_office365",
+                    "operationId": "SendEmailV2"
+                  },
+                  "parameters": {
+                    "emailMessage/To": "@outputs('Configuracao')?['email_dono']",
+                    "emailMessage/Subject": "@outputs('Montar_aviso_sem_fechamento')?['assunto']",
+                    "emailMessage/Body": "@outputs('Montar_aviso_sem_fechamento')?['corpo']",
+                    "emailMessage/Importance": "Normal"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Tratar_falha": {
+      "type": "Scope",
+      "runAfter": {
+        "Enviar_resumo": [
+          "Failed",
+          "TimedOut",
+          "Skipped"
+        ]
+      },
+      "actions": {
+        "Listar_acoes_com_falha": {
+          "type": "Query",
+          "runAfter": {},
+          "inputs": {
+            "from": "@result('Executar_envio')",
+            "where": "@equals(item()?['status'], 'Failed')"
+          }
+        },
+        "Nomes_das_acoes_com_falha": {
+          "type": "Select",
+          "runAfter": {
+            "Listar_acoes_com_falha": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('Listar_acoes_com_falha')",
+            "select": "@item()?['name']"
+          }
+        },
+        "Listar_enviados_da_falha": {
+          "type": "Select",
+          "runAfter": {
+            "Nomes_das_acoes_com_falha": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@variables('enviados')",
+            "select": "@concat('<tr>', '<td style=\"border:1px solid #666;padding:5px\">', item()?['area_html'], '</td>', '<td style=\"border:1px solid #666;padding:5px\">', replace(replace(replace(replace(item()?['para'], ';', '; '), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), '</td>', '<td style=\"border:1px solid #666;padding:5px;text-align:right\">', string(item()?['linhas']), '</td>', '</tr>')"
+          }
+        },
+        "Montar_aviso_de_falha": {
+          "type": "Compose",
+          "runAfter": {
+            "Listar_enviados_da_falha": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "@concat('<div style=\"font-family:Arial,sans-serif;color:#222\"><p style=\"font-size:15px;line-height:1.45;margin:0 0 6px\"><b>O fluxo de cobrança falhou no fechamento ', outputs('Parametros_da_execucao')?['fechamento_rotulo'], '.</b> Parou em: ', variables('etapa'), '.</p>', '<p style=\"font-size:13px;line-height:1.45;margin:0 0 8px;color:#444\">Ações com falha: ', if(empty(body('Nomes_das_acoes_com_falha')), '—', join(body('Nomes_das_acoes_com_falha'), ', ')), '.</p>', '<h3 style=\"font-size:14px;margin:16px 0 6px\">Já enviados nesta execução</h3>', if(empty(variables('enviados')), '<p style=\"font-size:13px;line-height:1.45;margin:0\">Nenhum e-mail foi enviado aos gerentes nesta execução.</p>', concat('<table style=\"border-collapse:collapse;width:100%;font-size:13px\"><tr><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:left\">Área</th><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:left\">Destinatário (gerente jr)</th><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:right\">Linhas</th></tr>', join(body('Listar_enviados_da_falha'), ''), '</table>')), if(empty(variables('falhas_html')), '', concat('<h3 style=\"font-size:14px;margin:16px 0 6px\">Falha no envio</h3><table style=\"border-collapse:collapse;width:100%;font-size:13px\"><tr><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:left\">N° OS</th><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:left\">TAG</th><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:left\">Área</th><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:left\">Motivo</th><th style=\"border:1px solid #666;background:#E6E6E6;padding:5px;text-align:left\">O que fazer</th></tr>', variables('falhas_html'), '</table>')), if(empty(variables('registros_pendentes')), '', concat('<h3 style=\"font-size:14px;margin:16px 0 6px\">Enviados sem registro</h3><p style=\"font-size:13px;line-height:1.45;margin:0\">Estes e-mails saíram, mas o registro não foi gravado: uma nova execução os reenviaria. Crie o registro com o Título indicado antes de executar de novo.</p><ul>', variables('registros_pendentes'), '</ul>')), '<p style=\"font-size:13px;line-height:1.45;margin:0 0 8px;color:#444\">Corrija a causa e execute o fluxo de novo: o que já foi enviado e registrado não se repete.</p>', '<p style=\"font-size:12px;color:#555;margin:16px 0 0\">Execução de ', outputs('Parametros_da_execucao')?['data_execucao'], ' às ', outputs('Parametros_da_execucao')?['hora_execucao'], '. Link da execução: ', '<a href=\"', outputs('Parametros_da_execucao')?['link_execucao'], '\">', outputs('Parametros_da_execucao')?['link_execucao'], '</a>', '.</p></div>')"
+        },
+        "Avisar_dono_da_falha": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "Montar_aviso_de_falha": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+              "connectionName": "shared_office365",
+              "operationId": "SendEmailV2"
+            },
+            "parameters": {
+              "emailMessage/To": "@outputs('Configuracao')?['email_dono']",
+              "emailMessage/Subject": "@concat(outputs('Parametros_da_execucao')?['prefixo'], '[Andaimes Contratada-C] FALHA no fechamento ', outputs('Parametros_da_execucao')?['fechamento_rotulo'])",
+              "emailMessage/Body": "@outputs('Montar_aviso_de_falha')",
+              "emailMessage/Importance": "Normal"
+            }
+          }
+        },
+        "Encerrar_como_falha": {
+          "type": "Terminate",
+          "runAfter": {
+            "Avisar_dono_da_falha": [
+              "Succeeded",
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "inputs": {
+            "runStatus": "Failed",
+            "runError": {
+              "code": "ProcessoFalhou",
+              "message": "Ver o e-mail de FALHA enviado ao dono e o histórico desta execução."
+            }
+          }
+        }
+      }
+    }
+  }
+}

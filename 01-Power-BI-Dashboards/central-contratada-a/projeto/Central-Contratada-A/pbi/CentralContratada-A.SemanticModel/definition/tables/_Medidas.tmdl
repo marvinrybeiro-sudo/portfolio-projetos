@@ -1,0 +1,357 @@
+/// Tabela só de medidas (catálogo em templates/measures-catalog-tmpl.md). Pastas por frente.
+table _Medidas
+	lineageTag: 582a681f-76bb-4596-a00f-d9d7676adf27
+
+	/// Valor da OC (R$) dos contratos no contexto (Dim_Contrato). Não muda com o período.
+	measure 'Valor da OC' = SUM ( Dim_Contrato[Valor_OC] )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: Contratos
+		lineageTag: ea6611f8-e763-4ad9-aea3-54d6c015de5a
+
+	/// Valor medido (R$) nos fechamentos do contexto (soma de Fato_Medicao).
+	measure 'Valor Medido' = SUM ( Fato_Medicao[Valor_Medido] )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: Contratos
+		lineageTag: ea3fee7e-073e-4754-a0a0-fd2846911e0b
+
+	/// Valor medido (R$) desde o início até o último fechamento do contexto (sem período selecionado = tudo). Premissa P1: o saldo é "até o fechamento selecionado".
+	measure 'Medido Acumulado' =
+			VAR UltimoPeriodo = MAX ( Dim_Periodo[Periodo_Ordem] )
+			RETURN
+			    CALCULATE (
+			        [Valor Medido],
+			        REMOVEFILTERS ( Dim_Periodo ),
+			        Dim_Periodo[Periodo_Ordem] <= UltimoPeriodo
+			    )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: Contratos
+		lineageTag: f0d9af30-b189-4fb7-8e9b-aedeb67d4d57
+
+	/// Saldo (R$) = Valor da OC − medido acumulado até o fechamento do contexto. Regra do brief (Contratos).
+	measure 'Saldo do Contrato' =
+			VAR ValorOC = [Valor da OC]
+			RETURN
+			    IF ( ISBLANK ( ValorOC ), BLANK (), ValorOC - [Medido Acumulado] )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: Contratos
+		lineageTag: 7130c683-fc9b-4025-9cbe-27c46264e090
+
+	/// Consumo do saldo = medido acumulado ÷ Valor da OC.
+	measure '% Consumido' = DIVIDE ( [Medido Acumulado], [Valor da OC] )
+		formatString: 0.0%
+		displayFolder: Contratos
+		lineageTag: df0e424f-bb83-444d-87ac-d4e6eef3f9a7
+
+	/// PAS (indicador de performance) informado na Medição. Agregado = média simples dos valores informados (premissa P7; meta e fórmula: A7). Sem valor = vazio.
+	measure PAS = AVERAGE ( Fato_Medicao[PAS_Percentual] )
+		formatString: 0.0%
+		displayFolder: Contratos
+		lineageTag: fa6e6f44-802c-4957-b222-d668da0925fe
+
+	/// Serviços programados com término realizado (linhas de Fato_Execucao com Termino_Real).
+	measure 'Serviços Concluídos' =
+			CALCULATE (
+			    COUNTROWS ( Fato_Execucao ),
+			    KEEPFILTERS ( NOT ISBLANK ( Fato_Execucao[Termino_Real] ) )
+			)
+		formatString: #,##0
+		displayFolder: Tanques e Vasos\Prazo
+		lineageTag: 0ce1cedb-d3cb-4269-a9aa-967f185f9ee4
+
+	/// Serviços com término realizado depois do previsto (variação > 0 dia, com hora). Premissa P2 (A4: qualquer atraso conta, sem tolerância).
+	measure 'Serviços Atrasados' =
+			CALCULATE (
+			    COUNTROWS ( Fato_Execucao ),
+			    KEEPFILTERS ( Fato_Execucao[Situacao_Prazo] = "Atrasado" )
+			)
+		formatString: #,##0
+		displayFolder: Tanques e Vasos\Prazo
+		lineageTag: d03e8e7c-b9db-4f5d-b5e9-59976eada4d0
+
+	/// Serviços com término realizado igual ao previsto (variação = 0). Premissa P2.
+	measure 'Serviços no Prazo' =
+			CALCULATE (
+			    COUNTROWS ( Fato_Execucao ),
+			    KEEPFILTERS ( Fato_Execucao[Situacao_Prazo] = "No prazo" )
+			)
+		formatString: #,##0
+		displayFolder: Tanques e Vasos\Prazo
+		lineageTag: c6285a1e-2b34-4c66-8e5a-38be32997167
+
+	/// Serviços com término realizado antes do previsto (variação < 0). Premissa P2.
+	measure 'Serviços Adiantados' =
+			CALCULATE (
+			    COUNTROWS ( Fato_Execucao ),
+			    KEEPFILTERS ( Fato_Execucao[Situacao_Prazo] = "Adiantado" )
+			)
+		formatString: #,##0
+		displayFolder: Tanques e Vasos\Prazo
+		lineageTag: eed8b08a-a0f9-49f9-9c74-cf4b4506d595
+
+	/// Serviços programados lançados (linhas de Fato_Execucao) no contexto, concluídos ou em aberto. Na visão por tag = serviços da tag no período.
+	measure 'Serviços Lançados' = COUNTROWS ( Fato_Execucao )
+		formatString: #,##0
+		displayFolder: Tanques e Vasos\Prazo
+		lineageTag: 353d2b31-dd4a-4d6a-b531-ae8ba28338fc
+
+	/// Serviços lançados sem término realizado (Situacao_Prazo = Em aberto).
+	measure 'Serviços em Aberto' =
+			CALCULATE (
+			    COUNTROWS ( Fato_Execucao ),
+			    KEEPFILTERS ( Fato_Execucao[Situacao_Prazo] = "Em aberto" )
+			)
+		formatString: #,##0
+		displayFolder: Tanques e Vasos\Prazo
+		lineageTag: 37c1d9c7-86eb-483e-a038-e37eb1c36134
+
+	/// Término realizado − término previsto, em dias (com hora). Num serviço = o desvio dele; agregado = média por serviço (premissa P4: confirmar média × soma × máximo).
+	measure 'Variação em Dias' = AVERAGE ( Fato_Execucao[Variacao_Dias] )
+		formatString: +#,##0.0;-#,##0.0;0
+		displayFolder: Tanques e Vasos\Prazo
+		lineageTag: cb07ed6f-23d1-4bed-9cec-0eed0efd6b0f
+
+	/// Custo previsto (acordado com o comercial) dos serviços com custo real lançado (premissa P3).
+	measure 'Custo Previsto' = SUM ( Fato_Execucao[Custo_Previsto] )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: Tanques e Vasos\Custo
+		lineageTag: 2928b857-70f0-4b16-afb7-8257d054585d
+
+	/// Custo real lançado pela contratada.
+	measure 'Custo Real' = SUM ( Fato_Execucao[Custo_Real] )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: Tanques e Vasos\Custo
+		lineageTag: c3ab3cb9-3a63-4f8c-94c5-72a6dd539309
+
+	/// Custo real − custo previsto (pode ser negativo). Referência do áudio: ≈ R$ 3 Mi no ano.
+	measure 'Variação de Custo' =
+			VAR Real = [Custo Real]
+			VAR Previsto = [Custo Previsto]
+			RETURN
+			    IF ( ISBLANK ( Real ) && ISBLANK ( Previsto ), BLANK (), Real - Previsto )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: Tanques e Vasos\Custo
+		lineageTag: 01d38433-4953-4ab4-b99e-412f8c42a912
+
+	/// Soma por serviço de MAX(0, custo real − custo previsto): o que passou do previsto e consome o saldo. Calculado por linha no Power Query.
+	measure 'Custo Adicional' = SUM ( Fato_Execucao[Custo_Adicional] )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: Tanques e Vasos\Custo
+		lineageTag: fa7f2459-d34e-4089-91aa-3d84e3639f15
+
+	/// Impacto em horas atribuído à Contratada-A (ganho = negativo).
+	measure 'Impacto Contratada-A (h)' = SUM ( Fato_Execucao[Impacto_Contratada-A_h] )
+		formatString: #,##0.0
+		displayFolder: Tanques e Vasos\Impacto
+		lineageTag: 4bc6a8c4-aa93-435d-82ae-369f59a60423
+
+	/// Impacto em horas atribuído à EmpresaX (ganho = negativo).
+	measure 'Impacto EmpresaX (h)' = SUM ( Fato_Execucao[Impacto_EmpresaX_h] )
+		formatString: #,##0.0
+		displayFolder: Tanques e Vasos\Impacto
+		lineageTag: 77ff0bd6-6c75-433f-827b-b05fc4888503
+
+	/// Tubos trocados (und) no contexto (por tag, área, contrato, fechamento).
+	measure 'Tubos Trocados' = SUM ( Fato_TT[Tubos_Trocados] )
+		formatString: #,##0
+		displayFolder: Troca de Tubos
+		lineageTag: 0ae41056-d81c-427b-aeb1-ee32bc651ce3
+
+	/// Objetivo de tubos do contrato no(s) fechamento(s) do contexto, lido da tabela Metas (1.300/mês, usuário 29/11/2026). Premissa A1: meta do TOTAL do contrato, por isso fica VAZIA quando há filtro de tag/área. Fechamento sem meta cadastrada = vazio.
+	measure 'Meta de Tubos' =
+			IF (
+			    ISFILTERED ( Dim_Tag ),
+			    BLANK (),
+			    CALCULATE (
+			        SUM ( Fato_Metas[Meta] ),
+			        KEEPFILTERS ( Fato_Metas[Indicador] = "Tubos trocados" )
+			    )
+			)
+		formatString: #,##0
+		displayFolder: Troca de Tubos
+		lineageTag: fa31c017-6a38-4754-b495-1ccf42282d93
+
+	/// Tubos trocados ÷ meta, só nos fechamentos que têm meta cadastrada (meses sem meta não entram no numerador).
+	measure '% da Meta de Tubos' =
+			VAR Meta = [Meta de Tubos]
+			VAR TubosComMeta =
+			    SUMX (
+			        VALUES ( Dim_Periodo[Periodo_Fech] ),
+			        IF ( NOT ISBLANK ( [Meta de Tubos] ), [Tubos Trocados] )
+			    )
+			RETURN
+			    DIVIDE ( TubosComMeta, Meta )
+		formatString: 0.0%
+		displayFolder: Troca de Tubos
+		lineageTag: e71a79da-44fd-4e82-90f4-fc2e1ded49e8
+
+	/// Horas trabalhadas do Hidrojato: HH em HJ-MON, horas-máquina em HJ-FER. Unidades diferentes: com os dois contratos no contexto fica VAZIO (não soma HH com hora-máquina).
+	measure 'Horas Trabalhadas' =
+			IF (
+			    DISTINCTCOUNT ( Fato_HJ[ID_Contrato] ) > 1,
+			    BLANK (),
+			    SUM ( Fato_HJ[Horas_Trabalhadas] )
+			)
+		formatString: #,##0.0
+		displayFolder: Hidrojato
+		lineageTag: 55a8ebec-62c6-4b44-bb8e-911fb7ad4099
+
+	/// Horas disponíveis do Hidrojato (mesma guarda de unidade de [Horas Trabalhadas]).
+	measure 'Horas Disponíveis' =
+			IF (
+			    DISTINCTCOUNT ( Fato_HJ[ID_Contrato] ) > 1,
+			    BLANK (),
+			    SUM ( Fato_HJ[Horas_Disponiveis] )
+			)
+		formatString: #,##0.0
+		displayFolder: Hidrojato
+		lineageTag: 562276c5-d6d5-4fe5-85a8-9645da3dfdff
+
+	/// Disponibilidade = horas trabalhadas ÷ horas disponíveis (regra confirmada, por equipamento). Agregado = razão das somas (premissa P5).
+	measure 'Disponibilidade HJ' =
+			DIVIDE (
+			    SUM ( Fato_HJ[Horas_Trabalhadas] ),
+			    SUM ( Fato_HJ[Horas_Disponiveis] )
+			)
+		formatString: 0.0%
+		displayFolder: Hidrojato
+		lineageTag: dac9248a-3d8f-42e1-95c4-b03176bf2f96
+
+	/// Lançamentos de execução (Tanques e Vasos) com justificativa preenchida.
+	measure 'Justificativas TV' =
+			CALCULATE (
+			    COUNTROWS ( Fato_Execucao ),
+			    KEEPFILTERS ( NOT ISBLANK ( Fato_Execucao[Justificativa] ) )
+			)
+		formatString: #,##0
+		displayFolder: Justificativas
+		lineageTag: dcaf429d-775a-4352-8bcb-ce7313851a24
+
+	/// Lançamentos de troca de tubos com justificativa preenchida.
+	measure 'Justificativas TT' =
+			CALCULATE (
+			    COUNTROWS ( Fato_TT ),
+			    KEEPFILTERS ( NOT ISBLANK ( Fato_TT[Justificativa] ) )
+			)
+		formatString: #,##0
+		displayFolder: Justificativas
+		lineageTag: a01a895e-54dc-4c45-a66a-09f4a3e9cc95
+
+	/// Lançamentos de hidrojato com justificativa preenchida.
+	measure 'Justificativas HJ' =
+			CALCULATE (
+			    COUNTROWS ( Fato_HJ ),
+			    KEEPFILTERS ( NOT ISBLANK ( Fato_HJ[Justificativa] ) )
+			)
+		formatString: #,##0
+		displayFolder: Justificativas
+		lineageTag: 25baa76f-ba91-4662-b988-9880129aebdf
+
+	/// Total de lançamentos com justificativa (TV + TT + HJ). Com filtro em Dim_Tag (tag, área, frente da tag) conta só TV e TT: o Hidrojato não tem tag e repetiria o mesmo número em cada linha da lista de tags.
+	measure Justificativas =
+			VAR ComTag = [Justificativas TV] + [Justificativas TT]
+			RETURN
+			    IF ( ISFILTERED ( Dim_Tag ), ComTag, ComTag + [Justificativas HJ] )
+		formatString: #,##0
+		displayFolder: Justificativas
+		lineageTag: 30d7423e-2789-4bec-b652-410c49326f3c
+
+	/// Tag em foco (uma única tag no filtro ou no detalhamento); vazio com várias ou nenhuma. Só para título da visão de detalhe.
+	measure 'Tag Selecionada' = SELECTEDVALUE ( Dim_Tag[Tag] )
+		displayFolder: Tag
+		lineageTag: e85a8d99-9e7f-4ea4-84ca-05b83980806d
+
+	/// Último término realizado (data e hora) de Tanques e Vasos no contexto: o último serviço concluído da tag no período. Vazio sem serviço concluído.
+	measure 'Último Término Realizado' = MAX ( Fato_Execucao[Termino_Real] )
+		formatString: dd/MM/yyyy HH:mm
+		displayFolder: Tag
+		lineageTag: d61c1321-7f5f-4a51-960d-e1679c7852ee
+
+	/// Último fechamento (rótulo, ex.: set/2026) com lançamento de execução (TV) ou de troca de tubos (TT) no contexto. Em TT faz o papel de 'último serviço' (não há data de término por tag).
+	measure 'Último Fechamento com Lançamento' =
+			VAR OrdemExecucao = CALCULATE ( MAX ( Dim_Periodo[Periodo_Ordem] ), Fato_Execucao )
+			VAR OrdemTT = CALCULATE ( MAX ( Dim_Periodo[Periodo_Ordem] ), Fato_TT )
+			VAR Ultima = MAX ( OrdemExecucao, OrdemTT )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Ultima ),
+			        CALCULATE (
+			            SELECTEDVALUE ( Dim_Periodo[Rotulo] ),
+			            REMOVEFILTERS ( Dim_Periodo ),
+			            Dim_Periodo[Periodo_Ordem] = Ultima
+			        )
+			    )
+		displayFolder: Tag
+		lineageTag: ed7d64b4-b6ce-4646-bd47-0a3a8626c202
+
+	/// Texto com os problemas de dados da planilha (vazio = tudo certo). Ignora filtros. Mostrar numa página de QA ou num aviso discreto.
+	measure 'Aviso de Dados' =
+			VAR SemProgramacao =
+			    CALCULATE ( COUNTROWS ( Fato_Execucao ), REMOVEFILTERS (), ISBLANK ( Fato_Execucao[ID_Contrato] ) )
+			VAR SemPeriodo =
+			    CALCULATE ( COUNTROWS ( Fato_Execucao ), REMOVEFILTERS (), ISBLANK ( Fato_Execucao[Periodo_Fech] ) )
+			        + CALCULATE ( COUNTROWS ( Fato_TT ), REMOVEFILTERS (), ISBLANK ( Fato_TT[Periodo_Fech] ) )
+			        + CALCULATE ( COUNTROWS ( Fato_HJ ), REMOVEFILTERS (), ISBLANK ( Fato_HJ[Periodo_Fech] ) )
+			        + CALCULATE ( COUNTROWS ( Fato_Medicao ), REMOVEFILTERS (), ISBLANK ( Fato_Medicao[Periodo_Fech] ) )
+			        + CALCULATE ( COUNTROWS ( Fato_Metas ), REMOVEFILTERS (), ISBLANK ( Fato_Metas[Periodo_Fech] ) )
+			VAR TagsLancadas =
+			    DISTINCT (
+			        UNION (
+			            SELECTCOLUMNS ( ALL ( Fato_Execucao[Tag_Chave] ), "Chave", Fato_Execucao[Tag_Chave] ),
+			            SELECTCOLUMNS ( ALL ( Fato_TT[Tag_Chave] ), "Chave", Fato_TT[Tag_Chave] )
+			        )
+			    )
+			VAR TagsSemCadastro =
+			    COUNTROWS (
+			        FILTER (
+			            EXCEPT ( TagsLancadas, SELECTCOLUMNS ( ALL ( Dim_Tag[Tag_Chave] ), "Chave", Dim_Tag[Tag_Chave] ) ),
+			            NOT ISBLANK ( [Chave] )
+			        )
+			    )
+			VAR EquipSemCadastro =
+			    COUNTROWS (
+			        FILTER (
+			            EXCEPT (
+			                SELECTCOLUMNS ( ALL ( Fato_HJ[Equipamento_Chave] ), "Chave", Fato_HJ[Equipamento_Chave] ),
+			                SELECTCOLUMNS ( ALL ( Dim_Equipamento[Equipamento_Chave] ), "Chave", Dim_Equipamento[Equipamento_Chave] )
+			            ),
+			            NOT ISBLANK ( [Chave] )
+			        )
+			    )
+			VAR HorasAcima =
+			    COUNTROWS (
+			        FILTER (
+			            ALL ( Fato_HJ ),
+			            NOT ISBLANK ( Fato_HJ[Horas_Disponiveis] )
+			                && Fato_HJ[Horas_Trabalhadas] > Fato_HJ[Horas_Disponiveis]
+			        )
+			    )
+			VAR Texto =
+			    IF ( SemProgramacao > 0, SemProgramacao & " lançamento(s) de execução sem item na Programacao · " )
+			        & IF ( SemPeriodo > 0, SemPeriodo & " lançamento(s) com fechamento inválido · " )
+			        & IF ( TagsSemCadastro > 0, TagsSemCadastro & " tag(s) lançada(s) sem cadastro · " )
+			        & IF ( EquipSemCadastro > 0, EquipSemCadastro & " equipamento(s) do Hidrojato sem cadastro · " )
+			        & IF ( HorasAcima > 0, HorasAcima & " linha(s) do Hidrojato com horas trabalhadas acima das disponíveis · " )
+			RETURN
+			    IF ( Texto = "", BLANK (), LEFT ( Texto, LEN ( Texto ) - 3 ) )
+		displayFolder: Conferência
+		lineageTag: 365e80e0-bb5f-44f9-9151-d2255cec3ff8
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 072c6ef4-ea8f-4a41-82cb-55172492130a
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = m
+		mode: import
+		source =
+				#table(
+				    type table [Placeholder = text],
+				    {{null}}
+				)
+
+	annotation PBI_ResultType = Table
+

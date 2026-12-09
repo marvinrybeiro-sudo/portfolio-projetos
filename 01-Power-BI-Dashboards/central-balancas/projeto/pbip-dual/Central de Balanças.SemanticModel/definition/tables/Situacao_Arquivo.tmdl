@@ -1,0 +1,35 @@
+/// Segmentador de 2 valores da faixa Conferência (tabela desconectada): "Pendente de arquivar" (último certificado da pasta anterior à última calibração da planilha) e "Em ordem".
+table Situacao_Arquivo
+	lineageTag: e4dc51dc-8dd3-4d79-9d13-7623e05ace6c
+
+	column Situacao
+		dataType: string
+		lineageTag: 9ee9806c-17da-4479-98d8-309bc5723c58
+		summarizeBy: none
+		sourceColumn: [Situacao]
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e8651774-5ba0-48bc-8b3f-9cb0729e74d8
+		summarizeBy: none
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Situacao_Arquivo = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Situacao", STRING,
+				    "Ordem", INTEGER,
+				    {
+				        {"Pendente de arquivar", 1},
+				        {"Em ordem", 2}
+				    }
+				)
+

@@ -1,0 +1,113 @@
+{
+  "name": "exemplo-ruim",
+  "properties": {
+    "displayName": "Exemplo com problemas (dados fictícios)",
+    "connectionReferences": {
+      "shared_office365": {"source": "Invoker", "id": "/providers/Microsoft.PowerApps/apis/shared_office365", "apiName": "office365"},
+      "shared_excelonlinebusiness": {"source": "Embedded", "id": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness", "apiName": "excelonlinebusiness"},
+      "shared_sharepointonline": {"source": "Embedded", "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline", "apiName": "sharepointonline"}
+    },
+    "flowFailureAlertSubscribed": false,
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {"$authentication": {"defaultValue": {}, "type": "SecureObject"}, "$connections": {"defaultValue": {}, "type": "Object"}},
+      "triggers": {
+        "Recurrence": {"type": "Recurrence", "recurrence": {"frequency": "Month", "interval": 1, "timeZone": "E. South America Standard Time", "startTime": "2030-01-10T11:30:00.000Z"}}
+      },
+      "actions": {
+        "Listar_linhas_presentes_em_uma_tabela": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+            "host": {"apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness", "connectionName": "shared_excelonlinebusiness", "operationId": "GetItems"},
+            "parameters": {"source": "fonte-ficticia", "drive": "drive-ficticio", "file": "arquivo-ficticio", "table": "tabela-ficticia"},
+            "retryPolicy": {"type": "none"}
+          }
+        },
+        "Selecionar": {
+          "type": "Select",
+          "runAfter": {"Listar_linhas_presentes_em_uma_tabela": ["Succeeded"]},
+          "inputs": {
+            "from": "@outputs('Listar_linhas_presentes_em_uma_tabela')?['body/value']",
+            "select": {"Valor": "@formatNumber(float(item()?['VALOR']), 'N2')", "Inicio": "@item()?['DATA INICIO']"}
+          }
+        },
+        "Usa_sem_ordem": {
+          "type": "Compose",
+          "runAfter": {"Listar_linhas_presentes_em_uma_tabela": ["Succeeded"]},
+          "inputs": "@body('Selecionar')"
+        },
+        "Cita_acao_inexistente": {
+          "type": "Compose",
+          "runAfter": {"Selecionar": ["Succeeded"]},
+          "inputs": "@body('Acao_que_nao_existe')"
+        },
+        "Dependencia_quebrada": {
+          "type": "Compose",
+          "runAfter": {"Nao_existe": ["Succeeded"]},
+          "inputs": "x"
+        },
+        "Conexao_nao_declarada": {
+          "type": "OpenApiConnection",
+          "runAfter": {"Selecionar": ["Succeeded"]},
+          "inputs": {
+            "host": {"apiId": "/providers/Microsoft.PowerApps/apis/shared_teams", "connectionName": "shared_teams", "operationId": "GetAllTeams"},
+            "parameters": {}
+          }
+        },
+        "Item_fora_do_laco": {
+          "type": "Compose",
+          "runAfter": {"Selecionar": ["Succeeded"]},
+          "inputs": "@items('Apply_to_each')"
+        },
+        "Http_com_segredo": {
+          "type": "Http",
+          "runAfter": {"Selecionar": ["Succeeded"]},
+          "inputs": {"method": "POST", "uri": "https://exemplo.invalid/api", "headers": {"Authorization": "Bearer abcdefghijklmnopqrstuvwxyz123456"}}
+        },
+        "Apply_to_each": {
+          "type": "Foreach",
+          "runAfter": {"Selecionar": ["Succeeded"]},
+          "foreach": "@body('Selecionar')",
+          "runtimeConfiguration": {"concurrency": {"repetitions": 10}},
+          "actions": {
+            "Get_items": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {"apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline", "connectionName": "shared_sharepointonline", "operationId": "GetItems"},
+                "parameters": {"dataset": "https://exemplo.invalid/site", "table": "lista-ficticia", "$filter": "@concat('AREA eq ''', items('Apply_to_each')?['AREA'], '''')"}
+              }
+            },
+            "Soma": {
+              "type": "IncrementVariable",
+              "runAfter": {"Get_items": ["Succeeded"]},
+              "inputs": {"name": "total", "value": 1}
+            },
+            "Apply_to_each_2": {
+              "type": "Foreach",
+              "runAfter": {"Soma": ["Succeeded"]},
+              "foreach": "@outputs('Get_items')?['body/value']",
+              "actions": {
+                "Send_an_email_(V2)": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {},
+                  "inputs": {
+                    "host": {"apiId": "/providers/Microsoft.PowerApps/apis/shared_office365", "connectionName": "shared_office365", "operationId": "SendEmailV2"},
+                    "parameters": {
+                      "emailMessage/To": "@{items('Apply_to_each_2')?['EMAIL']}",
+                      "emailMessage/Cc": "pessoa@empresa.example;fornecedor@externa.example",
+                      "emailMessage/Subject": "Alerta",
+                      "emailMessage/Body": "<style>td{padding:5px}</style><p>Responda até o dia 16. Prazo de 30 dias.</p>"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

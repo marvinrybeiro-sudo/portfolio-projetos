@@ -1,0 +1,9 @@
+﻿__pycache__/
+*.pyc
+.pytest_cache/
+.claude/settings.local.json
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+

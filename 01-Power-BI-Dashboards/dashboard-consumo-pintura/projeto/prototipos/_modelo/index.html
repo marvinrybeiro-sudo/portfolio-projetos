@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo — Dashboard Consumo Pintura (modelo)</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra-prototipo">
+  <strong>Protótipo para aprovação</strong> · 1600 × 900, ajustado à janela · dados de demonstração (troque pelos reais da cópia local)
+</header>
+<main class="area">
+  <div class="palco" id="palco">
+    <!-- Topo: marca + nome da área. Siga o design system (templates/design-system.md). -->
+    <div class="topo"><span class="marca">[marca]</span><span class="descritor">Dashboard Consumo Pintura</span></div>
+
+    <!-- Exemplo: 4 cartões (um por situação). Troque pelos visuais da página. -->
+    <section class="cartoes" id="cartoes"></section>
+
+    <section class="corpo">
+      <article class="bloco"><h2>Visual principal</h2><div id="principal"></div></article>
+    </section>
+  </div>
+</main>
+<footer class="rodape">
+  <strong>O que vira Deneb:</strong> {listar os visuais} · <strong>O que vira nativo:</strong> {segmentadores, botões, menu}
+  · <strong>O que foi cortado por redundância:</strong> {listar}
+</footer>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

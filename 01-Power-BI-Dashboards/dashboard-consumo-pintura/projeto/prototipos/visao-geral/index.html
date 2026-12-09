@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo — Visão geral · Dashboard Consumo Pintura</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra-prototipo">
+  <strong>Protótipo para aprovação · Visão geral (página única do dashboard)</strong> · 1600 × 900, ajustado à janela · dados fictícios (646 fechamentos, jan a out/2026) · Período, Área e Tag no topo · clique numa coluna filtra o mês (2º clique limpa) · tabela com todos os fechamentos (cabeçalho ordena)
+</header>
+<main class="area">
+  <div class="palco" id="palco">
+    <!-- Topo padrão do design system: assinatura 114 x 77, traço, descritor em 2 linhas; filtros à direita -->
+    <div class="topo">
+      <img class="marca" src="empresax-assinatura.png" alt="EMPRESAX — EmpresaX, Parceira-A, Parceira-B" width="114" height="77">
+      <span class="traco" aria-hidden="true"></span>
+      <span class="descritor">Dashboard<br>Consumo Pintura</span>
+      <!--SVG-INI--><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68' shape-rendering='crispEdges' class='pintor' id='ilustra' aria-hidden='true' focusable='false'><defs><clipPath id='ct'><rect x='20' y='30' width='0' height='22'><animate attributeName='width' calcMode='discrete' dur='8.25s' repeatCount='1' fill='freeze' values='12;14;16;18;20;22;24;26;28;30;32;34;36;38;40;42;44' keyTimes='0;0.0606;0.1212;0.1818;0.2424;0.303;0.3636;0.4242;0.4848;0.5455;0.6061;0.6667;0.7273;0.7879;0.8485;0.9091;0.9697'/></rect></clipPath></defs><rect width='68' height='68' fill='#F3F7F9'/><g opacity='1'><path fill='#8795A1' d='M56 3h3v7h-3zM19 10h46v2H19z'/><path fill='#D2D8DD' d='M20 12h44v40H20z'/><path fill='#B8C2CA' d='M20 52h44v12H20z'/><path fill='#8795A1' d='M22 52h6v12h-6z'/><path fill='#6791C0' clip-path='url(#ct)' d='M20 30h44v22H20z'/><path fill='#C5D8EA' d='M0 64h68v4H0z'/><path fill='#fff' stroke='#8795A1' stroke-width='.5' d='M29.39 12.75h25.21v16.5h-25.21z'/><image x='30.89' y='13.5' width='22.21' height='15.0' preserveAspectRatio='xMidYMid meet' href='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDEiIGhlaWdodD0iNjgiIHZpZXdCb3g9IjAgMCAxMDEgNjgiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI5OSIgaGVpZ2h0PSI2NiIgcng9IjQiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzE2NTc4OCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNTAuNSIgeT0iNDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxNjU3ODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkVtcHJlc2FYPC90ZXh0Pjwvc3ZnPg=='/><g transform='translate(16 34)'><animateTransform attributeName='transform' type='translate' calcMode='discrete' dur='8.25s' repeatCount='1' fill='freeze' values='16 34;18 34;20 34;22 34;24 34;26 34;28 34;30 34;32 34;34 34;36 34;38 34;40 34;42 34;44 34;46 34' keyTimes='0;0.0606;0.1212;0.1818;0.2424;0.303;0.3636;0.4242;0.4848;0.5455;0.6061;0.6667;0.7273;0.7879;0.8485;0.9091'/><path fill='#0057A5' d='M3 0h6v1h-6zM2 1h8v1h-8zM2 2h8v1h-8zM2 3h8v1h-8zM8 15h1v1h-1z'/><path fill='#D9435E' d='M1 2h1v1h-1zM10 2h1v1h-1zM1 3h1v1h-1zM10 3h1v1h-1z'/><path fill='#1F3A5F' d='M4 4h4v1h-4zM2 13h8v1h-8zM2 14h8v1h-8zM2 15h3v1h-3zM7 15h3v1h-3zM2 16h3v1h-3zM7 16h3v1h-3zM2 17h3v1h-3zM7 17h3v1h-3zM2 18h3v1h-3zM7 18h3v1h-3zM2 19h3v1h-3zM7 19h3v1h-3zM2 20h3v1h-3zM7 20h3v1h-3zM2 21h3v1h-3zM7 21h3v1h-3zM2 22h3v1h-3zM7 22h3v1h-3zM2 23h3v1h-3zM7 23h3v1h-3zM2 24h3v1h-3zM7 24h3v1h-3zM2 25h3v1h-3zM7 25h3v1h-3zM2 26h3v1h-3zM7 26h3v1h-3z'/><path fill='#3E3A78' d='M0 5h2v1h-2zM10 5h2v1h-2zM0 6h2v1h-2zM10 6h2v1h-2zM0 7h2v1h-2zM0 8h2v1h-2zM0 9h2v1h-2zM0 10h2v1h-2zM0 11h2v1h-2z'/><path fill='#F2C200' d='M2 5h8v1h-8zM2 6h8v1h-8zM2 7h8v1h-8zM2 9h8v1h-8zM2 10h8v1h-8zM2 11h8v1h-8zM2 12h8v1h-8z'/><path fill='#BFC6CC' d='M2 8h8v1h-8z'/><path fill='#8795A1' d='M0 12h2v1h-2z'/><path fill='#FFFFFF' d='M7 14h2v1h-2zM7 15h1v1h-1z'/><g><animateTransform attributeName='transform' type='translate' calcMode='discrete' dur='8.25s' repeatCount='1' fill='freeze' values='0 0;0 -1;0 0;0 -1;0 0;0 -1;0 0;0 -1;0 0;0 -1;0 0;0 -1;0 0;0 -1;0 0;0 -1;0 0' keyTimes='0;0.0606;0.1212;0.1818;0.2424;0.303;0.3636;0.4242;0.4848;0.5455;0.6061;0.6667;0.7273;0.7879;0.8485;0.9091;0.9697'/><path fill='#1B1F23' d='M1 27h4v1h-4zM1 28h4v1h-4zM1 29h4v1h-4z'/></g><g><animateTransform attributeName='transform' type='translate' calcMode='discrete' dur='8.25s' repeatCount='1' fill='freeze' values='0 -1;0 0;0 -1;0 0;0 -1;0 0;0 -1;0 0;0 -1;0 0;0 -1;0 0;0 -1;0 0;0 -1;0 0' keyTimes='0;0.0606;0.1212;0.1818;0.2424;0.303;0.3636;0.4242;0.4848;0.5455;0.6061;0.6667;0.7273;0.7879;0.8485;0.9091'/><path fill='#1B1F23' d='M7 27h4v1h-4zM7 28h4v1h-4zM7 29h4v1h-4z'/></g><g><animate attributeName='opacity' calcMode='discrete' dur='8.25s' repeatCount='1' fill='freeze' values='1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1' keyTimes='0;0.0303;0.1212;0.1515;0.2424;0.2727;0.3636;0.3939;0.4848;0.5152;0.6061;0.6364;0.7273;0.7576;0.8485;0.8788;0.9697'/><path fill='#3E3A78' d='M12 6h2v1h-2zM12 7h2v1h-2zM12 8h2v1h-2zM12 9h2v1h-2zM12 10h2v1h-2zM12 13h2v1h-2z'/><path fill='#8795A1' d='M12 11h2v1h-2zM12 12h2v1h-2z'/><path fill='#0057A5' d='M14 10h3v1h-3zM14 11h3v1h-3zM14 12h3v1h-3zM14 13h3v1h-3zM14 14h3v1h-3zM14 15h3v1h-3z'/></g><g opacity='0'><animate attributeName='opacity' calcMode='discrete' dur='8.25s' repeatCount='1' fill='freeze' values='0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0' keyTimes='0;0.0303;0.0606;0.1515;0.1818;0.2727;0.303;0.3939;0.4242;0.5152;0.5455;0.6364;0.6667;0.7576;0.7879;0.8788;0.9091'/><path fill='#3E3A78' d='M12 7h2v1h-2z'/><path fill='#8795A1' d='M12 5h2v1h-2zM12 6h2v1h-2z'/><path fill='#0057A5' d='M14 4h3v1h-3zM14 5h3v1h-3zM14 6h3v1h-3zM14 7h3v1h-3zM14 8h3v1h-3zM14 9h3v1h-3z'/></g><g opacity='0'><animate attributeName='opacity' calcMode='discrete' dur='8.25s' repeatCount='1' fill='freeze' values='0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0' keyTimes='0;0.0606;0.0909;0.1818;0.2121;0.303;0.3333;0.4242;0.4545;0.5455;0.5758;0.6667;0.697;0.7879;0.8182;0.9091;0.9394'/><path fill='#3E3A78' d='M12 2h2v1h-2zM12 3h2v1h-2zM12 4h2v1h-2zM12 5h2v1h-2zM12 6h2v1h-2zM12 7h2v1h-2z'/><path fill='#8795A1' d='M12 0h2v1h-2zM12 1h2v1h-2z'/><path fill='#0057A5' d='M14 -2h3v1h-3zM14 -1h3v1h-3zM14 0h3v1h-3zM14 1h3v1h-3zM14 2h3v1h-3zM14 3h3v1h-3z'/></g><g opacity='0'><animate attributeName='opacity' calcMode='discrete' dur='8.25s' repeatCount='1' fill='freeze' values='0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0' keyTimes='0;0.0909;0.1212;0.2121;0.2424;0.3333;0.3636;0.4545;0.4848;0.5758;0.6061;0.697;0.7273;0.8182;0.8485;0.9394;0.9697'/><path fill='#3E3A78' d='M12 7h2v1h-2z'/><path fill='#8795A1' d='M12 5h2v1h-2zM12 6h2v1h-2z'/><path fill='#0057A5' d='M14 4h3v1h-3zM14 5h3v1h-3zM14 6h3v1h-3zM14 7h3v1h-3zM14 8h3v1h-3zM14 9h3v1h-3z'/></g></g></g></svg><!--SVG-FIM-->
+      <div class="filtros">
+        <div class="campo periodo" role="group" aria-labelledby="rotPer"><span id="rotPer">Período</span>
+          <div class="par"><select id="selDe" aria-label="Período: de"></select><span class="ate">a</span><select id="selAte" aria-label="Período: até"></select></div>
+        </div>
+        <label class="campo area"><span>Área</span><select id="selArea"></select></label>
+        <div class="campo"><span id="rotTag">Tag</span>
+          <div class="combo" id="combo">
+            <button type="button" class="combo-botao" id="tagBotao" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="rotTag tagValor"><span id="tagValor">Todas as tags</span></button>
+            <div class="combo-painel" id="tagPainel" hidden>
+              <input type="search" id="tagBusca" placeholder="Buscar tag" autocomplete="off" aria-label="Buscar tag">
+              <ul id="tagLista" role="listbox" aria-label="Tags"></ul>
+            </div>
+          </div>
+        </div>
+        <button class="botao" id="limpar" type="button">Limpar filtros</button>
+      </div>
+    </div>
+
+    <p class="resumo" id="resumo" aria-live="polite"></p>
+
+    <section class="kpis" id="kpis" aria-label="Indicadores do mês"></section>
+
+    <section class="meio">
+      <article class="bloco" id="blocoMes">
+        <h2 id="tMes"></h2>
+        <svg id="grafMes" role="img" aria-label="Colunas do consumo mensal com linha tracejada da média mensal do contrato"></svg>
+      </article>
+      <article class="bloco" id="blocoArea">
+        <h2 id="tArea"></h2>
+        <div id="barrasArea" class="barras"></div>
+      </article>
+    </section>
+
+    <article class="bloco tabela" id="blocoTab">
+      <h2 id="tTab"></h2>
+      <div class="rolagem" tabindex="0" aria-label="Tabela de fechamentos com rolagem"><table id="tab"></table></div>
+    </article>
+
+    <footer class="fonte" id="fonte"></footer>
+    <div class="dica" id="dica" role="tooltip"></div>
+  </div>
+</main>
+<footer class="rodape">
+  <p><strong>Vira Deneb:</strong> colunas mensais do período (faixa neutra + barras + linha tracejada da média + anotação dinâmica; clique filtra o mês e esmaece as outras, 2º clique limpa), barras por área (clique destaca), 4 cartões, frase-resumo e linha da fonte. <strong>Vira nativo:</strong> segmentadores <b>Período</b> (estilo "Entre" sobre o mês do calendário; a conferir no Desktop se as caixas aceitam mês/ano, plano B = lista suspensa de meses com seleção múltipla), <b>Área</b> (lista suspensa; destaca nas barras e filtra cartões 2 a 4, colunas e tabela) e <b>Tag</b> (lista suspensa com pesquisa; os segmentadores se filtram entre si), botão Limpar filtros (indicador "Estado Inicial"), <b>tabela com todos os fechamentos</b> (Tabela nativa: rolagem, cabeçalho fixo, ordenar pelo cabeçalho, exportar dados; colunas fixas; título com a contagem por medida), assinatura, descritor e pintor (imagem SVG, toca uma vez).</p>
+  <p><strong>Regras:</strong> o cartão 1, a faixa e a linha da média são do contrato e ignoram área e tag. Cartões, frase e barras usam o <b>mês de referência</b> = último mês do período com fechamento, ou a coluna clicada; a tabela mostra o período inteiro ou só o mês clicado; Δ compara com o mês anterior do calendário, mesmo fora do período. <strong>Animação:</strong> entrada de ~1,7 s uma vez (clique ou tecla pula; sem prefers-reduced-motion não anima); no Power BI só o pintor (SVG) e, a testar, a entrada do Deneb (sinal de duração, 0 = estado final); transições de troca de filtro só no protótipo.</p>
+  <p><strong>Cortado por redundância:</strong> tabela "10 maiores" (a tabela completa já vem ordenada por executado), select "Mês de referência" (virou Período + clique na coluna), área e tag no título da tabela (os segmentadores já mostram), linha de total na tabela (a contagem fica no título; o valor do mês está no cartão). Continuam fora: cartão de fechamentos, gráfico "OS por área", legenda das colunas (rótulo direto), sparklines, menu e título de página, valor total informado, acumulado vs média.</p>
+</footer>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+<script src="pintor.js"></script>
+<script src="entrada.js"></script>
+</body>
+</html>

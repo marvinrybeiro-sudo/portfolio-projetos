@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo — Gerenciamento da Rotina · Visão geral (DMS)</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="barra-prototipo">
+  <strong>Protótipo para aprovação</strong>
+  <span class="var" role="group" aria-label="Variação de layout">
+    <button id="varA" aria-pressed="true">A · lista + grade</button>
+    <button id="varB" aria-pressed="false">B · grade única ordenada</button>
+  </span>
+  <span class="prosc" id="desc-var"></span>
+</header>
+<main class="area">
+  <div class="palco" id="palco">
+    <!-- Topo: assinatura EMPRESAX 114 × 77, traço 1 × 66, nome da área (design system EMPRESAX) -->
+    <img class="abs marca" src="../../marca-empresax/templates/assets/empresax-assinatura-cor-456.png" alt="EMPRESAX">
+    <div class="abs traco"></div>
+    <div class="abs nome-area">Gerenciamento<br>da Rotina</div>
+    <div class="abs aviso-r005" id="aviso-r005"></div>
+
+    <div class="abs seg" style="left:690px;width:150px">
+      <div class="rotulo">Visão</div>
+      <div class="blocos" id="seg-visao"></div>
+    </div>
+    <div class="abs seg" style="left:856px;width:250px">
+      <div class="rotulo">Período</div>
+      <select class="suspenso" id="seg-periodo" aria-label="Período"></select>
+    </div>
+    <div class="abs seg" style="left:1122px;width:314px">
+      <div class="rotulo">Área</div>
+      <div class="blocos" id="seg-area"></div>
+    </div>
+    <button class="abs botao-limpar" id="limpar" style="left:1448px;width:128px">Limpar filtros</button>
+
+    <!-- Conteúdo a partir de y = 120 (topo 77 + respiro X de 19 px) -->
+    <section class="abs cartao" id="v1"><span class="tipo">nativo: tabela</span></section>
+    <section class="abs cartao" id="v2"></section>
+    <section class="abs cartao v3" id="v3"></section>
+    <section class="abs cartao" id="v4"></section>
+  </div>
+</main>
+<div class="dica" id="dica"></div>
+
+<details class="rodape" id="rodape">
+  <summary><strong>Rodapé do protótipo</strong> — o que vira Deneb e o que vira nativo · regras aplicadas · dados e premissas (clique para abrir)</summary>
+  <div class="conteudo" id="rodape-conteudo"></div>
+</details>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

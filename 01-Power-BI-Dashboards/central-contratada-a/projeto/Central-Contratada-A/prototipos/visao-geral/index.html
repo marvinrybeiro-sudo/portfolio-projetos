@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo — Central Contratada-A · Visão geral</title>
+<link rel="stylesheet" href="../_comum/estilo.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra-prototipo">
+  <strong>Protótipo para aprovação · Visão geral</strong>
+  <span>Variação:</span>
+  <button data-var="A">A · Linhas por contrato (recomendada)</button>
+  <button data-var="B">B · Cartões por frente</button>
+  <span class="esp"></span>
+  <button data-painel="p-notas">Notas e perguntas</button>
+  <button data-painel="p-mapa">Deneb × nativo</button>
+</header>
+<main class="area">
+  <div class="palco" id="palco">
+    <div class="topo" id="topo"></div>
+    <section class="faixa" id="faixa"></section>
+    <section class="bloco corpo" id="corpo">
+      <h2 id="corpo-titulo">Contratos</h2>
+      <div class="sub" id="corpo-sub"></div>
+      <div class="grafico" id="grafico"></div>
+    </section>
+    <div class="meta-linha" id="meta"></div>
+  </div>
+
+  <aside class="painel-lateral" id="p-notas">
+    <button class="fechar">Fechar</button>
+    <h2>Notas do protótipo — Visão geral</h2>
+    <p><b>Pergunta que a página responde:</b> como estão os 7 contratos neste fechamento — quanto resta de saldo, o que foi medido, o que a contratada ainda não lançou e qual frente pede atenção — e por onde entrar no detalhe.</p>
+    <h3>Variações</h3>
+    <ul>
+      <li><b>A · Linhas por contrato (recomendada).</b> As 7 barras de consumo ficam na mesma escala e alinhadas (comparação mais precisa, Cleveland &amp; McGill); a coluna "Execução" mostra o indicador próprio de cada frente. Contra: mais densa.</li>
+      <li><b>B · Cartões por frente.</b> Um cartão por frente, com o indicador próprio em destaque; reforça a navegação "cada um mede de um jeito". Contra: as barras ficam em 4 lugares, comparar contratos de frentes diferentes custa mais.</li>
+    </ul>
+    <h3>Decisões de design</h3>
+    <ul>
+      <li>Consumo da OC = barra 0–100% + traço da <b>vigência decorrida</b> no fim do fechamento. É referência de tempo, não meta: barra além do traço = consumo mais rápido que o tempo. <i>Confirmar se o traço ajuda ou confunde.</i></li>
+      <li>Mini barras de medição por fechamento com a <b>mesma escala nos 7 contratos</b>; fechamento sem lançamento aparece como lacuna (traço no chão), nunca ligado ao vizinho.</li>
+      <li>Fechamento padrão = último com algum lançamento (<b id="n-ultimo"></b>). 2026-11 aparece na lista como "sem lançamento".</li>
+      <li>Destaques = 3 frases geradas por medida DAX de texto (mudam a cada fechamento). Só exceções e pendências de lançamento (o que pede ação: conferir e cobrar).</li>
+      <li>Incidentes: lugar reservado, sem número (A5).</li>
+      <li>Status sempre com ícone + texto + cor (WCAG 1.4.1).</li>
+    </ul>
+    <h3>Cortado por redundância</h3>
+    <ul>
+      <li>Valor da OC como coluna (vai para a dica: é a base do %).</li>
+      <li>Δ do medido contra o fechamento anterior (as mini barras já mostram).</li>
+      <li>Total por frente (soma de 2 linhas lado a lado; a faixa de cima já dá o total geral).</li>
+      <li>Legenda separada (rótulos no cabeçalho de cada coluna).</li>
+      <li>Datas de vigência na linha (vão para a dica).</li>
+    </ul>
+    <h3>Perguntas para aprovação</h3>
+    <ol>
+      <li>Variação A ou B?</li>
+      <li>O traço "vigência decorrida" fica? (Sem ele, a barra de consumo não tem referência.)</li>
+      <li>Fechamento padrão = último com lançamento (hoje 2026-10, sem medição lançada)? Ou último com medição (2026-09)?</li>
+      <li>"Medido" (Hist_Medicao, consome a OC) e "custo real" (execução TV) são números diferentes (TV-MON 2026-03: medido R$ 0,55 Mi × custo real R$ 1,72 Mi). O saldo usa o medido. Confirmar.</li>
+      <li>PAS: a coluna fica mesmo vazia até lançarem (Hist_Medicao não tem PAS)?</li>
+    </ol>
+  </aside>
+
+  <aside class="painel-lateral" id="p-mapa">
+    <button class="fechar">Fechar</button>
+    <h2>O que vira Deneb e o que vira nativo</h2>
+    <table>
+      <tr><th>Elemento</th><th>Vira</th><th>Medidas / campos (pedir ao especialista-dados)</th></tr>
+      <tr><td>Marca, título, período</td><td>Nativo: imagem + caixa de texto (título dinâmico por medida)</td><td>[Rótulo do período] (texto)</td></tr>
+      <tr><td>Navegação (5 abas)</td><td>Nativo: botões de navegação de página</td><td>—</td></tr>
+      <tr><td>Fechamento</td><td>Nativo: segmentador suspenso, sincronizado em todas as páginas; "Ano" = selecionar todos</td><td>Fechamento[ID] (dimensão de período 21–20)</td></tr>
+      <tr><td>Limpar filtros</td><td>Nativo: botão → indicador "Estado Inicial"</td><td>—</td></tr>
+      <tr><td>Saldo dos 7 / Medido no fechamento</td><td>Nativo: cartão (novo) com rótulo de referência</td><td>[Saldo R$], [% Saldo], [Valor OC], [Medido no período], [Contratos com medição lançada]</td></tr>
+      <tr><td>Incidentes (reservado)</td><td>Nativo: caixa de texto fixa</td><td>— (A5)</td></tr>
+      <tr><td>Destaques</td><td>Nativo: caixa de texto com valor dinâmico (3 medidas de texto)</td><td>[Destaque TV custo], [Destaque TV prazo], [Destaque lançamentos]</td></tr>
+      <tr><td>Contratos (A) / Cartões por frente (B)</td><td><b>Deneb</b> (1 spec Vega): barras, traço de vigência, mini barras, textos de status</td><td>Linhas: Contratos[ID_Contrato, Frente, Fornecedor, Recurso]; medidas [Consumo %], [Vigência decorrida %], [Saldo R$], [Medido no período], [Medição lançada?], [Indicador da frente (texto)], [PAS]; série: Fechamento[ID] × [Medido no fechamento] (eixo sem filtro do período: ver nota)</td></tr>
+      <tr><td>Clique numa frente → página da frente</td><td>Nativo: 4 botões transparentes por cima do Deneb (mesma geometria do gerador)</td><td>—</td></tr>
+    </table>
+    <p><b>Nota para o modelo:</b> as mini barras precisam de todos os fechamentos mesmo com o segmentador num só (eixo desconectado + TREATAS, ou interação "Nenhum" + medida de "selecionado"). Pedido ao especialista-dados.</p>
+  </aside>
+</main>
+<footer class="rodape">
+  <strong>Vira Deneb:</strong> painel de contratos (A) ou cartões por frente (B), 1 spec ·
+  <strong>Vira nativo:</strong> navegação, segmentador de fechamento, Limpar filtros, 2 cartões, Incidentes, Destaques, botões transparentes por frente ·
+  <strong>Cortado:</strong> valor da OC, Δ mês anterior, total por frente, legenda (ver Notas)
+</footer>
+<script src="../_comum/dados.js"></script>
+<script src="../_comum/comum.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

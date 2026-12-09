@@ -1,0 +1,56 @@
+{
+  "_leia": "Antes de agir sobre uma consulta, confira se ela trouxe algo. Sem resultado, avise um responsável em vez de terminar com sucesso sem fazer nada. Troque <SITE>, <LISTA>, <CHAVE>, <EMAIL_DONO> e a ação do ramo sim.",
+  "actions": {
+    "Buscar_responsaveis": {
+      "type": "OpenApiConnection",
+      "runAfter": {},
+      "inputs": {
+        "host": {
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+          "connectionName": "shared_sharepointonline",
+          "operationId": "GetItems"
+        },
+        "parameters": {
+          "dataset": "<SITE>",
+          "table": "<LISTA>"
+        }
+      }
+    },
+    "Tem_responsavel": {
+      "type": "If",
+      "runAfter": {
+        "Buscar_responsaveis": ["Succeeded"]
+      },
+      "expression": {
+        "greater": ["@length(outputs('Buscar_responsaveis')?['body/value'])", 0]
+      },
+      "actions": {
+        "Seguir_com_o_envio": {
+          "type": "Compose",
+          "runAfter": {},
+          "inputs": "@outputs('Buscar_responsaveis')?['body/value']"
+        }
+      },
+      "else": {
+        "actions": {
+          "Avisar_sem_responsavel": {
+            "type": "OpenApiConnection",
+            "runAfter": {},
+            "inputs": {
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                "connectionName": "shared_office365",
+                "operationId": "SendEmailV2"
+              },
+              "parameters": {
+                "emailMessage/To": "<EMAIL_DONO>",
+                "emailMessage/Subject": "[ATENÇÃO] Sem responsável cadastrado",
+                "emailMessage/Body": "<p>A consulta não trouxe responsável para <CHAVE>. Nada foi enviado para esse grupo.</p>"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

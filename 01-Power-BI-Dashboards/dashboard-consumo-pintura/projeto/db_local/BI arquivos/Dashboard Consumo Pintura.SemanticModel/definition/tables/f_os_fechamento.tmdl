@@ -1,0 +1,968 @@
+table f_os_fechamento
+	lineageTag: 055e9203-0531-4e56-9efd-ce44151c736b
+
+	measure 'Valor Total Informado' = SUM ( f_os_fechamento[ValorTotalInformado] )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: 01 Indicadores
+		lineageTag: 43ee0e73-f9ff-46c7-b758-3dd581412f05
+
+	measure 'Valor Executado Informado' = SUM ( f_os_fechamento[ExecutadoInformado] )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: 01 Indicadores
+		lineageTag: 5d595fbb-adf5-4537-81db-cbbed18321ca
+
+	measure 'Metragem Informada' = SUM ( f_os_fechamento[MetragemInformada] )
+		formatString: #,##0.00
+		displayFolder: 01 Indicadores
+		lineageTag: 4ddd1016-3bf3-4e3b-8acd-68cc83d57338
+
+	measure 'OS Distintas' = DISTINCTCOUNT ( f_os_fechamento[OS] )
+		formatString: #,##0
+		displayFolder: 01 Indicadores
+		lineageTag: caaf8fd9-4755-4586-abdd-070e47b6ab27
+
+	measure 'Fechamentos de OS' = COUNTROWS ( f_os_fechamento )
+		formatString: #,##0
+		displayFolder: 01 Indicadores
+		lineageTag: 83ea20e4-81aa-4edb-bb8f-9b92b5b76f0c
+
+	measure 'Execucao Sobre Total' = DIVIDE ( [Valor Executado Informado], [Valor Total Informado] )
+		formatString: 0.0%
+		displayFolder: 01 Indicadores
+		lineageTag: a316f433-6192-4dc5-9233-ac893d0730c6
+
+	measure 'Saldo Aritmetico' = [Valor Total Informado] - [Valor Executado Informado]
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: 01 Indicadores
+		lineageTag: 4d8c77c0-90b9-43f6-9a48-c8d386cf5c95
+
+	measure 'Executado por m2 Informado' = DIVIDE ( [Valor Executado Informado], [Metragem Informada] )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: 01 Indicadores
+		lineageTag: ece2617f-1227-4f9e-ac3c-cc59e14281fe
+
+	measure 'Valor dos Itens' = SUM ( f_itens_pintura[ValorItem] )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: 02 Conferencia
+		lineageTag: fa596aec-3972-46c1-908b-f5cb20a1b2e1
+
+	measure 'Linhas de Itens' = COUNTROWS ( f_itens_pintura )
+		formatString: #,##0
+		displayFolder: 02 Conferencia
+		lineageTag: 910528cc-a510-415f-868f-50935b18a329
+
+	measure 'Fechamentos Conciliados' = CALCULATE ( COUNTROWS ( f_os_fechamento ), KEEPFILTERS ( f_os_fechamento[Conciliado] = TRUE () ) )
+		formatString: #,##0
+		displayFolder: 02 Conferencia
+		lineageTag: bb4f925b-4f93-44fd-8654-1281f09963a8
+
+	measure 'Fechamentos com Diferenca' = CALCULATE ( COUNTROWS ( f_os_fechamento ), KEEPFILTERS ( f_os_fechamento[Conciliado] = FALSE () ) )
+		formatString: #,##0
+		displayFolder: 02 Conferencia
+		lineageTag: 646be13c-afd8-4260-9965-166cd4400ed2
+
+	measure 'Linhas com Area Divergente' = SUM ( f_itens_pintura[AreaDivergente] )
+		formatString: #,##0
+		displayFolder: 02 Conferencia
+		lineageTag: 93aac0e9-a9eb-41fa-877e-2341ead08f88
+
+	measure 'Execucao Fora do Cabecalho' = SUM ( f_os_fechamento[ExecutadoForaCabecalho] )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: 02 Conferencia
+		lineageTag: 3508c186-87ec-4a9b-80e8-ced6ad5bff69
+
+	measure 'Variacao Mensal Execucao' =
+			VAR UltimaData = MAX ( f_os_fechamento[DataFechamento] )
+			VAR MesAtual = DATE ( YEAR ( UltimaData ), MONTH ( UltimaData ), 1 )
+			VAR MesAnterior = EDATE ( MesAtual, -1 )
+			VAR Atual = CALCULATE ( [Valor Executado Informado], REMOVEFILTERS ( d_calendario ), REMOVEFILTERS ( f_os_fechamento[DataFechamento] ), f_os_fechamento[DataFechamento] = MesAtual )
+			VAR Anterior = CALCULATE ( [Valor Executado Informado], REMOVEFILTERS ( d_calendario ), REMOVEFILTERS ( f_os_fechamento[DataFechamento] ), f_os_fechamento[DataFechamento] = MesAnterior )
+			RETURN IF ( ISBLANK ( UltimaData ) || ISBLANK ( Anterior ) || Anterior=0, BLANK (), DIVIDE ( Atual-Anterior, Anterior ) )
+		formatString: 0.0%
+		displayFolder: 01 Indicadores
+		lineageTag: 62dd61b1-5e4c-4834-9f0a-3126efc0eb48
+
+	measure 'Periodo Comparacao Mensal' =
+			VAR D = MAX ( f_os_fechamento[DataFechamento] )
+			RETURN IF ( ISBLANK ( D ), "Sem registros", FORMAT ( D, "MMM/yyyy", "pt-BR" ) & " vs " & FORMAT ( EDATE ( D, -1 ), "MMM/yyyy", "pt-BR" ) )
+		formatString: #,##0
+		displayFolder: 01 Indicadores
+		lineageTag: a15f4c87-da85-40ae-a1c8-4df35d84c292
+
+	measure 'HTML Estilo Pintura' =
+			"<style>
+			.pintura .help{display:inline-flex;align-items:center;justify-content:center;margin-left:6px;width:16px;height:16px;border-radius:50%;border:1px solid #818a8f;font-size:10px;color:#65727a;cursor:help;vertical-align:middle}.pintura .help:focus{outline:2px solid #0073cf}
+			.pintura{--blue:#165788;--muted:#65727a;font:13px Arial,sans-serif;color:#19262e;background:#f2f3f4;border-radius:28px;padding:20px;max-width:1600px;margin:auto;box-sizing:border-box}.pintura *{box-sizing:border-box}.pintura [hidden]{display:none!important}.pintura button,.pintura input,.pintura select{font:inherit}.pintura button{cursor:pointer}.pintura button:focus-visible,.pintura select:focus-visible,.pintura input:focus-visible{outline:3px solid #0073cf;outline-offset:3px}
+			.pintura .top{display:flex;align-items:center;justify-content:space-between;gap:20px;background:white;border-radius:45px;padding:12px 25px;min-height:74px}.pintura .brand{display:flex;align-items:center;gap:18px}.pintura .brand img{width:150px;display:block}.pintura .brand small{border-left:1px solid #e6ebef;padding-left:18px;color:var(--muted);font-size:11px;line-height:1.6}.pintura .brand b{display:block;color:var(--blue);letter-spacing:1px;font-size:12px}.pintura .tabs{display:flex;gap:4px;border-radius:28px;padding:5px;background:#f5f6f7}.pintura .tabs button,.pintura .tabs span{border:0;background:transparent;padding:11px 19px;border-radius:24px;color:var(--muted)}.pintura .tabs .active{background:white;color:#19262e;box-shadow:0 1px 6px #00000008}.pintura .chip{color:var(--blue);background:#edf4f9;border-radius:20px;padding:8px 12px;font-size:10px;white-space:nowrap}
+			.pintura .workspace{display:grid;grid-template-columns:50px minmax(0,1fr);gap:25px;margin-top:26px}.pintura .rail{padding-top:100px}.pintura .rail-inner{background:white;border-radius:28px;padding:6px;display:flex;flex-direction:column;gap:10px}.pintura .rail button,.pintura .rail span{border:0;border-radius:50%;height:38px;width:38px;display:flex;align-items:center;justify-content:center;background:white;color:var(--muted);font-size:18px}.pintura .rail .active{background:var(--blue);color:white}
+			.pintura .heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:5px 0 24px}.pintura .eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.8px;color:var(--muted);margin:0 0 8px}.pintura h1{font-size:32px;font-weight:400;letter-spacing:-1px;margin:0}.pintura h1 span{color:#818a8f}.pintura .subtitle{font-size:11px;color:var(--muted);margin:8px 0 0}.pintura .filters{display:flex;align-items:end;gap:9px}.pintura .filter label{display:block;font-size:10px;color:var(--muted);margin:0 0 6px 10px}.pintura select,.pintura input{border:0;border-radius:22px;padding:12px 15px;background:white;max-width:200px;color:#19262e}.pintura input{width:175px}.pintura .reset{border:0;border-radius:22px;background:white;padding:12px 14px;color:var(--blue)}
+			.pintura .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}.pintura .left{grid-column:span 3;display:flex;flex-direction:column;gap:16px}.pintura .trend{grid-column:span 6}.pintura .summary,.pintura .areas{grid-column:span 3}.pintura .history{grid-column:span 9}.pintura .panel{padding:22px;background:white;border-radius:26px;min-width:0}.pintura h2{font-size:14px;font-weight:600;margin:0}.pintura .panel-head{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:18px}.pintura .panel-head p{font-size:11px;color:var(--muted);margin:6px 0 0}.pintura .round{width:32px;height:32px;border-radius:50%;background:#f5f6f7;color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}.pintura .exec{background:var(--blue);color:white;border-radius:21px;padding:23px;min-height:174px;display:flex;flex-direction:column;justify-content:space-between}.pintura .exec-meta{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.8px;color:#dce8f1;margin-bottom:22px}.pintura .exec p{font-size:11px;color:#dce8f1;margin:0 0 10px}.pintura .exec .amount{font-size:clamp(23px,2.1vw,34px);letter-spacing:-1.1px;white-space:nowrap;font-variant-numeric:tabular-nums}.pintura .exec small{font-size:10px;color:#dce8f1;display:block;margin-top:17px}.pintura .small-metric{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:21px 22px}.pintura .small-metric p{font-size:11px;margin:0 0 8px;color:var(--muted)}.pintura .metric{font-size:25px;letter-spacing:-.7px;font-variant-numeric:tabular-nums}.pintura .unit{font-size:12px;color:var(--muted);margin-left:5px}
+			.pintura .chart-meta{font-size:10px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;margin-bottom:14px}.pintura .chart{height:224px;display:flex;align-items:stretch;gap:12px;padding-top:14px;position:relative;background:repeating-linear-gradient(to top,transparent 0,transparent 51px,#e7ecef 52px,transparent 53px);border-bottom:1px solid #e7ecef}.pintura .chart-average{position:absolute;left:0;right:0;height:0;border-top:2px dashed #c98b24;z-index:2;pointer-events:none}.pintura .chart-average span{position:absolute;right:0;top:-18px;padding:2px 5px;background:#fff;color:#8a5b10;border-radius:4px;font-size:9px;white-space:nowrap}.pintura .col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.pintura .bar{width:100%;max-width:56px;border-radius:28px 28px 7px 7px;background:repeating-linear-gradient(130deg,#b5cddd 0,#b5cddd 5px,#9cbad0 5px,#9cbad0 6px);min-height:1px}.pintura .col.last .bar{background:repeating-linear-gradient(130deg,#165788 0,#165788 5px,#124b77 5px,#124b77 6px)}.pintura .bar-value{font-size:10px;color:var(--muted);margin-bottom:8px;white-space:nowrap}.pintura .last .bar-value{color:var(--blue);font-weight:700}.pintura .bar-label{font-size:9px;text-transform:uppercase;margin:10px 0 -24px;color:var(--muted);white-space:nowrap}.pintura .chart-note{font-size:10px;color:var(--muted);margin:36px 0 0}
+			.pintura .total{font-size:29px;letter-spacing:-1px;margin:26px 0 7px;white-space:nowrap;font-variant-numeric:tabular-nums}.pintura .caption{font-size:11px;color:var(--muted)}.pintura .progress{background:#f6f8fa;border-radius:20px;padding:18px;margin:25px 0 18px}.pintura .progress-label{display:flex;align-items:center;justify-content:space-between;font-size:10px;margin-bottom:12px}.pintura .progress-label strong{font-size:17px;font-weight:500;color:var(--blue)}.pintura .track{height:7px;border-radius:8px;background:#e4ebf1;overflow:hidden}.pintura .fill{height:100%;background:var(--blue);border-radius:8px}.pintura .summary-row{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--muted);margin-top:15px}.pintura .summary-row strong{font-weight:500;color:#19262e}
+			.pintura .text-btn{background:transparent;border:0;padding:0;color:var(--blue);font-size:11px}.pintura .table-wrap{overflow:auto}.pintura table{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:11px;text-align:left}.pintura th{font-size:10px;font-weight:400;color:var(--muted);padding:0 10px 9px;white-space:nowrap}.pintura td{padding:11px 10px;background:#f6f7f8;vertical-align:middle}.pintura tr:nth-child(2n) td{background:white}.pintura td:first-child{border-radius:13px 0 0 13px}.pintura td:last-child{border-radius:0 13px 13px 0}.pintura td small{display:block;max-width:330px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--muted);font-size:10px;margin-top:5px}.pintura .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.pintura .os-btn{border:0;background:transparent;color:var(--blue);padding:0;font-weight:600;text-align:left}.pintura .status{white-space:nowrap;color:#40767a;font-size:10px}.pintura .status:before{content:'';display:inline-block;height:5px;width:5px;border-radius:50%;background:#009ea0;margin-right:6px}
+			.pintura .area{margin:17px 0}.pintura .area-label{display:flex;justify-content:space-between;gap:10px;font-size:10px;margin-bottom:8px}.pintura .area-label span{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pintura .area-amount{font-size:10px;color:var(--muted);margin-top:6px}.pintura .area-note{font-size:10px;color:var(--muted);line-height:1.5;margin:20px 0 0}.pintura .foot{display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px;line-height:1.5;margin:18px 4px 0}.pintura .executive{margin-bottom:18px;padding:18px 22px;border-left:4px solid #165788}.pintura .executive p{font-size:13px;line-height:1.7;margin:8px 0 0;color:#52636e}.pintura .empty{text-align:center;padding:40px;color:var(--muted)}.pintura .audit-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}.pintura .audit-cards strong{display:block;font-size:30px;font-weight:400;color:var(--blue);margin:15px 0 8px}.pintura .audit-cards p{font-size:11px;color:var(--muted);line-height:1.6}.pintura .rule{background:#edf4f9;border-radius:20px;padding:18px 22px;color:var(--blue);line-height:1.7;margin-bottom:20px;font-size:12px}.pintura .pages{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-top:16px}.pintura .pages button{border:0;background:#edf4f9;color:var(--blue);border-radius:22px;padding:10px 16px;margin-left:8px}.pintura .pages button:disabled{opacity:.4;cursor:default}
+			.modal{font:13px Arial,sans-serif;border:0;border-radius:26px;padding:26px;width:92vw;max-width:1100px;color:#19262e}.modal::backdrop{background:#19262e70}.modal h2{font-size:23px;color:#165788;font-weight:400;margin:0}.modal .modal-head{display:flex;justify-content:space-between;gap:20px}.modal button{border:0;background:#edf4f9;color:#165788;border-radius:22px;padding:10px 17px;cursor:pointer}.modal p{line-height:1.7;font-size:12px;color:#65727a}.modal table{width:100%;border-collapse:collapse;font-size:11px}.modal td,.modal th{padding:11px;text-align:left;border-bottom:1px solid #e7ecef}.modal th{font-weight:400;color:#65727a}.modal .num{text-align:right;white-space:nowrap}.modal .table-wrap{overflow:auto;max-height:55vh}
+			@media(max-width:1200px){.pintura .brand small{display:none}.pintura .filters{flex-wrap:wrap;justify-content:flex-end}.pintura select{max-width:160px}.pintura input{width:145px}.pintura .total{font-size:25px}.pintura .panel{padding:18px}.pintura .chart{gap:7px}.pintura .bar-value{font-size:9px}}
+			@media(max-width:900px){.pintura .workspace{display:block}.pintura .rail{display:none}.pintura .heading{flex-direction:column;align-items:start}.pintura .filters{justify-content:start}.pintura .left{grid-column:span 4}.pintura .trend{grid-column:span 8}.pintura .summary,.pintura .areas{grid-column:span 6}.pintura .history{grid-column:span 12;order:5}.pintura .summary{order:3}.pintura .areas{order:4}.pintura .top{flex-wrap:wrap;justify-content:center}.pintura .top>.chip{display:none}.pintura .audit-cards{grid-template-columns:repeat(2,1fr)}}
+			@media(max-width:600px){.pintura{padding:12px}.pintura .top{border-radius:25px;gap:12px;padding:14px}.pintura .tabs{width:100%;justify-content:center}.pintura .tabs button,.pintura .tabs span{font-size:11px;padding:10px 12px}.pintura .left,.pintura .trend,.pintura .summary,.pintura .areas{grid-column:span 12}.pintura .exec .amount{font-size:32px}.pintura h1{font-size:28px}.pintura .filters{width:100%}.pintura .filter{flex:1}.pintura .search-filter{flex-basis:100%}.pintura input,.pintura select{max-width:none;width:100%;min-width:0}.pintura .foot{flex-direction:column;gap:8px}.pintura .bar-label{font-size:8px}.pintura .chart{gap:6px}}
+			
+			.pintura .refinery{margin:0 0 18px;background:linear-gradient(110deg,#edf4f9,#fff);border:1px solid #dde8ef;border-radius:22px;padding:12px 20px;display:flex;align-items:center;gap:24px}.pintura .refinery-copy{min-width:150px;color:#165788;font-size:12px}.pintura .refinery-copy small{display:block;font-size:10px;color:#65727a;margin-top:6px}.pintura .refinery svg{width:100%;height:100px;display:block;overflow:visible}.pintura .pipe-flow{stroke-dasharray:7 18;animation:pinturaFlow 3s linear infinite}.pintura .pipe-flow.secondary{animation-duration:4.5s;animation-direction:reverse}@keyframes pinturaFlow{to{stroke-dashoffset:-100}}@media(prefers-reduced-motion:reduce){.pintura .pipe-flow{animation:none}}@media(max-width:600px){.pintura .refinery{display:block;padding:14px}.pintura .refinery svg{height:90px;margin-top:8px}.pintura .refinery-copy small{display:inline;margin-left:8px}}
+			
+			.pintura .heading{position:relative;isolation:isolate;min-height:0}.pintura .heading>.refinery{position:absolute;inset:0;z-index:-1;margin:0;padding:0;border:0;border-radius:0;background:none;pointer-events:none;display:block;overflow:hidden;opacity:.22}.pintura .heading>.refinery .refinery-copy{display:none}.pintura .heading>.refinery svg{position:absolute;right:0;bottom:0;width:72%;height:100%;margin:0}.pintura .heading>div:not(.refinery){position:relative}.pintura .heading .filters{position:relative}.pintura .heading h1,.pintura .heading .eyebrow,.pintura .heading .subtitle{text-shadow:0 0 8px #f2f3f4,0 0 4px #f2f3f4}@media(max-width:900px){.pintura .heading>.refinery svg{width:100%;height:100%;opacity:.65}}@media(max-width:600px){.pintura .heading>.refinery svg{width:135%;height:100%;right:-25%;margin:0;opacity:.6}}
+			
+			.pintura .heading>.refinery{opacity:.38}.pintura .heading>.refinery svg{width:48%;right:35%}.pintura .painter-arm{transform-box:view-box;transform-origin:621px 56px;animation:pinturaArm 2.8s ease-in-out infinite}.pintura .paint-surface{animation:pinturaCoat 2.8s ease-in-out infinite}.pintura .paint-spray{animation:pinturaSpray 2.8s ease-in-out infinite;stroke-dasharray:2 5}.pintura .pipe-flow{animation:none;stroke-dasharray:none;stroke:#b2c5d3}@keyframes pinturaArm{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(14deg)}}@keyframes pinturaCoat{0%,100%{opacity:.25}50%{opacity:.8}}@keyframes pinturaSpray{0%,100%{opacity:.15}50%{opacity:.8}}@media(prefers-reduced-motion:reduce){.pintura .painter-arm,.pintura .paint-surface,.pintura .paint-spray{animation:none}}@media(max-width:900px){.pintura .heading>.refinery svg{width:100%;right:0;opacity:.8}}@media(max-width:600px){.pintura .heading>.refinery svg{width:135%;right:-20%;opacity:.7}}
+			
+			.pintura .heading{display:grid;grid-template-columns:minmax(210px,1fr) minmax(180px,.8fr) auto;gap:24px;align-items:center;isolation:auto}.pintura .heading>.refinery{position:relative;inset:auto;z-index:auto;grid-column:2;grid-row:1;width:100%;height:82px;opacity:.65;overflow:hidden;margin:0;padding:0;pointer-events:none}.pintura .heading>.refinery svg{position:static;width:100%;height:100%;margin:0;opacity:1}.pintura .heading>div:not(.refinery):not(.filters){grid-column:1;grid-row:1}.pintura .heading>.filters,.pintura .heading>.chip{grid-column:3;grid-row:1}.pintura .heading .filters{gap:9px}.pintura .heading>.refinery .refinery-copy{display:none}@media(max-width:1200px){.pintura .heading{grid-template-columns:minmax(210px,1fr) minmax(180px,1fr);gap:20px}.pintura .heading>.filters,.pintura .heading>.chip{grid-column:1 / -1;grid-row:2;justify-content:flex-end}.pintura .heading>.refinery{grid-column:2;height:82px}}@media(max-width:600px){.pintura .heading{grid-template-columns:minmax(0,1fr) minmax(110px,.65fr);gap:16px;width:100%}.pintura .heading>.refinery{height:72px}.pintura .heading>.refinery svg{width:100%;height:100%;right:auto;opacity:1}.pintura .heading>.filters{justify-content:flex-start}.pintura .heading h1{font-size:25px}}
+			
+			.pintura .heading{grid-template-columns:minmax(240px,.8fr) minmax(300px,1.2fr) auto;gap:24px}.pintura .heading>.refinery{height:116px;opacity:.85}.pintura .walking-painter{animation:pinturaWalk 12s linear infinite}.pintura .painter-arm{animation:pinturaArm 1s ease-in-out infinite}.pintura .paint-spray{animation:pinturaSpray 1s ease-in-out infinite}.pintura .paint-surface{animation:none;opacity:.12}.pintura .paint-reveal{animation:pinturaFill 12s linear infinite}.pintura .painter-leg-left{transform-box:view-box;transform-origin:617px 76px;animation:pinturaStep .65s ease-in-out infinite alternate}.pintura .painter-leg-right{transform-box:view-box;transform-origin:627px 76px;animation:pinturaStep .65s ease-in-out infinite alternate-reverse}@keyframes pinturaWalk{0%,8%{transform:translateX(-340px)}18%,28%{transform:translateX(-230px)}38%,48%{transform:translateX(-100px)}58%,68%{transform:translateX(40px)}78%,88%{transform:translateX(190px)}96%,100%{transform:translateX(260px)}}@keyframes pinturaFill{0%,8%{transform:scaleX(0)}18%,28%{transform:scaleX(.22)}38%,48%{transform:scaleX(.43)}58%,68%{transform:scaleX(.66)}78%,88%{transform:scaleX(.88)}96%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}@keyframes pinturaStep{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}@media(max-width:1400px){.pintura .heading{grid-template-columns:minmax(240px,.8fr) minmax(300px,1.2fr)}.pintura .heading>.filters,.pintura .heading>.chip{grid-column:1 / -1;grid-row:2;justify-content:flex-end}}@media(max-width:600px){.pintura .heading{grid-template-columns:minmax(0,1fr);gap:12px}.pintura .heading>div:not(.refinery):not(.filters){grid-column:1;grid-row:1}.pintura .heading>.refinery{grid-column:1;grid-row:2;height:112px}.pintura .heading>.filters,.pintura .heading>.chip{grid-column:1;grid-row:3;justify-content:flex-start}}@media(prefers-reduced-motion:reduce){.pintura .walking-painter,.pintura .painter-leg-left,.pintura .painter-leg-right,.pintura .paint-reveal{animation:none}.pintura .paint-reveal{transform:scaleX(1)}}
+			.pintura .complete-table{max-height:420px;overflow:auto}.pintura .complete-table table{min-width:2450px}.pintura .complete-table thead th{position:sticky;top:0;background:#edf4f9;z-index:1}.pintura .complete-table td{max-width:330px;white-space:normal}
+			/* Keep dashboard cards readable when Power BI scales the report to a narrower viewport. */
+			@media(max-width:1200px){.pintura .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pintura .left,.pintura .trend,.pintura .summary,.pintura .areas{grid-column:span 1}.pintura .history{grid-column:1/-1}.pintura .exec .amount{font-size:clamp(16px,2.2vw,30px)}}
+			@media(max-width:700px){.pintura .grid{grid-template-columns:minmax(0,1fr)}.pintura .left,.pintura .trend,.pintura .summary,.pintura .areas,.pintura .history{grid-column:1}.pintura .history{order:5}.pintura .summary{order:3}.pintura .areas{order:4}.pintura .exec .amount{font-size:clamp(16px,5vw,26px)}}
+			</style>"
+		displayFolder: 03 Visual HTML
+		lineageTag: 33fb7d76-e067-4f6c-b712-d403c955f299
+
+	measure 'HTML Dashboard Pintura' =
+			VAR N = [Fechamentos de OS]
+			VAR Executado = [Valor Executado Informado]
+			VAR TotalInformado = [Valor Total Informado]
+			VAR Metragem = [Metragem Informada]
+			VAR Inicio = MIN ( f_os_fechamento[DataFechamento] )
+			VAR Fim = MAX ( f_os_fechamento[DataFechamento] )
+			VAR Periodo = IF ( N=0, "Sem registros para os filtros selecionados",
+			 FORMAT ( Inicio, "MMM/yyyy", "pt-BR" ) & IF ( Inicio<>Fim, " a " & FORMAT ( Fim, "MMM/yyyy", "pt-BR" ), "" )
+			 & " · " & FORMAT ( N, "#,##0", "pt-BR" ) & " fechamentos" )
+			VAR PorMes = FILTER (
+			 ADDCOLUMNS ( VALUES ( d_calendario[AnoMes] ),
+			 "__Exec", CALCULATE ( [Valor Executado Informado] ),
+			 "__Rotulo", CALCULATE ( MIN ( d_calendario[MesRotulo] ) ) ), NOT ISBLANK ( [__Exec] ) )
+			VAR MaxMes = MAXX ( PorMes, [__Exec] )
+			VAR MediaMensalContrato = [Media Mensal Contrato]
+			VAR EscalaMes = MAX ( MaxMes, MediaMensalContrato )
+			VAR UltimoMes = MAXX ( PorMes, d_calendario[AnoMes] )
+			VAR MesesHTML = IF ( N=0, "<p class='empty'>Sem registros.</p>",
+			 CONCATENATEX ( PorMes,
+			 "<div class='col " & IF ( d_calendario[AnoMes]=UltimoMes, "last", "" ) & "'><span class='bar-value'>"
+			 & FORMAT ( DIVIDE ( [__Exec], 1000000 ), "0.00", "pt-BR" )
+			 & "</span><div class='bar' style='height:" & FORMAT ( MAX ( 1, DIVIDE ( [__Exec],EscalaMes,0 ) * 175 ), "0", "en-US" )
+			 & "px'></div><span class='bar-label'>" & [__Rotulo] & "</span></div>", "", d_calendario[AnoMes], ASC ) )
+			VAR MediaLinhaHTML = IF ( N=0, "",
+			 "<div class='chart-average' style='bottom:" & FORMAT ( 22 + DIVIDE ( MediaMensalContrato, EscalaMes, 0 ) * 175, "0", "en-US" )
+			 & "px'><span>Média contrato: " & FORMAT ( MediaMensalContrato, "R$ #,##0.00", "pt-BR" ) & "/mês</span></div>" )
+			VAR PorArea = FILTER (
+			 ADDCOLUMNS ( VALUES ( d_area[Area] ), "__Exec", CALCULATE ( [Valor Executado Informado] ) ),
+			 NOT ISBLANK ( [__Exec] ) )
+			VAR AreasHTML = IF ( N=0, "<p class='empty'>Sem registros.</p>",
+			 CONCATENATEX ( TOPN ( 4, PorArea, [__Exec], DESC, d_area[Area], ASC ),
+			 VAR A = SUBSTITUTE ( SUBSTITUTE ( SUBSTITUTE ( d_area[Area], "&", "&amp;" ), "<", "&lt;" ), ">", "&gt;" )
+			 VAR P = DIVIDE ( [__Exec], Executado, 0 )
+			 RETURN "<div class='area'><div class='area-label'><span>" & A & "</span><strong>" & FORMAT ( P, "0.0%", "pt-BR" )
+			 & "</strong></div><div class='track'><div class='fill' style='width:" & FORMAT ( P*100, "0.00", "en-US" )
+			 & "%'></div></div><div class='area-amount'>" & FORMAT ( [__Exec], "R$ #,##0.00", "pt-BR" ) & "</div></div>",
+			 "", [__Exec], DESC, d_area[Area], ASC ) )
+			VAR LinhasHTML = IF ( N=0, "<tr><td colspan='17'>Nenhuma OS encontrada.</td></tr>",
+			 CONCATENATEX ( f_os_fechamento, "<tr>"
+			 & "<td>" & SUBSTITUTE ( SUBSTITUTE ( SUBSTITUTE ( f_os_fechamento[OS], "&", "&amp;" ), "<", "&lt;" ), ">", "&gt;" ) & "</td>"
+			 & "<td>" & FORMAT ( f_os_fechamento[DataFechamento], "MMM/yyyy", "pt-BR" ) & "</td>"
+			 & "<td>" & SUBSTITUTE ( SUBSTITUTE ( SUBSTITUTE ( f_os_fechamento[Area], "&", "&amp;" ), "<", "&lt;" ), ">", "&gt;" ) & "</td>"
+			 & "<td>" & SUBSTITUTE ( SUBSTITUTE ( SUBSTITUTE ( f_os_fechamento[Descricao], "&", "&amp;" ), "<", "&lt;" ), ">", "&gt;" ) & "</td>"
+			 & "<td>" & SUBSTITUTE ( SUBSTITUTE ( SUBSTITUTE ( f_os_fechamento[Solicitante], "&", "&amp;" ), "<", "&lt;" ), ">", "&gt;" ) & "</td>"
+			 & "<td>" & SUBSTITUTE ( SUBSTITUTE ( SUBSTITUTE ( f_os_fechamento[Tag], "&", "&amp;" ), "<", "&lt;" ), ">", "&gt;" ) & "</td>"
+			 & "<td>" & SUBSTITUTE ( SUBSTITUTE ( SUBSTITUTE ( f_os_fechamento[WO], "&", "&amp;" ), "<", "&lt;" ), ">", "&gt;" ) & "</td>"
+			 & "<td>" & FORMAT ( f_os_fechamento[DataInicio], "dd/MM/yyyy", "pt-BR" ) & "</td>"
+			 & "<td>" & FORMAT ( f_os_fechamento[DataFim], "dd/MM/yyyy", "pt-BR" ) & "</td>"
+			 & "<td>" & FORMAT ( f_os_fechamento[ValorTotalInformado], "#,##0.00", "pt-BR" ) & "</td>"
+			 & "<td>" & FORMAT ( f_os_fechamento[ExecutadoInformado], "#,##0.00", "pt-BR" ) & "</td>"
+			 & "<td>" & FORMAT ( f_os_fechamento[MetragemInformada], "#,##0.00", "pt-BR" ) & "</td>"
+			 & "<td>" & FORMAT ( f_os_fechamento[QuantidadeItens], "#,##0", "pt-BR" ) & "</td>"
+			 & "<td>" & FORMAT ( f_os_fechamento[ValorItens], "#,##0.00", "pt-BR" ) & "</td>"
+			 & "<td>" & FORMAT ( f_os_fechamento[DiferencaItens], "#,##0.00", "pt-BR" ) & "</td>"
+			 & "<td>" & IF ( f_os_fechamento[Conciliado], "Sim", "Conferir" ) & "</td>"
+			 & "<td>" & FORMAT ( f_os_fechamento[LinhaExcel], "#,##0", "pt-BR" ) & "</td>"
+			 & "</tr>", "", f_os_fechamento[ExecutadoInformado], DESC, f_os_fechamento[ChaveOSMes], ASC ) )
+			RETURN [HTML Estilo Pintura] &
+			"<div class='pintura'><header class='top'><div class='brand'><img src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAyNDAgODAiPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIyMzYiIGhlaWdodD0iNzYiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMxNjU3ODgiIHN0cm9rZS13aWR0aD0iMyIvPjx0ZXh0IHg9IjEyMCIgeT0iNTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyOCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxNjU3ODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkVtcHJlc2FYPC90ZXh0Pjwvc3ZnPg==' alt='EmpresaX'><small><b>EMPRESAX</b>PC&amp;S</small></div><nav class='tabs' aria-label='Páginas'><span class='active'>Visão geral</span><span>Fechamentos de OS</span></nav><span class='chip'>Serviços de pintura</span></header>
+			<div class='workspace'><aside class='rail' aria-label='Navegação rápida'><div class='rail-inner'><span class='active'>▦</span><span>▤</span><span>✓</span></div></aside><main><div class='heading'><section class='refinery' aria-label='Ilustração decorativa de funcionário pintando uma refinaria; não representa dados operacionais'><div class='refinery-copy'>Pintura industrial<small>Ilustração decorativa</small></div><svg viewBox='0 0 900 120' role='img' aria-label='Funcionário andando e pintando progressivamente as estruturas da refinaria'><g fill='#e2edf5' stroke='#165788' stroke-width='2' stroke-linejoin='round'><path d='M30 100V65L85 42V65L140 42V100Z'/><rect x='48' y='22' width='12' height='38' rx='2'/><rect x='105' y='12' width='12' height='48' rx='2'/><rect x='218' y='26' width='46' height='74' rx='12'/><ellipse cx='241' cy='26' rx='23' ry='7'/><rect x='354' y='12' width='34' height='88' rx='12'/><ellipse cx='371' cy='12' rx='17' ry='6'/><path d='M350 34H392M350 51H392M350 68H392M350 85H392'/><path d='M481 100V56Q481 32 531 32Q581 32 581 56V100Z'/><ellipse cx='531' cy='56' rx='50' ry='16'/><rect x='666' y='24' width='38' height='76' rx='10'/><path d='M662 45H708M662 65H708M662 85H708'/><path d='M779 100V70L825 53L871 70V100Z'/></g><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M140 81H187V45H218M264 45H316V28H354M388 28H440V72H481M581 72H625V43H666M704 43H746V81H779' stroke='#c3d5e2' stroke-width='10'/><path class='pipe-flow' d='M140 81H187V45H218M264 45H316V28H354M388 28H440V72H481M581 72H625V43H666M704 43H746V81H779' stroke='#0073cf' stroke-width='4'/><path d='M241 100V111H685V100' stroke='#c3d5e2' stroke-width='8'/><path class='pipe-flow secondary' d='M241 100V111H685V100' stroke='#009ea0' stroke-width='3'/><path d='M12 100H888' stroke='#b2c5d3' stroke-width='2'/></g><g fill='#fff' stroke='#165788' stroke-width='2'><circle cx='187' cy='66' r='5'/><circle cx='440' cy='49' r='5'/><circle cx='625' cy='58' r='5'/></g><defs><clipPath id='pinturaStructures'><path d='M30 100V65L85 42V65L140 42V100Z M218 100V26Q241 12 264 26V100Z M354 100V12Q371 0 388 12V100Z M481 100V56Q481 32 531 32Q581 32 581 56V100Z M666 100V24Q685 10 704 24V100Z M779 100V70L825 53L871 70V100Z'/></clipPath></defs><g clip-path='url(#pinturaStructures)'><rect class='paint-reveal' x='0' y='36' width='900' height='65' fill='#0073cf' opacity='.42' style='transform-origin:0px 0px'/></g><g class='painting-scene'><g class='walking-painter'><g stroke='#165788' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><g class='painter-leg-left'><path d='M610 73L606 100H617L621 76Z' fill='#165788'/><path d='M606 100L601 108H618' fill='none' stroke-width='4'/></g><g class='painter-leg-right'><path d='M621 76L625 100H636L630 73Z' fill='#165788'/><path d='M628 100L630 108H644' fill='none' stroke-width='4'/></g><path d='M608 46Q620 42 631 48L636 76H605Z' fill='#0073cf'/><path d='M613 47V72M626 47L630 72' stroke='#fff' stroke-width='3'/><circle cx='618' cy='35' r='10' fill='#eed2b6'/><path d='M606 33Q606 19 617 19Q630 19 630 33Z' fill='#ec7408'/><path d='M603 33H633M618 20V28' fill='none' stroke='#ec7408' stroke-width='3'/><path d='M631 50L647 67L655 65' fill='none' stroke='#0073cf' stroke-width='7'/><path d='M655 65Q669 91 654 109H679' fill='none' stroke='#818a8f' stroke-width='2'/></g><g class='painter-arm' stroke-linecap='round' stroke-linejoin='round'><path d='M621 56L603 60L588 51' fill='none' stroke='#0073cf' stroke-width='8'/><circle cx='588' cy='51' r='4' fill='#eed2b6'/><path d='M586 51L578 48M578 44V54' fill='none' stroke='#165788' stroke-width='3'/><path class='paint-spray' d='M575 47L543 36M575 49L540 49M575 51L543 64' fill='none' stroke='#0073cf' stroke-width='2'/></g><g stroke='#165788' stroke-width='2'><rect x='674' y='89' width='15' height='19' rx='3' fill='#e2edf5'/><path d='M676 90V86Q681 80 687 86V90' fill='none'/><path d='M677 99H686' stroke='#0073cf' stroke-width='4'/></g></g></g></svg></section><div><p class='eyebrow'>Controle de serviços</p><h1>Consumo de <span>pintura</span></h1><p class='subtitle' id='period'>"
+			 & Periodo
+			 & "</p></div><span class='chip'>Filtros nos segmentadores do relatório</span></div>
+			<div id='overview'><section class='panel executive'><h2>Análise executiva <span class='help' tabindex='0' title='Resumo factual dos valores, OS, concentração por área e diferenças de itens no recorte selecionado.' aria-label='Resumo factual dos valores, OS, concentração por área e diferenças de itens no recorte selecionado.'>i</span></h2><p id='executive-summary'>"
+			 & SUBSTITUTE ( SUBSTITUTE ( SUBSTITUTE ( [Resumo Executivo Pintura], "&", "&amp;" ), "<", "&lt;" ), ">", "&gt;" )
+			 & "</p></section><div class='grid'><div class='left'><section class='panel'><div class='panel-head'><div><h2>Total financeiro informado <span class='help' tabindex='0' title='Soma do valor total informado na linha de cabeçalho de cada OS e competência. Não representa necessariamente orçamento aprovado ou pagamento recebido.' aria-label='Soma do valor total informado na linha de cabeçalho de cada OS e competência. Não representa necessariamente orçamento aprovado ou pagamento recebido.'>i</span></h2><p>Consolidado por OS e fechamento</p></div><span class='round'>↗</span></div><div class='exec'><div class='exec-meta'><span>SERVIÇOS DE PINTURA</span><span>R$</span></div><div><p>Valor total registrado nas OS</p><div class='amount' id='exec'>"
+			 & IF ( N=0, "Sem informação", FORMAT ( TotalInformado, "R$ #,##0.00", "pt-BR" ) )
+			 & "</div></div><small id='count'>"
+			 & FORMAT ( N, "#,##0", "pt-BR" )
+			 & " fechamentos no período</small></div></section><section class='panel small-metric'><div><p>Total de área pintada informada <span class='help' tabindex='0' title='Soma da metragem de cabeçalho. Pode incluir etapas e demãos sobre a mesma superfície.' aria-label='Soma da metragem de cabeçalho. Pode incluir etapas e demãos sobre a mesma superfície.'>i</span></p><div class='metric'><span id='sqm'>"
+			 & IF ( N=0, "—", FORMAT ( Metragem, "#,##0", "pt-BR" ) )
+			 & "</span><span class='unit'>m²</span></div></div><span class='chip'>Por OS</span></section></div>
+			<section class='panel trend'><div class='panel-head'><div><h2>Execução por mês <span class='help' tabindex='0' title='Distribuição do valor executado pela competência FECHAMENTO, que não é o dia efetivo de conclusão.' aria-label='Distribuição do valor executado pela competência FECHAMENTO, que não é o dia efetivo de conclusão.'>i</span></h2><p>Valor executado informado no fechamento</p></div><span class='chip'>Mensal</span></div><div class='chart-meta'><span>Valores em R$ milhões</span><span id='chart-sum'>"
+			 & IF ( N=0, "Sem informação", FORMAT ( Executado, "R$ #,##0.00", "pt-BR" ) )
+			 & "</span></div><div class='chart' id='chart'>"
+			 & MesesHTML
+			 & MediaLinhaHTML
+			 & "</div><p class='chart-note'>Linha de referência: contrato de R$ 24 milhões distribuído por 60 meses. Competência do campo Fechamento da base.</p></section>
+			<section class='panel summary'><div class='panel-head'><div><h2>Resumo do período <span class='help' tabindex='0' title='Reúne variação mensal, quantidade de fechamentos e relação entre valor e metragem.' aria-label='Reúne variação mensal, quantidade de fechamentos e relação entre valor e metragem.'>i</span></h2><p>Indicadores gerenciais</p></div><span class='round'>▤</span></div><h2>Variação mensal <span class='help' tabindex='0' title='Último mês com registros no recorte versus o mês imediatamente anterior, mantendo a área. O mês anterior pode estar fora do filtro de competência. Sem base anterior ou valor anterior zero, não há comparação. Variação não comprova economia.' aria-label='Último mês com registros no recorte versus o mês imediatamente anterior, mantendo a área. O mês anterior pode estar fora do filtro de competência. Sem base anterior ou valor anterior zero, não há comparação. Variação não comprova economia.'>i</span></h2><div class='total' id='variation'>"
+			 & IF ( ISBLANK ( [Variacao Mensal Execucao] ), "Sem comparação", FORMAT ( [Variacao Mensal Execucao], "0.00%", "pt-BR" ) )
+			 & "</div><span class='caption' id='variation-period'>"
+			 & [Periodo Comparacao Mensal]
+			 & "</span><div style='margin-top:24px'><h2>Fechamentos de OS <span class='help' tabindex='0' title='Quantidade de combinações OS e competência. Uma OS pode aparecer em mais de um mês.' aria-label='Quantidade de combinações OS e competência. Uma OS pode aparecer em mais de um mês.'>i</span></h2><div class='metric' id='closures'>"
+			 & FORMAT ( N, "#,##0", "pt-BR" )
+			 & "</div></div><div style='margin-top:24px'><h2>Valor por m² informado <span class='help' tabindex='0' title='Valor executado dividido pela metragem informada. Não mede rendimento de tinta nem custo por superfície física única.' aria-label='Valor executado dividido pela metragem informada. Não mede rendimento de tinta nem custo por superfície física única.'>i</span></h2><div class='metric' id='cost'>"
+			 & IF ( ISBLANK ( [Executado por m2 Informado] ), "Sem informação", FORMAT ( [Executado por m2 Informado], "R$ #,##0.00", "pt-BR" ) )
+			 & "</div></div></section>
+			<section class='panel history'><div class='panel-head'><div><h2>Tabela completa de OS <span class='help' tabindex='0' title='Todos os fechamentos de OS do recorte, ordenados por valor executado. Uma OS pode aparecer em competências diferentes. Role horizontalmente para consultar as colunas.' aria-label='Todos os fechamentos de OS do recorte, ordenados por valor executado. Uma OS pode aparecer em competências diferentes. Role horizontalmente para consultar as colunas.'>i</span></h2><p>Todos os fechamentos do recorte · role para consultar as colunas</p></div><span class='chip'>Tabela completa</span></div><div class='table-wrap complete-table'><table><thead><tr><th>OS</th><th>Competência</th><th>Área</th><th>Descrição</th><th>Solicitante</th><th>TAG</th><th>WO/ST/EDAP</th><th>Início</th><th>Fim</th><th>Total informado (R$)</th><th>Executado (R$)</th><th>Área informada (m²)</th><th>Linhas de itens</th><th>Itens disponíveis (R$)</th><th>Diferença OS − itens (R$)</th><th>Conciliado</th><th>Linha Excel</th></tr></thead><tbody id='os-rows'>"
+			 & LinhasHTML
+			 & "</tbody></table></div></section>
+			<section class='panel areas'><div class='panel-head'><div><h2>Execução por área <span class='help' tabindex='0' title='Ranking das quatro áreas com maior valor executado. Percentuais calculados sobre toda a execução do recorte, usando ÁREA.' aria-label='Ranking das quatro áreas com maior valor executado. Percentuais calculados sobre toda a execução do recorte, usando ÁREA.'>i</span></h2><p>Participação no período</p></div><span class='round'>↗</span></div><div id='areas'>"
+			 & AreasHTML
+			 & "</div><p class='area-note'>Classificação do campo Área. Área Base permanece no detalhe para conferência.</p></section></div><footer class='foot'><span>Valores informados por OS/mês. Metragem pode incluir etapas e demãos.</span><span>Base registrada. Conferência por OS/mês.</span></footer></div></main></div></div>"
+		displayFolder: 03 Visual HTML
+		lineageTag: 1f3d443c-72fb-4752-9466-0ee36c0e5b50
+
+	measure 'Resumo Executivo Pintura' =
+			
+			VAR TotalFechamentos =
+			    [Fechamentos de OS]
+			VAR ValorExecutado =
+			    [Valor Executado Informado]
+			VAR TotalOS =
+			    [OS Distintas]
+			VAR FechamentosComDiferenca =
+			    [Fechamentos com Diferenca]
+			VAR DataInicial =
+			    MIN ( f_os_fechamento[DataFechamento] )
+			VAR DataFinal =
+			    MAX ( f_os_fechamento[DataFechamento] )
+			VAR Periodo =
+			    FORMAT ( DataInicial, "MMM/yyyy", "pt-BR" )
+			        & IF (
+			            DataInicial <> DataFinal,
+			            " a " & FORMAT ( DataFinal, "MMM/yyyy", "pt-BR" ),
+			            ""
+			        )
+			VAR AreasComExecucao =
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( d_area[Area] ),
+			            "__ValorExecutado", CALCULATE ( [Valor Executado Informado] )
+			        ),
+			        NOT ISBLANK ( [__ValorExecutado] )
+			    )
+			VAR AreaLider =
+			    TOPN ( 1, AreasComExecucao, [__ValorExecutado], DESC, d_area[Area], ASC )
+			VAR NomeAreaLider =
+			    CONCATENATEX ( AreaLider, d_area[Area], "" )
+			VAR ParticipacaoAreaLider =
+			    DIVIDE ( MAXX ( AreaLider, [__ValorExecutado] ), ValorExecutado )
+			RETURN
+			    IF (
+			        TotalFechamentos = 0,
+			        "Sem registros para os filtros selecionados.",
+			        "No período de "
+			            & Periodo
+			            & ", foram registrados "
+			            & FORMAT ( ValorExecutado, "R$ #,##0.00", "pt-BR" )
+			            & " executados em "
+			            & FORMAT ( TotalOS, "#,##0", "pt-BR" )
+			            & " OS e "
+			            & FORMAT ( TotalFechamentos, "#,##0", "pt-BR" )
+			            & " fechamentos. A área com maior consumo foi "
+			            & NomeAreaLider
+			            & ", com "
+			            & FORMAT ( ParticipacaoAreaLider, "0.0%", "pt-BR" )
+			            & " do valor consumido. Há "
+			            & FORMAT ( FechamentosComDiferenca, "#,##0", "pt-BR" )
+			            & " fechamentos com diferença de conciliação."
+			    )
+		displayFolder: 01 Indicadores
+		lineageTag: d5a386f7-30f8-4cdd-9d85-3ed50917674f
+
+	/// Média teórica do contrato de R$ 24 milhões ao longo de 60 meses; não varia com filtros.
+	measure 'Media Mensal Contrato' = DIVIDE ( 24000000, 60 )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: 01 Indicadores
+		lineageTag: 2c23d63c-0cae-43c8-9def-93ddbe6ea994
+
+	measure 'Custo Executado por m²' =
+			
+			DIVIDE (
+			    [Valor Executado Informado],
+			    [Metragem Informada]
+			)
+		displayFolder: 01 Indicadores
+		lineageTag: 731dba4e-1426-4130-9f7f-925387bb96f6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Mês de referência (aaaa-mm): o último mês com fechamento dentro do período filtrado (segmentador de período em d_calendario[Data] ou coluna clicada), contando todas as áreas e TAGs; sem fechamento no período, o último mês do período. Sem filtro = último mês da base. Área e TAG não mudam o mês.
+	measure 'AnoMes Referencia' =
+			VAR UltimaComFechamento = CALCULATE ( MAX ( f_os_fechamento[DataFechamento] ), REMOVEFILTERS ( d_area ), REMOVEFILTERS ( f_os_fechamento[Area] ), REMOVEFILTERS ( f_os_fechamento[Tag] ) )
+			VAR UltimaDoPeriodo = MAX ( d_calendario[Data] )
+			RETURN
+			    FORMAT ( COALESCE ( UltimaComFechamento, UltimaDoPeriodo ), "yyyy-MM", "en-US" )
+		displayFolder: 03 Visao Geral
+		lineageTag: af745761-35a1-4133-8009-a5b0c61a68e2
+
+	/// Primeiro dia do mês de referência.
+	measure 'Data Mes Referencia' =
+			VAR A = [AnoMes Referencia]
+			RETURN
+			    DATE ( VALUE ( LEFT ( A, 4 ) ), VALUE ( RIGHT ( A, 2 ) ), 1 )
+		formatString: dd/MM/yyyy
+		displayFolder: 03 Visao Geral
+		lineageTag: 07ba63de-96e6-44b4-aa73-735c98d78684
+
+	/// Rótulo do mês de referência, ex.: Out/2026 (abreviação fixa, não depende da cultura do servidor).
+	measure 'Rotulo Mes Referencia' =
+			VAR D = [Data Mes Referencia]
+			RETURN
+			    MID ( "JanFevMarAbrMaiJunJulAgoSetOutNovDez", ( MONTH ( D ) - 1 ) * 3 + 1, 3 ) & "/" & YEAR ( D )
+		displayFolder: 03 Visao Geral
+		lineageTag: e3043e11-9aaf-4335-a53c-ebfdb74641d6
+
+	/// Mês anterior ao de referência (aaaa-mm), pelo calendário.
+	measure 'AnoMes Anterior' = FORMAT ( EDATE ( [Data Mes Referencia], -1 ), "yyyy-MM", "en-US" )
+		displayFolder: 03 Visao Geral
+		lineageTag: 7f8fe336-e538-4aee-a663-1150a9d6217f
+
+	/// Verdadeiro se há fechamento (de qualquer área) no mês anterior ao de referência; falso no primeiro mês da base.
+	measure 'Existe Mes Anterior' =
+			VAR Ant = [AnoMes Anterior]
+			RETURN
+			    CALCULATE ( COUNTROWS ( f_os_fechamento ), REMOVEFILTERS (), d_calendario[AnoMes] = Ant ) > 0
+		displayFolder: 03 Visao Geral
+		lineageTag: 1f3a83c5-2caa-45cb-b93d-ab6a7cd67346
+
+	/// Rótulo do último mês com fechamento na base (ignora filtros).
+	measure 'Rotulo Ultimo Mes' =
+			VAR D = CALCULATE ( MAX ( f_os_fechamento[DataFechamento] ), REMOVEFILTERS () )
+			RETURN
+			    MID ( "JanFevMarAbrMaiJunJulAgoSetOutNovDez", ( MONTH ( D ) - 1 ) * 3 + 1, 3 ) & "/" & YEAR ( D )
+		displayFolder: 03 Visao Geral
+		lineageTag: f199b400-ff56-4dc6-a977-7ed988ba98f8
+
+	/// Valor executado do mês de referência, respeitando área e TAG. Na linha das barras por área (eixo p_area[AreaRotulo] e/ou p_area[Area]), usa a área da linha no lugar do filtro de área.
+	measure 'Executado Mes Ref' =
+			VAR Ref = [AnoMes Referencia]
+			RETURN
+			    IF (
+			        ISFILTERED ( p_area[Area] ) || ISFILTERED ( p_area[AreaRotulo] ),
+			        CALCULATE ( [Valor Executado Informado], REMOVEFILTERS ( d_calendario ), d_calendario[AnoMes] = Ref, REMOVEFILTERS ( d_area ), TREATAS ( VALUES ( p_area[Area] ), d_area[Area] ) ),
+			        CALCULATE ( [Valor Executado Informado], REMOVEFILTERS ( d_calendario ), d_calendario[AnoMes] = Ref )
+			    )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: 03 Visao Geral
+		lineageTag: db208f5e-29e8-4dd6-843e-bddcc2d515ec
+
+	/// m² executados no mês de referência, respeitando área e TAG. Na linha das barras por área (eixo p_area[AreaRotulo] e/ou p_area[Area]), usa a área da linha no lugar do filtro de área.
+	measure 'Metragem Mes Ref' =
+			VAR Ref = [AnoMes Referencia]
+			RETURN
+			    IF (
+			        ISFILTERED ( p_area[Area] ) || ISFILTERED ( p_area[AreaRotulo] ),
+			        CALCULATE ( [Metragem Informada], REMOVEFILTERS ( d_calendario ), d_calendario[AnoMes] = Ref, REMOVEFILTERS ( d_area ), TREATAS ( VALUES ( p_area[Area] ), d_area[Area] ) ),
+			        CALCULATE ( [Metragem Informada], REMOVEFILTERS ( d_calendario ), d_calendario[AnoMes] = Ref )
+			    )
+		formatString: #,##0.00
+		displayFolder: 03 Visao Geral
+		lineageTag: 7f11d4e8-913e-45b3-8ba2-b55033971e6b
+
+	/// Fechamentos de OS (cabeçalhos) no mês de referência, respeitando área e TAG. Na linha das barras por área (eixo p_area[AreaRotulo] e/ou p_area[Area]), usa a área da linha no lugar do filtro de área.
+	measure 'Fechamentos Mes Ref' =
+			VAR Ref = [AnoMes Referencia]
+			RETURN
+			    IF (
+			        ISFILTERED ( p_area[Area] ) || ISFILTERED ( p_area[AreaRotulo] ),
+			        CALCULATE ( [Fechamentos de OS], REMOVEFILTERS ( d_calendario ), d_calendario[AnoMes] = Ref, REMOVEFILTERS ( d_area ), TREATAS ( VALUES ( p_area[Area] ), d_area[Area] ) ),
+			        CALCULATE ( [Fechamentos de OS], REMOVEFILTERS ( d_calendario ), d_calendario[AnoMes] = Ref )
+			    )
+		formatString: #,##0
+		displayFolder: 03 Visao Geral
+		lineageTag: 080c3d4f-0d3a-42bd-89d0-dad29755a14f
+
+	/// Custo por m² (executado ÷ m²) do mês de referência, respeitando o filtro de área.
+	measure 'Custo m2 Mes Ref' = DIVIDE ( [Executado Mes Ref], [Metragem Mes Ref] )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: 03 Visao Geral
+		lineageTag: 20b3ff15-e3a3-471b-bd6d-ee2bb6d34fcf
+
+	/// Valor executado do mês anterior ao de referência, respeitando o filtro de área.
+	measure 'Executado Mes Anterior' =
+			VAR Ref = [AnoMes Anterior]
+			RETURN
+			    CALCULATE ( [Valor Executado Informado], REMOVEFILTERS ( d_calendario ), d_calendario[AnoMes] = Ref )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: 03 Visao Geral
+		lineageTag: 1c43e5fe-da41-4d28-a75f-ecf3a91f8df2
+
+	/// m² executados no mês anterior ao de referência, respeitando o filtro de área.
+	measure 'Metragem Mes Anterior' =
+			VAR Ref = [AnoMes Anterior]
+			RETURN
+			    CALCULATE ( [Metragem Informada], REMOVEFILTERS ( d_calendario ), d_calendario[AnoMes] = Ref )
+		formatString: #,##0.00
+		displayFolder: 03 Visao Geral
+		lineageTag: f24266dc-6bbf-40d3-8bac-0ff66e197df3
+
+	/// Custo por m² do mês anterior ao de referência, respeitando o filtro de área.
+	measure 'Custo m2 Mes Anterior' = DIVIDE ( [Executado Mes Anterior], [Metragem Mes Anterior] )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: 03 Visao Geral
+		lineageTag: 202461a1-2fad-4491-895e-99c00ebab848
+
+	/// Valor executado ignorando área e TAG (mantém o período/mês). Contorno/total das colunas mensais.
+	measure 'Executado Todas Areas' = CALCULATE ( [Valor Executado Informado], REMOVEFILTERS ( d_area ), REMOVEFILTERS ( f_os_fechamento[Area] ), REMOVEFILTERS ( f_os_fechamento[Tag] ) )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: 03 Visao Geral
+		lineageTag: 47ce68bf-1d78-459a-a846-a01cca65162b
+
+	/// Consumo (valor executado) do mês de referência somando todas as áreas e TAGs; ignora área e TAG. É o que se compara com a média do contrato (cartão 1).
+	measure 'Consumo Mes Ref Contrato' =
+			VAR Ref = [AnoMes Referencia]
+			RETURN
+			    CALCULATE ( [Valor Executado Informado], REMOVEFILTERS ( d_calendario ), REMOVEFILTERS ( d_area ), REMOVEFILTERS ( f_os_fechamento[Area] ), REMOVEFILTERS ( f_os_fechamento[Tag] ), d_calendario[AnoMes] = Ref )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: 03 Visao Geral
+		lineageTag: 48acf4a8-2ee0-4a9d-b864-1e8a30f1dac5
+
+	/// Consumo do mês de referência (todas as áreas) menos a média mensal do contrato. Negativo = abaixo da média.
+	measure 'Desvio vs Media Mes Ref' =
+			VAR C = [Consumo Mes Ref Contrato]
+			RETURN
+			    IF ( ISBLANK ( C ), BLANK (), C - [Media Mensal Contrato] )
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: 03 Visao Geral
+		lineageTag: 01ea7c01-2cac-4ef5-b8f1-ed32932b7710
+
+	/// Consumo do mês de referência (todas as áreas) como % da média mensal do contrato.
+	measure 'Pct da Media Mes Ref' = DIVIDE ( [Consumo Mes Ref Contrato], [Media Mensal Contrato] )
+		formatString: 0.0%
+		displayFolder: 03 Visao Geral
+		lineageTag: 88ac0756-0c68-4be7-92c1-e525788ca6e5
+
+	/// Consumo do mês (todas as áreas) como % da média mensal do contrato; uma linha por mês no gráfico de colunas.
+	measure 'Pct da Media Mes' = DIVIDE ( [Executado Todas Areas], [Media Mensal Contrato] )
+		formatString: 0.0%
+		displayFolder: 03 Visao Geral
+		lineageTag: 17fabe9a-1303-4058-9129-2c570917a49c
+
+	/// Texto da anotação do gráfico de colunas, ex.: 92,4% da média. O visual desenha só no mês de referência/selecionado.
+	measure 'Texto Pct da Media' =
+			VAR P = [Pct da Media Mes]
+			RETURN
+			    IF ( ISBLANK ( P ), BLANK (), FORMAT ( P, "0.0%", "pt-BR" ) & " da média" )
+		displayFolder: 03 Visao Geral
+		lineageTag: 5bf6a33a-ae8b-4db9-b705-90df7e425177
+
+	/// 1 no último mês com fechamento do período selecionado (todas as áreas e TAGs) = coluna destacada sem clique; 0 nos demais; vazio em meses sem dados.
+	measure 'Flag Ultimo Mes' =
+			VAR Ultima = CALCULATE ( MAX ( f_os_fechamento[DataFechamento] ), ALLSELECTED ( d_calendario ), REMOVEFILTERS ( d_area ), REMOVEFILTERS ( f_os_fechamento[Area] ), REMOVEFILTERS ( f_os_fechamento[Tag] ) )
+			RETURN
+			    IF (
+			        ISBLANK ( [Executado Todas Areas] ),
+			        BLANK (),
+			        IF ( MAX ( d_calendario[AnoMes] ) = FORMAT ( Ultima, "yyyy-MM", "en-US" ), 1, 0 )
+			    )
+		formatString: 0
+		displayFolder: 03 Visao Geral
+		lineageTag: 3b577e0a-5347-4f4d-990b-9cde6097f833
+
+	/// Valor executado do mês de referência da área da linha (eixo p_area[AreaRotulo] ou p_area[Area] nas barras, ou d_area); respeita a TAG. Igual a [Executado Mes Ref].
+	measure 'Executado Area Mes Ref' = [Executado Mes Ref]
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		displayFolder: 03 Visao Geral
+		lineageTag: 117179ab-9020-4895-936d-9ebb79fb3124
+
+	/// Participação da área no consumo do mês de referência (todas as áreas).
+	measure 'Pct do Mes por Area' = DIVIDE ( [Executado Area Mes Ref], [Consumo Mes Ref Contrato] )
+		formatString: 0.0%
+		displayFolder: 03 Visao Geral
+		lineageTag: d4b6877a-42b3-4b56-b223-d6a020751c3b
+
+	/// Posição da área por valor executado no mês de referência (1 = maior), entre as áreas de p_area; respeita a TAG. Vazio se a área não tem fechamento no mês.
+	measure 'Rank Area Mes Ref' =
+			IF (
+			    ISBLANK ( [Executado Area Mes Ref] ),
+			    BLANK (),
+			    RANKX ( ALL ( p_area ), [Executado Area Mes Ref], , DESC, SKIP )
+			)
+		formatString: 0
+		displayFolder: 03 Visao Geral
+		lineageTag: 4edb4e61-080f-4b08-aa49-b27afc1676a3
+
+	/// Destaque das barras por área: 1 = área escolhida no segmentador de área (d_area[AreaRotulo] ou d_area[Area]), 0 = demais (esmaecer); vazio sem filtro de área. Use com o eixo p_area[AreaRotulo] (ou p_area[Area]) e com o segmentador de área filtrando o visual de barras.
+	measure 'Flag Area Selecionada' =
+			VAR Linha = SELECTEDVALUE ( p_area[Area] )
+			VAR FiltroArea = ISFILTERED ( d_area[Area] ) || ISFILTERED ( d_area[AreaRotulo] )
+			RETURN
+			    IF ( ISBLANK ( Linha ) || NOT FiltroArea, BLANK (), IF ( Linha IN VALUES ( d_area[Area] ), 1, 0 ) )
+		formatString: 0
+		displayFolder: 03 Visao Geral
+		lineageTag: 5f61b34d-96b7-4cbb-affa-71839dfbf9e5
+
+	/// Etiqueta dos cartões 2 a 4: área e/ou TAG filtradas (ex.: Asset Integrity · TAG EQ-353-PIN-01); vazio sem filtro. Igual a [Rotulo Recorte].
+	measure 'Tag Area Selecionada' = [Rotulo Recorte]
+		displayFolder: 03 Visao Geral
+		lineageTag: e83bcbba-91a8-4676-921f-4cfda07ccd79
+
+	/// Área filtrada no segmentador, pelo rótulo de exibição (d_area[AreaRotulo], ex.: Asset Integrity), ou "várias áreas"; vazio sem filtro de área. Vale com o segmentador em d_area[AreaRotulo] ou d_area[Area].
+	measure 'Rotulo Area Filtrada' =
+			VAR FiltroArea = ISFILTERED ( d_area[Area] ) || ISFILTERED ( d_area[AreaRotulo] )
+			VAR Sel = VALUES ( d_area[AreaRotulo] )
+			VAR AreaFato = SELECTEDVALUE ( f_os_fechamento[Area] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        FiltroArea, IF ( COUNTROWS ( Sel ) = 1, MAXX ( Sel, d_area[AreaRotulo] ), "várias áreas" ),
+			        ISFILTERED ( f_os_fechamento[Area] ), IF ( ISBLANK ( AreaFato ), "várias áreas", COALESCE ( LOOKUPVALUE ( d_area[AreaRotulo], d_area[Area], AreaFato ), AreaFato ) ),
+			        BLANK ()
+			    )
+		displayFolder: 03 Visao Geral
+		lineageTag: 97f4fec3-0a2f-47a0-94d9-ba2ad4395861
+
+	/// TAG filtrada no segmentador ("TAG x", ou "várias tags"); vazio sem filtro de TAG.
+	measure 'Rotulo Tag Filtrada' =
+			VAR Sel = FILTERS ( f_os_fechamento[Tag] )
+			RETURN
+			    IF ( ISFILTERED ( f_os_fechamento[Tag] ), IF ( COUNTROWS ( Sel ) = 1, "TAG " & MAXX ( Sel, f_os_fechamento[Tag] ), "várias tags" ) )
+		displayFolder: 03 Visao Geral
+		lineageTag: e96425b2-f912-4a97-abb3-f7a372a50b7a
+
+	/// Recorte ativo (área pelo rótulo de exibição e/ou TAG), ex.: Asset Integrity · TAG EQ-353-PIN-01; texto vazio sem filtro.
+	measure 'Rotulo Recorte' =
+			VAR A = [Rotulo Area Filtrada]
+			VAR T = [Rotulo Tag Filtrada]
+			RETURN
+			    A & IF ( NOT ISBLANK ( A ) && NOT ISBLANK ( T ), " · " ) & T
+		displayFolder: 03 Visao Geral
+		lineageTag: 16f06952-4a3a-4d80-9889-1757c1d678f4
+
+	/// Período com fechamento dentro do filtro de período (todas as áreas e TAGs), ex.: Jan/2026 a Out/2026; um mês só = Out/2026. Constante dentro das colunas mensais (ALLSELECTED).
+	measure 'Rotulo Periodo' =
+			VAR Ini = CALCULATE ( MIN ( f_os_fechamento[DataFechamento] ), ALLSELECTED ( d_calendario ), REMOVEFILTERS ( d_area ), REMOVEFILTERS ( f_os_fechamento[Area] ), REMOVEFILTERS ( f_os_fechamento[Tag] ) )
+			VAR Fim = CALCULATE ( MAX ( f_os_fechamento[DataFechamento] ), ALLSELECTED ( d_calendario ), REMOVEFILTERS ( d_area ), REMOVEFILTERS ( f_os_fechamento[Area] ), REMOVEFILTERS ( f_os_fechamento[Tag] ) )
+			VAR RotIni = MID ( "JanFevMarAbrMaiJunJulAgoSetOutNovDez", ( MONTH ( Ini ) - 1 ) * 3 + 1, 3 ) & "/" & YEAR ( Ini )
+			VAR RotFim = MID ( "JanFevMarAbrMaiJunJulAgoSetOutNovDez", ( MONTH ( Fim ) - 1 ) * 3 + 1, 3 ) & "/" & YEAR ( Fim )
+			RETURN
+			    IF ( ISBLANK ( Ini ), "sem fechamentos no período", IF ( RotIni = RotFim, RotIni, RotIni & " a " & RotFim ) )
+		displayFolder: 03 Visao Geral
+		lineageTag: 119129e8-c06e-4a08-9c5e-ce156ac8e38a
+
+	/// Etiqueta do cartão 1: indica que o cartão ignora os filtros de área e TAG.
+	measure 'Tag KPI Consumo vs Media' =
+			VAR TemArea = NOT ISBLANK ( [Rotulo Area Filtrada] )
+			VAR TemTag = NOT ISBLANK ( [Rotulo Tag Filtrada] )
+			RETURN
+			    SWITCH ( TRUE (), TemArea && TemTag, "todas as áreas e tags", TemArea, "todas as áreas", TemTag, "todas as tags", "" )
+		displayFolder: 03 Visao Geral
+		lineageTag: 784db2de-866a-48dc-ad50-87b191987908
+
+	/// Frase-resumo do topo: sem recorte, consumo do mês de referência e área que mais concentra (pelo rótulo, ex.: Asset Integrity); com área e/ou TAG, valor do recorte e % do consumo do mês.
+	measure 'Frase Resumo' =
+			VAR Rot = [Rotulo Mes Referencia]
+			VAR Cont = [Consumo Mes Ref Contrato]
+			VAR Atual = [Executado Mes Ref]
+			VAR Recorte = [Rotulo Recorte]
+			VAR Areas = FILTER ( ADDCOLUMNS ( ALL ( p_area ), "@v", [Executado Area Mes Ref] ), NOT ISBLANK ( [@v] ) )
+			VAR Maior = TOPN ( 1, Areas, [@v], DESC, p_area[Area], ASC )
+			VAR NomeMaior = MAXX ( Maior, p_area[AreaRotulo] )
+			VAR ValorMaior = MAXX ( Maior, [@v] )
+			VAR Share = DIVIDE ( Atual, Cont )
+			VAR TxtShare = IF ( Share > 0 && Share < 0.005, "<1%", FORMAT ( Share, "0%", "pt-BR" ) )
+			VAR ValorAtual = COALESCE ( Atual, 0 )
+			RETURN
+			    IF (
+			        ISBLANK ( Cont ),
+			        Rot & ": sem fechamentos no mês de referência.",
+			        IF (
+			            Recorte <> "",
+			            Rot & " · " & Recorte & ": " & IF ( ABS ( ValorAtual ) >= 1000000, "R$ " & FORMAT ( ValorAtual / 1000000, "#,##0.00", "pt-BR" ) & " mi",
+			    IF ( ABS ( ValorAtual ) >= 1000, "R$ " & FORMAT ( ValorAtual / 1000, "#,##0", "pt-BR" ) & " mil",
+			        "R$ " & FORMAT ( ValorAtual, "#,##0", "pt-BR" ) ) ) & ", " & TxtShare & " do consumo do mês.",
+			            Rot & ": consumo de " & IF ( ABS ( Cont ) >= 1000000, "R$ " & FORMAT ( Cont / 1000000, "#,##0.00", "pt-BR" ) & " mi",
+			    IF ( ABS ( Cont ) >= 1000, "R$ " & FORMAT ( Cont / 1000, "#,##0", "pt-BR" ) & " mil",
+			        "R$ " & FORMAT ( Cont, "#,##0", "pt-BR" ) ) ) & "; " & NomeMaior & " concentra " & FORMAT ( DIVIDE ( ValorMaior, Cont ), "0%", "pt-BR" ) & " do mês."
+			        )
+			    )
+		displayFolder: 03 Visao Geral
+		lineageTag: ba1bf2d6-c1fe-4ec4-8544-be9bf6659e9d
+
+	/// Cartão 1 (valor grande): desvio do consumo do mês de referência vs média mensal, com seta. Ex.: ▼ R$ 31 mil.
+	measure 'KPI1 Valor' =
+			VAR D = [Desvio vs Media Mes Ref]
+			RETURN
+			    IF ( ISBLANK ( D ), "—", IF ( D >= 0, "▲ ", "▼ " ) & IF ( ABS ( ABS ( D ) ) >= 1000000, "R$ " & FORMAT ( ABS ( D ) / 1000000, "#,##0.00", "pt-BR" ) & " mi",
+			    IF ( ABS ( ABS ( D ) ) >= 1000, "R$ " & FORMAT ( ABS ( D ) / 1000, "#,##0", "pt-BR" ) & " mil",
+			        "R$ " & FORMAT ( ABS ( D ), "#,##0", "pt-BR" ) ) ) )
+		displayFolder: 03 Visao Geral
+		lineageTag: e097c65a-fd6b-4607-8980-1f0bd651814b
+
+	/// Cartão 1, linha 1: executado do mês e média mensal do contrato.
+	measure 'KPI1 Linha 1' =
+			VAR C = COALESCE ( [Consumo Mes Ref Contrato], 0 )
+			VAR M = [Media Mensal Contrato]
+			RETURN
+			    "Executado " & IF ( ABS ( C ) >= 1000000, "R$ " & FORMAT ( C / 1000000, "#,##0.00", "pt-BR" ) & " mi",
+			    IF ( ABS ( C ) >= 1000, "R$ " & FORMAT ( C / 1000, "#,##0", "pt-BR" ) & " mil",
+			        "R$ " & FORMAT ( C, "#,##0", "pt-BR" ) ) ) & " · média " & IF ( ABS ( M ) >= 1000000, "R$ " & FORMAT ( M / 1000000, "#,##0.00", "pt-BR" ) & " mi",
+			    IF ( ABS ( M ) >= 1000, "R$ " & FORMAT ( M / 1000, "#,##0", "pt-BR" ) & " mil",
+			        "R$ " & FORMAT ( M, "#,##0", "pt-BR" ) ) )
+		displayFolder: 03 Visao Geral
+		lineageTag: 8ce0d42b-02c0-43c5-ae6c-513c72579658
+
+	/// Cartão 1, linha 2: % acima/abaixo da média mensal.
+	measure 'KPI1 Linha 2' =
+			VAR P = [Pct da Media Mes Ref]
+			RETURN
+			    IF ( ISBLANK ( P ), "", FORMAT ( ABS ( P - 1 ), "0.0%", "pt-BR" ) & IF ( P >= 1, " acima", " abaixo" ) & " da média mensal" )
+		displayFolder: 03 Visao Geral
+		lineageTag: 0861f108-8002-49f0-834a-8cc9a2a319b5
+
+	/// Cartão 2 (valor grande): valor executado do mês de referência, respeitando o filtro de área.
+	measure 'KPI2 Valor' =
+			VAR Atual = COALESCE ( [Executado Mes Ref], 0 )
+			RETURN
+			    IF ( ABS ( Atual ) >= 1000000, "R$ " & FORMAT ( Atual / 1000000, "#,##0.00", "pt-BR" ) & " mi",
+			    IF ( ABS ( Atual ) >= 1000, "R$ " & FORMAT ( Atual / 1000, "#,##0", "pt-BR" ) & " mil",
+			        "R$ " & FORMAT ( Atual, "#,##0", "pt-BR" ) ) )
+		displayFolder: 03 Visao Geral
+		lineageTag: ce0d8f2c-565a-4fa0-aef5-4cf001e15c1c
+
+	/// Cartão 2, linha 1: valor do mês anterior (ou aviso de primeiro mês da base).
+	measure 'KPI2 Linha 1' =
+			VAR Prev = COALESCE ( [Executado Mes Anterior], 0 )
+			RETURN
+			    IF ( [Existe Mes Anterior], "mês anterior (" & MID ( "JanFevMarAbrMaiJunJulAgoSetOutNovDez", ( VALUE ( RIGHT ( [AnoMes Anterior], 2 ) ) - 1 ) * 3 + 1, 3 ) & "): " & IF ( ABS ( Prev ) >= 1000000, "R$ " & FORMAT ( Prev / 1000000, "#,##0.00", "pt-BR" ) & " mi",
+			    IF ( ABS ( Prev ) >= 1000, "R$ " & FORMAT ( Prev / 1000, "#,##0", "pt-BR" ) & " mil",
+			        "R$ " & FORMAT ( Prev, "#,##0", "pt-BR" ) ) ), "primeiro mês da base" )
+		displayFolder: 03 Visao Geral
+		lineageTag: 658d0689-20f3-4149-b4d9-d405eb574631
+
+	/// Cartão 2, linha 2: variação absoluta e % contra o mês anterior, em texto com seta (sem cor de alerta: não há meta).
+	measure 'KPI2 Linha 2' =
+			VAR Atual = COALESCE ( [Executado Mes Ref], 0 )
+			VAR Prev = COALESCE ( [Executado Mes Anterior], 0 )
+			RETURN
+			    IF ( NOT [Existe Mes Anterior], "",
+			        IF ( Prev = 0, "sem consumo do mês anterior para comparar",
+			        IF ( Atual >= Prev, "▲ ", "▼ " ) & IF ( ABS ( ABS ( Atual - Prev ) ) >= 1000000, "R$ " & FORMAT ( ABS ( Atual - Prev ) / 1000000, "#,##0.00", "pt-BR" ) & " mi",
+			    IF ( ABS ( ABS ( Atual - Prev ) ) >= 1000, "R$ " & FORMAT ( ABS ( Atual - Prev ) / 1000, "#,##0", "pt-BR" ) & " mil",
+			        "R$ " & FORMAT ( ABS ( Atual - Prev ), "#,##0", "pt-BR" ) ) ) & " · " & FORMAT ( ABS ( DIVIDE ( Atual - Prev, Prev ) ), "0.0%", "pt-BR" ) & IF ( Atual >= Prev, " acima ", " abaixo " ) & "do mês anterior" ) )
+		displayFolder: 03 Visao Geral
+		lineageTag: 7fd751d5-ba20-4035-941b-a0533f48c7b7
+
+	/// Cartão 3 (valor grande): m² executados do mês de referência, respeitando o filtro de área.
+	measure 'KPI3 Valor' =
+			VAR Atual = COALESCE ( [Metragem Mes Ref], 0 )
+			RETURN
+			    FORMAT ( Atual, "#,##0", "pt-BR" ) & " m²"
+		displayFolder: 03 Visao Geral
+		lineageTag: ece9acd6-dba8-4fbc-b710-4882507e4c87
+
+	/// Cartão 3, linha 1: valor do mês anterior (ou aviso de primeiro mês da base).
+	measure 'KPI3 Linha 1' =
+			VAR Prev = COALESCE ( [Metragem Mes Anterior], 0 )
+			RETURN
+			    IF ( [Existe Mes Anterior], "mês anterior (" & MID ( "JanFevMarAbrMaiJunJulAgoSetOutNovDez", ( VALUE ( RIGHT ( [AnoMes Anterior], 2 ) ) - 1 ) * 3 + 1, 3 ) & "): " & FORMAT ( Prev, "#,##0", "pt-BR" ) & " m²", "primeiro mês da base" )
+		displayFolder: 03 Visao Geral
+		lineageTag: 551e1e8d-f313-4b83-8cff-d4c7680785ac
+
+	/// Cartão 3, linha 2: variação absoluta e % contra o mês anterior, em texto com seta (sem cor de alerta: não há meta).
+	measure 'KPI3 Linha 2' =
+			VAR Atual = COALESCE ( [Metragem Mes Ref], 0 )
+			VAR Prev = COALESCE ( [Metragem Mes Anterior], 0 )
+			RETURN
+			    IF ( NOT [Existe Mes Anterior], "",
+			        IF ( Prev = 0, "sem consumo do mês anterior para comparar",
+			        IF ( Atual >= Prev, "▲ ", "▼ " ) & FORMAT ( ABS ( Atual - Prev ), "#,##0", "pt-BR" ) & " m²" & " · " & FORMAT ( ABS ( DIVIDE ( Atual - Prev, Prev ) ), "0.0%", "pt-BR" ) & IF ( Atual >= Prev, " acima ", " abaixo " ) & "do mês anterior" ) )
+		displayFolder: 03 Visao Geral
+		lineageTag: 8e7b7720-3dad-449e-a9f3-9d049093f5c2
+
+	/// Cartão 4 (valor grande): custo por m² do mês de referência, respeitando o filtro de área.
+	measure 'KPI4 Valor' =
+			VAR C = [Custo m2 Mes Ref]
+			RETURN
+			    IF ( ISBLANK ( C ) || [Metragem Mes Ref] = 0, "—", "R$ " & FORMAT ( C, "#,##0.00", "pt-BR" ) )
+		displayFolder: 03 Visao Geral
+		lineageTag: d1077cd4-8283-4d7d-86a3-7bf29d07e3af
+
+	/// Cartão 4, linha 1: custo por m² do mês anterior (ou aviso).
+	measure 'KPI4 Linha 1' =
+			VAR Q = COALESCE ( [Metragem Mes Anterior], 0 )
+			VAR C = [Custo m2 Mes Anterior]
+			RETURN
+			    IF ( [Existe Mes Anterior] && Q > 0, "mês anterior (" & MID ( "JanFevMarAbrMaiJunJulAgoSetOutNovDez", ( VALUE ( RIGHT ( [AnoMes Anterior], 2 ) ) - 1 ) * 3 + 1, 3 ) & "): " & "R$ " & FORMAT ( C, "#,##0.00", "pt-BR" ), "sem mês anterior com m²" )
+		displayFolder: 03 Visao Geral
+		lineageTag: 9b6ec624-3467-4035-9384-5cd9dac42cff
+
+	/// Cartão 4, linha 2: variação do custo por m² contra o mês anterior, em texto com seta.
+	measure 'KPI4 Linha 2' =
+			VAR QAtual = COALESCE ( [Metragem Mes Ref], 0 )
+			VAR QPrev = COALESCE ( [Metragem Mes Anterior], 0 )
+			VAR Atual = [Custo m2 Mes Ref]
+			VAR Prev = [Custo m2 Mes Anterior]
+			RETURN
+			    IF ( NOT [Existe Mes Anterior] || QPrev = 0 || QAtual = 0, "",
+			        IF ( Prev = 0, "sem consumo do mês anterior para comparar",
+			        IF ( Atual >= Prev, "▲ ", "▼ " ) & "R$ " & FORMAT ( ABS ( Atual - Prev ), "#,##0.00", "pt-BR" ) & " · " & FORMAT ( ABS ( DIVIDE ( Atual - Prev, Prev ) ), "0.0%", "pt-BR" ) & IF ( Atual >= Prev, " acima ", " abaixo " ) & "do mês anterior" ) )
+		displayFolder: 03 Visao Geral
+		lineageTag: 792d4269-f496-42b2-8c37-5ce26007b8ef
+
+	/// Subtítulo do gráfico de colunas: período com fechamento e, com área/TAG filtrada, a explicação coluna cheia × contorno.
+	measure 'Titulo Grafico Mes' =
+			VAR Recorte = [Rotulo Recorte]
+			RETURN
+			    "R$ mi · " & [Rotulo Periodo]
+			        & IF ( Recorte <> "", " · coluna cheia = " & Recorte & ", contorno = total do mês", "" )
+		displayFolder: 03 Visao Geral
+		lineageTag: 09f79ccb-7846-469d-bda4-e722b6c81604
+
+	/// Título do gráfico de barras por área (mês de referência; com TAG filtrada, acrescenta a TAG).
+	measure 'Titulo Grafico Area' =
+			VAR T = [Rotulo Tag Filtrada]
+			RETURN
+			    "Consumo por área em " & [Rotulo Mes Referencia] & IF ( NOT ISBLANK ( T ), " · " & T, "" )
+		displayFolder: 03 Visao Geral
+		lineageTag: 2eed9ffc-4629-4813-bc51-a3ffe02769e5
+
+	/// Título da tabela de todas as linhas de fechamento: período (ou mês clicado) e recorte de área/TAG.
+	measure 'Titulo Tabela' =
+			VAR Recorte = [Rotulo Recorte]
+			RETURN
+			    "Fechamentos de " & [Rotulo Periodo] & IF ( Recorte <> "", " · " & Recorte, "" )
+		displayFolder: 03 Visao Geral
+		lineageTag: 76b7ce52-593c-4bc7-bb9d-b14836ea3b52
+
+	/// Quantidade de linhas da tabela de fechamentos (respeita período, área e TAG), ex.: 646 fechamentos.
+	measure 'Subtitulo Tabela' =
+			VAR N = COALESCE ( [Fechamentos de OS], 0 )
+			RETURN
+			    FORMAT ( N, "#,##0", "pt-BR" ) & IF ( N = 1, " fechamento", " fechamentos" )
+		displayFolder: 03 Visao Geral
+		lineageTag: 48d7a41b-a07b-496c-811d-e19e73181db2
+
+	/// Primeira linha do rodapé: último mês com fechamento na planilha.
+	measure 'Texto Rodape Dados' = "Dados até " & [Rotulo Ultimo Mes] & " (último fechamento na planilha) · fonte: Consumo Pintura.xlsx (SharePoint, pasta Pintura)"
+		displayFolder: 03 Visao Geral
+		lineageTag: d2556b99-a16a-43b1-bae0-482048d79efc
+
+	column OS
+		dataType: string
+		lineageTag: 9885f844-621a-4a33-890f-61af66b333eb
+		summarizeBy: none
+		sourceColumn: OS
+
+	column ChaveOSMes
+		dataType: string
+		isKey
+		lineageTag: 8be8fcfa-ed57-4e15-b0a3-aa9dff92de54
+		summarizeBy: none
+		sourceColumn: ChaveOSMes
+
+	column DataFechamento
+		dataType: dateTime
+		formatString: mmm/yy
+		lineageTag: 4e673205-93e4-4621-ab16-606a02180a75
+		summarizeBy: none
+		sourceColumn: DataFechamento
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Area
+		dataType: string
+		lineageTag: 6c7064f8-7d01-4cf9-8909-eaa4e2427dfc
+		summarizeBy: none
+		sourceColumn: Area
+
+	column Solicitante
+		dataType: string
+		lineageTag: 71d2785f-88bb-48bf-a129-769ac927994b
+		summarizeBy: none
+		sourceColumn: Solicitante
+
+	column Descricao
+		dataType: string
+		lineageTag: a57286ca-c2b8-47c0-a4eb-ca25d6cad335
+		summarizeBy: none
+		sourceColumn: Descricao
+
+	column Tag
+		dataType: string
+		lineageTag: ee33f543-90d4-4279-bbc4-a8da2eeae5a7
+		summarizeBy: none
+		sourceColumn: Tag
+
+	column WO
+		dataType: string
+		lineageTag: d5accea0-13a7-4cc3-b5cd-0acfd3b6a275
+		summarizeBy: none
+		sourceColumn: WO
+
+	column Status
+		dataType: string
+		lineageTag: ca2be731-8c45-4cf1-a6c5-860bd0502a83
+		summarizeBy: none
+		sourceColumn: Status
+
+	column ValorTotalInformado
+		dataType: double
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		lineageTag: 2e048937-abdf-4076-9132-780487f064cb
+		summarizeBy: none
+		sourceColumn: ValorTotalInformado
+
+	column ExecutadoInformado
+		dataType: double
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		lineageTag: 355e177f-0b98-4bbf-9877-dce44a389dc2
+		summarizeBy: none
+		sourceColumn: ExecutadoInformado
+
+	column MetragemInformada
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 6806f88d-e391-4d13-a336-0069f17c4d64
+		summarizeBy: none
+		sourceColumn: MetragemInformada
+
+	column PercentualFonte
+		dataType: string
+		lineageTag: a85b9123-f52d-486e-be4b-496d6b954dc4
+		summarizeBy: none
+		sourceColumn: PercentualFonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataInicio
+		dataType: string
+		lineageTag: 98b594e0-3d9d-4331-8e13-1e27fcbc3ee9
+		summarizeBy: none
+		sourceColumn: DataInicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataFim
+		dataType: string
+		lineageTag: 251922c5-3b5d-4a98-81cd-e42fc5a86f2d
+		summarizeBy: none
+		sourceColumn: DataFim
+
+		annotation SummarizationSetBy = Automatic
+
+	column LinhaExcel
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 046f78a6-23ba-4ae6-aca9-e4d36db38204
+		summarizeBy: none
+		sourceColumn: LinhaExcel
+
+	column ValorItens
+		dataType: double
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		lineageTag: 0cafb4cf-746f-40cb-859f-c74ab26a16c8
+		summarizeBy: none
+		sourceColumn: ValorItens
+
+	column MetragemItens
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: a73e4eba-b09c-4dd2-869d-202dd4c32ac4
+		summarizeBy: none
+		sourceColumn: MetragemItens
+
+	column QuantidadeItens
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 9af36338-c753-4256-85cd-4696898d5930
+		summarizeBy: none
+		sourceColumn: QuantidadeItens
+
+	column DiferencaItens
+		dataType: double
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		lineageTag: b31c2f36-d7b8-4253-aa02-4c7d80a47b06
+		summarizeBy: none
+		sourceColumn: DiferencaItens
+
+	column Conciliado
+		dataType: boolean
+		lineageTag: f1bb1fa6-aa18-420a-8626-0396ed49e504
+		summarizeBy: none
+		sourceColumn: Conciliado
+
+	column ExecutadoForaCabecalho
+		dataType: double
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		lineageTag: 141bd6e1-6c94-44a0-bc61-93fe19a55ce7
+		summarizeBy: none
+		sourceColumn: ExecutadoForaCabecalho
+
+	column ExecucaoTodasLinhas
+		dataType: double
+		lineageTag: 799f08e2-9470-4546-9d6e-30a0d1db4809
+		summarizeBy: sum
+		sourceColumn: ExecucaoTodasLinhas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// WO/ST/EDAP para exibição (tabela): igual a WO, sem o apóstrofo inicial (3 casos) e vazio onde a planilha tem "-" ou "—" ou nada (25 casos). Nada mais é normalizado. A coluna WO original continua no modelo.
+	column WOExibicao
+		dataType: string
+		lineageTag: 71f3e6d7-bfcc-42b2-82cd-da0d8385ed63
+		summarizeBy: none
+		sourceColumn: WOExibicao
+
+	/// STATUS FINANCEIRO do cabeçalho, como na planilha (ex.: ✅ 100% cobrado; ⚠️ Falta: R$ x). Coluna da tabela de todas as linhas.
+	column StatusFinanceiro
+		dataType: string
+		lineageTag: dddcd5ee-d43d-4b7e-8327-7f7f4cb38b85
+		summarizeBy: none
+		sourceColumn: StatusFinanceiro
+
+	partition f_os_fechamento = m
+		mode: import
+		source =
+				let
+				 Fonte = stg_pintura,
+				 Grupos = Table.Group(Fonte,{"ChaveOSMes"},{
+				 {"Linhas",each _,type table},
+				 {"QuantidadeCabecalhos",each Table.RowCount(Table.SelectRows(_, (r)=>r[#"VALOR TOTAL (R$)"]<>null)),Int64.Type},
+				 {"ValorItens",each List.Sum([#"TOTAL GERAL"]),type number},
+				 {"MetragemItens",each List.Sum([#"M° ² TOTAL"]),type number},
+				 {"QuantidadeItens",each Table.RowCount(_),Int64.Type},
+				 {"ExecucaoTodasLinhas",each List.Sum([#"VALOR EXECUTADO (R$)"]),type number}}),
+				 Cabecalho = Table.AddColumn(Grupos,"Cabecalho",each
+				 if [QuantidadeCabecalhos]<>1 then error ("Cabecalho ambiguo na chave " & [ChaveOSMes])
+				 else let
+				   H=Table.SelectRows([Linhas], (r)=>r[#"VALOR TOTAL (R$)"]<>null){0},
+				   A=List.Distinct([Linhas][ÁREA]),
+				   C={"N° OS","FECHAMENTO","ÁREA","VALOR EXECUTADO (R$)","m² TOTAL"}
+				 in if List.Count(A)<>1 then error ("Areas conflitantes na chave " & [ChaveOSMes])
+				 else if List.AnyTrue(List.Transform(C,(c)=>Record.Field(H,c)=null)) then error ("Cabecalho incompleto na chave " & [ChaveOSMes])
+				 else H,type record),
+				 Expandido = Table.ExpandRecordColumn(Cabecalho,"Cabecalho",
+				 {"N° OS","FECHAMENTO","ÁREA","SOLICITANTE","DESCRIÇÃO DO ORÇAMENTO","TAG","WO/ST/EDAP",
+				 "VALOR TOTAL (R$)","VALOR EXECUTADO (R$)","m² TOTAL","EXEC. (%)","DATA INÍCIO","DATA FIM","LinhaExcel","STATUS","STATUS FINANCEIRO"},
+				 {"OS","DataFechamento","Area","Solicitante","Descricao","Tag","WO",
+				 "ValorTotalInformado","ExecutadoInformado","MetragemInformada","PercentualFonte","DataInicio","DataFim","LinhaExcel","Status","StatusFinanceiro"}),
+				 Removidas = Table.RemoveColumns(Expandido,{"Linhas","QuantidadeCabecalhos"}),
+				 Diferenca = Table.AddColumn(Removidas,"DiferencaItens",each [ValorTotalInformado]-[ValorItens],type number),
+				 Conciliado = Table.AddColumn(Diferenca,"Conciliado",each Number.Abs([DiferencaItens])<=0.010000001,type logical),
+				 Extra = Table.AddColumn(Conciliado,"ExecutadoForaCabecalho",each [ExecucaoTodasLinhas]-[ExecutadoInformado],type number),
+				 WOLimpo = Table.AddColumn(Extra,"WOExibicao",each
+				  let W = if [WO]=null then null else Text.From([WO])
+				  in if W=null or List.Contains({"-","—",""},Text.Trim(W)) then null
+				     else if Text.StartsWith(W,"'") then Text.Middle(W,1) else W,type text),
+				 Tipos = Table.TransformColumnTypes(WOLimpo,{{"OS",type text},{"DataFechamento",type date},{"Area",type text},
+				 {"Solicitante",type text},{"Descricao",type text},{"Status",type text},{"StatusFinanceiro",type text},{"ValorTotalInformado",type number},
+				 {"ExecutadoInformado",type number},{"MetragemInformada",type number},{"LinhaExcel",Int64.Type}}, "pt-BR")
+				in Tipos
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

@@ -1,0 +1,109 @@
+table notificacao/pare
+	lineageTag: d157941f-74cb-4663-9d9c-b55283e1a4cd
+
+	column ID1
+		dataType: string
+		lineageTag: 97066e80-546f-41dc-9699-cfad0767d2aa
+		summarizeBy: none
+		sourceColumn: ID1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		lineageTag: c9de1bf3-16ed-4a17-8409-44bf1237f30e
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contratada
+		dataType: string
+		lineageTag: 526f5620-00e8-4a89-a94b-6e7c88029112
+		summarizeBy: none
+		sourceColumn: Contratada
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6413c414-114a-4be2-90e4-e5b9cffaa1ac
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Perigo de Fatalidade'
+		dataType: string
+		lineageTag: c9a7b802-dbf2-4522-8bdf-72bd9c3330dd
+		summarizeBy: none
+		sourceColumn: Perigo de Fatalidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ferramenta
+		dataType: string
+		lineageTag: 814e08d3-476c-45e3-b791-f27ed22d33de
+		summarizeBy: none
+		sourceColumn: Ferramenta
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: string
+		lineageTag: 81104181-66dc-4451-8512-7a8e139828a0
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 92ba8d31-ce31-4470-82e5-cccd3c985e97
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	partition notificacao/pare = m
+		mode: import
+		queryGroup: notificacaopare
+		source =
+				let
+				    Fonte = SharePoint.Files("https://contoso.sharepoint.com/teams/SITESEGURANCA", [ApiVersion = 15]),
+				    #"Linhas Filtradas1" = Table.SelectRows(Fonte, each ([Name] = "Notificação de Perigo e PARE 3.xlsx")),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Linhas Filtradas1", "Personalizar", each Excel.Workbook([Content])),
+				    #"Personalizar Expandido" = Table.ExpandTableColumn(#"Personalização Adicionada", "Personalizar", {"Data", "Item"}, {"Data", "Item"}),
+				    #"Linhas Filtradas2" = Table.SelectRows(#"Personalizar Expandido", each ([Item] = "OfficeForms.Table")),
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Linhas Filtradas2",{"Data"}),
+				    #"Data Expandido" = Table.ExpandTableColumn(#"Outras Colunas Removidas1", "Data", {"Start time", "ID1", "Nome", "Contratada - Observador", "Perigo de Fatalidade", "Ferramenta"}, {"Start time", "ID1", "Nome", "Contratada - Observador", "Perigo de Fatalidade", "Ferramenta"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Data Expandido",{{"Start time", "Data"}}),
+				    #"Tipo Alterado com Localidade1" = Table.TransformColumnTypes(#"Colunas Renomeadas1", {{"Data", type datetime}}, "en-US"),
+				    #"Data Extraída" = Table.TransformColumns(#"Tipo Alterado com Localidade1",{{"Data", DateTime.Date, type date}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Data Extraída",{"ID1", "Nome", "Contratada - Observador", "Data", "Perigo de Fatalidade", "Ferramenta"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Outras Colunas Removidas", each Date.Year([Data]) = AnoAnalise),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Linhas Filtradas",{{"Contratada - Observador", "Contratada"}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Perigo de Fatalidade", type text}, {"Contratada", type text}, {"Ferramenta", type text}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado1","CONTRATADA-I","CONTRATADA-I",Replacer.ReplaceText,{"Contratada"}),
+				    #"Valor Substituído4" = Table.ReplaceValue(#"Valor Substituído","CONTRATADA-J","CONTRATADA-J",Replacer.ReplaceText,{"Contratada"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído4","CONTRATADA-D","CONTRATADA-D",Replacer.ReplaceText,{"Contratada"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1","CONTRATADA-G","CONTRATADA-G",Replacer.ReplaceText,{"Contratada"}),
+				    #"Valor Substituído3" = Table.ReplaceValue(#"Valor Substituído2","CONTRATADA-H","CONTRATADA-H",Replacer.ReplaceText,{"Contratada"}),
+				    #"Texto Aparado" = Table.TransformColumns(#"Valor Substituído3",{{"Contratada", Text.Trim, type text}}),
+				    #"Texto Limpo" = Table.TransformColumns(#"Texto Aparado",{{"Contratada", Text.Clean, type text}}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Texto Limpo",{{"ID1", type text}}),
+				    #"Ano Inserido1" = Table.AddColumn(#"Tipo Alterado2", "Ano", each Date.Year([Data]), Int64.Type),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Ano Inserido1", {"ID1"}, dResponsavel, {"ID"}, "dResponsavel", JoinKind.LeftOuter),
+				    #"dResponsavel Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "dResponsavel", {"ID"}, {"ID"}),
+				    #"Linhas Filtradas4" = Table.SelectRows(#"dResponsavel Expandido", each ([ID] <> null))
+				in
+				    #"Linhas Filtradas4"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

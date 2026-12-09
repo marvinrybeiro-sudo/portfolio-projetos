@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing para o Copilot da empresa — Gerenciamento da Rotina · Gerenciamento da Rotina</title>
+<style>/* Design system EMPRESAX — variáveis CSS do site (HEX)
+   GERADO por design-system-empresax/tokens/gerar.py a partir de tokens/tokens.json — não editar à mão.
+   Mesmos nomes do shadcn/ui (--background, --primary...) + extensões EMPRESAX.
+   O modo escuro (.dark) vale só na tela; impresso, sempre claro. */
+
+:root {
+  /* Primitivos */
+  --cor-azul-empresax: #0057A5;
+  --cor-azul-descritor: #135B93;
+  --cor-azul-10: #E6EEF6;
+  --cor-traco-marca: #C5D8EA;
+  --cor-branco: #FFFFFF;
+  --cor-preto: #221F1F;
+  --cor-cinza-k90: #403F41;
+  --cor-cinza-k80: #57585A;
+  --cor-cinza-k60: #808284;
+  --cor-cinza-k30: #BBBDBF;
+  --cor-cinza-k10: #E6E7E8;
+  --cor-cinza-k05: #F1F2F2;
+  --cor-escuro-fundo: #17202A;
+  --cor-escuro-cartao: #1F2A36;
+  --cor-escuro-realce: #2A3644;
+  --cor-escuro-borda: #3A4756;
+  --cor-escuro-input: #7D8A97;
+  --cor-escuro-texto-secundario: #B4C0CB;
+  --cor-escuro-azul: #7FB0EA;
+  --cor-escuro-azul-realce: #112E49;
+  --cor-dashboard-texto: #163247;
+  --cor-dashboard-texto-secundario: #566978;
+  --cor-dashboard-pagina: #F3F7F9;
+  --cor-dashboard-cartao: #FFFFFF;
+  --cor-dashboard-borda: #E3EBF0;
+  /* Tema (claro) */
+  --radius: 0.375rem;
+  --background: #FFFFFF; /* branco */
+  --foreground: #221F1F; /* preto */
+  --card: #FFFFFF; /* branco */
+  --card-foreground: #221F1F; /* preto */
+  --popover: #FFFFFF; /* branco */
+  --popover-foreground: #221F1F; /* preto */
+  --primary: #0057A5; /* azul-empresax */
+  --primary-foreground: #FFFFFF; /* branco */
+  --secondary: #F1F2F2; /* cinza.k05 */
+  --secondary-foreground: #221F1F; /* preto */
+  --muted: #F1F2F2; /* cinza.k05 */
+  --muted-foreground: #57585A; /* cinza.k80 */
+  --accent: #E6EEF6; /* azul-10 */
+  --accent-foreground: #0057A5; /* azul-empresax */
+  --destructive: #B83740; /* status.claro.vencida.texto */
+  --destructive-foreground: #FFFFFF; /* branco */
+  --border: #E6E7E8; /* cinza.k10 */
+  --input: #808284; /* cinza.k60 */
+  --ring: #0057A5; /* azul-empresax */
+  --chart-1: #0057A5; /* azul-empresax */
+  --chart-2: #3795BE; /* serie.claro.ceu */
+  --chart-3: #A98C70; /* serie.claro.areia */
+  --chart-4: #B36A8F; /* serie.claro.malva */
+  --chart-5: #1F3A4D; /* serie.claro.petroleo */
+  --chart-6: #4A3B2A; /* serie.claro.cafe */
+  --sidebar: #F1F2F2; /* cinza.k05 */
+  --sidebar-foreground: #221F1F; /* preto */
+  --sidebar-primary: #0057A5; /* azul-empresax */
+  --sidebar-primary-foreground: #FFFFFF; /* branco */
+  --sidebar-accent: #E6EEF6; /* azul-10 */
+  --sidebar-accent-foreground: #0057A5; /* azul-empresax */
+  --sidebar-border: #E6E7E8; /* cinza.k10 */
+  --sidebar-ring: #0057A5; /* azul-empresax */
+  /* Extensões EMPRESAX */
+  --status-vencida: #D84A52; /* status.claro.vencida.grafico */
+  --status-vencida-texto: #B83740; /* status.claro.vencida.texto */
+  --status-vencida-fundo: #F9E2E3; /* status.claro.vencida.fundo */
+  --status-esta-semana: #8A5A00; /* status.claro.esta-semana.grafico */
+  --status-esta-semana-texto: #8A5A00; /* status.claro.esta-semana.texto */
+  --status-esta-semana-fundo: #F5EBD9; /* status.claro.esta-semana.fundo */
+  --status-ate-30: #C2820F; /* status.claro.ate-30.grafico */
+  --status-ate-30-texto: #8A5A00; /* status.claro.ate-30.texto */
+  --status-ate-30-fundo: #F5EBD9; /* status.claro.ate-30.fundo */
+  --status-em-dia: #239874; /* status.claro.em-dia.grafico */
+  --status-em-dia-texto: #17694F; /* status.claro.em-dia.texto */
+  --status-em-dia-fundo: #DCEFE9; /* status.claro.em-dia.fundo */
+  --status-sem-data: #7D8D99; /* status.claro.sem-data.grafico */
+  --status-sem-data-texto: #56697A; /* status.claro.sem-data.texto */
+  --status-sem-data-fundo: #EAEDEF; /* status.claro.sem-data.fundo */
+  --success: #17694F; /* status.claro.em-dia.texto */
+  --success-foreground: #FFFFFF; /* branco */
+  --warning: #8A5A00; /* status.claro.esta-semana.texto */
+  --warning-foreground: #FFFFFF; /* branco */
+  --info: #0057A5; /* azul-empresax */
+  --info-foreground: #FFFFFF; /* branco */
+  --serie-seq-1: #092340; /* serie-seq.claro.1 */
+  --serie-seq-2: #0057A5; /* azul-empresax */
+  --serie-seq-3: #5590CC; /* serie-seq.claro.3 */
+  --serie-seq-4: #A9C6E8; /* serie-seq.claro.4 */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 10px;
+  --radius-full: 9999px;
+  --font-sans: Helvetica, Arial, sans-serif;
+  --font-mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+  --shadow-xs: 0px 1px 2px 0px rgb(34 31 31 / 0.05);
+  --shadow-sm: 0px 1px 3px 0px rgb(34 31 31 / 0.1), 0px 1px 2px -1px rgb(34 31 31 / 0.1);
+  --shadow-md: 0px 4px 6px -1px rgb(34 31 31 / 0.1), 0px 2px 4px -2px rgb(34 31 31 / 0.1);
+}
+
+@media screen {
+  .dark {
+    color-scheme: dark;
+    --background: #17202A; /* escuro.fundo */
+    --foreground: #F1F2F2; /* cinza.k05 */
+    --card: #1F2A36; /* escuro.cartao */
+    --card-foreground: #F1F2F2; /* cinza.k05 */
+    --popover: #1F2A36; /* escuro.cartao */
+    --popover-foreground: #F1F2F2; /* cinza.k05 */
+    --primary: #7FB0EA; /* escuro.azul */
+    --primary-foreground: #17202A; /* escuro.fundo */
+    --secondary: #2A3644; /* escuro.realce */
+    --secondary-foreground: #F1F2F2; /* cinza.k05 */
+    --muted: #2A3644; /* escuro.realce */
+    --muted-foreground: #B4C0CB; /* escuro.texto-secundario */
+    --accent: #112E49; /* escuro.azul-realce */
+    --accent-foreground: #7FB0EA; /* escuro.azul */
+    --destructive: #F29CA0; /* status.escuro.vencida.texto */
+    --destructive-foreground: #17202A; /* escuro.fundo */
+    --border: #3A4756; /* escuro.borda */
+    --input: #7D8A97; /* escuro.input */
+    --ring: #7FB0EA; /* escuro.azul */
+    --chart-1: #6288E3; /* serie.escuro.azul */
+    --chart-2: #63BDE8; /* serie.escuro.ceu */
+    --chart-3: #E6BB91; /* serie.escuro.areia */
+    --chart-4: #BB7196; /* serie.escuro.malva */
+    --chart-5: #C2DCE9; /* serie.escuro.petroleo */
+    --chart-6: #A99C8F; /* serie.escuro.cafe */
+    --sidebar: #1F2A36; /* escuro.cartao */
+    --sidebar-foreground: #F1F2F2; /* cinza.k05 */
+    --sidebar-primary: #7FB0EA; /* escuro.azul */
+    --sidebar-primary-foreground: #17202A; /* escuro.fundo */
+    --sidebar-accent: #112E49; /* escuro.azul-realce */
+    --sidebar-accent-foreground: #7FB0EA; /* escuro.azul */
+    --sidebar-border: #3A4756; /* escuro.borda */
+    --sidebar-ring: #7FB0EA; /* escuro.azul */
+    /* Extensões EMPRESAX */
+    --status-vencida: #C35557; /* status.escuro.vencida.grafico */
+    --status-vencida-texto: #F29CA0; /* status.escuro.vencida.texto */
+    --status-vencida-fundo: #40333D; /* status.escuro.vencida.fundo */
+    --status-esta-semana: #F9D691; /* status.escuro.esta-semana.grafico */
+    --status-esta-semana-texto: #EBC26E; /* status.escuro.esta-semana.texto */
+    --status-esta-semana-fundo: #4B4C48; /* status.escuro.esta-semana.fundo */
+    --status-ate-30: #D4932C; /* status.escuro.ate-30.grafico */
+    --status-ate-30-texto: #EBC26E; /* status.escuro.ate-30.texto */
+    --status-ate-30-fundo: #433F34; /* status.escuro.ate-30.fundo */
+    --status-em-dia: #64B496; /* status.escuro.em-dia.grafico */
+    --status-em-dia-texto: #74D3B0; /* status.escuro.em-dia.texto */
+    --status-em-dia-fundo: #2D4649; /* status.escuro.em-dia.fundo */
+    --status-sem-data: #737F89; /* status.escuro.sem-data.grafico */
+    --status-sem-data-texto: #B9C3CA; /* status.escuro.sem-data.texto */
+    --status-sem-data-fundo: #303B47; /* status.escuro.sem-data.fundo */
+    --success: #74D3B0; /* status.escuro.em-dia.texto */
+    --success-foreground: #17202A; /* escuro.fundo */
+    --warning: #EBC26E; /* status.escuro.esta-semana.texto */
+    --warning-foreground: #17202A; /* escuro.fundo */
+    --info: #7FB0EA; /* escuro.azul */
+    --info-foreground: #17202A; /* escuro.fundo */
+    --serie-seq-1: #D3E3F6; /* serie-seq.escuro.1 */
+    --serie-seq-2: #8DB6E8; /* serie-seq.escuro.2 */
+    --serie-seq-3: #4F82C4; /* serie-seq.escuro.3 */
+    --serie-seq-4: #2D5486; /* serie-seq.escuro.4 */
+  }
+}
+</style><style>
+html{font-size:15px;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--font-sans);color:var(--cor-dashboard-texto);background:var(--cor-dashboard-pagina);line-height:1.5;font-variant-numeric:tabular-nums}
+a{color:var(--cor-azul-empresax)}
+.topo{background:var(--cor-azul-empresax);color:#fff;display:flex;align-items:center;gap:24px;padding:14px 32px;position:sticky;top:0;z-index:10;box-shadow:var(--shadow-md)}
+.topo img{height:46px;width:auto}
+.topo .traco{width:1px;height:40px;background:var(--cor-traco-marca);opacity:.8}
+.topo .area{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;opacity:.9}
+.topo .area b{display:block;font-size:1.05rem;letter-spacing:0;text-transform:none;opacity:1}
+.topo nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.topo nav a{color:#fff;text-decoration:none;font-size:.8rem;padding:6px 10px;border-radius:var(--radius-md);opacity:.85}
+.topo nav a:hover{background:rgb(255 255 255/.12);opacity:1}
+.topo nav a.ativo{background:#fff;color:var(--cor-azul-empresax);opacity:1;font-weight:700}
+.grade{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;max-width:1440px;margin:0 auto;padding:28px 32px 64px}
+.sumario{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;font-size:.82rem;padding-right:8px}
+.sumario h2{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--cor-dashboard-texto-secundario);margin:0 0 8px}
+.sumario a{display:block;text-decoration:none;color:var(--cor-dashboard-texto);padding:4px 8px;border-left:2px solid var(--cor-dashboard-borda)}
+.sumario a.n3{padding-left:20px;color:var(--cor-dashboard-texto-secundario);font-size:.78rem}
+.sumario a:hover{border-left-color:var(--cor-azul-empresax);color:var(--cor-azul-empresax);background:var(--cor-azul-10)}
+main{background:var(--cor-dashboard-cartao);border:1px solid var(--cor-dashboard-borda);border-radius:var(--radius-xl);padding:36px 44px;box-shadow:var(--shadow-xs);min-width:0}
+.cab-doc{border-bottom:3px solid var(--cor-azul-empresax);padding-bottom:16px;margin-bottom:24px}
+.cab-doc .rotulo{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--cor-azul-descritor);font-weight:700}
+.cab-doc h1{font-size:2rem;line-height:1.15;margin:6px 0 0;color:var(--cor-preto)}
+h2{font-size:1.4rem;color:var(--cor-azul-empresax);margin:40px 0 14px;padding-top:8px;border-top:1px solid var(--cor-dashboard-borda);scroll-margin-top:96px}
+h3{font-size:1.1rem;color:var(--cor-preto);margin:28px 0 10px;scroll-margin-top:96px}
+h4{font-size:1rem;margin:20px 0 8px}
+p,ul,ol{margin:0 0 14px;max-width:95ch}
+ul,ol{padding-left:1.4em}
+li+li{margin-top:4px}
+li>ul,li>ol{margin:6px 0 0}
+strong{color:var(--cor-preto)}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--cor-cinza-k05);border:1px solid var(--cor-cinza-k10);border-radius:var(--radius-sm);padding:0 4px;word-break:break-word}
+pre.codigo{background:var(--cor-escuro-fundo);color:#E6EEF6;padding:16px 18px;border-radius:var(--radius-lg);overflow:auto;font-size:.84rem;line-height:1.45;margin:0 0 16px}
+pre.codigo code{background:none;border:0;padding:0;color:inherit}
+.tabela{overflow-x:auto;margin:0 0 18px;border:1px solid var(--cor-dashboard-borda);border-radius:var(--radius-lg)}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th{background:var(--cor-azul-10);color:var(--cor-azul-descritor);text-align:left;font-weight:700;padding:9px 12px;border-bottom:2px solid var(--cor-azul-empresax);position:sticky;top:0;white-space:nowrap}
+td{padding:8px 12px;border-bottom:1px solid var(--cor-dashboard-borda);vertical-align:top}
+tbody tr:nth-child(even) td{background:#FAFCFD}
+tbody tr:hover td{background:var(--cor-azul-10)}
+hr{border:0;border-top:1px solid var(--cor-dashboard-borda);margin:28px 0}
+.nota{border-left:4px solid var(--cor-azul-empresax);background:var(--cor-azul-10);padding:12px 16px;border-radius:0 var(--radius-md) var(--radius-md) 0;margin:0 0 18px;font-size:.9rem}
+.nota p:last-child,.nota ul:last-child{margin-bottom:0}
+.selo{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:var(--radius-full);white-space:nowrap}
+.selo-vencida{background:var(--status-vencida-fundo);color:var(--status-vencida-texto)}
+.selo-ate-30{background:var(--status-ate-30-fundo);color:var(--status-ate-30-texto)}
+.selo-esta-semana{background:var(--status-esta-semana-fundo);color:var(--status-esta-semana-texto)}
+.selo-em-dia{background:var(--status-em-dia-fundo);color:var(--status-em-dia-texto)}
+.diagrama{margin:0 0 18px;padding:16px;border:1px solid var(--cor-dashboard-borda);border-radius:var(--radius-lg);overflow:auto;background:#fff}
+.diagrama pre{margin:0;font-size:.8rem}
+.rodape{max-width:1440px;margin:0 auto;padding:0 32px 32px;font-size:.75rem;color:var(--cor-dashboard-texto-secundario)}
+.confidencial{display:inline-block;background:var(--status-vencida-fundo);color:var(--status-vencida-texto);font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:var(--radius-sm);margin-left:8px}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:8px}
+.cartao{display:block;text-decoration:none;color:inherit;border:1px solid var(--cor-dashboard-borda);border-top:4px solid var(--cor-azul-empresax);border-radius:var(--radius-lg);padding:18px 20px;background:#fff;box-shadow:var(--shadow-xs);transition:box-shadow .15s,transform .15s}
+.cartao:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.cartao .num{font-size:.72rem;font-weight:700;color:var(--cor-azul-descritor);letter-spacing:.1em}
+.cartao h3{margin:6px 0 8px;font-size:1.05rem;color:var(--cor-azul-empresax)}
+.cartao p{margin:0;font-size:.85rem;color:var(--cor-dashboard-texto-secundario)}
+@media (max-width:1000px){.grade{grid-template-columns:1fr}.sumario{position:static;max-height:none}.topo nav{display:none}main{padding:24px}}
+@media print{
+  html{font-size:10pt}body{background:#fff}
+  .topo{position:static;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topo nav,.sumario{display:none}.grade{display:block;padding:0}
+  main{border:0;box-shadow:none;padding:0}
+  th,.selo,.nota,.confidencial{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2,h3{break-after:avoid}tr,pre{break-inside:avoid}
+  @page{size:A4;margin:14mm}
+}
+</style></head>
+<body>
+<header class="topo">
+  <img src="assets/empresax-assinatura-negativa.png" alt="EMPRESAX">
+  <span class="traco"></span>
+  <div class="area">Documentação BI<b>Gerenciamento da Rotina</b></div>
+  <nav><a href="index.html" class="">Início</a><a href="00-resumo-executivo.html" class="">00 · Resumo</a><a href="01-regras-de-negocio.html" class="">01 · Regras</a><a href="02-mapa-fontes-de-dados.html" class="">02 · Mapa</a><a href="03-melhorias-modelo.html" class="">03 · Melhorias</a><a href="04-melhorias-relatorio.html" class="">04 · Melhorias</a><a href="05-briefing-copilot.html" class="ativo">05 · Briefing</a><a href="06-contexto-corporativo.html" class="">06 · Contexto</a><a href="07-otimizacao-consultas.html" class="">07 · Otimizacao</a><a href="q-reconciliacao-2026-02.html" class="">Q · Reconciliação 2026-02</a><a href="q-reconciliacao-2026-11.html" class="">Q · Reconciliação 2026-11</a><a href="q-perfil-2026-12-02.html" class="">Q · Perfil 2026-12</a></nav>
+</header>
+<div class="grade">
+<aside class="sumario"><h2>Nesta página</h2><a class="n2" href="#bloco-a-glossário">Bloco A — Glossário</a><a class="n2" href="#bloco-b-fontes-de-dados">Bloco B — Fontes de dados</a><a class="n2" href="#bloco-c-regras-de-negócio-o-painel-faz-assim-hoje-preciso-sa">Bloco C — Regras de negócio (o painel faz assim hoje; preciso saber a regra oficial)</a><a class="n2" href="#bloco-d-pessoas-e-processo">Bloco D — Pessoas e processo</a><a class="n2" href="#bloco-e-formato-da-resposta">Bloco E — Formato da resposta</a></aside>
+<main>
+<div class="cab-doc"><div class="rotulo">Documento 05<span class="confidencial">Uso interno</span></div><h1>Briefing para o Copilot da empresa — Gerenciamento da Rotina</h1></div>
+<aside class="nota"><p><strong>Como usar:</strong> copie tudo a partir da linha "PROMPT" e cole no Microsoft 365 Copilot (ou Copilot do Teams/SharePoint). Se a resposta vier cortada, peça "continue a partir do bloco X". Traga a resposta de volta como arquivo <code>06-respostas-copilot.md</code> nesta pasta. Se o Copilot tiver limite de tamanho, envie um bloco por vez (A, B, C, D, E).</p></aside>
+<hr>
+<p>PROMPT</p>
+<p>Você vai me ajudar a documentar o painel Power BI <strong>"Gerenciamento da Rotina"</strong> da EMPRESAX. Use tudo a que tem acesso (sites SharePoint, listas, planilhas, Teams, e-mails, procedimentos, apresentações) e <strong>cite a fonte (nome do arquivo/lista/site e link) de cada resposta</strong>. Quando não encontrar, escreva "NÃO ENCONTRADO" — não deduza nem invente. Quando houver mais de uma versão, mostre as duas e a data de cada uma.</p>
+<p><strong>Contexto:</strong> o painel mede, para cada responsável (Coordenadores, Planejadores e Analistas da Refinaria, Redução e Porto), quantos registros de rotina ele fez por dia/semana/mês e compara com uma meta por pessoa, descontando dias justificados. Indicadores: DDS, ATP, AST, Risco Crítico, CCFV, Notificação de Perigo, PARE, Tempos e Movimentos, Inova EmpresaX/Atitude, Treinamento, Férias.</p>
+<p>Fontes usadas pelo painel:</p>
+<ul><li>Site <code>contoso.sharepoint.com/teams/TIMEPLAN</code>: listas ATP, DDS, Inspeção de Atividades, Produtividade; planilhas "Controle de férias PC&amp;S 2026", "Gerenciamento da Rotina.xlsx" (justificativas), planilha(s) de treinamento na pasta "TREINAMENTOS" (nome contendo "Perto").</li><li>Site <code>contoso.sharepoint.com/teams/SITEPLANEJAMENTO</code>: arquivo "<em>safetyincidentselfreport</em>" (CCFV) e "REPORT_INOVEMPRESAX_-_CADASTRO_DE_INICIATIVAS_-_*".</li><li>Site <code>contoso.sharepoint.com/teams/SITESEGURANCA</code>: "Notificação de Perigo e PARE 3.xlsx" (Microsoft Forms).</li></ul>
+<h2 id="bloco-a-glossário">Bloco A — Glossário</h2>
+<p>Para cada termo, responda em tabela: <strong>Termo | Significado por extenso | Definição na EMPRESAX/EmpresaX (o que é, para que serve) | Quem faz e com que frequência | Onde é registrado (sistema/lista/formulário) | Documento de referência (procedimento/padrão, com link)</strong>.</p>
+<p>Termos: HS · EHS · DDS · ATP · AST · Risco Crítico (e "Inspeção de Riscos Críticos") · CCFV · Inspeção de Atividades · Notificação de Perigo · PARE · Tempos e Movimentos (T&amp;M) · Inova EmpresaX · Atitude · PC&amp;S · PCI (Planejamento e Controles Integrados) · TIMEPLAN · Contratada-C · Coordenador · Planejador · Analista · Refinaria · Redução · Porto · Gerenciamento da Rotina · Justificativa (de gerenciamento) · Aderência · Aderência ponderada · Visão Semanal · Safety Incident Self Report.</p>
+<p>Inclua também qualquer outro termo/sigla que aparecer nos documentos dessas rotinas e não esteja na lista.</p>
+<h2 id="bloco-b-fontes-de-dados">Bloco B — Fontes de dados</h2>
+<ol><li>Nome, descrição, dono (pessoa/área) e link de cada lista dos sites acima, especialmente as listas de <strong>ATP, DDS, Inspeção de Atividades e Produtividade</strong> do site TIMEPLAN. Liste as colunas de cada uma e o significado das colunas principais (ex.: "RISCO CRÍTICO IDENTIFICADO").</li><li>De onde vem o arquivo "<em>safetyincidentselfreport</em>" (CCFV): sistema de origem, quem exporta, com que frequência, se substitui ou acumula arquivos.</li><li>Mesmo para "REPORT_INOVEMPRESAX_-_CADASTRO_DE_INICIATIVAS" e para a planilha de treinamento ("Perto", aba "Export"): sistema de origem, frequência, dono.</li><li>"Notificação de Perigo e PARE 3.xlsx": qual Forms alimenta, quem é dono, se existe versão 1/2 ainda em uso, qual campo é a <strong>data da ocorrência</strong>.</li><li>"Gerenciamento da Rotina.xlsx": quem preenche as justificativas, o que vale como justificativa (férias, folga, treinamento, afastamento…), se existe legenda dos códigos usados nas células.</li><li>"Controle de férias PC&amp;S": se existe uma versão por ano e como é criada a do ano seguinte.</li><li>Existe cadastro oficial (planilha/lista) dos responsáveis da rotina com função, área, empresa e datas de entrada/saída? Onde?</li><li>O painel publicado: em qual workspace/App está, quem é o dono, a frequência de atualização agendada e quem são os usuários.</li></ol>
+<h2 id="bloco-c-regras-de-negócio-o-painel-faz-assim-hoje-preciso-sa">Bloco C — Regras de negócio (o painel faz assim hoje; preciso saber a regra oficial)</h2>
+<p>Para cada pergunta, responda: <strong>Regra oficial | Fonte | Quem decidiu/data | Observação</strong>.</p>
+<ol><li><strong>ATP, AST e Risco Crítico</strong>: o que conta como 1 registro de cada um, e de qual lista/formulário vem cada um? (Hoje o painel usa "Inspeções de Atividades + CCFV" para os três.) CCFV é um indicador à parte ou compõe algum deles?</li><li><strong>Metas por pessoa</strong> de cada indicador por dia, semana e mês (hoje: ATP/AST/Risco Crítico/CCFV 1/dia, 5/semana, 20/mês; DDS 3/semana, 12/mês; T&amp;M 1/semana, 4/mês; Inova 2/mês; Notificação e PARE 1/mês). Estão corretas? Existe documento oficial de metas?</li><li><strong>Quem tem meta</strong> em cada indicador: só Coordenadores? Planejadores e Analistas participam de quais?</li><li><strong>Dia útil</strong>: segunda a sexta excluindo feriados? Quais feriados (nacionais, estaduais, municipais de a cidade-sede, paradas da planta)? A meta diária vale em fim de semana?</li><li><strong>Semana de gestão</strong>: semana ISO (seg–dom, cruzando meses) ou semana dentro do mês? Começa na segunda ou no domingo?</li><li><strong>Justificativa</strong>: como desconta a meta (proporcional aos dias justificados?), vale em fim de semana/feriado, e quando um mês deve aparecer como "JUSTIFICADO" em vez de "PENDENTE"?</li><li><strong>Ordem dos status</strong>: se a pessoa bateu a meta e também tem justificativa, aparece OK ou JUSTIFICADO? O que significa "DESCONSIDERAR"?</li><li><strong>Variação</strong>: deve ser mostrada como Realizado − Meta (negativo = falta) ou Meta − Realizado?</li><li><strong>% Treinamento</strong>: é treinamentos OK ÷ total, ou outra fórmula? Conta treinamentos ou pessoas?</li><li><strong>Aderência ponderada</strong>: os pesos dos indicadores são todos iguais (10%) ou há pesos oficiais diferentes?</li><li><strong>Teto de 100%</strong>: uma pessoa que faz mais que a meta compensa outra que não fez? (Ex.: 5 PARE no mês.)</li><li><strong>Data que conta</strong> para Notificação/PARE: data em que o Forms foi aberto ou data da ocorrência informada?</li><li><strong>Exclusões</strong>: há pessoas que não devem ser medidas (desligadas, afastadas, novas, de outra função)? Qual é a regra, para não depender de nomes fixos? O painel deve mostrar histórico de pessoas desligadas?</li><li><strong>Histórico</strong>: o painel deve mostrar só o ano corrente ou mais de um ano? O que acontece em janeiro de 2027?</li><li><strong>Férias e Treinamento</strong> devem responder ao filtro de pessoa/área e período como os demais?</li></ol>
+<h2 id="bloco-d-pessoas-e-processo">Bloco D — Pessoas e processo</h2>
+<ol><li>Quem é o dono do processo "Gerenciamento da Rotina" e quem aprova mudanças nas metas e regras?</li><li>Quem usa o painel, em quais reuniões (diária/semanal/mensal) e que decisões são tomadas com ele?</li><li>Existe procedimento, apresentação ou ata que descreva a rotina e os indicadores? Liste com link.</li><li>Há reclamações, pedidos de mudança ou números contestados registrados (e-mail/Teams) sobre o painel? Resuma com data.</li></ol>
+<h2 id="bloco-e-formato-da-resposta">Bloco E — Formato da resposta</h2>
+<p>Responda em português, em Markdown, com um título por bloco (A a E) e tabelas onde pedido. No fim, liste <strong>"Fontes consultadas"</strong> (nome + link) e <strong>"Perguntas sem resposta"</strong>.</p>
+<p>FIM DO PROMPT</p>
+</main>
+</div>
+<footer class="rodape">Gerado em 06/12/2026 a partir de <code>documentacao/*.md</code> · Design system EMPRESAX (tokens v0.3) · Documento interno — não publicar fora da EMPRESAX.</footer>
+
+</body></html>

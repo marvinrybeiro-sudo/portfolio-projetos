@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · Inventário e melhorias do relatório &quot;Gerenciamento da Rotina&quot; · Gerenciamento da Rotina</title>
+<style>/* Design system EMPRESAX — variáveis CSS do site (HEX)
+   GERADO por design-system-empresax/tokens/gerar.py a partir de tokens/tokens.json — não editar à mão.
+   Mesmos nomes do shadcn/ui (--background, --primary...) + extensões EMPRESAX.
+   O modo escuro (.dark) vale só na tela; impresso, sempre claro. */
+
+:root {
+  /* Primitivos */
+  --cor-azul-empresax: #0057A5;
+  --cor-azul-descritor: #135B93;
+  --cor-azul-10: #E6EEF6;
+  --cor-traco-marca: #C5D8EA;
+  --cor-branco: #FFFFFF;
+  --cor-preto: #221F1F;
+  --cor-cinza-k90: #403F41;
+  --cor-cinza-k80: #57585A;
+  --cor-cinza-k60: #808284;
+  --cor-cinza-k30: #BBBDBF;
+  --cor-cinza-k10: #E6E7E8;
+  --cor-cinza-k05: #F1F2F2;
+  --cor-escuro-fundo: #17202A;
+  --cor-escuro-cartao: #1F2A36;
+  --cor-escuro-realce: #2A3644;
+  --cor-escuro-borda: #3A4756;
+  --cor-escuro-input: #7D8A97;
+  --cor-escuro-texto-secundario: #B4C0CB;
+  --cor-escuro-azul: #7FB0EA;
+  --cor-escuro-azul-realce: #112E49;
+  --cor-dashboard-texto: #163247;
+  --cor-dashboard-texto-secundario: #566978;
+  --cor-dashboard-pagina: #F3F7F9;
+  --cor-dashboard-cartao: #FFFFFF;
+  --cor-dashboard-borda: #E3EBF0;
+  /* Tema (claro) */
+  --radius: 0.375rem;
+  --background: #FFFFFF; /* branco */
+  --foreground: #221F1F; /* preto */
+  --card: #FFFFFF; /* branco */
+  --card-foreground: #221F1F; /* preto */
+  --popover: #FFFFFF; /* branco */
+  --popover-foreground: #221F1F; /* preto */
+  --primary: #0057A5; /* azul-empresax */
+  --primary-foreground: #FFFFFF; /* branco */
+  --secondary: #F1F2F2; /* cinza.k05 */
+  --secondary-foreground: #221F1F; /* preto */
+  --muted: #F1F2F2; /* cinza.k05 */
+  --muted-foreground: #57585A; /* cinza.k80 */
+  --accent: #E6EEF6; /* azul-10 */
+  --accent-foreground: #0057A5; /* azul-empresax */
+  --destructive: #B83740; /* status.claro.vencida.texto */
+  --destructive-foreground: #FFFFFF; /* branco */
+  --border: #E6E7E8; /* cinza.k10 */
+  --input: #808284; /* cinza.k60 */
+  --ring: #0057A5; /* azul-empresax */
+  --chart-1: #0057A5; /* azul-empresax */
+  --chart-2: #3795BE; /* serie.claro.ceu */
+  --chart-3: #A98C70; /* serie.claro.areia */
+  --chart-4: #B36A8F; /* serie.claro.malva */
+  --chart-5: #1F3A4D; /* serie.claro.petroleo */
+  --chart-6: #4A3B2A; /* serie.claro.cafe */
+  --sidebar: #F1F2F2; /* cinza.k05 */
+  --sidebar-foreground: #221F1F; /* preto */
+  --sidebar-primary: #0057A5; /* azul-empresax */
+  --sidebar-primary-foreground: #FFFFFF; /* branco */
+  --sidebar-accent: #E6EEF6; /* azul-10 */
+  --sidebar-accent-foreground: #0057A5; /* azul-empresax */
+  --sidebar-border: #E6E7E8; /* cinza.k10 */
+  --sidebar-ring: #0057A5; /* azul-empresax */
+  /* Extensões EMPRESAX */
+  --status-vencida: #D84A52; /* status.claro.vencida.grafico */
+  --status-vencida-texto: #B83740; /* status.claro.vencida.texto */
+  --status-vencida-fundo: #F9E2E3; /* status.claro.vencida.fundo */
+  --status-esta-semana: #8A5A00; /* status.claro.esta-semana.grafico */
+  --status-esta-semana-texto: #8A5A00; /* status.claro.esta-semana.texto */
+  --status-esta-semana-fundo: #F5EBD9; /* status.claro.esta-semana.fundo */
+  --status-ate-30: #C2820F; /* status.claro.ate-30.grafico */
+  --status-ate-30-texto: #8A5A00; /* status.claro.ate-30.texto */
+  --status-ate-30-fundo: #F5EBD9; /* status.claro.ate-30.fundo */
+  --status-em-dia: #239874; /* status.claro.em-dia.grafico */
+  --status-em-dia-texto: #17694F; /* status.claro.em-dia.texto */
+  --status-em-dia-fundo: #DCEFE9; /* status.claro.em-dia.fundo */
+  --status-sem-data: #7D8D99; /* status.claro.sem-data.grafico */
+  --status-sem-data-texto: #56697A; /* status.claro.sem-data.texto */
+  --status-sem-data-fundo: #EAEDEF; /* status.claro.sem-data.fundo */
+  --success: #17694F; /* status.claro.em-dia.texto */
+  --success-foreground: #FFFFFF; /* branco */
+  --warning: #8A5A00; /* status.claro.esta-semana.texto */
+  --warning-foreground: #FFFFFF; /* branco */
+  --info: #0057A5; /* azul-empresax */
+  --info-foreground: #FFFFFF; /* branco */
+  --serie-seq-1: #092340; /* serie-seq.claro.1 */
+  --serie-seq-2: #0057A5; /* azul-empresax */
+  --serie-seq-3: #5590CC; /* serie-seq.claro.3 */
+  --serie-seq-4: #A9C6E8; /* serie-seq.claro.4 */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 10px;
+  --radius-full: 9999px;
+  --font-sans: Helvetica, Arial, sans-serif;
+  --font-mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+  --shadow-xs: 0px 1px 2px 0px rgb(34 31 31 / 0.05);
+  --shadow-sm: 0px 1px 3px 0px rgb(34 31 31 / 0.1), 0px 1px 2px -1px rgb(34 31 31 / 0.1);
+  --shadow-md: 0px 4px 6px -1px rgb(34 31 31 / 0.1), 0px 2px 4px -2px rgb(34 31 31 / 0.1);
+}
+
+@media screen {
+  .dark {
+    color-scheme: dark;
+    --background: #17202A; /* escuro.fundo */
+    --foreground: #F1F2F2; /* cinza.k05 */
+    --card: #1F2A36; /* escuro.cartao */
+    --card-foreground: #F1F2F2; /* cinza.k05 */
+    --popover: #1F2A36; /* escuro.cartao */
+    --popover-foreground: #F1F2F2; /* cinza.k05 */
+    --primary: #7FB0EA; /* escuro.azul */
+    --primary-foreground: #17202A; /* escuro.fundo */
+    --secondary: #2A3644; /* escuro.realce */
+    --secondary-foreground: #F1F2F2; /* cinza.k05 */
+    --muted: #2A3644; /* escuro.realce */
+    --muted-foreground: #B4C0CB; /* escuro.texto-secundario */
+    --accent: #112E49; /* escuro.azul-realce */
+    --accent-foreground: #7FB0EA; /* escuro.azul */
+    --destructive: #F29CA0; /* status.escuro.vencida.texto */
+    --destructive-foreground: #17202A; /* escuro.fundo */
+    --border: #3A4756; /* escuro.borda */
+    --input: #7D8A97; /* escuro.input */
+    --ring: #7FB0EA; /* escuro.azul */
+    --chart-1: #6288E3; /* serie.escuro.azul */
+    --chart-2: #63BDE8; /* serie.escuro.ceu */
+    --chart-3: #E6BB91; /* serie.escuro.areia */
+    --chart-4: #BB7196; /* serie.escuro.malva */
+    --chart-5: #C2DCE9; /* serie.escuro.petroleo */
+    --chart-6: #A99C8F; /* serie.escuro.cafe */
+    --sidebar: #1F2A36; /* escuro.cartao */
+    --sidebar-foreground: #F1F2F2; /* cinza.k05 */
+    --sidebar-primary: #7FB0EA; /* escuro.azul */
+    --sidebar-primary-foreground: #17202A; /* escuro.fundo */
+    --sidebar-accent: #112E49; /* escuro.azul-realce */
+    --sidebar-accent-foreground: #7FB0EA; /* escuro.azul */
+    --sidebar-border: #3A4756; /* escuro.borda */
+    --sidebar-ring: #7FB0EA; /* escuro.azul */
+    /* Extensões EMPRESAX */
+    --status-vencida: #C35557; /* status.escuro.vencida.grafico */
+    --status-vencida-texto: #F29CA0; /* status.escuro.vencida.texto */
+    --status-vencida-fundo: #40333D; /* status.escuro.vencida.fundo */
+    --status-esta-semana: #F9D691; /* status.escuro.esta-semana.grafico */
+    --status-esta-semana-texto: #EBC26E; /* status.escuro.esta-semana.texto */
+    --status-esta-semana-fundo: #4B4C48; /* status.escuro.esta-semana.fundo */
+    --status-ate-30: #D4932C; /* status.escuro.ate-30.grafico */
+    --status-ate-30-texto: #EBC26E; /* status.escuro.ate-30.texto */
+    --status-ate-30-fundo: #433F34; /* status.escuro.ate-30.fundo */
+    --status-em-dia: #64B496; /* status.escuro.em-dia.grafico */
+    --status-em-dia-texto: #74D3B0; /* status.escuro.em-dia.texto */
+    --status-em-dia-fundo: #2D4649; /* status.escuro.em-dia.fundo */
+    --status-sem-data: #737F89; /* status.escuro.sem-data.grafico */
+    --status-sem-data-texto: #B9C3CA; /* status.escuro.sem-data.texto */
+    --status-sem-data-fundo: #303B47; /* status.escuro.sem-data.fundo */
+    --success: #74D3B0; /* status.escuro.em-dia.texto */
+    --success-foreground: #17202A; /* escuro.fundo */
+    --warning: #EBC26E; /* status.escuro.esta-semana.texto */
+    --warning-foreground: #17202A; /* escuro.fundo */
+    --info: #7FB0EA; /* escuro.azul */
+    --info-foreground: #17202A; /* escuro.fundo */
+    --serie-seq-1: #D3E3F6; /* serie-seq.escuro.1 */
+    --serie-seq-2: #8DB6E8; /* serie-seq.escuro.2 */
+    --serie-seq-3: #4F82C4; /* serie-seq.escuro.3 */
+    --serie-seq-4: #2D5486; /* serie-seq.escuro.4 */
+  }
+}
+</style><style>
+html{font-size:15px;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--font-sans);color:var(--cor-dashboard-texto);background:var(--cor-dashboard-pagina);line-height:1.5;font-variant-numeric:tabular-nums}
+a{color:var(--cor-azul-empresax)}
+.topo{background:var(--cor-azul-empresax);color:#fff;display:flex;align-items:center;gap:24px;padding:14px 32px;position:sticky;top:0;z-index:10;box-shadow:var(--shadow-md)}
+.topo img{height:46px;width:auto}
+.topo .traco{width:1px;height:40px;background:var(--cor-traco-marca);opacity:.8}
+.topo .area{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;opacity:.9}
+.topo .area b{display:block;font-size:1.05rem;letter-spacing:0;text-transform:none;opacity:1}
+.topo nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.topo nav a{color:#fff;text-decoration:none;font-size:.8rem;padding:6px 10px;border-radius:var(--radius-md);opacity:.85}
+.topo nav a:hover{background:rgb(255 255 255/.12);opacity:1}
+.topo nav a.ativo{background:#fff;color:var(--cor-azul-empresax);opacity:1;font-weight:700}
+.grade{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;max-width:1440px;margin:0 auto;padding:28px 32px 64px}
+.sumario{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;font-size:.82rem;padding-right:8px}
+.sumario h2{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--cor-dashboard-texto-secundario);margin:0 0 8px}
+.sumario a{display:block;text-decoration:none;color:var(--cor-dashboard-texto);padding:4px 8px;border-left:2px solid var(--cor-dashboard-borda)}
+.sumario a.n3{padding-left:20px;color:var(--cor-dashboard-texto-secundario);font-size:.78rem}
+.sumario a:hover{border-left-color:var(--cor-azul-empresax);color:var(--cor-azul-empresax);background:var(--cor-azul-10)}
+main{background:var(--cor-dashboard-cartao);border:1px solid var(--cor-dashboard-borda);border-radius:var(--radius-xl);padding:36px 44px;box-shadow:var(--shadow-xs);min-width:0}
+.cab-doc{border-bottom:3px solid var(--cor-azul-empresax);padding-bottom:16px;margin-bottom:24px}
+.cab-doc .rotulo{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--cor-azul-descritor);font-weight:700}
+.cab-doc h1{font-size:2rem;line-height:1.15;margin:6px 0 0;color:var(--cor-preto)}
+h2{font-size:1.4rem;color:var(--cor-azul-empresax);margin:40px 0 14px;padding-top:8px;border-top:1px solid var(--cor-dashboard-borda);scroll-margin-top:96px}
+h3{font-size:1.1rem;color:var(--cor-preto);margin:28px 0 10px;scroll-margin-top:96px}
+h4{font-size:1rem;margin:20px 0 8px}
+p,ul,ol{margin:0 0 14px;max-width:95ch}
+ul,ol{padding-left:1.4em}
+li+li{margin-top:4px}
+li>ul,li>ol{margin:6px 0 0}
+strong{color:var(--cor-preto)}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--cor-cinza-k05);border:1px solid var(--cor-cinza-k10);border-radius:var(--radius-sm);padding:0 4px;word-break:break-word}
+pre.codigo{background:var(--cor-escuro-fundo);color:#E6EEF6;padding:16px 18px;border-radius:var(--radius-lg);overflow:auto;font-size:.84rem;line-height:1.45;margin:0 0 16px}
+pre.codigo code{background:none;border:0;padding:0;color:inherit}
+.tabela{overflow-x:auto;margin:0 0 18px;border:1px solid var(--cor-dashboard-borda);border-radius:var(--radius-lg)}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th{background:var(--cor-azul-10);color:var(--cor-azul-descritor);text-align:left;font-weight:700;padding:9px 12px;border-bottom:2px solid var(--cor-azul-empresax);position:sticky;top:0;white-space:nowrap}
+td{padding:8px 12px;border-bottom:1px solid var(--cor-dashboard-borda);vertical-align:top}
+tbody tr:nth-child(even) td{background:#FAFCFD}
+tbody tr:hover td{background:var(--cor-azul-10)}
+hr{border:0;border-top:1px solid var(--cor-dashboard-borda);margin:28px 0}
+.nota{border-left:4px solid var(--cor-azul-empresax);background:var(--cor-azul-10);padding:12px 16px;border-radius:0 var(--radius-md) var(--radius-md) 0;margin:0 0 18px;font-size:.9rem}
+.nota p:last-child,.nota ul:last-child{margin-bottom:0}
+.selo{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:var(--radius-full);white-space:nowrap}
+.selo-vencida{background:var(--status-vencida-fundo);color:var(--status-vencida-texto)}
+.selo-ate-30{background:var(--status-ate-30-fundo);color:var(--status-ate-30-texto)}
+.selo-esta-semana{background:var(--status-esta-semana-fundo);color:var(--status-esta-semana-texto)}
+.selo-em-dia{background:var(--status-em-dia-fundo);color:var(--status-em-dia-texto)}
+.diagrama{margin:0 0 18px;padding:16px;border:1px solid var(--cor-dashboard-borda);border-radius:var(--radius-lg);overflow:auto;background:#fff}
+.diagrama pre{margin:0;font-size:.8rem}
+.rodape{max-width:1440px;margin:0 auto;padding:0 32px 32px;font-size:.75rem;color:var(--cor-dashboard-texto-secundario)}
+.confidencial{display:inline-block;background:var(--status-vencida-fundo);color:var(--status-vencida-texto);font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:var(--radius-sm);margin-left:8px}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:8px}
+.cartao{display:block;text-decoration:none;color:inherit;border:1px solid var(--cor-dashboard-borda);border-top:4px solid var(--cor-azul-empresax);border-radius:var(--radius-lg);padding:18px 20px;background:#fff;box-shadow:var(--shadow-xs);transition:box-shadow .15s,transform .15s}
+.cartao:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.cartao .num{font-size:.72rem;font-weight:700;color:var(--cor-azul-descritor);letter-spacing:.1em}
+.cartao h3{margin:6px 0 8px;font-size:1.05rem;color:var(--cor-azul-empresax)}
+.cartao p{margin:0;font-size:.85rem;color:var(--cor-dashboard-texto-secundario)}
+@media (max-width:1000px){.grade{grid-template-columns:1fr}.sumario{position:static;max-height:none}.topo nav{display:none}main{padding:24px}}
+@media print{
+  html{font-size:10pt}body{background:#fff}
+  .topo{position:static;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topo nav,.sumario{display:none}.grade{display:block;padding:0}
+  main{border:0;box-shadow:none;padding:0}
+  th,.selo,.nota,.confidencial{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2,h3{break-after:avoid}tr,pre{break-inside:avoid}
+  @page{size:A4;margin:14mm}
+}
+</style></head>
+<body>
+<header class="topo">
+  <img src="assets/empresax-assinatura-negativa.png" alt="EMPRESAX">
+  <span class="traco"></span>
+  <div class="area">Documentação BI<b>Gerenciamento da Rotina</b></div>
+  <nav><a href="index.html" class="">Início</a><a href="00-resumo-executivo.html" class="">00 · Resumo</a><a href="01-regras-de-negocio.html" class="">01 · Regras</a><a href="02-mapa-fontes-de-dados.html" class="">02 · Mapa</a><a href="03-melhorias-modelo.html" class="">03 · Melhorias</a><a href="04-melhorias-relatorio.html" class="ativo">04 · Melhorias</a><a href="05-briefing-copilot.html" class="">05 · Briefing</a><a href="06-contexto-corporativo.html" class="">06 · Contexto</a><a href="07-otimizacao-consultas.html" class="">07 · Otimizacao</a><a href="q-reconciliacao-2026-02.html" class="">Q · Reconciliação 2026-02</a><a href="q-reconciliacao-2026-11.html" class="">Q · Reconciliação 2026-11</a><a href="q-perfil-2026-12-02.html" class="">Q · Perfil 2026-12</a></nav>
+</header>
+<div class="grade">
+<aside class="sumario"><h2>Nesta página</h2><a class="n2" href="#1-visão-geral">1. Visão geral</a><a class="n2" href="#2-inventário-por-página">2. Inventário por página</a><a class="n3" href="#21-quantidades">2.1 Quantidades</a><a class="n3" href="#22-modelo-comum-das-páginas-de-tema-ast-atp-dds-risco-crític">2.2 Modelo comum das páginas de tema (AST, ATP, DDS, RISCO CRÍTICO, NOTIFCAÇÃO, PARE, INOVA/ATITUDE, PRODUTIVDADE)</a><a class="n3" href="#23-particularidades-por-página">2.3 Particularidades por página</a><a class="n3" href="#24-alcance-da-navegação-simulado-a-partir-dos-botões-visívei">2.4 Alcance da navegação (simulado a partir dos botões visíveis, começando pelas páginas visíveis)</a><a class="n2" href="#3-pontos-de-melhoria-priorizados">3. Pontos de melhoria priorizados</a><a class="n2" href="#4-sugestão-de-navegação-e-arquitetura">4. Sugestão de navegação e arquitetura</a></aside>
+<main>
+<div class="cab-doc"><div class="rotulo">Documento 04<span class="confidencial">Uso interno</span></div><h1>04 · Inventário e melhorias do relatório "Gerenciamento da Rotina"</h1></div>
+<p>Data: 02/12/2026 · Escopo: <code>ProjetoPbipGR/Gerenciamento da Rotina.Report/definition</code> (PBIR), leitura apenas, sem alterar o PBIP. Método: script de inventário somente leitura sobre <code>pages/*/page.json</code>, <code>visuals/*/visual.json</code>, <code>report.json</code> e <code>StaticResources</code>. Ainda não houve medição no Performance Analyzer. As consultas por página são <strong>estimativas</strong>: 1 consulta para cada visual com campos que não esteja oculto. Tempos: <strong>a medir</strong>.</p>
+<hr>
+<h2 id="1-visão-geral">1. Visão geral</h2>
+<div class="tabela"><table><thead><tr><th>Item</th><th>Valor</th></tr></thead><tbody><tr><td>Páginas</td><td>17: 4 visíveis (Mês, HS, PESSOAS, PRODUTIVDADE), 12 ocultas na exibição e 1 página de dica (Tooltip 320×240)</td></tr><tr><td>Página ativa ao abrir</td><td>Mês (<code>a1f699184a34bb64a3b4</code>)</td></tr><tr><td>Contêineres de visual</td><td><strong>422</strong>: 156 botões, 78 segmentadores, 68 cartões, 34 gráficos (21 velocímetros), 13 matrizes, 12 tabelas, 19 formas, 15 caixas de texto, 26 grupos e 1 visual personalizado (Gantt)</td></tr><tr><td>Visuais com consulta (estimativa)</td><td><strong>200</strong> no relatório; 10 a 14 por página de tema</td></tr><tr><td>Visuais ocultos</td><td>8 (5 em Mês, 1 em ATP, 1 em DDS e 1 em RISCO CRÍTICO)</td></tr><tr><td>Texto alternativo (<code>altText</code>)</td><td><strong>0 de 422</strong></td></tr><tr><td>Bookmarks</td><td>nenhum (não existe a pasta <code>bookmarks/</code>)</td></tr><tr><td>Drill-through</td><td>nenhum</td></tr><tr><td>Dica de página</td><td>página "Tooltip" (matriz de Justificativa: Data Início, Data Fim, Valor), usada por 11 matrizes</td></tr><tr><td>Tema</td><td>só o tema base <code>CY25SU10</code>. O <code>tema-powerbi.json</code> EMPRESAX <strong>não está aplicado</strong></td></tr><tr><td>Imagens de fundo</td><td>16 SVG em <code>RegisteredResources</code>, 5,4 MB no total, mas só <strong>4 arquivos distintos</strong> (MD5): 1 para cada um dos 4 leiautes, repetidos de 2 a 8 vezes</td></tr><tr><td>Filtros do relatório</td><td><code>Dcalendario[DiaUtil]</code> (sem valor) e <code>dResponsavel[Nome]</code> excluindo nulo e <strong>1 nome fixo</strong></td></tr><tr><td>Visual personalizado</td><td><code>Gantt1448688115699</code> (Férias)</td></tr></tbody></table></div>
+<p>Medidas <code>_Medidas</code> usadas no relatório: %Aderencia Indicador, %Aderencia Indicador 2, %AderenciaNOTIFICAO, %AderenciaPARE, %HSDiário, %HSSemanal, %HSMês, %Ferias, %Treinamento, HSRealizado, HSMensal, HSMetaMensal, HSMetaSemanal, HSMetaDiária, Meta Dinâmica, Variação Dinâmica, VariaçãoDiario, VariaçãoSemanal, VariaçãoMensal, MetaNotificao/Pare, InspecaoNOTIFICACAO, InspecaoPARE, Qtde Pessoas Treinadas, OK, Vencidos, A Vencer 7/30/60/90 dias, Min, Max. Tabelas consumidas: <code>_Medidas</code>, <code>Dcalendario</code>, <code>dResponsavel</code>, <code>dIndicador</code>, <code>JustificativaGerenciamento</code>, <code>LastUpdate</code>, <code>Treinamento</code> e <code>Ferias</code>. As tabelas de fatos (ATP, DDS, CCFV, InspeçãodeAtividades, notificacao/pare, InovEmpresaX/Atitude, TMProdutividade) entram <strong>só por medidas</strong>.</p>
+<h2 id="2-inventário-por-página">2. Inventário por página</h2>
+<h3 id="21-quantidades">2.1 Quantidades</h3>
+<div class="tabela"><table><thead><tr><th>Página</th><th>Visib.</th><th>Tamanho</th><th>Total</th><th>Cartão</th><th>Tabela</th><th>Matriz</th><th>Gráfico</th><th>Segm.</th><th>Botão</th><th>Forma/Texto</th><th>Custom</th><th>Grupo</th><th>Ocultos</th><th>Consultas est.</th></tr></thead><tbody><tr><td>Mês</td><td>visível</td><td>1280×720</td><td>26</td><td>5</td><td>1</td><td>1</td><td>2 (combo, velocímetro)</td><td>4</td><td>11</td><td>1</td><td>0</td><td>1</td><td>5</td><td>11</td></tr><tr><td>Semanal</td><td>oculta</td><td>1280×720</td><td>26</td><td>5</td><td>1</td><td>1</td><td>2 (combo, velocímetro <strong>sem campo</strong>)</td><td>4</td><td>11</td><td>1</td><td>0</td><td>1</td><td>0</td><td>12</td></tr><tr><td>Diário</td><td>oculta</td><td>1280×720</td><td>27</td><td>5</td><td>1</td><td>1</td><td>2</td><td>5</td><td>11</td><td>1</td><td>0</td><td>1</td><td>0</td><td>14</td></tr><tr><td>HS (hub)</td><td>visível</td><td>1280×720</td><td>32</td><td>3</td><td>0</td><td>0</td><td>6 velocímetros</td><td>5</td><td>14</td><td>2</td><td>0</td><td>2</td><td>0</td><td>14</td></tr><tr><td>HS (cópia)</td><td>oculta</td><td>1280×720</td><td>24</td><td>3</td><td>0</td><td>0</td><td>0</td><td>5</td><td>12</td><td>2</td><td>0</td><td>2</td><td>0</td><td>8</td></tr><tr><td>AST</td><td>oculta</td><td>1280×720</td><td>27</td><td>5</td><td>1</td><td>1</td><td>2</td><td>5</td><td>8</td><td>3</td><td>0</td><td>2</td><td>0</td><td>14</td></tr><tr><td>ATP</td><td>oculta</td><td>1280×720</td><td>30</td><td>5</td><td>1</td><td>1</td><td>2</td><td>6</td><td>10</td><td>3</td><td>0</td><td>2</td><td>1</td><td>14</td></tr><tr><td>DDS</td><td>oculta</td><td>1280×720</td><td>28</td><td>5</td><td>1</td><td>1</td><td>2</td><td>6</td><td>8</td><td>3</td><td>0</td><td>2</td><td>1</td><td>14</td></tr><tr><td>RISCO CRÍTICO</td><td>oculta</td><td>1280×720</td><td>28</td><td>5</td><td>1</td><td>1</td><td>2</td><td>6</td><td>8</td><td>3</td><td>0</td><td>2</td><td>1</td><td>14</td></tr><tr><td>NOTIFCAÇÃO</td><td>oculta</td><td>1280×720</td><td>27</td><td>5</td><td>1</td><td>1</td><td>2</td><td>5</td><td>8</td><td>3</td><td>0</td><td>2</td><td>0</td><td>14</td></tr><tr><td>PARE</td><td>oculta</td><td>1280×720</td><td>27</td><td>5</td><td>1</td><td>1</td><td>2</td><td>5</td><td>8</td><td>3</td><td>0</td><td>2</td><td>0</td><td>14</td></tr><tr><td>PESSOAS (hub)</td><td>visível</td><td>1280×720</td><td>25</td><td>3</td><td>0</td><td>0</td><td>3 velocímetros</td><td>4</td><td>13</td><td>1</td><td>0</td><td>1</td><td>0</td><td>10</td></tr><tr><td>INOVA/ATITUDE</td><td>oculta</td><td>1280×720</td><td>27</td><td>5</td><td>1</td><td>1</td><td>2</td><td>5</td><td>8</td><td>3</td><td>0</td><td>2</td><td>0</td><td>14</td></tr><tr><td>Gestão de Treinamento</td><td>oculta</td><td>1280×720</td><td>24</td><td>3</td><td>1</td><td>1</td><td>3 (velocímetro, rosca, pizza)</td><td>6</td><td>8</td><td>1</td><td>0</td><td>1</td><td>0</td><td>14</td></tr><tr><td>Férias</td><td>oculta</td><td>1280×720</td><td>16</td><td>1</td><td>0</td><td>0</td><td>0</td><td>2</td><td>10</td><td>1</td><td>1 (Gantt)</td><td>1</td><td>0</td><td>4</td></tr><tr><td>PRODUTIVDADE</td><td>visível</td><td>1280×720</td><td>27</td><td>5</td><td>1</td><td>1</td><td>2</td><td>5</td><td>8</td><td>3</td><td>0</td><td>2</td><td>0</td><td>14</td></tr><tr><td>Tooltip</td><td>dica</td><td>320×240</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>
+<p>"Gráfico" nas páginas de tema = 1 velocímetro de % aderência + 1 gráfico combinado Realizado × Meta por pessoa ou indicador.</p>
+<h3 id="22-modelo-comum-das-páginas-de-tema-ast-atp-dds-risco-crític">2.2 Modelo comum das páginas de tema (AST, ATP, DDS, RISCO CRÍTICO, NOTIFCAÇÃO, PARE, INOVA/ATITUDE, PRODUTIVDADE)</h3>
+<p>O leiaute é o mesmo nas 8 páginas:</p>
+<ul><li><strong>Cabeçalho:</strong> imagem SVG de fundo com o menu desenhado, mais 4 botões transparentes por cima (Mês, HS, PESSOAS, PRODUTIVIDADE) e 1 grupo de abas. Um texto "Selecione a Unidade de Negócio:" e um segmentador <code>dResponsavel[Área]</code> (lista suspensa, grupo de sincronização <code>Área</code>).</li><li><strong>Coluna esquerda:</strong> segmentadores Ano, Nome do Mês, Semana do Mês e Dia, mais 3 botões de link externo (<code>WebUrl</code>, ver V07) e o cartão <code>LastUpdate[Data de Atualização]</code>.</li><li><strong>Corpo:</strong> velocímetro (% aderência, alvo fixo 1, máximo 1,2), cartões Realizado e Previsto, gráfico combinado por <code>dResponsavel[Nome]</code>, matriz Pessoa × Dia/Semana com dica de página, e tabela <code>JustificativaGerenciamento[Comments]</code>.</li><li><strong>Cartões Min/Max</strong> (<code>MIN/MAX(Dcalendario[Date])</code>) em (0,0) e (104,0), <strong>cobertos</strong> pela caixa de texto (z 26001). Fazem 2 consultas por página que ninguém vê.</li><li><strong>Filtros de página:</strong> <code>dIndicador[Indicador]</code> com o valor do tema, <code>dResponsavel[Função]</code> = Coordenador, <code>dResponsavel[EMPRESA]</code> = EMPRESAX e exclusões fixas de nomes (<code>Nome ≠</code> 2 a 11 pessoas, conforme a página).</li><li><strong>Interações:</strong> padrão (todos filtram todos). Nenhuma <code>visualInteractions</code>.</li></ul>
+<h3 id="23-particularidades-por-página">2.3 Particularidades por página</h3>
+<div class="tabela"><table><thead><tr><th>Página</th><th>Filtros de página (resumo)</th><th>Interações / dica / navegação</th><th>Observação</th></tr></thead><tbody><tr><td><strong>Mês</strong> (inicial)</td><td>Função ∈ {Coordenador, Planejador}; Nome ≠ 2; 3 filtros vazios (Dia da Semana, Função, Indicador)</td><td>1 <code>DataFilter</code> (matriz → combo); matriz com dica de página; botões Diário/Semanal/Mês <strong>ocultos</strong>; botão "Mês" aponta para página inexistente <code>f245a4c7…</code></td><td>Segmentadores Mês e Área <strong>sem sincronização</strong> (só Ano está no grupo <code>Ano1</code>); 2 cartões ocultos (Realizado/Previsto)</td></tr><tr><td><strong>Semanal</strong></td><td>Indicador ≠ {Inova/Atitude, NOTIFCAÇÃO, PARE}; <code>Visão Semanal</code> vazio</td><td>1 <code>DataFilter</code></td><td>Velocímetro "%Aderência Semanal" <strong>sem campo</strong> (mostra vazio); segmentador Semana no grupo <code>Semana do Mês4</code>, isolado das outras páginas</td></tr><tr><td><strong>Diário</strong></td><td>Função = Coordenador; Nome ≠ 10; Indicador ≠ Inova/Atitude; Categoria = Diário</td><td>padrão</td><td>O velocímetro "% Aderência Diária" usa <code>%HSMês</code> (conferir com <code>performance-modelo</code>/DAX)</td></tr><tr><td><strong>HS</strong> (hub visível)</td><td>Função e DiaUtil vazios</td><td>6 botões grandes para RISCO CRÍTICO, AST, ATP, DDS, NOTIFCAÇÃO, PARE</td><td><strong>Os 3 velocímetros superiores (RISCO CRÍTICO, AST e ATP) têm o mesmo filtro de visual: Indicador = RISCO CRÍTICO.</strong> AST e ATP mostram o número de Risco Crítico (V01)</td></tr><tr><td><strong>HS</strong> (cópia oculta)</td><td>Nome ≠ 7</td><td>botões para páginas inexistentes (<code>8f1ba023…</code>, <code>cc0ac641…</code> 2×) e 1 sem destino</td><td>Sem nenhum visual de dados: é resto de versão anterior</td></tr><tr><td><strong>PESSOAS</strong> (hub visível)</td><td>nenhum</td><td>botões para INOVA/ATITUDE, Férias e Treinamento; 2 botões para páginas inexistentes (<code>6204cb15…</code>, <code>2aeaeb92…</code>)</td><td>Velocímetro "% INOVEMPRESAX" com 5 filtros de visual; "% FÉRIAS" e "CONTROLE DE TREINAMENTO" com cores diferentes das do HS</td></tr><tr><td><strong>Gestão de Treinamento</strong></td><td>Gestor (vazio)</td><td>6 <code>DataFilter</code> (matriz/tabela/rosca/pizza)</td><td>Usa <code>Treinamento</code> e sincronização própria (<code>Ano2</code>, <code>Gestor</code>, <code>Situação</code>, <code>Diretoria</code>, <code>Classificação</code>). Gerência <strong>sem sincronização</strong>. Rosca e pizza juntas na mesma página</td></tr><tr><td><strong>Férias</strong></td><td>nenhum</td><td>2 botões para páginas inexistentes (<code>6204cb15…</code>, <code>0158c173…</code>)</td><td>Gantt personalizado com 1033×559; segmentador Status como lista longa</td></tr><tr><td><strong>ATP / DDS / RISCO CRÍTICO</strong></td><td>ver §2.2</td><td>padrão</td><td>1 segmentador <strong>oculto</strong> de Semana em cada uma. Em RISCO CRÍTICO, Ano e Mês <strong>sem sincronização</strong> e Semana no grupo <code>Semana do Mês2</code></td></tr><tr><td><strong>INOVA/ATITUDE</strong></td><td>Indicador = Inova / Atitude; 3 filtros vazios</td><td>padrão</td><td>Segmentador Área em outra posição (935,88) e <strong>sem sincronização</strong></td></tr><tr><td><strong>Tooltip</strong></td><td>—</td><td>dica de página</td><td>Só uma matriz. Título "Justificativa"</td></tr></tbody></table></div>
+<h3 id="24-alcance-da-navegação-simulado-a-partir-dos-botões-visívei">2.4 Alcance da navegação (simulado a partir dos botões visíveis, começando pelas páginas visíveis)</h3>
+<ul><li>Alcançáveis: Mês, HS, PESSOAS, PRODUTIVDADE, mais as páginas de tema a partir dos hubs.</li><li><strong>Inalcançáveis no modo de exibição:</strong> <strong>Diário</strong>, <strong>Semanal</strong> (os botões para elas estão ocultos na página Mês) e <strong>HS (cópia)</strong>.</li><li>Destinos de navegação inexistentes: <strong>11 botões</strong> (Mês 2, Semanal 1, HS-cópia 4, PESSOAS 2, Férias 2).</li></ul>
+<h2 id="3-pontos-de-melhoria-priorizados">3. Pontos de melhoria priorizados</h2>
+<p>Escala: impacto D = desempenho, C = clareza, K = consistência, A = acessibilidade. Esforço P/M/G = pequeno, médio, grande. Severidade de Nielsen de 0 a 4.</p>
+<div class="tabela"><table><thead><tr><th>Id</th><th>Ponto</th><th>Evidência</th><th>Impacto</th><th>Sev.</th><th>Esforço</th><th>Recomendação</th></tr></thead><tbody><tr><td><strong>V01</strong></td><td>Velocímetros AST e ATP do hub HS mostram o indicador RISCO CRÍTICO</td><td>HS <code>3f9a2c70…</code>: visuais <code>db48ec…</code> (x 576, AST) e <code>c59f87…</code> (x 912, ATP) com filtro de visual <code>Indicador = &#x27;RISCO CRÍTICO&#x27;</code>, igual ao <code>07850e…</code>. Os 3 têm o título interno "INSPEÇÃO DE RISCOS CRÍTICOS"</td><td>C (número errado na tela inicial do tema)</td><td><strong>4</strong></td><td>P</td><td>Trocar o filtro para AST e ATP e conferir o valor com as páginas AST e ATP. Corrigir antes de qualquer melhoria estética</td></tr><tr><td><strong>V02</strong></td><td>Páginas Diário e Semanal inalcançáveis</td><td>Os botões Diário/Semanal/Mês da página Mês têm <code>isHidden: true</code>, e as duas páginas estão <code>HiddenInViewMode</code></td><td>C</td><td>3</td><td>P</td><td>Decidir com o usuário: reexibir as abas Diário · Semanal · Mês (ver §4) ou remover as páginas</td></tr><tr><td><strong>V03</strong></td><td>11 botões apontam para páginas que não existem</td><td>Ids <code>f245a4c7…</code>, <code>8f1ba023…</code>, <code>cc0ac641…</code>, <code>6204cb15…</code>, <code>2aeaeb92…</code>, <code>0158c173…</code> e 2 destinos vazios (ver §2.4)</td><td>C, K</td><td>3</td><td>P</td><td>Remover os botões ou redirecioná-los. Incluir a checagem "destino existe" num validador</td></tr><tr><td><strong>V04</strong></td><td>Página HS duplicada</td><td><code>e8a29647…</code> (oculta) não tem nenhum visual de dados e só tem botões quebrados. O hub real é <code>3f9a2c70…</code></td><td>K, D (manutenção)</td><td>2</td><td>P</td><td>Excluir a cópia, com backup. Antes, confirmar que nenhum botão leva até ela: hoje nenhum leva</td></tr><tr><td><strong>V05</strong></td><td>Erros de digitação nos nomes das páginas</td><td>"PRODUTIVDADE" → <strong>Produtividade</strong>; "NOTIFCAÇÃO" → <strong>Notificação</strong>. O mesmo erro existe no <strong>dado</strong> (<code>dIndicador[Indicador] = &#x27;NOTIFCAÇÃO&#x27;</code>), usado nos filtros de NOTIFCAÇÃO e Semanal</td><td>C, K</td><td>2</td><td>P (página) / M (dado)</td><td>Renomear a <code>displayName</code> agora (o id não muda e os botões continuam válidos). A correção do valor no dado vai para <code>performance-modelo</code>/fonte e exige atualizar os 2 filtros no mesmo passo</td></tr><tr><td><strong>V06</strong></td><td>Tema EMPRESAX não aplicado; cores soltas sem semântica</td><td><code>report.json</code> só tem <code>CY25SU10</code>. Cores literais: fundo <code>#0C294A</code>; velocímetros <code>#1E930C</code>/<code>#D64550</code>; combo <code>#18B40D</code>; Treinamento <code>#1E9137</code>, <code>#C22525</code>, <code>#E77A0D</code> e <code>#063E6E</code>. Os tokens do DS são <code>good #239874</code>, <code>bad #D84A52</code>, <code>neutral #C2820F</code> e <code>brand-primary #0057A5</code></td><td>K, A</td><td>2</td><td>M</td><td>Aplicar <code>marca-empresax/templates/tema-powerbi.json</code> e trocar as cores literais por cores do tema. Verde/vermelho só para status, sempre com texto (V12). O fundo escuro <code>#0C294A</code> diverge do <code>surface-page #F3F7F9</code>: precisa de protótipo e aval do usuário</td></tr><tr><td><strong>V07</strong></td><td>Links externos para "Meu workspace"</td><td>48 botões <code>WebUrl</code> (3 por página × 16) com <code>app.powerbi.com/groups/me/reports/…</code>. Só 1 dos 3 aponta para um App. Links <code>groups/me</code> só abrem para o dono</td><td>C</td><td>3</td><td>P</td><td>Trocar pelos links do App ou do workspace compartilhado. Mostrar o destino num rótulo ou dica</td></tr><tr><td><strong>V08</strong></td><td>Excesso de visuais por página</td><td>24 a 32 contêineres por página (meta do checklist: 4 a 8 visuais principais). 156 botões só para navegar, porque o menu é desenhado no SVG e há botões transparentes por cima</td><td>D, C</td><td>2</td><td>M</td><td>Usar o navegador de páginas nativo (1 visual) ou 1 grupo de botões reaproveitado. Retirar Min/Max escondidos (V09) e juntar Realizado/Previsto/% num único cartão KPI (Few: valor + meta + Δ + status)</td></tr><tr><td><strong>V09</strong></td><td>Consultas desperdiçadas</td><td>2 cartões Min/Max <strong>cobertos</strong> pela caixa de texto em 13 páginas (26 consultas). 5 visuais ocultos em Mês. 3 segmentadores de Semana ocultos (ATP, DDS e RISCO CRÍTICO). Velocímetro vazio em Semanal</td><td>D</td><td>2</td><td>P</td><td>Remover. Se o período for necessário, mostrar uma linha "Período: dd/mm a dd/mm" com 1 medida de texto. Medir antes e depois (Performance Analyzer, <code>performance/linha-de-base.md</code>)</td></tr><tr><td><strong>V10</strong></td><td>Segmentadores repetidos e com sincronização incoerente</td><td>78 segmentadores (5 a 6 por página). Grupos: <code>Ano1</code> e <code>Ano2</code>; <code>Semana do Mês</code>, <code>Semana do Mês2</code> e <code>Semana do Mês4</code>; <code>Nome do Mês1</code>; <code>Dia</code>; <code>Área</code>. <strong>Sem grupo:</strong> Mês (página Mês), Ano e Mês (RISCO CRÍTICO), Área (INOVA/ATITUDE), Gerência (Treinamento) e Status/Centro (Férias). Ao trocar de página, o filtro "some" ou "aparece"</td><td>K, C</td><td>3</td><td>P/M</td><td>Um grupo por campo (<code>Ano</code>, <code>Mês</code>, <code>Semana</code>, <code>Dia</code>, <code>Área</code>) em todas as páginas de rotina. Avaliar 1 painel de período (Ano + Mês + Semana) e o botão <strong>Aplicar</strong> só se a versão do Desktop em uso tiver o recurso: confirmar antes de propor. Avaliar também o painel de filtros no lugar dos 4 segmentadores laterais</td></tr><tr><td><strong>V11</strong></td><td>Títulos sem conclusão e rótulos copiados</td><td>Títulos de visual desligados (o rótulo vem do SVG). Os títulos que existem são descritivos ("Realizado vs Previsto Por Indicador", "AST - Meta: 1 por dia"). O título interno dos <strong>78</strong> segmentadores é "Selecione o Ano", inclusive nos de Mês, Semana, Dia e Área</td><td>C, A</td><td>2</td><td>M</td><td>Linha de resumo dinâmica por página (medida de texto: "AST: 82% da meta no mês; 3 de 12 coordenadores abaixo de 50%"). Títulos internos corretos, que também servem de rótulo para leitor de tela</td></tr><tr><td><strong>V12</strong></td><td>Velocímetro como mídia principal e status só por cor</td><td>21 velocímetros (alvo 1, máximo 1,2). Verde/vermelho <code>#1E930C</code>/<code>#D64550</code> sem ícone ou texto. Rosca e pizza juntas em Treinamento</td><td>C, A</td><td>2</td><td>M</td><td>Trocar por bullet graph ou cartão KPI com meta, Δ e selo de status com texto (WCAG 1.4.1). Em Treinamento, 1 barra ordenada no lugar de rosca + pizza. Precisa de protótipo antes</td></tr><tr><td><strong>V13</strong></td><td>Fontes abaixo do mínimo</td><td>139 propriedades <code>fontSize</code> = 8 pt e 103 = 10 pt. O DS pede 14 px (10,5 pt) como mínimo</td><td>A</td><td>2</td><td>P</td><td>Subir para ≥ 10,5 pt pelo tema (V06), conferindo no tamanho real da tela</td></tr><tr><td><strong>V14</strong></td><td>Sem texto alternativo e ordem de tabulação herdada do z</td><td>0/422 com <code>altText</code>. <code>tabOrder</code> = z</td><td>A</td><td>2</td><td>M</td><td><code>altText</code> único por visual de dados (cerca de 200) e ordem: cabeçalho → filtros → KPI → gráfico → tabela</td></tr><tr><td><strong>V15</strong></td><td>Imagens de fundo duplicadas e pesadas</td><td>16 SVG (5,4 MB) para 4 leiautes distintos (MD5). Cada página carrega 273 a 409 KB de SVG</td><td>D (abertura, tamanho do .pbix publicado)</td><td>1</td><td>P</td><td>Reaproveitar 1 recurso por leiaute ou otimizar o SVG (svgo). Medir a abertura antes e depois</td></tr><tr><td><strong>V16</strong></td><td>Filtros fixos por nome de pessoa</td><td>Nível de relatório: exclui 1 nome. Página: <code>Nome ≠</code> 2 a 11 nomes. Visual: 3 nomes nos velocímetros do HS</td><td>K, C (o mesmo indicador dá número diferente por página; manutenção a cada troca de pessoa)</td><td>3</td><td>M</td><td>Levar a regra para o modelo: coluna <code>dResponsavel[Considerar no indicador]</code> mantida na fonte. Isso é com <code>performance-modelo</code> / dono dos dados. Documentar o critério</td></tr><tr><td><strong>V17</strong></td><td>Filtros vazios e redundantes</td><td>Filtros de página sem valor (Dia da Semana, Função, Indicador, Visão Semanal, Gestor, DiaUtil) em 8 páginas. Indicador repetido 2× em PRODUTIVDADE e INOVA/ATITUDE</td><td>C</td><td>1</td><td>P</td><td>Remover os vazios ou deixá-los visíveis de propósito no painel de filtros. Um filtro por campo</td></tr><tr><td><strong>V18</strong></td><td>Interações sem desenho</td><td>Só Mês, Semanal e Treinamento têm <code>visualInteractions</code>. Nas páginas de tema, um clique na matriz refaz cerca de 12 visuais, inclusive o velocímetro do mês, que deveria ser retrato fixo</td><td>D, C</td><td>2</td><td>P</td><td><code>NoFilter</code> da matriz e do combo para velocímetro e cartões KPI. Clique na pessoa (combo) → filtra só matriz e justificativas. Medir o clique antes e depois</td></tr><tr><td><strong>V19</strong></td><td>Data de atualização e período pouco visíveis</td><td>Cartão <code>LastUpdate</code> com 104×48 no rodapé esquerdo; o período (Min/Max) está escondido</td><td>C</td><td>1</td><td>P</td><td>Linha "Dados até dd/mm · atualizado em dd/mm hh:mm" no cabeçalho</td></tr><tr><td><strong>V20</strong></td><td>Medidas com nome técnico e possível desalinhamento</td><td><code>%Aderencia Indicador 2</code>, <code>%HSMês</code> usado como "% Aderência Diária" (Diário) e "% INOVEMPRESAX"/"% TEMPOS E MOVIMENTOS", <code>HSMensal</code> usado como "Previsto" semanal/diário</td><td>C, K</td><td>2</td><td>M</td><td>Revisar com <code>performance-modelo</code> (DAX) e o catálogo de medidas. Nome de medida = o que mede</td></tr></tbody></table></div>
+<p>Ordem sugerida: V01 → V03/V02/V04 → V07 → V10 → V05 → V09/V18 (com medição) → V06/V13/V14 → V11/V12 (com protótipo) → V08/V15 → V16/V20 (modelo).</p>
+<h2 id="4-sugestão-de-navegação-e-arquitetura">4. Sugestão de navegação e arquitetura</h2>
+<p>Hoje existem dois eixos misturados: a <strong>cadência</strong> (Mês/Semanal/Diário, só visível na página Mês, com abas ocultas) e o <strong>tema</strong> (HS, PESSOAS, PRODUTIVDADE), e cada tema abre páginas por indicador. Proposta (Shneiderman: visão geral → filtro → detalhe):</p>
+<pre class="codigo"><code>Início · Rotina (visão geral)
+ ├─ Aderência por cadência  [abas: Diário | Semanal | Mensal]   ← hoje Diário / Semanal / Mês
+ │     mesma página-modelo; a cadência troca as medidas (parâmetro de campo ou 3 páginas idênticas)
+ ├─ HS (hub: 6 KPIs com bullet/selo)
+ │     └─ Indicador HS (1 página-modelo filtrada por drill-through: Risco Crítico, AST, ATP, DDS, Notificação, PARE)
+ ├─ Pessoas (hub: Inova/Atitude, Férias, Treinamento)
+ │     ├─ Inova/Atitude  (mesma página-modelo do indicador)
+ │     ├─ Treinamento    (página própria)
+ │     └─ Férias         (Gantt, página própria)
+ ├─ Produtividade (Tempos e Movimentos — mesma página-modelo do indicador)
+ └─ Como usar / Sobre os dados (definições, metas, fontes, atualização)
+Ocultas: Tooltip (Justificativa)</code></pre>
+<ul><li><strong>Uma página-modelo de indicador com drill-through</strong> (<code>dIndicador[Indicador]</code>) substitui 8 páginas quase idênticas (AST, ATP, DDS, RISCO CRÍTICO, NOTIFICAÇÃO, PARE, INOVA/ATITUDE, PRODUTIVIDADE): menos manutenção e as mesmas regras de filtro. Ressalva: as metas diferem por indicador (1/dia útil, 3/semana, 1/mês, 2/mês) e o eixo da matriz muda (dia × semana). Isso fica resolvido com medidas de meta por indicador e um parâmetro de campo, a validar com <code>performance-modelo</code>. Se não for viável, manter as páginas e só padronizar.</li><li><strong>Matriz cadência × tema:</strong> a página "Rotina" mostra uma grade de cartões (linhas: HS, Pessoas, Produtividade; colunas: Diário, Semanal, Mensal) com % de aderência e selo. O clique leva à página certa, e essa grade é a resposta de relance para "a rotina está em dia?".</li><li><strong>Menu nativo:</strong> navegador de páginas ou 1 grupo de botões com estado "selecionado", em vez de SVG + botões transparentes. Reduz 156 botões para cerca de 6 por página e corrige V03.</li><li><strong>Segmentadores:</strong> um painel de período sincronizado (Ano, Mês, Semana, Dia, Área) com os mesmos grupos em todas as páginas de rotina, mais o botão "Limpar filtros" (bookmark de estado inicial).</li><li><strong>Hubs</strong> (HS, Pessoas): KPI + selo + Δ, clicáveis, com dica "Clique para detalhar".</li><li>Página de entrada: a futura "Rotina" (visão geral). Até lá, manter Mês.</li></ul>
+<p>Toda mudança visual passa por protótipo e aval do usuário (<code>especialista-design</code>). A gravação é feita pelo <code>especialista-relatorio</code>, com o Desktop fechado e backup em <code>_backup/AAAA-MM-DD-&lt;assunto&gt;/</code>. Ganhos de desempenho (V08, V09, V15, V18) exigem medição no Performance Analyzer antes e depois.</p>
+</main>
+</div>
+<footer class="rodape">Gerado em 06/12/2026 a partir de <code>documentacao/*.md</code> · Design system EMPRESAX (tokens v0.3) · Documento interno — não publicar fora da EMPRESAX.</footer>
+
+</body></html>

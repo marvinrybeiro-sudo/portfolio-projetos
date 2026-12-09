@@ -1,0 +1,137 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "c1f9d3ac5b6cc89e38c1",
+  "displayName": "Gestão de Treinamento",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7801de8c09026970481d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Treinamento"
+              }
+            },
+            "Property": "Gestor"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Gerenciamento da Rotina EMPRESAX CONTRATADA _ HS _ Resumo Pag 24 (2).svg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Gerenciamento_da_Rotina_EMPRESAX06760835685810107.svg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fill'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#0C294A'"
+                  }
+                }
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "338fc6b7d60bb82ce884",
+      "target": "cd437700360d905c547a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "338fc6b7d60bb82ce884",
+      "target": "dc0d56a02c85a9663470",
+      "type": "DataFilter"
+    },
+    {
+      "source": "cd437700360d905c547a",
+      "target": "dc0d56a02c85a9663470",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dc0d56a02c85a9663470",
+      "target": "cd437700360d905c547a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "c4b52efae680d5551c53",
+      "target": "cd437700360d905c547a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "c4b52efae680d5551c53",
+      "target": "dc0d56a02c85a9663470",
+      "type": "DataFilter"
+    }
+  ]
+}

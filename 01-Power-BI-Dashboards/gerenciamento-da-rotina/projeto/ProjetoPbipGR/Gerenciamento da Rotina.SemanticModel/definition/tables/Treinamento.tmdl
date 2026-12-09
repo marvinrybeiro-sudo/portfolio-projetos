@@ -1,0 +1,165 @@
+table Treinamento
+	lineageTag: efc2efa2-7e50-4704-bccd-e5143b57dc1f
+
+	column ID
+		dataType: string
+		lineageTag: b27a49db-b621-483b-8f98-a91ea9e703db
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Colaborador
+		dataType: string
+		lineageTag: a7725231-9f27-49d8-a4c5-cee5113f5bf4
+		summarizeBy: none
+		sourceColumn: Colaborador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Centro de Custo'
+		dataType: string
+		lineageTag: 89ab3e0c-846d-4762-8dbe-6572ca2f60f8
+		summarizeBy: none
+		sourceColumn: Centro de Custo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Escala
+		dataType: string
+		lineageTag: a2984f53-5121-45f2-9f6e-95aa5f33d1fb
+		summarizeBy: none
+		sourceColumn: Escala
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cargo
+		dataType: string
+		lineageTag: 8dc1084c-21bf-41d9-b937-82b365c9fb5f
+		summarizeBy: none
+		sourceColumn: Cargo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gestor
+		dataType: string
+		lineageTag: becc03b6-bf9a-4ccc-ab19-facbf4f5c233
+		summarizeBy: none
+		sourceColumn: Gestor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Treinamentos
+		dataType: string
+		lineageTag: 5663819b-df7c-482a-ad51-83c022814aed
+		summarizeBy: none
+		sourceColumn: Treinamentos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Realização
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a273f6b1-cf89-43d1-8620-118403d9bb04
+		summarizeBy: none
+		sourceColumn: Realização
+
+		variation Variation
+			isDefault
+			relationship: 64b469f5-ff5e-462f-a1bd-5da94a808533
+			defaultHierarchy: LocalDateTable_aabbc99f-04fa-4696-ae13-122b6cd4b781.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Dia, Mês e Ano'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a904aae8-f03c-4705-8878-ebd194ff64b2
+		summarizeBy: none
+		sourceColumn: Dia, Mês e Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Situação
+		dataType: string
+		lineageTag: 02f3c796-3906-41ed-8c75-b508632b3033
+		summarizeBy: none
+		sourceColumn: Situação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Diretoria
+		dataType: string
+		lineageTag: ca1d6f02-eeb5-4bf2-8006-47500d957cb3
+		summarizeBy: none
+		sourceColumn: Diretoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gerência
+		dataType: string
+		lineageTag: 5c9532e8-e227-41e4-8cca-6b563cabca5c
+		summarizeBy: none
+		sourceColumn: Gerência
+
+		annotation SummarizationSetBy = Automatic
+
+	column Departamento
+		dataType: string
+		lineageTag: e6f6ac4d-8971-49be-a1f3-dbc1d009d7ea
+		summarizeBy: none
+		sourceColumn: Departamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metodologia
+		dataType: string
+		lineageTag: f3865746-03ad-4af7-b089-fb88760ed375
+		summarizeBy: none
+		sourceColumn: Metodologia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		lineageTag: 2dde76d2-3e6f-479b-bf34-cc6bf75d7b4a
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Elegível
+		dataType: string
+		lineageTag: 58fed8e3-deea-4e0b-beda-92f601d6d5d8
+		summarizeBy: none
+		sourceColumn: Elegível
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Treinamento = m
+		mode: import
+		queryGroup: 'Dashboard Executivo/MainsKpis'
+		source =
+				let
+				    Fonte = Arquivos_TIMEPLAN,
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each Text.Contains([Folder Path], "TREINAMENTOS")),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Linhas Filtradas", each Text.Contains([Name], "Perto")),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Linhas Filtradas1", "Personalizar", each Excel.Workbook([Content])),
+				    #"Personalizar Expandido" = Table.ExpandTableColumn(#"Personalização Adicionada", "Personalizar", {"Data", "Item"}, {"Data", "Item"}),
+				    #"Linhas Filtradas2" = Table.SelectRows(#"Personalizar Expandido", each ([Item] = "Export")),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas2",{"Data"}),
+				    #"Data Expandido" = Table.ExpandTableColumn(#"Outras Colunas Removidas", "Data", {"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14", "Column15", "Column16"}, {"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14", "Column15", "Column16"}),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Data Expandido", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID", type text}, {"Colaborador", type text}, {"Centro de Custo", type text}, {"Escala", type text}, {"Cargo", type text}, {"Gestor", type text}, {"Treinamentos", type text}, {"Realização", type date}, {"Dia, Mês e Ano", type date}, {"Situação", type text}, {"Diretoria", type text}, {"Gerência", type text}, {"Departamento", type text}, {"Metodologia", type text}, {"Classificação", type text}, {"Elegível", type text}}),
+				    #"Linhas Filtradas4" = Table.SelectRows(#"Tipo Alterado", each ([Gestor] = "Monteiro, Fabrício Augusto Moraes" or [Gestor] = "Arruda, Celina R.S." or [Gestor] = "Rezende, Rodolfo Fontes"))
+				in
+				    #"Linhas Filtradas4"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,39 @@
+table LastUpdate
+	isHidden
+	lineageTag: 527d9355-85a6-49c7-81b6-7c575d1e4621
+
+	column 'Data de Atualização'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 35c2e0b7-2dda-4858-ab58-9a241f478559
+		summarizeBy: none
+		sourceColumn: Data de Atualização
+
+		variation Variation
+			isDefault
+			relationship: ae439588-6ea8-4005-a2a9-d219dcf639e1
+			defaultHierarchy: LocalDateTable_5daafdac-651f-426f-9d46-0a99ede8cf8f.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LastUpdate = m
+		mode: import
+		queryGroup: _Auxiliar
+		source =
+				let
+				    Fonte = DateTimeZone.SwitchZone(DateTimeZone.LocalNow(), -3),
+				    #"Convertido para Tabela" = #table(1, {{Fonte}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Convertido para Tabela",{{"Column1", "Data de Atualização"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Data de Atualização", type datetime}})
+				in
+				    #"Tipo Alterado"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

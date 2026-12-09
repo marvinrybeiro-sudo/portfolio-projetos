@@ -1,0 +1,7 @@
+/* Visão geral: só o específico da página (tokens em ../_comum/estilo.css) */
+.corpo { flex: 1; }
+.destaques { font-size: 14px; color: var(--text-primary); margin-top: 6px; display: flex; flex-direction: column; gap: 5px; }
+.grupo:hover .fundo-grupo, .grupo:focus .fundo-grupo { fill: #EAF2F8 !important; }
+.grupo:focus { outline: none; }
+
+.grupo:hover .abrir { text-decoration: underline; }

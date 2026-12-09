@@ -1,0 +1,10 @@
+/* Tanques e Vasos: só o específico da página (tokens em ../_comum/estilo.css) */
+.corpo-tv { flex: 1; display: flex; gap: 12px; min-height: 0; }
+#b-itens { flex: 1; }
+.coluna-dir { width: 500px; display: flex; flex-direction: column; gap: 12px; flex: none; }
+#b-mensal { height: 270px; flex: none; }
+#b-termos { flex: 1; }
+.linha-item:hover .fundo-linha { fill: #EAF2F8; }
+.cab-ord { cursor: pointer; }
+.cab-ord:hover { text-decoration: underline; }
+.termo:hover .barra-termo { opacity: .85; }

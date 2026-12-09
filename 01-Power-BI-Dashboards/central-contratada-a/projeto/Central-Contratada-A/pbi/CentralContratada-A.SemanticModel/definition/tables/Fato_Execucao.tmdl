@@ -1,0 +1,250 @@
+/// Execução dos serviços programados (grão: 1 linha = 1 serviço programado num fechamento; chave Periodo_Fech + ID_Programacao, vale a última linha). Fonte: Hist_Execucao + Execucao (aba Tanques e Vasos), com contrato, tag, serviço, tipo, término e custo previstos vindos da Programacao. Hoje só TV-MON; outros contratos entram quando tiverem Programacao (A2). Itens de contratos em Contratos_Fora (frente fora do painel) saem logo depois da junção.
+table Fato_Execucao
+	lineageTag: 607bc0f1-c667-4eb3-8d42-84c084cbef74
+
+	/// Fechamento AAAA-MM (chave para Dim_Periodo).
+	column Periodo_Fech
+		dataType: string
+		isHidden
+		lineageTag: 02679252-97ba-47af-8ab5-972628103c79
+		summarizeBy: none
+		sourceColumn: Periodo_Fech
+
+		annotation SummarizationSetBy = User
+
+	/// Item programado (ex.: TV-0001).
+	column ID_Programacao
+		dataType: string
+		lineageTag: a17737ab-c3c2-4760-b0d8-bb1003f8548d
+		summarizeBy: none
+		sourceColumn: ID_Programacao
+
+		annotation SummarizationSetBy = User
+
+	/// Contrato do item programado (chave para Dim_Contrato).
+	column ID_Contrato
+		dataType: string
+		isHidden
+		lineageTag: f20070f7-4db2-4c84-8c3e-8ccf082e9748
+		summarizeBy: none
+		sourceColumn: ID_Contrato
+
+		annotation SummarizationSetBy = User
+
+	/// Tag do item programado (chave para Dim_Tag).
+	column Tag_Chave
+		dataType: string
+		isHidden
+		lineageTag: 7574e157-976e-45e8-9cef-b5b6638733e3
+		summarizeBy: none
+		sourceColumn: Tag_Chave
+
+		annotation SummarizationSetBy = User
+
+	/// Serviço (da Programacao).
+	column Servico
+		dataType: string
+		lineageTag: bb417a03-585d-41d9-8f51-43a439ca5356
+		summarizeBy: none
+		sourceColumn: Servico
+
+		annotation SummarizationSetBy = User
+
+	/// PPU / ADICIONAL (da Programacao).
+	column Tipo
+		dataType: string
+		lineageTag: 3012f721-524c-4b0b-812d-e5483dc85ab3
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = User
+
+	/// Início realizado (data e hora).
+	column Inicio_Real
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		lineageTag: 6088f0f2-0165-4de4-bb6b-cc57767ae2e9
+		summarizeBy: none
+		sourceColumn: Inicio_Real
+
+		annotation SummarizationSetBy = User
+
+	/// Término previsto (Programacao; não é sobrescrito pelo realizado).
+	column Termino_Previsto
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		lineageTag: b20a806c-e465-430c-98f1-b1b196d65720
+		summarizeBy: none
+		sourceColumn: Termino_Previsto
+
+		annotation SummarizationSetBy = User
+
+	/// Término realizado (data e hora). Vazio = serviço em aberto.
+	column Termino_Real
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		lineageTag: 25ef15f1-4931-4d35-93cb-ecd541078bcc
+		summarizeBy: none
+		sourceColumn: Termino_Real
+
+		annotation SummarizationSetBy = User
+
+	/// Término realizado − término previsto, em dias com hora (4 casas). Use [Variação em Dias].
+	column Variacao_Dias
+		dataType: double
+		isHidden
+		formatString: +#,##0.0;-#,##0.0;0
+		lineageTag: eec1c26e-a7b7-491b-852c-e0e89787511d
+		summarizeBy: none
+		sourceColumn: Variacao_Dias
+
+		annotation SummarizationSetBy = User
+
+	/// Atrasado (variação > 0), No prazo (= 0), Adiantado (< 0), Em aberto (sem término realizado) ou Sem previsto. Regra > 0 = premissa P2 (A4).
+	column Situacao_Prazo
+		dataType: string
+		lineageTag: c25ae25b-08fe-4c68-ac69-1b6f17f46379
+		summarizeBy: none
+		sourceColumn: Situacao_Prazo
+		sortByColumn: Situacao_Ordem
+
+		annotation SummarizationSetBy = User
+
+	/// Ordem de exibição da situação do prazo.
+	column Situacao_Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7bacb625-cb8e-41fc-ae15-ef71131ee412
+		summarizeBy: none
+		sourceColumn: Situacao_Ordem
+
+		annotation SummarizationSetBy = User
+
+	/// Custo previsto (Programacao) SÓ na linha com custo real lançado (premissa P3: evita contar o previsto duas vezes quando o serviço passa de um fechamento a outro).
+	column Custo_Previsto
+		dataType: double
+		isHidden
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		lineageTag: 3ac279b6-7f74-48ab-93a8-54c89c566dca
+		summarizeBy: none
+		sourceColumn: Custo_Previsto
+
+		annotation SummarizationSetBy = User
+
+	/// Custo real lançado pela contratada.
+	column Custo_Real
+		dataType: double
+		isHidden
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		lineageTag: c65027dd-d0a5-43fb-bdda-215bbc139c3e
+		summarizeBy: none
+		sourceColumn: Custo_Real
+
+		annotation SummarizationSetBy = User
+
+	/// MAX(0, custo real − custo previsto) por linha (bate com a coluna Custo Adicional da GERAL nas 42 linhas).
+	column Custo_Adicional
+		dataType: double
+		isHidden
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		lineageTag: a4ed624e-d394-490a-b29b-efbf5c375d4b
+		summarizeBy: none
+		sourceColumn: Custo_Adicional
+
+		annotation SummarizationSetBy = User
+
+	/// Impacto em horas atribuído à Contratada-A (ganho = negativo).
+	column Impacto_Contratada-A_h
+		dataType: double
+		isHidden
+		formatString: #,##0.0
+		lineageTag: 9dd2f674-23e4-4be9-8fbf-a412653361b1
+		summarizeBy: none
+		sourceColumn: Impacto_Contratada-A_h
+
+		annotation SummarizationSetBy = User
+
+	/// Impacto em horas atribuído à EmpresaX (ganho = negativo).
+	column Impacto_EmpresaX_h
+		dataType: double
+		isHidden
+		formatString: #,##0.0
+		lineageTag: 5a944bc6-03a3-4809-a7de-81969877ad91
+		summarizeBy: none
+		sourceColumn: Impacto_EmpresaX_h
+
+		annotation SummarizationSetBy = User
+
+	/// Justificativa em texto livre (carga inicial: partes 'Prazo: … | Custo: …').
+	column Justificativa
+		dataType: string
+		lineageTag: 0908fd86-6cc3-46c8-9e6c-fd94557fb885
+		summarizeBy: none
+		sourceColumn: Justificativa
+
+		annotation SummarizationSetBy = User
+
+	partition Fato_Execucao = m
+		mode: import
+		source =
+				let
+				    Lancamentos = fnLancamentos(
+				        "Hist_Execucao", "Execucao", {"ID_Programacao"},
+				        {"Fechamento", "ID_Programacao", "Início realizado", "Término realizado", "Custo real (R$)", "Origem"},
+				        {"Impacto Contratada-A (h)", "Impacto EmpresaX (h)", "Justificativa"}
+				    ),
+				    ComProgramacao = Table.Join(Lancamentos, "ID_Programacao", Programacao_Base, "Prog_ID", JoinKind.LeftOuter),
+				    Fora = List.Buffer(Contratos_Fora),
+				    NoPainel = Table.SelectRows(ComProgramacao, each not List.Contains(Fora, [Prog_Contrato])),
+				    Tipadas = Table.TransformColumns(NoPainel, {
+				        {"Início realizado", fnDataHora, type nullable datetime},
+				        {"Término realizado", fnDataHora, type nullable datetime},
+				        {"Custo real (R$)", fnNumero, type nullable number},
+				        {"Impacto Contratada-A (h)", fnNumero, type nullable number},
+				        {"Impacto EmpresaX (h)", fnNumero, type nullable number},
+				        {"Justificativa", fnTexto, type nullable text}
+				    }),
+				    Renomeadas = Table.RenameColumns(Tipadas, {
+				        {"Início realizado", "Inicio_Real"}, {"Término realizado", "Termino_Real"}, {"Custo real (R$)", "Custo_Real"},
+				        {"Impacto Contratada-A (h)", "Impacto_Contratada-A_h"}, {"Impacto EmpresaX (h)", "Impacto_EmpresaX_h"},
+				        {"Prog_Contrato", "ID_Contrato"}, {"Prog_Tag", "Tag_Chave"}, {"Prog_Servico", "Servico"},
+				        {"Prog_Tipo", "Tipo"}, {"Prog_Termino", "Termino_Previsto"}
+				    }),
+				    ComCustoPrevisto = Table.AddColumn(
+				        Renomeadas, "Custo_Previsto",
+				        each if [Custo_Real] = null then null else [Prog_Custo],
+				        type nullable number
+				    ),
+				    ComCustoAdicional = Table.AddColumn(
+				        ComCustoPrevisto, "Custo_Adicional",
+				        each if [Custo_Real] = null or [Custo_Previsto] = null then null else List.Max({0, [Custo_Real] - [Custo_Previsto]}),
+				        type nullable number
+				    ),
+				    ComVariacao = Table.AddColumn(
+				        ComCustoAdicional, "Variacao_Dias",
+				        each if [Termino_Real] = null or [Termino_Previsto] = null then null
+				            else Number.Round(Duration.TotalDays([Termino_Real] - [Termino_Previsto]), 4),
+				        type nullable number
+				    ),
+				    ComSituacao = Table.AddColumn(
+				        ComVariacao, "Situacao_Prazo",
+				        each if [Termino_Real] = null then "Em aberto"
+				            else if [Termino_Previsto] = null then "Sem previsto"
+				            else if [Variacao_Dias] > 0 then "Atrasado"
+				            else if [Variacao_Dias] = 0 then "No prazo"
+				            else "Adiantado",
+				        type text
+				    ),
+				    Situacoes = {"Atrasado", "No prazo", "Adiantado", "Em aberto", "Sem previsto"},
+				    ComOrdem = Table.AddColumn(ComSituacao, "Situacao_Ordem", each List.PositionOf(Situacoes, [Situacao_Prazo]) + 1, Int64.Type),
+				    Saida = Table.SelectColumns(ComOrdem, {
+				        "Periodo_Fech", "ID_Programacao", "ID_Contrato", "Tag_Chave", "Servico", "Tipo", "Inicio_Real",
+				        "Termino_Previsto", "Termino_Real", "Variacao_Dias", "Situacao_Prazo", "Situacao_Ordem",
+				        "Custo_Previsto", "Custo_Real", "Custo_Adicional", "Impacto_Contratada-A_h", "Impacto_EmpresaX_h", "Justificativa"
+				    })
+				in
+				    Saida
+
+	annotation PBI_ResultType = Table
+

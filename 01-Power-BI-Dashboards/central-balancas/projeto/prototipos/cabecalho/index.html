@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabeçalho novo (assinatura EMPRESAX) — protótipo</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra-prototipo" id="barra">
+  <span class="barra-titulo"><strong>Protótipo para aprovação</strong> · cabeçalho das 4 páginas · 1600 × 900, ajustado à janela</span>
+  <div class="grupo" role="group" aria-label="Página">
+    <span class="rot">Página</span>
+    <button type="button" data-pagina="inicio">Início</button>
+    <button type="button" data-pagina="vo">Visão Operacional</button>
+    <button type="button" data-pagina="sim">Simulação</button>
+    <button type="button" data-pagina="ajuda">Como usar</button>
+  </div>
+  <div class="grupo" role="group" aria-label="Antes ou depois">
+    <span class="rot">Mostrar</span>
+    <button type="button" data-estado="antes">Antes (hoje)</button>
+    <button type="button" data-estado="depois">Depois</button>
+    <button type="button" id="alternar" title="Alterna antes e depois a cada 1,5 s (tecla D também alterna)">Alternar</button>
+  </div>
+  <div class="grupo" role="group" aria-label="Variação">
+    <span class="rot">Variação</span>
+    <button type="button" data-var="A">A · tudo desce 20 px</button>
+    <button type="button" data-var="B">B · o topo de cada página absorve</button>
+  </div>
+  <div class="grupo marcas">
+    <label><input type="checkbox" id="medidas" checked> Medidas</label>
+    <label><input type="checkbox" id="respiro"> Respiro X da assinatura</label>
+    <label><input type="checkbox" id="tipos"> Nativo / Deneb</label>
+  </div>
+</header>
+
+<main class="palco-externo" id="palcoExterno">
+  <div class="palco" id="palco" role="img" aria-label="Página do relatório, 1600 por 900"></div>
+</main>
+
+<footer class="rodape" id="rodape">
+  <section>
+    <h2>Quanto cada visual perde</h2>
+    <p class="nota">Alturas em px na página de 1600 × 900. O cabeçalho passa de 64 para 77 px (assinatura 114 × 77) e ganha o respiro X de 19 px abaixo da assinatura (X = altura do A do wordmark = 0,239 × 77 = 18,4 px). Com isso o conteúdo começa em y = 120 em vez de 100.</p>
+    <table id="tabelaPerdas"></table>
+    <p class="rec" id="recomendacao"></p>
+  </section>
+  <section>
+    <h2>O que vira nativo e o que muda nas specs Deneb</h2>
+    <table>
+      <thead><tr><th>Parte</th><th>No Power BI</th></tr></thead>
+      <tbody>
+        <tr><td>Assinatura EMPRESAX</td><td><strong>Nativo · imagem</strong> (114 × 77, ajuste "Ajustar", preenchimento 0). Arquivo novo: PNG da extração vetorial <code>design-system-empresax/img/empresax-assinatura-cor.png</code> reamostrado a 4× (456 × 308, fundo transparente, 38 KB), registrado como <code>EmpresaXLogo.png</code>. Fora da Início, o clique volta para a Início, como hoje.</td></tr>
+        <tr><td>Traço vertical</td><td><strong>Nativo · caixa de texto</strong> de 1 × 66 px com fundo <code>#C5D8EA</code> (decisão 8 B). Menor que a assinatura (0,86 ×, mesma proporção de hoje).</td></tr>
+        <tr><td>"Central de / Balanças"</td><td><strong>Nativo · caixa de texto</strong>, 2 parágrafos, Arial 15 pt (20 px) negrito <code>#135B93</code>, centrada na altura da assinatura (decisão 7 A). Contraste 6,61:1 sobre <code>#F3F7F9</code>.</td></tr>
+        <tr><td>Nome da página</td><td>Fora da composição. Nas páginas com menu, o botão da página atual (azul cheio) já diz onde se está: sem texto repetido. Na Visão Operacional, que não tem menu, uma <strong>caixa de texto nativa</strong> "Visão Operacional" 20 px <code>#123E60</code>, a 40 px do descritor.</td></tr>
+        <tr><td>Menu</td><td><strong>Nativo · 4 botões</strong> com navegação de página, 44 px de altura, centrados na altura da assinatura. Página atual em <code>#0057A5</code> cheio; hover <code>#004A8C</code>. Cantos de 4 px (decisão 15).</td></tr>
+        <tr><td>Segmentadores do topo</td><td><strong>Nativos</strong>, mesmas posições e larguras de hoje (Visão Operacional: Diretoria, Área, Vínculo dos pesos, Buscar TAG + botão Limpar filtros; Simulação: Horizonte, Período, capacidade, Diretoria, Área). Só descem: Visão Operacional centrados no cabeçalho de 77 px, Simulação para y = 120. A caixa do segmentador nativo não aceita canto arredondado e continua reta.</td></tr>
+        <tr><td>Cartões, árvore, agenda, lista, Início, Simulação</td><td><strong>Deneb</strong>, as mesmas specs. Muda só <code>#0058A6</code> → <code>#0057A5</code> (37 ocorrências em 6 specs; <code>cartoes-situacao.json</code> não tem nenhuma). Variação B também muda a geometria interna dos cartões (<code>cartoes-situacao.json</code>: posições fixas em y) e o sinal <code>heroAltura</code> da Início.</td></tr>
+        <tr><td>Raio (decisão 15)</td><td>Contêineres e cartões 8 → <strong>6 px</strong>; botões 6 → <strong>4 px</strong>; blocos azul-claro continuam em <strong>10 px</strong> (painel). As pílulas de status da árvore e da lista (meia altura) não mudam aqui: o raio 2 dos selos pede protótipo próprio (ver PLANO.md).</td></tr>
+        <tr><td>Tema</td><td><code>templates/central-balancas-empresax-theme.json</code>: 4 × <code>#0058A6</code> → <code>#0057A5</code> (paleta, tableAccent, maximum, cor do título).</td></tr>
+      </tbody>
+    </table>
+    <h2>Redundâncias cortadas</h2>
+    <ul>
+      <li>"CENTRAL DE BALANÇAS" em caixa alta mais o subtítulo: viram só "Central de / Balanças" (o modelo da p. 16 tem um nível só).</li>
+      <li>Subtítulos genéricos "Calibrações de balanças e pesos padrão" e "Calibrações e estrutura de ativos": saem. O descritor já diz o assunto e o botão do menu já diz a página.</li>
+      <li>Nome da página em texto nas páginas com menu: não aparece, porque o botão da página atual já mostra isso.</li>
+      <li>Respiro embutido no PNG antigo: sai. O arquivo novo vem sem margem, então 114 px são de assinatura de fato (no recorte antigo de 82 px a assinatura tinha menos de 82).</li>
+    </ul>
+    <p class="nota" id="notaDados"></p>
+  </section>
+</footer>
+
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

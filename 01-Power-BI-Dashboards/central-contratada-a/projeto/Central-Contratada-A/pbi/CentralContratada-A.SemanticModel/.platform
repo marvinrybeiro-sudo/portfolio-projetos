@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "CentralContratada-A"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d9738d82-1218-4002-93b7-ef8fa25df664"
+  }
+}

@@ -1,0 +1,954 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Colunas do consumo mensal (R$ mi) com linha tracejada da média do contrato, faixa neutra acima da média, rótulo direto do total e anotação dinâmica ('92,4% da média') no mês de referência. Clique numa coluna filtra o mês (d_calendario[AnoMes]); segundo clique ou clique no vazio limpa; sem seleção a coluna destacada é o último mês ([Flag Ultimo Mes]). Com área filtrada: coluna cheia = recorte (área e/ou tag), contorno = total do mês. Campos: Rot (d_calendario[MesRotulo]), AnoMes (d_calendario[AnoMes]), Tot ([Executado Todas Areas]), Parte ([Valor Executado Informado]), Media ([Media Mensal Contrato]), Pct ([Pct da Media Mes]), PctTxt ([Texto Pct da Media]), Flag ([Flag Ultimo Mes]), Fech ([Fechamentos de OS]), M2 ([Metragem Informada]), Custo ([Executado por m2 Informado]), Sub ([Titulo Grafico Mes]). Recebe o segmentador Período (só os meses do período) e os de Área e Tag (coluna cheia = recorte; contorno = total do mês, que ignora área e tag). Contêiner 1000 x 232 (gráfico de 186 px). Entrada: colunas crescem da base, escalonadas (duracaoEntrada; 0 = estado final).",
+  "width": {
+    "signal": "pbiContainerWidth"
+  },
+  "height": {
+    "signal": "pbiContainerHeight"
+  },
+  "autosize": {
+    "type": "none"
+  },
+  "padding": 0,
+  "signals": [
+    {
+      "name": "duracaoEntrada",
+      "value": 700
+    },
+    {
+      "name": "t0",
+      "init": "now()"
+    },
+    {
+      "name": "t",
+      "init": "now()",
+      "on": [
+        {
+          "events": {
+            "type": "timer",
+            "throttle": 40
+          },
+          "update": "t - t0 < duracaoEntrada + 600 ? now() : t"
+        }
+      ]
+    },
+    {
+      "name": "entrada",
+      "update": "duracaoEntrada > 0 ? t - t0 : 1e9"
+    },
+    {
+      "name": "algumSel",
+      "update": "length(data('selClick')) > 0"
+    },
+    {
+      "name": "W",
+      "update": "width - 32"
+    },
+    {
+      "name": "nM",
+      "update": "max(1, length(data('meses')))"
+    },
+    {
+      "name": "slot",
+      "update": "(W - 4 - 150) / nM"
+    },
+    {
+      "name": "dom",
+      "update": "(length(data('estat')) ? data('estat')[0].maxTot : 1) * 1.06"
+    },
+    {
+      "name": "media",
+      "update": "length(data('meses')) ? data('meses')[0].Media : 0"
+    },
+    {
+      "name": "ym",
+      "update": "182 - media / dom * (146 - 34)"
+    },
+    {
+      "name": "hov",
+      "value": null,
+      "on": [
+        {
+          "events": "@alvo:mouseover",
+          "update": "datum.AnoMes"
+        },
+        {
+          "events": "@alvo:mouseout",
+          "update": "null"
+        }
+      ]
+    },
+    {
+      "name": "clique",
+      "value": 0,
+      "on": [
+        {
+          "events": "@alvo:click",
+          "update": "datum.__selected__ == 'on' ? (pbiCrossFilterClear() ? 0 : 0) : (pbiCrossFilterApply(event, 'datum.AnoMes == _{AnoMes}_', {limit: 2500}) ? 1 : 1)"
+        },
+        {
+          "events": "@fundo:click",
+          "update": "pbiCrossFilterClear() ? 0 : 0"
+        }
+      ]
+    },
+    {
+      "name": "pFlor",
+      "update": "(1 - pow(1 - clamp((entrada - 500) / 300, 0, 1), 3))"
+    },
+    {
+      "name": "selK",
+      "update": "length(data('selMes')) ? data('selMes')[0].k : 0"
+    },
+    {
+      "name": "totViz",
+      "update": "selK == 1 && nM > 1 ? data('meses')[1].Tot : selK >= nM - 1 && selK >= 2 ? data('meses')[selK - 2].Tot : 0"
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "mesesBase",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "isValid(datum.Tot)"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "AnoMes"
+          }
+        },
+        {
+          "type": "window",
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "k"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "ParteN",
+          "expr": "isValid(datum.Parte) ? datum.Parte : 0"
+        },
+        {
+          "type": "formula",
+          "as": "fa",
+          "expr": "isValid(datum.Sub) && indexof(datum.Sub, 'coluna cheia') >= 0"
+        },
+        {
+          "type": "formula",
+          "as": "Mes3",
+          "expr": "upper(slice(datum.Rot, 0, 1)) + slice(datum.Rot, 1, 3)"
+        },
+        {
+          "type": "formula",
+          "as": "SubT",
+          "expr": "isValid(datum.Sub) ? trim(datum.Sub) : ''"
+        },
+        {
+          "type": "formula",
+          "as": "SubC",
+          "expr": "indexof(datum.SubT, ' · coluna cheia') >= 0 ? slice(datum.SubT, 0, indexof(datum.SubT, ' · coluna cheia')) + ' · clique filtra o mês · cheia = filtro, contorno = total' : datum.SubT + ' · clique filtra o mês'"
+        },
+        {
+          "type": "formula",
+          "as": "lab_c",
+          "expr": "round(abs(datum.Tot / 1e6) * 100)"
+        },
+        {
+          "type": "formula",
+          "as": "lab",
+          "expr": "((datum.Tot / 1e6) < 0 ? '-' : '') + (floor(datum.lab_c / 100) >= 1e6 ? floor(floor(datum.lab_c / 100) / 1e6) + '.' + pad('' + (floor(floor(datum.lab_c / 100) / 1e3) % 1000), 3, '0', 'left') + '.' + pad('' + (floor(datum.lab_c / 100) % 1000), 3, '0', 'left') : floor(datum.lab_c / 100) >= 1e3 ? floor(floor(datum.lab_c / 100) / 1e3) + '.' + pad('' + (floor(datum.lab_c / 100) % 1000), 3, '0', 'left') : '' + floor(datum.lab_c / 100)) + ',' + pad('' + (datum.lab_c % 100), 2, '0', 'left')"
+        },
+        {
+          "type": "formula",
+          "as": "tot_rs_mi_c",
+          "expr": "round(abs((datum.Tot) / 1e6) * 100)"
+        },
+        {
+          "type": "formula",
+          "as": "tot_rs_mi",
+          "expr": "(((datum.Tot) / 1e6) < 0 ? '-' : '') + (floor(datum.tot_rs_mi_c / 100) >= 1e6 ? floor(floor(datum.tot_rs_mi_c / 100) / 1e6) + '.' + pad('' + (floor(floor(datum.tot_rs_mi_c / 100) / 1e3) % 1000), 3, '0', 'left') + '.' + pad('' + (floor(datum.tot_rs_mi_c / 100) % 1000), 3, '0', 'left') : floor(datum.tot_rs_mi_c / 100) >= 1e3 ? floor(floor(datum.tot_rs_mi_c / 100) / 1e3) + '.' + pad('' + (floor(datum.tot_rs_mi_c / 100) % 1000), 3, '0', 'left') : '' + floor(datum.tot_rs_mi_c / 100)) + ',' + pad('' + (datum.tot_rs_mi_c % 100), 2, '0', 'left')"
+        },
+        {
+          "type": "formula",
+          "as": "tot_rs_mil_c",
+          "expr": "round(abs((datum.Tot) / 1e3) * 1)"
+        },
+        {
+          "type": "formula",
+          "as": "tot_rs_mil",
+          "expr": "(((datum.Tot) / 1e3) < 0 ? '-' : '') + (datum.tot_rs_mil_c >= 1e6 ? floor(datum.tot_rs_mil_c / 1e6) + '.' + pad('' + (floor(datum.tot_rs_mil_c / 1e3) % 1000), 3, '0', 'left') + '.' + pad('' + (datum.tot_rs_mil_c % 1000), 3, '0', 'left') : datum.tot_rs_mil_c >= 1e3 ? floor(datum.tot_rs_mil_c / 1e3) + '.' + pad('' + (datum.tot_rs_mil_c % 1000), 3, '0', 'left') : '' + datum.tot_rs_mil_c)"
+        },
+        {
+          "type": "formula",
+          "as": "tot_rs_un_c",
+          "expr": "round(abs(datum.Tot) * 1)"
+        },
+        {
+          "type": "formula",
+          "as": "tot_rs_un",
+          "expr": "((datum.Tot) < 0 ? '-' : '') + (datum.tot_rs_un_c >= 1e6 ? floor(datum.tot_rs_un_c / 1e6) + '.' + pad('' + (floor(datum.tot_rs_un_c / 1e3) % 1000), 3, '0', 'left') + '.' + pad('' + (datum.tot_rs_un_c % 1000), 3, '0', 'left') : datum.tot_rs_un_c >= 1e3 ? floor(datum.tot_rs_un_c / 1e3) + '.' + pad('' + (datum.tot_rs_un_c % 1000), 3, '0', 'left') : '' + datum.tot_rs_un_c)"
+        },
+        {
+          "type": "formula",
+          "as": "tot_rs",
+          "expr": "abs(datum.Tot) >= 1e6 ? 'R$ ' + datum.tot_rs_mi + ' mi' : abs(datum.Tot) >= 1e3 ? 'R$ ' + datum.tot_rs_mil + ' mil' : 'R$ ' + datum.tot_rs_un"
+        },
+        {
+          "type": "formula",
+          "as": "parte_rs_mi_c",
+          "expr": "round(abs((datum.ParteN) / 1e6) * 100)"
+        },
+        {
+          "type": "formula",
+          "as": "parte_rs_mi",
+          "expr": "(((datum.ParteN) / 1e6) < 0 ? '-' : '') + (floor(datum.parte_rs_mi_c / 100) >= 1e6 ? floor(floor(datum.parte_rs_mi_c / 100) / 1e6) + '.' + pad('' + (floor(floor(datum.parte_rs_mi_c / 100) / 1e3) % 1000), 3, '0', 'left') + '.' + pad('' + (floor(datum.parte_rs_mi_c / 100) % 1000), 3, '0', 'left') : floor(datum.parte_rs_mi_c / 100) >= 1e3 ? floor(floor(datum.parte_rs_mi_c / 100) / 1e3) + '.' + pad('' + (floor(datum.parte_rs_mi_c / 100) % 1000), 3, '0', 'left') : '' + floor(datum.parte_rs_mi_c / 100)) + ',' + pad('' + (datum.parte_rs_mi_c % 100), 2, '0', 'left')"
+        },
+        {
+          "type": "formula",
+          "as": "parte_rs_mil_c",
+          "expr": "round(abs((datum.ParteN) / 1e3) * 1)"
+        },
+        {
+          "type": "formula",
+          "as": "parte_rs_mil",
+          "expr": "(((datum.ParteN) / 1e3) < 0 ? '-' : '') + (datum.parte_rs_mil_c >= 1e6 ? floor(datum.parte_rs_mil_c / 1e6) + '.' + pad('' + (floor(datum.parte_rs_mil_c / 1e3) % 1000), 3, '0', 'left') + '.' + pad('' + (datum.parte_rs_mil_c % 1000), 3, '0', 'left') : datum.parte_rs_mil_c >= 1e3 ? floor(datum.parte_rs_mil_c / 1e3) + '.' + pad('' + (datum.parte_rs_mil_c % 1000), 3, '0', 'left') : '' + datum.parte_rs_mil_c)"
+        },
+        {
+          "type": "formula",
+          "as": "parte_rs_un_c",
+          "expr": "round(abs(datum.ParteN) * 1)"
+        },
+        {
+          "type": "formula",
+          "as": "parte_rs_un",
+          "expr": "((datum.ParteN) < 0 ? '-' : '') + (datum.parte_rs_un_c >= 1e6 ? floor(datum.parte_rs_un_c / 1e6) + '.' + pad('' + (floor(datum.parte_rs_un_c / 1e3) % 1000), 3, '0', 'left') + '.' + pad('' + (datum.parte_rs_un_c % 1000), 3, '0', 'left') : datum.parte_rs_un_c >= 1e3 ? floor(datum.parte_rs_un_c / 1e3) + '.' + pad('' + (datum.parte_rs_un_c % 1000), 3, '0', 'left') : '' + datum.parte_rs_un_c)"
+        },
+        {
+          "type": "formula",
+          "as": "parte_rs",
+          "expr": "abs(datum.ParteN) >= 1e6 ? 'R$ ' + datum.parte_rs_mi + ' mi' : abs(datum.ParteN) >= 1e3 ? 'R$ ' + datum.parte_rs_mil + ' mil' : 'R$ ' + datum.parte_rs_un"
+        },
+        {
+          "type": "formula",
+          "as": "media_rs_mi_c",
+          "expr": "round(abs((datum.Media) / 1e6) * 100)"
+        },
+        {
+          "type": "formula",
+          "as": "media_rs_mi",
+          "expr": "(((datum.Media) / 1e6) < 0 ? '-' : '') + (floor(datum.media_rs_mi_c / 100) >= 1e6 ? floor(floor(datum.media_rs_mi_c / 100) / 1e6) + '.' + pad('' + (floor(floor(datum.media_rs_mi_c / 100) / 1e3) % 1000), 3, '0', 'left') + '.' + pad('' + (floor(datum.media_rs_mi_c / 100) % 1000), 3, '0', 'left') : floor(datum.media_rs_mi_c / 100) >= 1e3 ? floor(floor(datum.media_rs_mi_c / 100) / 1e3) + '.' + pad('' + (floor(datum.media_rs_mi_c / 100) % 1000), 3, '0', 'left') : '' + floor(datum.media_rs_mi_c / 100)) + ',' + pad('' + (datum.media_rs_mi_c % 100), 2, '0', 'left')"
+        },
+        {
+          "type": "formula",
+          "as": "media_rs_mil_c",
+          "expr": "round(abs((datum.Media) / 1e3) * 1)"
+        },
+        {
+          "type": "formula",
+          "as": "media_rs_mil",
+          "expr": "(((datum.Media) / 1e3) < 0 ? '-' : '') + (datum.media_rs_mil_c >= 1e6 ? floor(datum.media_rs_mil_c / 1e6) + '.' + pad('' + (floor(datum.media_rs_mil_c / 1e3) % 1000), 3, '0', 'left') + '.' + pad('' + (datum.media_rs_mil_c % 1000), 3, '0', 'left') : datum.media_rs_mil_c >= 1e3 ? floor(datum.media_rs_mil_c / 1e3) + '.' + pad('' + (datum.media_rs_mil_c % 1000), 3, '0', 'left') : '' + datum.media_rs_mil_c)"
+        },
+        {
+          "type": "formula",
+          "as": "media_rs_un_c",
+          "expr": "round(abs(datum.Media) * 1)"
+        },
+        {
+          "type": "formula",
+          "as": "media_rs_un",
+          "expr": "((datum.Media) < 0 ? '-' : '') + (datum.media_rs_un_c >= 1e6 ? floor(datum.media_rs_un_c / 1e6) + '.' + pad('' + (floor(datum.media_rs_un_c / 1e3) % 1000), 3, '0', 'left') + '.' + pad('' + (datum.media_rs_un_c % 1000), 3, '0', 'left') : datum.media_rs_un_c >= 1e3 ? floor(datum.media_rs_un_c / 1e3) + '.' + pad('' + (datum.media_rs_un_c % 1000), 3, '0', 'left') : '' + datum.media_rs_un_c)"
+        },
+        {
+          "type": "formula",
+          "as": "media_rs",
+          "expr": "abs(datum.Media) >= 1e6 ? 'R$ ' + datum.media_rs_mi + ' mi' : abs(datum.Media) >= 1e3 ? 'R$ ' + datum.media_rs_mil + ' mil' : 'R$ ' + datum.media_rs_un"
+        },
+        {
+          "type": "formula",
+          "as": "fech_n_c",
+          "expr": "round(abs(datum.Fech) * 1)"
+        },
+        {
+          "type": "formula",
+          "as": "fech_n",
+          "expr": "((datum.Fech) < 0 ? '-' : '') + (datum.fech_n_c >= 1e6 ? floor(datum.fech_n_c / 1e6) + '.' + pad('' + (floor(datum.fech_n_c / 1e3) % 1000), 3, '0', 'left') + '.' + pad('' + (datum.fech_n_c % 1000), 3, '0', 'left') : datum.fech_n_c >= 1e3 ? floor(datum.fech_n_c / 1e3) + '.' + pad('' + (datum.fech_n_c % 1000), 3, '0', 'left') : '' + datum.fech_n_c)"
+        },
+        {
+          "type": "formula",
+          "as": "m2_n_c",
+          "expr": "round(abs(datum.M2) * 1)"
+        },
+        {
+          "type": "formula",
+          "as": "m2_n",
+          "expr": "((datum.M2) < 0 ? '-' : '') + (datum.m2_n_c >= 1e6 ? floor(datum.m2_n_c / 1e6) + '.' + pad('' + (floor(datum.m2_n_c / 1e3) % 1000), 3, '0', 'left') + '.' + pad('' + (datum.m2_n_c % 1000), 3, '0', 'left') : datum.m2_n_c >= 1e3 ? floor(datum.m2_n_c / 1e3) + '.' + pad('' + (datum.m2_n_c % 1000), 3, '0', 'left') : '' + datum.m2_n_c)"
+        },
+        {
+          "type": "formula",
+          "as": "custo_n_c",
+          "expr": "round(abs(datum.Custo) * 100)"
+        },
+        {
+          "type": "formula",
+          "as": "custo_n",
+          "expr": "((datum.Custo) < 0 ? '-' : '') + (floor(datum.custo_n_c / 100) >= 1e6 ? floor(floor(datum.custo_n_c / 100) / 1e6) + '.' + pad('' + (floor(floor(datum.custo_n_c / 100) / 1e3) % 1000), 3, '0', 'left') + '.' + pad('' + (floor(datum.custo_n_c / 100) % 1000), 3, '0', 'left') : floor(datum.custo_n_c / 100) >= 1e3 ? floor(floor(datum.custo_n_c / 100) / 1e3) + '.' + pad('' + (floor(datum.custo_n_c / 100) % 1000), 3, '0', 'left') : '' + floor(datum.custo_n_c / 100)) + ',' + pad('' + (datum.custo_n_c % 100), 2, '0', 'left')"
+        },
+        {
+          "type": "formula",
+          "as": "pct_n",
+          "expr": "isValid(datum.Pct) ? round(datum.Pct * 1000) / 10 : 0"
+        },
+        {
+          "type": "formula",
+          "as": "tt",
+          "expr": "{'Mês': datum.Rot, 'Total do mês (todas as áreas)': datum.tot_rs, '% da média mensal': replace('' + datum.pct_n, '.', ',') + '%', 'Fechamentos': datum.fech_n + (datum.fa ? ' (com o filtro)' : ''), 'm²': datum.m2_n + (datum.fa ? ' (com o filtro)' : ''), 'R$/m²': datum.custo_n + (datum.fa ? ' (com o filtro)' : '')}"
+        }
+      ]
+    },
+    {
+      "name": "selClick",
+      "source": "mesesBase",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.__selected__ == 'on'"
+        }
+      ]
+    },
+    {
+      "name": "meses",
+      "source": "mesesBase",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "sel",
+          "expr": "algumSel ? datum.__selected__ == 'on' : datum.Flag == 1"
+        }
+      ]
+    },
+    {
+      "name": "comArea",
+      "source": "meses",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.fa"
+        }
+      ]
+    },
+    {
+      "name": "selMes",
+      "source": "meses",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.sel"
+        }
+      ]
+    },
+    {
+      "name": "estat",
+      "source": "mesesBase",
+      "transform": [
+        {
+          "type": "aggregate",
+          "ops": [
+            "max"
+          ],
+          "fields": [
+            "Tot"
+          ],
+          "as": [
+            "maxTot"
+          ]
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "name": "fundo",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "width": {
+            "signal": "width"
+          },
+          "height": {
+            "signal": "height"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "fillOpacity": {
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 30
+          },
+          "text": {
+            "value": "Consumo por mês vs média do contrato"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 20
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "selMes"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 406.3
+          },
+          "y": {
+            "value": 30
+          },
+          "text": {
+            "field": "SubC"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "signal": "max(60, width - 406.3 - 16)"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 20
+          },
+          "y": {
+            "value": 62
+          },
+          "width": {
+            "signal": "W - 4 - 4"
+          },
+          "height": {
+            "signal": "max(0, ym - 62)"
+          },
+          "fill": {
+            "value": "#F1F6F9"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 20
+          },
+          "x2": {
+            "signal": "16 + W - 150 + 8"
+          },
+          "y": {
+            "value": 182.5
+          },
+          "stroke": {
+            "value": "#E3EBF0"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "name": "alvo",
+      "from": {
+        "data": "meses"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "16 + 4 + (datum.k - 1) * slot"
+          },
+          "width": {
+            "signal": "slot"
+          },
+          "y": {
+            "value": 8
+          },
+          "height": {
+            "value": 210
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "fillOpacity": {
+            "value": 0
+          },
+          "cursor": {
+            "value": "pointer"
+          },
+          "tooltip": {
+            "signal": "datum.tt"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "from": {
+        "data": "comArea"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(20 + (datum.k - 1) * slot + slot / 2) - 54 / 2"
+          },
+          "width": {
+            "value": 54
+          },
+          "y": {
+            "signal": "182 - (182 - (182 - (datum.Tot) / dom * (146 - 34))) * (1 - pow(1 - clamp((entrada - 100 - (datum.k - 1) * 45) / 450, 0, 1), 3))"
+          },
+          "y2": {
+            "value": 182
+          },
+          "fill": {
+            "value": "#E6EEF6"
+          },
+          "stroke": {
+            "value": "#6791C0"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "opacity": {
+            "signal": "((hov != null && hov != datum.AnoMes && !datum.sel) || (algumSel && !datum.sel) ? 0.45 : 1)"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "from": {
+        "data": "meses"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(20 + (datum.k - 1) * slot + slot / 2) - 54 / 2"
+          },
+          "width": {
+            "value": 54
+          },
+          "y": {
+            "signal": "182 - (182 - (182 - (datum.ParteN) / dom * (146 - 34))) * (1 - pow(1 - clamp((entrada - 100 - (datum.k - 1) * 45) / 450, 0, 1), 3))"
+          },
+          "y2": {
+            "value": 182
+          },
+          "fill": {
+            "signal": "datum.sel ? '#0057A5' : '#6791C0'"
+          },
+          "opacity": {
+            "signal": "((hov != null && hov != datum.AnoMes && !datum.sel) || (algumSel && !datum.sel) ? 0.45 : 1)"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "meses"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(20 + (datum.k - 1) * slot + slot / 2)"
+          },
+          "y": {
+            "value": 200
+          },
+          "text": {
+            "field": "Mes3"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "signal": "datum.sel ? 'bold' : 'normal'"
+          },
+          "fill": {
+            "signal": "datum.sel ? '#0057A5' : '#566978'"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "from": {
+        "data": "selMes"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(20 + (datum.k - 1) * slot + slot / 2) - 54 / 2 + 8"
+          },
+          "width": {
+            "value": 38
+          },
+          "y": {
+            "value": 206
+          },
+          "height": {
+            "value": 3
+          },
+          "fill": {
+            "value": "#0057A5"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 20
+          },
+          "x2": {
+            "signal": "16 + W - 150 + 8"
+          },
+          "y": {
+            "signal": "ym"
+          },
+          "stroke": {
+            "value": "#566978"
+          },
+          "strokeWidth": {
+            "value": 2
+          },
+          "strokeDash": {
+            "value": [
+              6,
+              4
+            ]
+          },
+          "opacity": {
+            "signal": "pFlor * 0 + 1"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "selMes"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "16 + W - 150 + 16"
+          },
+          "y": {
+            "signal": "ym - 6"
+          },
+          "text": {
+            "value": "acima da média"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pFlor"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "selMes"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "16 + W - 150 + 16"
+          },
+          "y": {
+            "signal": "ym + 16"
+          },
+          "text": {
+            "value": "Média mensal"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pFlor"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "selMes"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "16 + W - 150 + 16"
+          },
+          "y": {
+            "signal": "ym + 34"
+          },
+          "text": {
+            "field": "media_rs"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pFlor"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "from": {
+        "data": "meses"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(20 + (datum.k - 1) * slot + slot / 2) - 19"
+          },
+          "width": {
+            "value": 38
+          },
+          "y": {
+            "signal": "(182 - (datum.Tot) / dom * (146 - 34)) - 6 - 14"
+          },
+          "height": {
+            "value": 18
+          },
+          "fill": {
+            "signal": "(182 - (datum.Tot) / dom * (146 - 34)) - 6 < ym ? '#F1F6F9' : '#FFFFFF'"
+          },
+          "opacity": {
+            "signal": "pFlor"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "meses"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(20 + (datum.k - 1) * slot + slot / 2)"
+          },
+          "y": {
+            "signal": "(182 - (datum.Tot) / dom * (146 - 34)) - 6"
+          },
+          "text": {
+            "field": "lab"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "signal": "datum.sel ? 'bold' : 'normal'"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pFlor"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "selMes"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.k == 1 ? 16 + 4 + 2 : datum.k >= nM - 1 ? (20 + (datum.k - 1) * slot + slot / 2) + 54 / 2 : (20 + (datum.k - 1) * slot + slot / 2)"
+          },
+          "y": {
+            "signal": "(182 - (max(datum.Tot, totViz)) / dom * (146 - 34)) - 24"
+          },
+          "text": {
+            "field": "PctTxt"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#0057A5"
+          },
+          "align": {
+            "signal": "datum.k == 1 ? 'left' : datum.k >= nM - 1 ? 'right' : 'center'"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pFlor"
+          }
+        }
+      }
+    }
+  ]
+}

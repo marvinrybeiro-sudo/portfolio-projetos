@@ -1,0 +1,29 @@
+/// Lista desconectada das áreas (sem relacionamento; tabela calculada a partir de d_area, não relê a planilha). Eixo das barras por área (use p_area[AreaRotulo]): mostra todas as áreas mesmo com o segmentador de área ativo; a escolhida é destacada por [Flag Area Selecionada]. Não usar em segmentador.
+table p_area
+	lineageTag: 5fef8acf-044c-4588-91af-c11f47e589d7
+
+	/// Nome da área como na planilha (MAIÚSCULAS), igual a d_area[Area].
+	column Area
+		dataType: string
+		isHidden
+		lineageTag: 0d38f9a8-9d0e-4135-9f9e-f69f189e98c0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Area]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nome da área para exibição, igual a d_area[AreaRotulo] (ex.: Asset Integrity). Campo do eixo/rótulo das barras por área.
+	column AreaRotulo
+		dataType: string
+		lineageTag: 8411128b-71cf-4f42-acb8-f395d08b8b17
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AreaRotulo]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition p_area = calculated
+		mode: import
+		source = SELECTCOLUMNS ( ALLNOBLANKROW ( d_area ), "Area", d_area[Area], "AreaRotulo", d_area[AreaRotulo] )
+

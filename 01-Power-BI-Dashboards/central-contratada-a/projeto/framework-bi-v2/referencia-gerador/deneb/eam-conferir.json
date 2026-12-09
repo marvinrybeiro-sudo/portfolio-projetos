@@ -1,0 +1,588 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Pontos para conferir no eAM (retrato; não recebe filtro dos outros visuais, visualInteractions NoFilter): (1) atendimento semanal sem WO depois da última lançada, com a data da próxima esperada; (2) WOs abertas da activity antiga das balanças do Z26 (duplicatas), no escopo e fora dele, com a lista na dica; (3) atividades sem Dt Último Serviço na Quasar (informativo: será preenchido quando as WOs concluírem). Os pontos 1 e 2 são clicáveis e filtram a página pelas atividades envolvidas (filtro cruzado em datum.TipoAtivo e datum.ComDup, {limit: 2500}); o 3 só informa. Sem pontos, mostra 'Nada a conferir'. Campos (uma linha por atividade): Atividade, TipoAtivo, SemUltimo ([Atividades sem Dt Último Serviço]), ComDup ([Atividades com Duplicata Z26]), DupEscopo ([Duplicatas Z26 no Escopo]), DupAbertas ([Duplicatas Z26 Abertas]), DupFora ([Duplicatas Z26 Fora do Escopo]), DupTags ([TAGs com Duplicata Z26]), WOsSem ([WOs da Semanal]), UltSem ([Última WO da Semanal]), ProxSem ([Próxima WO da Semanal Esperada]). Entrada ao carregar: itens em fade; duracaoEntrada = 0 desliga.",
+  "width": {
+    "signal": "pbiContainerWidth"
+  },
+  "height": {
+    "signal": "pbiContainerHeight"
+  },
+  "autosize": {
+    "type": "none"
+  },
+  "padding": 0,
+  "signals": [
+    {
+      "name": "duracaoEntrada",
+      "value": 600
+    },
+    {
+      "name": "passoEntrada",
+      "value": 45
+    },
+    {
+      "name": "t0",
+      "init": "now()"
+    },
+    {
+      "name": "t",
+      "init": "now()",
+      "on": [
+        {
+          "events": {
+            "type": "timer",
+            "throttle": 40
+          },
+          "update": "t - t0 < duracaoEntrada + 30 * passoEntrada + 80 ? now() : t"
+        }
+      ]
+    },
+    {
+      "name": "entrada",
+      "update": "duracaoEntrada > 0 ? t - t0 : 1e9"
+    },
+    {
+      "name": "pEntrada",
+      "update": "(1 - pow(1 - clamp(entrada / duracaoEntrada, 0, 1), 3))"
+    },
+    {
+      "name": "pResumo",
+      "update": "(1 - pow(1 - clamp(entrada / (duracaoEntrada * 0.7), 0, 1), 3))"
+    },
+    {
+      "name": "selecionada",
+      "value": "",
+      "on": [
+        {
+          "events": "@item:click",
+          "update": "datum.clic ? (datum.sel ? (pbiCrossFilterClear() ? '' : '') : (datum.id == 'sem' ? (pbiCrossFilterApply(event, \"datum.TipoAtivo == 'Apoio'\", {limit: 2500}) ? datum.id : datum.id) : (pbiCrossFilterApply(event, 'datum.ComDup > 0', {limit: 2500}) ? datum.id : datum.id))) : selecionada"
+        },
+        {
+          "events": "@fundo:click",
+          "update": "pbiCrossFilterClear() ? '' : ''"
+        }
+      ]
+    },
+    {
+      "name": "r",
+      "update": "length(data('totais')) ? data('totais')[0] : {}"
+    },
+    {
+      "name": "d",
+      "update": "length(data('dataset')) ? data('dataset')[0] : {}"
+    },
+    {
+      "name": "nSel",
+      "update": "r.nSel || 0"
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "totais",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "sel",
+          "expr": "datum.__selected__ == 'on' ? 1 : 0"
+        },
+        {
+          "type": "formula",
+          "as": "apoio",
+          "expr": "datum.TipoAtivo == 'Apoio' ? 1 : 0"
+        },
+        {
+          "type": "formula",
+          "as": "dup",
+          "expr": "(datum.ComDup || 0) > 0 ? 1 : 0"
+        },
+        {
+          "type": "aggregate",
+          "ops": [
+            "sum",
+            "sum",
+            "sum",
+            "sum",
+            "sum"
+          ],
+          "fields": [
+            "sel",
+            "apoio",
+            "dup",
+            "SemUltimo",
+            "DupEscopo"
+          ],
+          "as": [
+            "nSel",
+            "nApoio",
+            "nDup",
+            "nSemUlt",
+            "dupEsc"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "itensBase",
+      "values": [
+        {
+          "id": "sem",
+          "o": 0,
+          "clic": true
+        },
+        {
+          "id": "dup",
+          "o": 1,
+          "clic": true
+        },
+        {
+          "id": "ult",
+          "o": 2,
+          "clic": false
+        }
+      ]
+    },
+    {
+      "name": "itens",
+      "source": "itensBase",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "tem",
+          "expr": "datum.id == 'sem' ? (d.WOsSem || 0) > 0 && isValid(d.UltSem) : datum.id == 'dup' ? (d.DupAbertas || 0) > 0 : (r.nSemUlt || 0) > 0"
+        },
+        {
+          "type": "filter",
+          "expr": "datum.tem"
+        },
+        {
+          "type": "window",
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "n"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "i",
+          "expr": "datum.n - 1"
+        },
+        {
+          "type": "formula",
+          "as": "t",
+          "expr": "datum.id == 'sem' ? 'Semanal sem WO depois de ' + timeFormat(time(toDate(d.UltSem)) + 43200000, '%d/%m/%Y') : datum.id == 'dup' ? (d.DupAbertas || 0) + ((d.DupAbertas || 0) == 1 ? ' duplicata aberta (activity antiga)' : ' duplicatas abertas (activity antiga)') : 'Última execução vazia nas ' + (r.nSemUlt || 0)"
+        },
+        {
+          "type": "formula",
+          "as": "sub",
+          "expr": "datum.id == 'sem' ? (d.WOsSem || 0) + ' WOs lançadas' + (isValid(d.ProxSem) ? ' · próxima esperada ' + timeFormat(time(toDate(d.ProxSem)) + 43200000, '%d/%m') : '') : datum.id == 'dup' ? (r.dupEsc || 0) + ' no escopo' + ((d.DupFora || 0) > 0 ? ' · ' + d.DupFora + ' fora do escopo' : '') : 'a Quasar ainda não traz Dt Último Serviço'"
+        },
+        {
+          "type": "formula",
+          "as": "dica",
+          "expr": "datum.id == 'sem' ? 'Atendimento semanal (7 d): a WO da semana seguinte à última lançada ainda não existe no eAM.' : datum.id == 'dup' ? 'WOs abertas da activity antiga: ' + replace(d.DupTags || '', regexp('; ', 'g'), '\\n') : 'Dt Último Serviço está vazia na Quasar enquanto nenhuma WO foi concluída; a data é estimada (Próxima Execução − Intervalo) e será preenchida quando as WOs concluírem.'"
+        },
+        {
+          "type": "formula",
+          "as": "n_ativ",
+          "expr": "datum.id == 'sem' ? r.nApoio || 0 : datum.id == 'dup' ? r.nDup || 0 : 0"
+        },
+        {
+          "type": "formula",
+          "as": "sel",
+          "expr": "datum.clic && (selecionada === datum.id || (nSel > 0 && nSel == datum.n_ativ))"
+        }
+      ]
+    },
+    {
+      "name": "nItens",
+      "source": "itens",
+      "transform": [
+        {
+          "type": "aggregate",
+          "ops": [
+            "count"
+          ],
+          "as": [
+            "n"
+          ]
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "name": "fundo",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "width": {
+            "signal": "width"
+          },
+          "height": {
+            "signal": "height"
+          },
+          "fill": {
+            "value": "transparent"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 30
+          },
+          "text": {
+            "value": "Para conferir no eAM"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 20
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#123E60"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 50
+          },
+          "text": {
+            "value": ""
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          },
+          "limit": {
+            "signal": "width - 32"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 8
+          },
+          "y": {
+            "signal": "58 + datum.i * 42 - 6"
+          },
+          "fill": {
+            "signal": "datum.sel ? '#E6EFF8' : 'transparent'"
+          },
+          "cornerRadius": {
+            "value": 4
+          },
+          "width": {
+            "signal": "width - 16"
+          },
+          "height": {
+            "value": 42
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(datum.i, 12) * 80) / duracaoEntrada, 0, 1), 3))"
+          },
+          "tooltip": {
+            "signal": "datum.dica"
+          },
+          "cursor": {
+            "signal": "datum.clic ? 'pointer' : 'help'"
+          }
+        },
+        "hover": {
+          "fill": {
+            "signal": "datum.clic ? (datum.sel ? '#E6EFF8' : '#F3F7F9') : 'transparent'"
+          }
+        }
+      },
+      "name": "item",
+      "from": {
+        "data": "itens"
+      }
+    },
+    {
+      "type": "symbol",
+      "interactive": false,
+      "from": {
+        "data": "itens"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 22
+          },
+          "y": {
+            "signal": "58 + datum.i * 42 + 5"
+          },
+          "shape": {
+            "value": "triangle-up"
+          },
+          "size": {
+            "value": 110
+          },
+          "fill": {
+            "value": "#8A5A00"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(datum.i, 12) * 80) / duracaoEntrada, 0, 1), 3))"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 38
+          },
+          "y": {
+            "signal": "58 + datum.i * 42 + 10"
+          },
+          "text": {
+            "signal": "datum.t"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(datum.i, 12) * 80) / duracaoEntrada, 0, 1), 3))"
+          },
+          "limit": {
+            "signal": "width - 54"
+          }
+        }
+      },
+      "from": {
+        "data": "itens"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 38
+          },
+          "y": {
+            "signal": "58 + datum.i * 42 + 28"
+          },
+          "text": {
+            "signal": "datum.sub"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(datum.i, 12) * 80) / duracaoEntrada, 0, 1), 3))"
+          },
+          "limit": {
+            "signal": "width - 54"
+          }
+        }
+      },
+      "from": {
+        "data": "itens"
+      }
+    },
+    {
+      "type": "symbol",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 24
+          },
+          "y": {
+            "value": 86
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 324
+          },
+          "fill": {
+            "value": "#17694F"
+          },
+          "opacity": {
+            "signal": "length(data('itens')) == 0 ? pEntrada : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 24
+          },
+          "y": {
+            "value": 87
+          },
+          "text": {
+            "value": "✓"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "opacity": {
+            "signal": "length(data('itens')) == 0 ? pEntrada : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 42
+          },
+          "y": {
+            "value": 92
+          },
+          "text": {
+            "signal": "length(data('itens')) == 0 ? 'Nada a conferir com os dados atuais' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          },
+          "limit": {
+            "signal": "width - 58"
+          }
+        }
+      }
+    }
+  ]
+}

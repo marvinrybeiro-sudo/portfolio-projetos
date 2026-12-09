@@ -1,0 +1,671 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a1c0b2a1ad0e5e1a4032",
+  "position": {
+    "x": 1156,
+    "y": 208,
+    "z": 21,
+    "height": 668,
+    "width": 420,
+    "tabOrder": 16
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Atividade_Ocorrencia"
+                    }
+                  },
+                  "Property": "Data"
+                }
+              },
+              "queryRef": "Atividade_Ocorrencia.Data",
+              "nativeQueryRef": "Data"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Atividade_Ocorrencia"
+                    }
+                  },
+                  "Property": "AssetNumber"
+                }
+              },
+              "queryRef": "Atividade_Ocorrencia.AssetNumber",
+              "nativeQueryRef": "AssetNumber"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Atividade_Ocorrencia"
+                    }
+                  },
+                  "Property": "TagAtivo"
+                }
+              },
+              "queryRef": "Atividade_Ocorrencia.TagAtivo",
+              "nativeQueryRef": "TagAtivo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Atividade_Ocorrencia"
+                    }
+                  },
+                  "Property": "PeriodicidadeDias"
+                }
+              },
+              "queryRef": "Atividade_Ocorrencia.PeriodicidadeDias",
+              "nativeQueryRef": "Per",
+              "displayName": "Per"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Atividade_Ocorrencia"
+                    }
+                  },
+                  "Property": "Origem"
+                }
+              },
+              "queryRef": "Atividade_Ocorrencia.Origem",
+              "nativeQueryRef": "Origem"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Atividade_Ocorrencia"
+                    }
+                  },
+                  "Property": "WorkOrder"
+                }
+              },
+              "queryRef": "Atividade_Ocorrencia.WorkOrder",
+              "nativeQueryRef": "WorkOrder"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Atividade_Ocorrencia"
+                    }
+                  },
+                  "Property": "StatusWO"
+                }
+              },
+              "queryRef": "Atividade_Ocorrencia.StatusWO",
+              "nativeQueryRef": "StatusWO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Atividade_Ocorrencia"
+                    }
+                  },
+                  "Property": "Visao"
+                }
+              },
+              "queryRef": "Atividade_Ocorrencia.Visao",
+              "nativeQueryRef": "Visao"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Atividade_Ocorrencia"
+                    }
+                  },
+                  "Property": "Pessoas"
+                }
+              },
+              "queryRef": "Atividade_Ocorrencia.Pessoas",
+              "nativeQueryRef": "Pessoas"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Atividade_Ocorrencia"
+                    }
+                  },
+                  "Property": "DescricaoLegivel"
+                }
+              },
+              "queryRef": "Atividade_Ocorrencia.DescricaoLegivel",
+              "nativeQueryRef": "DescricaoLegivel"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Atividade_Ocorrencia"
+                    }
+                  },
+                  "Property": "Localizacao"
+                }
+              },
+              "queryRef": "Atividade_Ocorrencia.Localizacao",
+              "nativeQueryRef": "Localizacao"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Atividade_Ocorrencia"
+                    }
+                  },
+                  "Property": "DepartamentoWO"
+                }
+              },
+              "queryRef": "Atividade_Ocorrencia.DepartamentoWO",
+              "nativeQueryRef": "DepartamentoWO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Atividade_Ocorrencia"
+                    }
+                  },
+                  "Property": "HorarioWO"
+                }
+              },
+              "queryRef": "Atividade_Ocorrencia.HorarioWO",
+              "nativeQueryRef": "HorarioWO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Area_Diretoria"
+                    }
+                  },
+                  "Property": "Area"
+                }
+              },
+              "queryRef": "Dim_Area_Diretoria.Area",
+              "nativeQueryRef": "Area",
+              "displayName": "Area"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Area_Diretoria"
+                    }
+                  },
+                  "Property": "Diretoria"
+                }
+              },
+              "queryRef": "Dim_Area_Diretoria.Diretoria",
+              "nativeQueryRef": "Diretoria",
+              "displayName": "Diretoria"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Visão Selecionada"
+                }
+              },
+              "queryRef": "_Medidas.Visão Selecionada",
+              "nativeQueryRef": "VisaoSel",
+              "displayName": "VisaoSel"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "HH no Horizonte"
+                }
+              },
+              "queryRef": "_Medidas.HH no Horizonte",
+              "nativeQueryRef": "HH",
+              "displayName": "HH"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "HH Atrasado"
+                }
+              },
+              "queryRef": "_Medidas.HH Atrasado",
+              "nativeQueryRef": "HHAtraso",
+              "displayName": "HHAtraso"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Dias até a Ocorrência"
+                }
+              },
+              "queryRef": "_Medidas.Dias até a Ocorrência",
+              "nativeQueryRef": "Dias",
+              "displayName": "Dias"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Filtro de Semana Ativo"
+                }
+              },
+              "queryRef": "_Medidas.Filtro de Semana Ativo",
+              "nativeQueryRef": "Filtro",
+              "displayName": "Filtro"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Técnicos (Linha)"
+                }
+              },
+              "queryRef": "_Medidas.Técnicos (Linha)",
+              "nativeQueryRef": "TecnicosL",
+              "displayName": "TecnicosL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Horas Seg-Sex (Linha)"
+                }
+              },
+              "queryRef": "_Medidas.Horas Seg-Sex (Linha)",
+              "nativeQueryRef": "HorasUteisL",
+              "displayName": "HorasUteisL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Horas Sábado (Linha)"
+                }
+              },
+              "queryRef": "_Medidas.Horas Sábado (Linha)",
+              "nativeQueryRef": "HorasSabadoL",
+              "displayName": "HorasSabadoL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Início da Análise (Linha)"
+                }
+              },
+              "queryRef": "_Medidas.Início da Análise (Linha)",
+              "nativeQueryRef": "IniL",
+              "displayName": "IniL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Fim da Análise (Linha)"
+                }
+              },
+              "queryRef": "_Medidas.Fim da Análise (Linha)",
+              "nativeQueryRef": "FimL",
+              "displayName": "FimL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "TAGs com WO Reagendada"
+                }
+              },
+              "queryRef": "_Medidas.TAGs com WO Reagendada",
+              "nativeQueryRef": "Reag",
+              "displayName": "Reag"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega/v5.json\",\n  \"description\": \"Lista das ocorrências da Simulação dual (protótipo aprovado em 23/11/2026): ATRASADAS no topo (HH Atrasado: WO aberta vencida ou Próxima Execução da Quasar vencida; nos dois modos), depois as ocorrências do horizonte/período agrupadas por semana ISO, com a folga ou o excesso de cada semana. Cada linha: TAG, dia, periodicidade (barra à esquerda na cor da série), Diretoria, HH e o selo de origem no Planejado: ''nº da WO'' (sólido, com o departamento dono da WO em cinza ao lado), ''a lançar'' (tracejado), ''sem WO'' (atrasada sem WO); WO reagendada ganha ''reagendada de dd/mm'' em âmbar. Dica da linha (protótipo dicas-wo, 02/12/2026): WO e status, atividade, data e periodicidade, início e fim, HH × pessoas, Asset Number, onde e departamento da WO. No Ideal não há selo de origem. Filtrada pelo clique no gráfico ([Filtro de Semana Ativo]); com uma semana clicada, o resumo da semana mostra o HH por dia (empilhado por periodicidade) contra a capacidade do dia e a folga. Clique na coluna Atrasadas do gráfico = só as atrasadas. Campos: Data, Ordem, AssetNumber, TagAtivo, Per (PeriodicidadeDias), Origem, WorkOrder, StatusWO, Visao, Pessoas, DescricaoLegivel, Localizacao, DepartamentoWO, HorarioWO (Atividade_Ocorrencia), Area, Diretoria (Dim_Area_Diretoria), VisaoSel ([Visão Selecionada]), HH ([HH no Horizonte]), HHAtraso ([HH Atrasado]), Dias ([Dias até a Ocorrência]), Filtro ([Filtro de Semana Ativo]), TecnicosL/HorasUteisL/HorasSabadoL/IniL/FimL ([Técnicos (Linha)], [Horas Seg-Sex (Linha)], [Horas Sábado (Linha)], [Início da Análise (Linha)], [Fim da Análise (Linha)]: guardadas por [HH Previsto] para não multiplicar linhas), Reag ([TAGs com WO Reagendada]). Entrada ao carregar: linhas em fade/deslize escalonado (até 12); duracaoEntrada = 0 desliga.\",\n  \"width\": {\n    \"signal\": \"pbiContainerWidth\"\n  },\n  \"height\": {\n    \"signal\": \"pbiContainerHeight\"\n  },\n  \"autosize\": {\n    \"type\": \"none\"\n  },\n  \"padding\": 0,\n  \"signals\": [\n    {\n      \"name\": \"duracaoEntrada\",\n      \"value\": 600\n    },\n    {\n      \"name\": \"passoEntrada\",\n      \"value\": 25\n    },\n    {\n      \"name\": \"t0\",\n      \"init\": \"now()\"\n    },\n    {\n      \"name\": \"t\",\n      \"init\": \"now()\",\n      \"on\": [\n        {\n          \"events\": {\n            \"type\": \"timer\",\n            \"throttle\": 40\n          },\n          \"update\": \"t - t0 < duracaoEntrada + 80 ? now() : t\"\n        }\n      ]\n    },\n    {\n      \"name\": \"entrada\",\n      \"update\": \"duracaoEntrada > 0 ? t - t0 : 1e9\"\n    },\n    {\n      \"name\": \"duracaoLinha\",\n      \"update\": \"max(1, duracaoEntrada - 12 * passoEntrada)\"\n    },\n    {\n      \"name\": \"pEntrada\",\n      \"update\": \"(1 - pow(1 - clamp(entrada / duracaoEntrada, 0, 1), 3))\"\n    },\n    {\n      \"name\": \"topoBase\",\n      \"value\": 72\n    },\n    {\n      \"name\": \"topo\",\n      \"update\": \"topoBase + resumoA\"\n    },\n    {\n      \"name\": \"alturaLinha\",\n      \"value\": 52\n    },\n    {\n      \"name\": \"res\",\n      \"update\": \"length(data(''resumo'')) ? data(''resumo'')[0] : {}\"\n    },\n    {\n      \"name\": \"planejado\",\n      \"update\": \"(isValid(res.visaoNum) ? res.visaoNum : 1) != 0\"\n    },\n    {\n      \"name\": \"nA\",\n      \"update\": \"res.nA || 0\"\n    },\n    {\n      \"name\": \"nH\",\n      \"update\": \"res.nH || 0\"\n    },\n    {\n      \"name\": \"nHraw\",\n      \"update\": \"res.nHraw || 0\"\n    },\n    {\n      \"name\": \"filtrada\",\n      \"update\": \"(res.f || 0) > 0\"\n    },\n    {\n      \"name\": \"soAtr\",\n      \"update\": \"filtrada && nHraw == 0 && nA > 0\"\n    },\n    {\n      \"name\": \"segFiltro\",\n      \"update\": \"isValid(res.dMin) ? res.dMin - ((day(res.dMin) + 6) % 7) * 86400000 : null\"\n    },\n    {\n      \"name\": \"mostraResumo\",\n      \"update\": \"filtrada && nH > 0 && isValid(segFiltro)\"\n    },\n    {\n      \"name\": \"resumoA\",\n      \"update\": \"mostraResumo ? 248 : 0\"\n    },\n    {\n      \"name\": \"opR\",\n      \"update\": \"mostraResumo ? pEntrada : 0\"\n    },\n    {\n      \"name\": \"tec\",\n      \"update\": \"res.tec || 0\"\n    },\n    {\n      \"name\": \"hu\",\n      \"update\": \"res.hu || 0\"\n    },\n    {\n      \"name\": \"hs\",\n      \"update\": \"res.hs || 0\"\n    },\n    {\n      \"name\": \"refMs\",\n      \"update\": \"res.ref || 0\"\n    },\n    {\n      \"name\": \"iniMs\",\n      \"update\": \"res.ini || 0\"\n    },\n    {\n      \"name\": \"fimMs\",\n      \"update\": \"res.fim || 0\"\n    },\n    {\n      \"name\": \"cs\",\n      \"update\": \"length(data(''capSemana'')) ? data(''capSemana'')[0] : {}\"\n    },\n    {\n      \"name\": \"rs\",\n      \"update\": \"length(data(''resumoSem'')) ? data(''resumoSem'')[0] : {}\"\n    },\n    {\n      \"name\": \"totalSem\",\n      \"update\": \"rs.hhS || 0\"\n    },\n    {\n      \"name\": \"capSem\",\n      \"update\": \"cs.cap || 0\"\n    },\n    {\n      \"name\": \"folga\",\n      \"update\": \"cs.folga || 0\"\n    },\n    {\n      \"name\": \"nAcima\",\n      \"update\": \"cs.acima || 0\"\n    },\n    {\n      \"name\": \"cabeSem\",\n      \"update\": \"totalSem <= capSem + 0.000001\"\n    },\n    {\n      \"name\": \"mx\",\n      \"update\": \"length(data(''maxDiaD'')) ? data(''maxDiaD'')[0] : {}\"\n    },\n    {\n      \"name\": \"maxDia\",\n      \"update\": \"max(1, mx.m || 0)\"\n    },\n    {\n      \"name\": \"topoG\",\n      \"update\": \"topoBase + 82\"\n    },\n    {\n      \"name\": \"altG\",\n      \"value\": 86\n    },\n    {\n      \"name\": \"baseG\",\n      \"update\": \"topoG + altG\"\n    },\n    {\n      \"name\": \"nVis\",\n      \"update\": \"length(data(''diasVis''))\"\n    },\n    {\n      \"name\": \"bandaD\",\n      \"update\": \"(width - 32) / max(1, nVis)\"\n    },\n    {\n      \"name\": \"bw\",\n      \"update\": \"min(40, bandaD * 0.62)\"\n    },\n    {\n      \"name\": \"totalSlots\",\n      \"update\": \"isValid(res.mxSlot) ? res.mxSlot + 1 : 0\"\n    },\n    {\n      \"name\": \"rolagemMax\",\n      \"update\": \"max(0, totalSlots * alturaLinha - (height - topo) + 6)\"\n    },\n    {\n      \"name\": \"alturaBarraRolagem\",\n      \"update\": \"max(18, (height - topo - 8) * (height - topo) / max(1, totalSlots * alturaLinha + 6))\"\n    },\n    {\n      \"name\": \"rolagem\",\n      \"value\": 0,\n      \"on\": [\n        {\n          \"events\": \"wheel!\",\n          \"force\": true,\n          \"update\": \"clamp(rolagem + event.deltaY, 0, rolagemMax)\"\n        },\n        {\n          \"events\": {\n            \"signal\": \"rolagemMax\"\n          },\n          \"update\": \"clamp(rolagem, 0, rolagemMax)\"\n        }\n      ]\n    }\n  ],\n  \"data\": [\n    {\n      \"name\": \"dataset\"\n    },\n    {\n      \"name\": \"linhas\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"formula\",\n          \"as\": \"f\",\n          \"expr\": \"datum.Filtro || 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"hhH\",\n          \"expr\": \"datum.HH || 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"hhA\",\n          \"expr\": \"datum.HHAtraso || 0\"\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.hhH > 0 || datum.hhA > 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"data\",\n          \"expr\": \"time(toDate(datum.Data)) + 43200000\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"isH0\",\n          \"expr\": \"datum.hhH > 0 ? 1 : 0\"\n        },\n        {\n          \"type\": \"joinaggregate\",\n          \"ops\": [\n            \"sum\"\n          ],\n          \"fields\": [\n            \"isH0\"\n          ],\n          \"as\": [\n            \"nHraw\"\n          ]\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.hhH > 0 || (datum.hhA > 0 && (!datum.f || datum.nHraw == 0))\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"grupo\",\n          \"expr\": \"datum.hhA > 0 ? 0 : 1\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"hh\",\n          \"expr\": \"datum.grupo == 0 ? datum.hhA : datum.hhH\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"per\",\n          \"expr\": \"datum.Per || 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"aL\",\n          \"expr\": \"datum.VisaoSel != ''Ideal'' && datum.Origem == ''Simulada'' ? 1 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"visaoNum\",\n          \"expr\": \"datum.VisaoSel == ''Ideal'' ? 0 : 1\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"tecL\",\n          \"expr\": \"datum.TecnicosL || 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"huL\",\n          \"expr\": \"datum.HorasUteisL || 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"hsL\",\n          \"expr\": \"datum.HorasSabadoL || 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"iniL\",\n          \"expr\": \"isValid(datum.IniL) ? time(toDate(datum.IniL)) + 43200000 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"fimL\",\n          \"expr\": \"isValid(datum.FimL) ? time(toDate(datum.FimL)) + 43200000 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"refL\",\n          \"expr\": \"isValid(datum.Dias) ? datum.data - datum.Dias * 86400000 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"seg0\",\n          \"expr\": \"datum.data - ((day(datum.data) + 6) % 7) * 86400000\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"capW\",\n          \"expr\": \"datum.tecL * (((datum.seg0 + 0 * 86400000 >= max(datum.refL, datum.iniL) - 3600000 && datum.seg0 + 0 * 86400000 <= datum.fimL + 3600000) ? datum.huL : 0) + ((datum.seg0 + 1 * 86400000 >= max(datum.refL, datum.iniL) - 3600000 && datum.seg0 + 1 * 86400000 <= datum.fimL + 3600000) ? datum.huL : 0) + ((datum.seg0 + 2 * 86400000 >= max(datum.refL, datum.iniL) - 3600000 && datum.seg0 + 2 * 86400000 <= datum.fimL + 3600000) ? datum.huL : 0) + ((datum.seg0 + 3 * 86400000 >= max(datum.refL, datum.iniL) - 3600000 && datum.seg0 + 3 * 86400000 <= datum.fimL + 3600000) ? datum.huL : 0) + ((datum.seg0 + 4 * 86400000 >= max(datum.refL, datum.iniL) - 3600000 && datum.seg0 + 4 * 86400000 <= datum.fimL + 3600000) ? datum.huL : 0) + ((datum.seg0 + 5 * 86400000 >= max(datum.refL, datum.iniL) - 3600000 && datum.seg0 + 5 * 86400000 <= datum.fimL + 3600000) ? datum.hsL : 0) + ((datum.seg0 + 6 * 86400000 >= max(datum.refL, datum.iniL) - 3600000 && datum.seg0 + 6 * 86400000 <= datum.fimL + 3600000) ? 0 : 0))\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"isA\",\n          \"expr\": \"datum.grupo == 0 ? 1 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"isH\",\n          \"expr\": \"datum.grupo == 1 ? 1 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"dH\",\n          \"expr\": \"datum.grupo == 1 ? datum.data : null\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"hhH1\",\n          \"expr\": \"datum.grupo == 1 ? datum.hh : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"woN\",\n          \"expr\": \"datum.Origem == ''WO'' && isValid(datum.WorkOrder) ? '''' + datum.WorkOrder : ''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"dep\",\n          \"expr\": \"datum.woN != '''' && isValid(datum.DepartamentoWO) ? trim('''' + datum.DepartamentoWO) : ''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"reagDe\",\n          \"expr\": \"(datum.Origem == ''WO'' && datum.WorkOrder && indexof(datum.Reag || '''', ''(WO '' + datum.WorkOrder + '' em '') >= 0) ? slice(slice(datum.Reag, indexof(datum.Reag || '''', ''(WO '' + datum.WorkOrder + '' em '')), indexof(slice(datum.Reag, indexof(datum.Reag || '''', ''(WO '' + datum.WorkOrder + '' em '')), ''grade '') + 6, indexof(slice(datum.Reag, indexof(datum.Reag || '''', ''(WO '' + datum.WorkOrder + '' em '')), ''grade '') + 11) : ''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"dica\",\n          \"expr\": \"{''WO'': (datum.woN) != '''' ? (datum.woN) + ((isValid(datum.StatusWO) && datum.StatusWO != '''' ? ({''Released'': ''liberada'', ''Unreleased'': ''não liberada'', ''On Hold'': ''em espera'', ''Draft'': ''rascunho'', ''Complete'': ''concluída'', ''Complete - No Charges'': ''concluída sem custo'', ''Closed'': ''fechada'', ''Cancelled'': ''cancelada'', ''Cancelled By PM'': ''cancelada pelo PM'', ''Pending Close'': ''aguardando fechamento''}[datum.StatusWO] || lower(datum.StatusWO)) : '''') != '''' ? '' · '' + (isValid(datum.StatusWO) && datum.StatusWO != '''' ? ({''Released'': ''liberada'', ''Unreleased'': ''não liberada'', ''On Hold'': ''em espera'', ''Draft'': ''rascunho'', ''Complete'': ''concluída'', ''Complete - No Charges'': ''concluída sem custo'', ''Closed'': ''fechada'', ''Cancelled'': ''cancelada'', ''Cancelled By PM'': ''cancelada pelo PM'', ''Pending Close'': ''aguardando fechamento''}[datum.StatusWO] || lower(datum.StatusWO)) : '''') : '''') + (((datum.grupo == 0 && isValid(datum.Dias) ? -datum.Dias : 0)) > 0 ? '' · atrasada há '' + ((datum.grupo == 0 && isValid(datum.Dias) ? -datum.Dias : 0)) + (((datum.grupo == 0 && isValid(datum.Dias) ? -datum.Dias : 0)) == 1 ? '' dia'' : '' dias'') : '''') + ((datum.reagDe) != '''' ? '' · reagendada (plano: '' + (datum.reagDe) + '')'' : '''') : ((datum.Visao == ''Ideal'') ? ''já lançada no eAM (veja na visão Planejado)'' : ''ainda sem WO: falta lançar no eAM'') + (((datum.grupo == 0 && isValid(datum.Dias) ? -datum.Dias : 0)) > 0 ? '' · atrasada há '' + ((datum.grupo == 0 && isValid(datum.Dias) ? -datum.Dias : 0)) + (((datum.grupo == 0 && isValid(datum.Dias) ? -datum.Dias : 0)) == 1 ? '' dia'' : '' dias'') : ''''), ''Atividade'': (isValid(datum.DescricaoLegivel) && trim('''' + datum.DescricaoLegivel) != '''') ? datum.DescricaoLegivel : datum.__nada, ''Data'': [''dom'', ''seg'', ''ter'', ''qua'', ''qui'', ''sex'', ''sáb''][day(datum.data)] + '' '' + timeFormat(datum.data, ''%d/%m/%Y'') + ((datum.per) > 0 ? '' · a cada '' + (datum.per) + '' dias'' : '''') + ((datum.woN) != '''' ? '''' : '' (plano do eAM)''), ''Início e fim'': (datum.woN) != '''' && (isValid(datum.HorarioWO) && trim('''' + datum.HorarioWO) != '''') ? datum.HorarioWO : datum.__nada, ''HH'': replace(replace(replace(format(datum.hh, '',.1~f''), regexp('','', ''g''), ''§''), regexp(''[.]'', ''g''), '',''), regexp(''§'', ''g''), ''.'') + '' HH ('' + ((datum.Pessoas) > 0 ? (datum.Pessoas) : 1) + (((datum.Pessoas) > 0 ? (datum.Pessoas) : 1) == 1 ? '' pessoa'' : '' pessoas'') + '' × '' + replace(replace(replace(format((datum.hh) / ((datum.Pessoas) > 0 ? (datum.Pessoas) : 1), '',.1~f''), regexp('','', ''g''), ''§''), regexp(''[.]'', ''g''), '',''), regexp(''§'', ''g''), ''.'') + '' h)'', ''Asset Number'': (isValid(datum.AssetNumber) && trim('''' + datum.AssetNumber) != '''') ? datum.AssetNumber : datum.__nada, ''Onde'': (length(((isValid(datum.Localizacao) && trim('''' + datum.Localizacao) != '''') ? trim('''' + datum.Localizacao) : '''') + ((isValid(datum.Area) && trim('''' + datum.Area) != '''') ? ((isValid(datum.Localizacao) && trim('''' + datum.Localizacao) != '''') ? '' · '' : '''') + datum.Area : '''') + ((isValid(datum.Diretoria) && trim('''' + datum.Diretoria) != '''') && datum.Diretoria != datum.Area ? (((isValid(datum.Localizacao) && trim('''' + datum.Localizacao) != '''') || (isValid(datum.Area) && trim('''' + datum.Area) != '''')) ? '' · '' : '''') + datum.Diretoria : '''')) > 60 ? slice(((isValid(datum.Localizacao) && trim('''' + datum.Localizacao) != '''') ? trim('''' + datum.Localizacao) : '''') + ((isValid(datum.Area) && trim('''' + datum.Area) != '''') ? ((isValid(datum.Localizacao) && trim('''' + datum.Localizacao) != '''') ? '' · '' : '''') + datum.Area : '''') + ((isValid(datum.Diretoria) && trim('''' + datum.Diretoria) != '''') && datum.Diretoria != datum.Area ? (((isValid(datum.Localizacao) && trim('''' + datum.Localizacao) != '''') || (isValid(datum.Area) && trim('''' + datum.Area) != '''')) ? '' · '' : '''') + datum.Diretoria : ''''), 0, 59) + ''…'' : ((isValid(datum.Localizacao) && trim('''' + datum.Localizacao) != '''') ? trim('''' + datum.Localizacao) : '''') + ((isValid(datum.Area) && trim('''' + datum.Area) != '''') ? ((isValid(datum.Localizacao) && trim('''' + datum.Localizacao) != '''') ? '' · '' : '''') + datum.Area : '''') + ((isValid(datum.Diretoria) && trim('''' + datum.Diretoria) != '''') && datum.Diretoria != datum.Area ? (((isValid(datum.Localizacao) && trim('''' + datum.Localizacao) != '''') || (isValid(datum.Area) && trim('''' + datum.Area) != '''')) ? '' · '' : '''') + datum.Diretoria : '''')) != '''' ? (length(((isValid(datum.Localizacao) && trim('''' + datum.Localizacao) != '''') ? trim('''' + datum.Localizacao) : '''') + ((isValid(datum.Area) && trim('''' + datum.Area) != '''') ? ((isValid(datum.Localizacao) && trim('''' + datum.Localizacao) != '''') ? '' · '' : '''') + datum.Area : '''') + ((isValid(datum.Diretoria) && trim('''' + datum.Diretoria) != '''') && datum.Diretoria != datum.Area ? (((isValid(datum.Localizacao) && trim('''' + datum.Localizacao) != '''') || (isValid(datum.Area) && trim('''' + datum.Area) != '''')) ? '' · '' : '''') + datum.Diretoria : '''')) > 60 ? slice(((isValid(datum.Localizacao) && trim('''' + datum.Localizacao) != '''') ? trim('''' + datum.Localizacao) : '''') + ((isValid(datum.Area) && trim('''' + datum.Area) != '''') ? ((isValid(datum.Localizacao) && trim('''' + datum.Localizacao) != '''') ? '' · '' : '''') + datum.Area : '''') + ((isValid(datum.Diretoria) && trim('''' + datum.Diretoria) != '''') && datum.Diretoria != datum.Area ? (((isValid(datum.Localizacao) && trim('''' + datum.Localizacao) != '''') || (isValid(datum.Area) && trim('''' + datum.Area) != '''')) ? '' · '' : '''') + datum.Diretoria : ''''), 0, 59) + ''…'' : ((isValid(datum.Localizacao) && trim('''' + datum.Localizacao) != '''') ? trim('''' + datum.Localizacao) : '''') + ((isValid(datum.Area) && trim('''' + datum.Area) != '''') ? ((isValid(datum.Localizacao) && trim('''' + datum.Localizacao) != '''') ? '' · '' : '''') + datum.Area : '''') + ((isValid(datum.Diretoria) && trim('''' + datum.Diretoria) != '''') && datum.Diretoria != datum.Area ? (((isValid(datum.Localizacao) && trim('''' + datum.Localizacao) != '''') || (isValid(datum.Area) && trim('''' + datum.Area) != '''')) ? '' · '' : '''') + datum.Diretoria : '''')) : datum.__nada, ''Departamento da WO'': (datum.woN) != '''' && (isValid(datum.dep) && trim('''' + datum.dep) != '''') ? datum.dep : datum.__nada}\"\n        },\n        {\n          \"type\": \"collect\",\n          \"sort\": {\n            \"field\": [\n              \"grupo\",\n              \"data\",\n              \"TagAtivo\"\n            ]\n          }\n        },\n        {\n          \"type\": \"joinaggregate\",\n          \"groupby\": [\n            \"seg0\",\n            \"grupo\"\n          ],\n          \"ops\": [\n            \"sum\"\n          ],\n          \"fields\": [\n            \"hh\"\n          ],\n          \"as\": [\n            \"totW\"\n          ]\n        },\n        {\n          \"type\": \"joinaggregate\",\n          \"groupby\": [\n            \"grupo\"\n          ],\n          \"ops\": [\n            \"sum\"\n          ],\n          \"fields\": [\n            \"hh\"\n          ],\n          \"as\": [\n            \"totG\"\n          ]\n        },\n        {\n          \"type\": \"joinaggregate\",\n          \"ops\": [\n            \"sum\",\n            \"sum\"\n          ],\n          \"fields\": [\n            \"isA\",\n            \"isH\"\n          ],\n          \"as\": [\n            \"nAtr\",\n            \"nHor\"\n          ]\n        },\n        {\n          \"type\": \"window\",\n          \"ops\": [\n            \"row_number\",\n            \"lag\"\n          ],\n          \"fields\": [\n            null,\n            \"seg0\"\n          ],\n          \"params\": [\n            null,\n            1\n          ],\n          \"as\": [\n            \"n\",\n            \"segAnt\"\n          ]\n        },\n        {\n          \"type\": \"window\",\n          \"groupby\": [\n            \"grupo\"\n          ],\n          \"sort\": {\n            \"field\": \"seg0\"\n          },\n          \"ops\": [\n            \"dense_rank\"\n          ],\n          \"as\": [\n            \"wr\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"novaSemana\",\n          \"expr\": \"datum.grupo == 1 && (datum.n - datum.nAtr == 1 || datum.segAnt != datum.seg0) ? 1 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"offH\",\n          \"expr\": \"datum.nAtr > 0 ? datum.nAtr + 1 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"slot\",\n          \"expr\": \"datum.grupo == 0 ? datum.n : datum.offH + (datum.n - datum.nAtr) + datum.wr - 1\"\n        }\n      ]\n    },\n    {\n      \"name\": \"resumo\",\n      \"source\": \"linhas\",\n      \"transform\": [\n        {\n          \"type\": \"aggregate\",\n          \"ops\": [\n            \"sum\",\n            \"sum\",\n            \"max\",\n            \"max\",\n            \"min\",\n            \"max\",\n            \"max\",\n            \"max\",\n            \"max\",\n            \"max\",\n            \"max\",\n            \"sum\",\n            \"max\",\n            \"max\"\n          ],\n          \"fields\": [\n            \"isA\",\n            \"isH\",\n            \"f\",\n            \"nHraw\",\n            \"dH\",\n            \"tecL\",\n            \"huL\",\n            \"hsL\",\n            \"iniL\",\n            \"fimL\",\n            \"refL\",\n            \"hhH1\",\n            \"visaoNum\",\n            \"slot\"\n          ],\n          \"as\": [\n            \"nA\",\n            \"nH\",\n            \"f\",\n            \"nHraw\",\n            \"dMin\",\n            \"tec\",\n            \"hu\",\n            \"hs\",\n            \"ini\",\n            \"fim\",\n            \"ref\",\n            \"hhH\",\n            \"visaoNum\",\n            \"mxSlot\"\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"resumoSem\",\n      \"source\": \"linhas\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.grupo == 1 && isValid(segFiltro) && abs(datum.seg0 - segFiltro) < 3600000\"\n        },\n        {\n          \"type\": \"aggregate\",\n          \"ops\": [\n            \"sum\"\n          ],\n          \"fields\": [\n            \"hhH1\"\n          ],\n          \"as\": [\n            \"hhS\"\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"secoes\",\n      \"source\": \"linhas\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"(datum.grupo == 0 && datum.n == 1) || datum.novaSemana == 1\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"slotH\",\n          \"expr\": \"datum.grupo == 0 ? 0 : datum.slot - 1\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"titulo\",\n          \"expr\": \"datum.grupo == 0 ? ''ATRASADAS · '' + datum.nAtr + (datum.nAtr == 1 ? '' ocorrência'' : '' ocorrências'') : ''S'' + timeFormat(datum.seg0 + 3 * 86400000, ''%V'') + '' · '' + timeFormat(datum.seg0, ''%d/%m'') + '' a '' + timeFormat(datum.seg0 + 6 * 86400000, ''%d/%m'') + '' · '' + replace(replace(replace(format(datum.totW, '',.1~f''), regexp('','', ''g''), ''§''), regexp(''[.]'', ''g''), '',''), regexp(''§'', ''g''), ''.'') + '' HH''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"direita\",\n          \"expr\": \"datum.grupo == 0 ? replace(replace(replace(format(datum.totG, '',.1~f''), regexp('','', ''g''), ''§''), regexp(''[.]'', ''g''), '',''), regexp(''§'', ''g''), ''.'') + '' HH'' : datum.capW <= 0 ? '''' : datum.totW > datum.capW + 0.000001 ? ''▲ +'' + replace(replace(replace(format(datum.totW - datum.capW, '',.1~f''), regexp('','', ''g''), ''§''), regexp(''[.]'', ''g''), '',''), regexp(''§'', ''g''), ''.'') + '' HH'' : ''folga '' + replace(replace(replace(format(datum.capW - datum.totW, '',.1~f''), regexp('','', ''g''), ''§''), regexp(''[.]'', ''g''), '',''), regexp(''§'', ''g''), ''.'') + '' HH''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"cor\",\n          \"expr\": \"datum.grupo == 0 ? ''#B83740'' : datum.capW > 0 && datum.totW > datum.capW + 0.000001 ? ''#B83740'' : ''#0057A5''\"\n        }\n      ]\n    },\n    {\n      \"name\": \"demDia\",\n      \"source\": \"linhas\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.grupo == 1\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"dk\",\n          \"expr\": \"round(datum.data / 86400000)\"\n        },\n        {\n          \"type\": \"aggregate\",\n          \"groupby\": [\n            \"dk\",\n            \"per\",\n            \"aL\"\n          ],\n          \"ops\": [\n            \"sum\"\n          ],\n          \"fields\": [\n            \"hh\"\n          ],\n          \"as\": [\n            \"hh\"\n          ]\n        },\n        {\n          \"type\": \"stack\",\n          \"groupby\": [\n            \"dk\"\n          ],\n          \"sort\": {\n            \"field\": [\n              \"per\",\n              \"aL\"\n            ],\n            \"order\": [\n              \"descending\",\n              \"ascending\"\n            ]\n          },\n          \"field\": \"hh\",\n          \"as\": [\n            \"y0\",\n            \"y1\"\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"totDia\",\n      \"source\": \"demDia\",\n      \"transform\": [\n        {\n          \"type\": \"aggregate\",\n          \"groupby\": [\n            \"dk\"\n          ],\n          \"ops\": [\n            \"sum\"\n          ],\n          \"fields\": [\n            \"hh\"\n          ],\n          \"as\": [\n            \"dem\"\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"dias\",\n      \"transform\": [\n        {\n          \"type\": \"sequence\",\n          \"start\": 0,\n          \"stop\": 7,\n          \"as\": \"k\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"d\",\n          \"expr\": \"isValid(segFiltro) ? segFiltro + datum.k * 86400000 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"dk\",\n          \"expr\": \"round(datum.d / 86400000)\"\n        },\n        {\n          \"type\": \"lookup\",\n          \"from\": \"totDia\",\n          \"key\": \"dk\",\n          \"fields\": [\n            \"dk\"\n          ],\n          \"values\": [\n            \"dem\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"dem\",\n          \"expr\": \"datum.dem || 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"dentro\",\n          \"expr\": \"datum.d >= max(refMs, iniMs) - 3600000 && datum.d <= fimMs + 3600000\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"cap\",\n          \"expr\": \"datum.dentro ? tec * (day(datum.d) == 6 ? hs : day(datum.d) == 0 ? 0 : hu) : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"fora\",\n          \"expr\": \"max(0, datum.dem - datum.cap)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"folgaD\",\n          \"expr\": \"max(0, datum.cap - datum.dem)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"acimaD\",\n          \"expr\": \"datum.fora > 0.000001 ? 1 : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"diaSem\",\n          \"expr\": \"(day(datum.d) + 6) % 7\"\n        }\n      ]\n    },\n    {\n      \"name\": \"capSemana\",\n      \"source\": \"dias\",\n      \"transform\": [\n        {\n          \"type\": \"aggregate\",\n          \"ops\": [\n            \"sum\",\n            \"sum\",\n            \"sum\"\n          ],\n          \"fields\": [\n            \"cap\",\n            \"folgaD\",\n            \"acimaD\"\n          ],\n          \"as\": [\n            \"cap\",\n            \"folga\",\n            \"acima\"\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"maxDiaD\",\n      \"source\": \"dias\",\n      \"transform\": [\n        {\n          \"type\": \"formula\",\n          \"as\": \"mm\",\n          \"expr\": \"max(datum.dem, datum.cap)\"\n        },\n        {\n          \"type\": \"aggregate\",\n          \"ops\": [\n            \"max\"\n          ],\n          \"fields\": [\n            \"mm\"\n          ],\n          \"as\": [\n            \"m\"\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"diasVis\",\n      \"source\": \"dias\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.diaSem < 5 || datum.dem > 0 || datum.cap > 0\"\n        },\n        {\n          \"type\": \"window\",\n          \"ops\": [\n            \"row_number\"\n          ],\n          \"as\": [\n            \"n\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"i\",\n          \"expr\": \"datum.n - 1\"\n        }\n      ]\n    },\n    {\n      \"name\": \"segDia\",\n      \"source\": \"demDia\",\n      \"transform\": [\n        {\n          \"type\": \"lookup\",\n          \"from\": \"diasVis\",\n          \"key\": \"dk\",\n          \"fields\": [\n            \"dk\"\n          ],\n          \"values\": [\n            \"i\",\n            \"dentro\"\n          ]\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"isValid(datum.i)\"\n        }\n      ]\n    }\n  ],\n  \"marks\": [\n    {\n      \"type\": \"rect\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 0\n          },\n          \"y\": {\n            \"value\": 0\n          },\n          \"fill\": {\n            \"value\": \"#FFFFFF\"\n          },\n          \"cornerRadius\": {\n            \"value\": 0\n          },\n          \"width\": {\n            \"signal\": \"width\"\n          },\n          \"height\": {\n            \"signal\": \"height\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 16\n          },\n          \"y\": {\n            \"value\": 30\n          },\n          \"text\": {\n            \"value\": \"Ocorrências\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 20\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"value\": \"#123E60\"\n          },\n          \"align\": {\n            \"value\": \"left\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"opacity\": {\n            \"signal\": \"pEntrada\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 16\n          },\n          \"y\": {\n            \"value\": 54\n          },\n          \"text\": {\n            \"signal\": \"soAtr ? ''Atrasadas · clique de novo para limpar'' : filtrada && isValid(segFiltro) ? ''Semana S'' + timeFormat(segFiltro + 3 * 86400000, ''%V'') + '' ('' + timeFormat(segFiltro, ''%d/%m'') + '' a '' + timeFormat(segFiltro + 6 * 86400000, ''%d/%m'') + '') · clique de novo para limpar'' : totalSlots == 0 ? '''' : (nH + nA) + '' ocorrências'' + (nA > 0 ? '' · '' + nA + '' atrasadas'' : '''')\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fontWeight\": {\n            \"value\": \"normal\"\n          },\n          \"fill\": {\n            \"signal\": \"filtrada ? ''#0057A5'' : ''#566978''\"\n          },\n          \"align\": {\n            \"value\": \"left\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"opacity\": {\n            \"signal\": \"pEntrada\"\n          },\n          \"limit\": {\n            \"signal\": \"width - 32\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"rule\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 0\n          },\n          \"x2\": {\n            \"signal\": \"width\"\n          },\n          \"y\": {\n            \"signal\": \"topoBase - 0.5\"\n          },\n          \"y2\": {\n            \"signal\": \"topoBase - 0.5\"\n          },\n          \"stroke\": {\n            \"value\": \"#E3EBF0\"\n          },\n          \"strokeWidth\": {\n            \"value\": 1\n          },\n          \"opacity\": {\n            \"signal\": \"pEntrada\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"width / 2\"\n          },\n          \"y\": {\n            \"signal\": \"topoBase + 60\"\n          },\n          \"text\": {\n            \"signal\": \"totalSlots == 0 ? ''Nenhuma ocorrência com estes filtros'' : ''''\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 16\n          },\n          \"fontWeight\": {\n            \"value\": \"normal\"\n          },\n          \"fill\": {\n            \"value\": \"#566978\"\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"opacity\": {\n            \"signal\": \"pEntrada\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 0\n          },\n          \"y\": {\n            \"signal\": \"topoBase\"\n          },\n          \"fill\": {\n            \"value\": \"#F3F7F9\"\n          },\n          \"cornerRadius\": {\n            \"value\": 0\n          },\n          \"width\": {\n            \"signal\": \"width\"\n          },\n          \"height\": {\n            \"signal\": \"resumoA\"\n          },\n          \"opacity\": {\n            \"signal\": \"opR\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"symbol\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 26\n          },\n          \"y\": {\n            \"signal\": \"topoBase + 28\"\n          },\n          \"shape\": {\n            \"value\": \"circle\"\n          },\n          \"size\": {\n            \"value\": 400\n          },\n          \"fill\": {\n            \"signal\": \"cabeSem ? ''#239874'' : ''#D84A52''\"\n          },\n          \"opacity\": {\n            \"signal\": \"opR\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 26\n          },\n          \"y\": {\n            \"signal\": \"topoBase + 29\"\n          },\n          \"text\": {\n            \"signal\": \"cabeSem ? ''✓'' : ''!''\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"value\": \"#FFFFFF\"\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"opacity\": {\n            \"signal\": \"opR\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 44\n          },\n          \"y\": {\n            \"signal\": \"topoBase + 34\"\n          },\n          \"text\": {\n            \"signal\": \"replace(replace(replace(format(totalSem, '',.1~f''), regexp('','', ''g''), ''§''), regexp(''[.]'', ''g''), '',''), regexp(''§'', ''g''), ''.'') + '' de '' + replace(replace(replace(format(capSem, '',.1~f''), regexp('','', ''g''), ''§''), regexp(''[.]'', ''g''), '',''), regexp(''§'', ''g''), ''.'') + '' HH · '' + (cabeSem ? ''folga de '' + replace(replace(replace(format(capSem - totalSem, '',.1~f''), regexp('','', ''g''), ''§''), regexp(''[.]'', ''g''), '',''), regexp(''§'', ''g''), ''.'') : ''passa '' + replace(replace(replace(format(totalSem - capSem, '',.1~f''), regexp('','', ''g''), ''§''), regexp(''[.]'', ''g''), '',''), regexp(''§'', ''g''), ''.''))\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 16\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"value\": \"#123E60\"\n          },\n          \"align\": {\n            \"value\": \"left\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"opacity\": {\n            \"signal\": \"opR\"\n          },\n          \"limit\": {\n            \"signal\": \"width - 60\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 16\n          },\n          \"y\": {\n            \"signal\": \"topoBase + 58\"\n          },\n          \"text\": {\n            \"signal\": \"''HH por dia · tracejado = capacidade do dia ('' + replace(replace(replace(format(tec * hu, '',.1~f''), regexp('','', ''g''), ''§''), regexp(''[.]'', ''g''), '',''), regexp(''§'', ''g''), ''.'') + '' HH)''\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fontWeight\": {\n            \"value\": \"normal\"\n          },\n          \"fill\": {\n            \"value\": \"#566978\"\n          },\n          \"align\": {\n            \"value\": \"left\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"opacity\": {\n            \"signal\": \"opR\"\n          },\n          \"limit\": {\n            \"signal\": \"width - 32\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"16 + datum.i * bandaD + (bandaD - bw) / 2\"\n          },\n          \"y\": {\n            \"signal\": \"baseG - ((datum.y1 * pEntrada) / (maxDia * 1.12)) * altG\"\n          },\n          \"fill\": {\n            \"signal\": \"datum.per == 336 ? ''#092340'' : datum.per == 168 ? ''#0057A5'' : datum.per == 84 ? ''#5590CC'' : datum.per == 7 ? ''#A9C6E8'' : ''#7D8D99''\"\n          },\n          \"cornerRadius\": {\n            \"value\": 0\n          },\n          \"width\": {\n            \"signal\": \"bw\"\n          },\n          \"y2\": {\n            \"signal\": \"baseG - ((datum.y0 * pEntrada) / (maxDia * 1.12)) * altG\"\n          },\n          \"stroke\": {\n            \"signal\": \"datum.aL ? (datum.per == 336 ? ''#092340'' : datum.per == 168 ? ''#0057A5'' : datum.per == 84 ? ''#5590CC'' : datum.per == 7 ? ''#5590CC'' : ''#566978'') : (datum.per == 7 ? ''#5590CC'' : ''#FFFFFF'')\"\n          },\n          \"strokeWidth\": {\n            \"value\": 1.5\n          },\n          \"opacity\": {\n            \"signal\": \"opR\"\n          },\n          \"fillOpacity\": {\n            \"signal\": \"datum.aL ? 0.42 : 1\"\n          },\n          \"strokeDash\": {\n            \"signal\": \"datum.aL ? [3, 2] : [1, 0]\"\n          }\n        }\n      },\n      \"from\": {\n        \"data\": \"segDia\"\n      }\n    },\n    {\n      \"type\": \"rule\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"16 + datum.i * bandaD + 6\"\n          },\n          \"x2\": {\n            \"signal\": \"16 + datum.i * bandaD + bandaD - 6\"\n          },\n          \"y\": {\n            \"signal\": \"baseG - (datum.cap / (maxDia * 1.12)) * altG\"\n          },\n          \"y2\": {\n            \"signal\": \"baseG - (datum.cap / (maxDia * 1.12)) * altG\"\n          },\n          \"stroke\": {\n            \"value\": \"#123E60\"\n          },\n          \"strokeWidth\": {\n            \"value\": 2\n          },\n          \"strokeDash\": {\n            \"value\": [\n              4,\n              3\n            ]\n          },\n          \"opacity\": {\n            \"signal\": \"datum.cap > 0 ? opR : 0\"\n          }\n        }\n      },\n      \"from\": {\n        \"data\": \"diasVis\"\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"16 + datum.i * bandaD + bandaD / 2\"\n          },\n          \"y\": {\n            \"signal\": \"baseG - ((max(datum.dem, datum.cap) * pEntrada) / (maxDia * 1.12)) * altG - 6\"\n          },\n          \"text\": {\n            \"signal\": \"datum.dem > 0 ? (datum.fora > 0.000001 ? ''▲ '' : '''') + replace(replace(replace(format(datum.dem, '',.1~f''), regexp('','', ''g''), ''§''), regexp(''[.]'', ''g''), '',''), regexp(''§'', ''g''), ''.'') : ''''\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"signal\": \"datum.fora > 0.000001 ? ''#B83740'' : ''#163247''\"\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"opacity\": {\n            \"signal\": \"opR\"\n          }\n        }\n      },\n      \"from\": {\n        \"data\": \"diasVis\"\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"16 + datum.i * bandaD + bandaD / 2\"\n          },\n          \"y\": {\n            \"signal\": \"baseG + 20\"\n          },\n          \"text\": {\n            \"signal\": \"[''seg'', ''ter'', ''qua'', ''qui'', ''sex'', ''sáb'', ''dom''][datum.diaSem]\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"signal\": \"datum.fora > 0.000001 ? ''#B83740'' : ''#163247''\"\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"opacity\": {\n            \"signal\": \"opR\"\n          }\n        }\n      },\n      \"from\": {\n        \"data\": \"diasVis\"\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"16 + datum.i * bandaD + bandaD / 2\"\n          },\n          \"y\": {\n            \"signal\": \"baseG + 38\"\n          },\n          \"text\": {\n            \"signal\": \"timeFormat(datum.d, ''%d'')\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fontWeight\": {\n            \"value\": \"normal\"\n          },\n          \"fill\": {\n            \"value\": \"#566978\"\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"opacity\": {\n            \"signal\": \"opR\"\n          }\n        }\n      },\n      \"from\": {\n        \"data\": \"diasVis\"\n      }\n    },\n    {\n      \"type\": \"rule\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 16\n          },\n          \"x2\": {\n            \"signal\": \"width - 16\"\n          },\n          \"y\": {\n            \"signal\": \"baseG\"\n          },\n          \"y2\": {\n            \"signal\": \"baseG\"\n          },\n          \"stroke\": {\n            \"value\": \"#C5D8EA\"\n          },\n          \"strokeWidth\": {\n            \"value\": 1\n          },\n          \"opacity\": {\n            \"signal\": \"opR\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 16\n          },\n          \"y\": {\n            \"signal\": \"topoBase + resumoA - 14\"\n          },\n          \"text\": {\n            \"signal\": \"!cabeSem ? replace(replace(replace(format(totalSem - capSem, '',.1~f''), regexp('','', ''g''), ''§''), regexp(''[.]'', ''g''), '',''), regexp(''§'', ''g''), ''.'') + '' HH acima da capacidade da semana'' : nAcima > 0 ? ''Há '' + (nAcima == 1 ? ''um dia'' : nAcima + '' dias'') + '' acima do dia; folga de '' + replace(replace(replace(format(folga, '',.1~f''), regexp('','', ''g''), ''§''), regexp(''[.]'', ''g''), '',''), regexp(''§'', ''g''), ''.'') + '' HH nos outros'' : ''Todos os dias dentro da capacidade · folga de '' + replace(replace(replace(format(folga, '',.1~f''), regexp('','', ''g''), ''§''), regexp(''[.]'', ''g''), '',''), regexp(''§'', ''g''), ''.'') + '' HH''\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"signal\": \"!cabeSem ? ''#B83740'' : nAcima > 0 ? ''#8A5A00'' : ''#17694F''\"\n          },\n          \"align\": {\n            \"value\": \"left\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"opacity\": {\n            \"signal\": \"opR\"\n          },\n          \"limit\": {\n            \"signal\": \"width - 32\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"rule\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 0\n          },\n          \"x2\": {\n            \"signal\": \"width\"\n          },\n          \"y\": {\n            \"signal\": \"topoBase + resumoA - 0.5\"\n          },\n          \"y2\": {\n            \"signal\": \"topoBase + resumoA - 0.5\"\n          },\n          \"stroke\": {\n            \"value\": \"#E3EBF0\"\n          },\n          \"strokeWidth\": {\n            \"value\": 1\n          },\n          \"opacity\": {\n            \"signal\": \"opR\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"group\",\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 0\n          },\n          \"y\": {\n            \"signal\": \"topo\"\n          },\n          \"width\": {\n            \"signal\": \"width\"\n          },\n          \"height\": {\n            \"signal\": \"height - topo\"\n          },\n          \"clip\": {\n            \"value\": true\n          }\n        }\n      },\n      \"marks\": [\n        {\n          \"type\": \"text\",\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 16\n              },\n              \"y\": {\n                \"signal\": \"datum.slotH * alturaLinha - rolagem + 32\"\n              },\n              \"text\": {\n                \"signal\": \"datum.titulo\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"value\": \"bold\"\n              },\n              \"fill\": {\n                \"signal\": \"datum.cor\"\n              },\n              \"align\": {\n                \"value\": \"left\"\n              },\n              \"baseline\": {\n                \"value\": \"alphabetic\"\n              },\n              \"opacity\": {\n                \"signal\": \"pEntrada\"\n              },\n              \"limit\": {\n                \"value\": 270\n              }\n            }\n          },\n          \"from\": {\n            \"data\": \"secoes\"\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"width - 16\"\n              },\n              \"y\": {\n                \"signal\": \"datum.slotH * alturaLinha - rolagem + 32\"\n              },\n              \"text\": {\n                \"signal\": \"datum.direita\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"value\": \"bold\"\n              },\n              \"fill\": {\n                \"signal\": \"datum.cor\"\n              },\n              \"align\": {\n                \"value\": \"right\"\n              },\n              \"baseline\": {\n                \"value\": \"alphabetic\"\n              },\n              \"opacity\": {\n                \"signal\": \"pEntrada\"\n              }\n            }\n          },\n          \"from\": {\n            \"data\": \"secoes\"\n          }\n        },\n        {\n          \"type\": \"rule\",\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 16\n              },\n              \"x2\": {\n                \"signal\": \"width - 16\"\n              },\n              \"y\": {\n                \"signal\": \"datum.slotH * alturaLinha - rolagem + 42\"\n              },\n              \"y2\": {\n                \"signal\": \"datum.slotH * alturaLinha - rolagem + 42\"\n              },\n              \"stroke\": {\n                \"signal\": \"datum.cor\"\n              },\n              \"strokeWidth\": {\n                \"value\": 1.5\n              },\n              \"opacity\": {\n                \"signal\": \"pEntrada\"\n              }\n            }\n          },\n          \"from\": {\n            \"data\": \"secoes\"\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"interactive\": true,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 0\n              },\n              \"y\": {\n                \"signal\": \"datum.slot * alturaLinha - rolagem + (1 - (1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"fill\": {\n                \"value\": \"#FFFFFF\"\n              },\n              \"cornerRadius\": {\n                \"value\": 0\n              },\n              \"width\": {\n                \"signal\": \"width\"\n              },\n              \"height\": {\n                \"signal\": \"alturaLinha\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              },\n              \"tooltip\": {\n                \"signal\": \"datum.dica\"\n              }\n            }\n          },\n          \"from\": {\n            \"data\": \"linhas\"\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 0\n              },\n              \"y\": {\n                \"signal\": \"datum.slot * alturaLinha - rolagem + 8 + (1 - (1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"fill\": {\n                \"signal\": \"datum.per == 336 ? ''#092340'' : datum.per == 168 ? ''#0057A5'' : datum.per == 84 ? ''#5590CC'' : datum.per == 7 ? ''#A9C6E8'' : ''#7D8D99''\"\n              },\n              \"cornerRadius\": {\n                \"value\": 0\n              },\n              \"width\": {\n                \"value\": 3\n              },\n              \"height\": {\n                \"signal\": \"alturaLinha - 16\"\n              },\n              \"stroke\": {\n                \"signal\": \"datum.per == 7 ? ''#5590CC'' : ''transparent''\"\n              },\n              \"strokeWidth\": {\n                \"value\": 1\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          },\n          \"from\": {\n            \"data\": \"linhas\"\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 16\n              },\n              \"y\": {\n                \"signal\": \"datum.slot * alturaLinha - rolagem + 22 + (1 - (1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"text\": {\n                \"signal\": \"datum.TagAtivo\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 16\n              },\n              \"fontWeight\": {\n                \"value\": \"bold\"\n              },\n              \"fill\": {\n                \"value\": \"#163247\"\n              },\n              \"align\": {\n                \"value\": \"left\"\n              },\n              \"baseline\": {\n                \"value\": \"alphabetic\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              },\n              \"limit\": {\n                \"signal\": \"width - 130\"\n              }\n            }\n          },\n          \"from\": {\n            \"data\": \"linhas\"\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 16\n              },\n              \"y\": {\n                \"signal\": \"datum.slot * alturaLinha - rolagem + 42 + (1 - (1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"text\": {\n                \"signal\": \"datum.grupo == 0 ? timeFormat(datum.data, ''%d/%m'') + '' · há '' + (isValid(datum.Dias) ? -datum.Dias : 0) + ((isValid(datum.Dias) ? -datum.Dias : 0) == 1 ? '' dia'' : '' dias'') + '' · '' + (datum.Diretoria || ''sem diretoria'') : datum.Origem == ''WO'' && datum.WorkOrder && indexof(datum.Reag || '''', ''(WO '' + datum.WorkOrder + '' em '') >= 0 ? [''seg'', ''ter'', ''qua'', ''qui'', ''sex'', ''sáb'', ''dom''][(day(datum.data) + 6) % 7] + '' '' + timeFormat(datum.data, ''%d/%m'') + '' · reagendada de '' + slice(slice(datum.Reag, indexof(datum.Reag || '''', ''(WO '' + datum.WorkOrder + '' em '')), indexof(slice(datum.Reag, indexof(datum.Reag || '''', ''(WO '' + datum.WorkOrder + '' em '')), ''grade '') + 6, indexof(slice(datum.Reag, indexof(datum.Reag || '''', ''(WO '' + datum.WorkOrder + '' em '')), ''grade '') + 11) : [''seg'', ''ter'', ''qua'', ''qui'', ''sex'', ''sáb'', ''dom''][(day(datum.data) + 6) % 7] + '' '' + timeFormat(datum.data, ''%d/%m'') + '' · '' + (datum.per == 7 ? ''7 d'' : datum.per ? datum.per + '' d'' : ''sem periodicidade'') + '' · '' + (datum.Diretoria || ''sem diretoria'')\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"signal\": \"datum.grupo != 0 && datum.Origem == ''WO'' && datum.WorkOrder && indexof(datum.Reag || '''', ''(WO '' + datum.WorkOrder + '' em '') >= 0 ? ''bold'' : ''normal''\"\n              },\n              \"fill\": {\n                \"signal\": \"datum.grupo == 0 ? ''#B83740'' : datum.Origem == ''WO'' && datum.WorkOrder && indexof(datum.Reag || '''', ''(WO '' + datum.WorkOrder + '' em '') >= 0 ? ''#8A5A00'' : ''#566978''\"\n              },\n              \"align\": {\n                \"value\": \"left\"\n              },\n              \"baseline\": {\n                \"value\": \"alphabetic\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              },\n              \"limit\": {\n                \"signal\": \"planejado ? (datum.dep != '''' ? width - 32 - (length((planejado ? (datum.Origem == ''WO'' ? datum.WorkOrder : datum.grupo == 0 ? ''sem WO'' : ''a lançar'') : '''')) * 7.6 + 14) - 6 - min(100, length(datum.dep) * 8.9) - 10 : 200) : 300\"\n              }\n            }\n          },\n          \"from\": {\n            \"data\": \"linhas\"\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"width - 16\"\n              },\n              \"y\": {\n                \"signal\": \"datum.slot * alturaLinha - rolagem + 22 + (1 - (1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"text\": {\n                \"signal\": \"replace(replace(replace(format(datum.hh, '',.1~f''), regexp('','', ''g''), ''§''), regexp(''[.]'', ''g''), '',''), regexp(''§'', ''g''), ''.'') + '' HH''\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 16\n              },\n              \"fontWeight\": {\n                \"value\": \"bold\"\n              },\n              \"fill\": {\n                \"value\": \"#163247\"\n              },\n              \"align\": {\n                \"value\": \"right\"\n              },\n              \"baseline\": {\n                \"value\": \"alphabetic\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          },\n          \"from\": {\n            \"data\": \"linhas\"\n          }\n        },\n        {\n          \"type\": \"rect\",\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"width - 16 - (length((planejado ? (datum.Origem == ''WO'' ? datum.WorkOrder : datum.grupo == 0 ? ''sem WO'' : ''a lançar'') : '''')) * 7.6 + 14)\"\n              },\n              \"y\": {\n                \"signal\": \"datum.slot * alturaLinha - rolagem + 29 + (1 - (1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"fill\": {\n                \"signal\": \"datum.Origem == ''WO'' ? ''#0057A5'' : ''#E6EFF8''\"\n              },\n              \"cornerRadius\": {\n                \"value\": 2\n              },\n              \"width\": {\n                \"signal\": \"(length((planejado ? (datum.Origem == ''WO'' ? datum.WorkOrder : datum.grupo == 0 ? ''sem WO'' : ''a lançar'') : '''')) * 7.6 + 14)\"\n              },\n              \"height\": {\n                \"value\": 20\n              },\n              \"stroke\": {\n                \"signal\": \"datum.Origem == ''WO'' ? ''transparent'' : ''#0057A5''\"\n              },\n              \"strokeWidth\": {\n                \"value\": 1.5\n              },\n              \"opacity\": {\n                \"signal\": \"planejado ? (1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3)) : 0\"\n              },\n              \"strokeDash\": {\n                \"signal\": \"datum.Origem == ''WO'' ? [1, 0] : [3, 2]\"\n              }\n            }\n          },\n          \"from\": {\n            \"data\": \"linhas\"\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"width - 16 - (length((planejado ? (datum.Origem == ''WO'' ? datum.WorkOrder : datum.grupo == 0 ? ''sem WO'' : ''a lançar'') : '''')) * 7.6 + 14) / 2\"\n              },\n              \"y\": {\n                \"signal\": \"datum.slot * alturaLinha - rolagem + 44 + (1 - (1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"text\": {\n                \"signal\": \"planejado ? (datum.Origem == ''WO'' ? datum.WorkOrder : datum.grupo == 0 ? ''sem WO'' : ''a lançar'') : ''''\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"value\": \"bold\"\n              },\n              \"fill\": {\n                \"signal\": \"datum.Origem == ''WO'' ? ''#FFFFFF'' : ''#123E60''\"\n              },\n              \"align\": {\n                \"value\": \"center\"\n              },\n              \"baseline\": {\n                \"value\": \"alphabetic\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          },\n          \"from\": {\n            \"data\": \"linhas\"\n          }\n        },\n        {\n          \"type\": \"text\",\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"signal\": \"width - 16 - (length((planejado ? (datum.Origem == ''WO'' ? datum.WorkOrder : datum.grupo == 0 ? ''sem WO'' : ''a lançar'') : '''')) * 7.6 + 14) - 6\"\n              },\n              \"y\": {\n                \"signal\": \"datum.slot * alturaLinha - rolagem + 44 + (1 - (1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"text\": {\n                \"signal\": \"planejado ? datum.dep : ''''\"\n              },\n              \"font\": {\n                \"value\": \"Arial\"\n              },\n              \"fontSize\": {\n                \"value\": 14\n              },\n              \"fontWeight\": {\n                \"value\": \"normal\"\n              },\n              \"fill\": {\n                \"value\": \"#566978\"\n              },\n              \"align\": {\n                \"value\": \"right\"\n              },\n              \"baseline\": {\n                \"value\": \"alphabetic\"\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              },\n              \"limit\": {\n                \"value\": 100\n              }\n            }\n          },\n          \"from\": {\n            \"data\": \"linhas\"\n          }\n        },\n        {\n          \"type\": \"rule\",\n          \"interactive\": false,\n          \"encode\": {\n            \"update\": {\n              \"x\": {\n                \"value\": 16\n              },\n              \"x2\": {\n                \"signal\": \"width - 16\"\n              },\n              \"y\": {\n                \"signal\": \"datum.slot * alturaLinha - rolagem + alturaLinha - 0.5 + (1 - (1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"y2\": {\n                \"signal\": \"datum.slot * alturaLinha - rolagem + alturaLinha - 0.5 + (1 - (1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8\"\n              },\n              \"stroke\": {\n                \"value\": \"#EEF2F5\"\n              },\n              \"strokeWidth\": {\n                \"value\": 1\n              },\n              \"opacity\": {\n                \"signal\": \"(1 - pow(1 - clamp((entrada - min(datum.slot, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))\"\n              }\n            }\n          },\n          \"from\": {\n            \"data\": \"linhas\"\n          }\n        }\n      ]\n    },\n    {\n      \"type\": \"rect\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"width - 6\"\n          },\n          \"y\": {\n            \"signal\": \"topo + 4\"\n          },\n          \"fill\": {\n            \"value\": \"#E3EBF0\"\n          },\n          \"cornerRadius\": {\n            \"value\": 2\n          },\n          \"width\": {\n            \"value\": 3\n          },\n          \"height\": {\n            \"signal\": \"height - topo - 8\"\n          },\n          \"opacity\": {\n            \"signal\": \"rolagemMax > 0 ? 1 : 0\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"width - 6\"\n          },\n          \"y\": {\n            \"signal\": \"topo + 4 + (rolagemMax > 0 ? rolagem / rolagemMax * (height - topo - 8 - alturaBarraRolagem) : 0)\"\n          },\n          \"fill\": {\n            \"value\": \"#0057A5\"\n          },\n          \"cornerRadius\": {\n            \"value\": 2\n          },\n          \"width\": {\n            \"value\": 3\n          },\n          \"height\": {\n            \"signal\": \"alturaBarraRolagem\"\n          },\n          \"opacity\": {\n            \"signal\": \"rolagemMax > 0 ? 1 : 0\"\n          }\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"autosize\": {\n    \"type\": \"none\"\n  }\n}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'advanced'"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "666D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "418D"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"Data\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"AssetNumber\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"TagAtivo\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Per\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Origem\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"WorkOrder\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"StatusWO\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Visao\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Pessoas\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"DescricaoLegivel\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Localizacao\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"DepartamentoWO\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"HorarioWO\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Area\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Diretoria\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"VisaoSel\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"HH\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"HHAtraso\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Dias\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Filtro\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"TecnicosL\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"HorasUteisL\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"HorasSabadoL\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"IniL\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"FimL\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Reag\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E3EBF0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lista das ocorrências: atrasadas no topo, depois por semana, com TAG, dia, periodicidade, diretoria, HH e a origem (WO nº com o departamento da WO, a lançar, sem WO ou reagendada); a dica de cada linha traz os dados da WO.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

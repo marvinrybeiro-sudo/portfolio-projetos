@@ -1,0 +1,22 @@
+# Dados internos
+# Versão de portfólio: os dados deste repositório são FICTÍCIOS (gerados por
+# dados-ficticios/gerar_dados_ficticios.py), por isso planilhas, CSVs, dados.js e
+# relatórios de qualidade são versionados. No projeto real estas linhas excluíam
+# *.xlsx, *.xlsm, *.xls, *.csv, dados-locais/, dados.js e qualidade/relatorios/.
+*.zip
+*.pdf
+exports/
+saida/
+_backup/
+qualidade/snapshots/
+*.mapa.json
+
+# Ambiente
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+*.log
+.claude/settings.local.json
+.power-automate-backups/

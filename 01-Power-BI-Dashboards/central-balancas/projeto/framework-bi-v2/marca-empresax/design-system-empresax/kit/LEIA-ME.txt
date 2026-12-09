@@ -1,0 +1,53 @@
+﻿KIT DO DESIGN SYSTEM EMPRESAX — v0.3 (23/10/2026)
+Gerado de tokens.json por design-system-empresax/kit/gerar_kit.py. Não edite os arquivos à mão:
+mude tokens.json e rode o gerador. Regras completas: Design-System-EMPRESAX-v0.3.pdf (seção 12).
+Status: as 16 decisões de 23/10/2026 estão aplicadas (seção 11 do PDF). Falta a aprovação da
+Comunicação EMPRESAX (perguntas na seção 15); até lá, não é a versão 1.0.
+Azul EMPRESAX #0057A5. Texto preto/K80 no Office; Arial é a substituta declarada da Helvetica.
+
+QUEM FAZ SLIDES (PowerPoint)
+  EMPRESAX-apresentacao.potx ........ duplo clique abre uma apresentação nova (o modelo não muda).
+                                    Para vê-lo em Arquivo > Novo > Pessoal: copie para a pasta de
+                                    "Local padrão dos modelos pessoais" (Arquivo > Opções > Salvar).
+  EMPRESAX-apresentacao-exemplo.pptx  um slide de cada layout, com conteúdo de exemplo.
+  EMPRESAX-tema-office.thmx ......... só cores e fontes, para uma apresentação que já existe:
+                                    Design > Temas > Procurar Temas.
+  Capa e Encerramento: faixa azul com o título e a assinatura colorida no branco.
+  Regras: uma mensagem por slide; título = frase com a conclusão (28 pt); texto 18 pt, mínimo
+  14 pt, nota 11 pt; gráfico nativo (herda a paleta, até 6 categorias); série com ordem nos tons
+  do azul (Serie com ordem 1-4 no .ase); status sempre com texto ou forma; não mexa na assinatura.
+
+QUEM FAZ DOCUMENTOS (Word)
+  EMPRESAX-documento.dotx ........... duplo clique abre um documento novo A4 com os estilos EMPRESAX.
+  EMPRESAX-documento-exemplo.docx ... mostra cada estilo (Título, Título 1-3, Legenda, Nota EMPRESAX,
+                                    Aviso EMPRESAX, Tabela EMPRESAX, lista, hiperlink).
+  EMPRESAX-cores-office.xml ......... cores do tema; copie para
+                                    %APPDATA%\Microsoft\Templates\Document Themes\Theme Colors
+                                    e escolha em Design > Cores (Word) ou Design > Variantes > Cores.
+
+QUEM FAZ DASHBOARDS (Power BI)
+  EMPRESAX-powerbi-tema.json ........ Power BI Desktop > Exibição > Temas > Procurar temas.
+                                    Padrão do dashboard: página #F3F7F9, visuais brancos, texto
+                                    #163247, Arial, 6 séries, gradiente nos tons do azul.
+  Regras: cartão = valor + referência + status em texto; até 6 séries; status não é série;
+  mínimo 10,5 pt; assinatura >= 113 px na página 1600 x 900, traço #C5D8EA de 1 px e
+  "Central de / Balanças" em #135B93. O relatório Central de Balanças é atualizado à parte.
+
+QUEM PROGRAMA (web, shadcn/ui, Tailwind)
+  tokens/tokens.json .............. fonte única (W3C Design Tokens).
+  shadcn/empresax.css ............... tema shadcn/ui para Tailwind v4 (está no -site.zip, pasta shadcn/,
+                                    com README). tokens/tokens.css para HTML/CSS puro.
+
+LOGOS
+  logos/ .......................... assinaturas oficiais extraídas do manual (SVG e PNG 600 dpi).
+                                    Colorida em fundo claro; negativa em fundo escuro; P&B sem cor.
+                                    Mínimo 30 mm de largura (113 px na tela); área livre X (1/6 da
+                                    largura) em volta. Cores das parceiras só dentro do arquivo.
+                                    Nunca redesenhar, recortar, recolorir ou distorcer.
+                                    O nome EMPRESAX sozinho é só para sinalização interna (pp. 11-14).
+
+ADOBE (Illustrator, InDesign, Photoshop)
+  EMPRESAX-cores.ase ................ amostras RGB (HEX convertido do CMYK; para gráfica, use o CMYK
+                                    do manual).
+
+Dúvidas sobre a marca: Comunicação EMPRESAX — usuario@exemplo.com (manual, p. 17).

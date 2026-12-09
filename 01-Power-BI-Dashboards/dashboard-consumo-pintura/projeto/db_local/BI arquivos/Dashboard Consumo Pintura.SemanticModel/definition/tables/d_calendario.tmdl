@@ -1,0 +1,67 @@
+table d_calendario
+	lineageTag: 9a61c07e-e852-4350-8dfc-398be5876cf7
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: dd/MM/yyyy
+		lineageTag: 1d3c2ff7-a95e-444e-9cf0-aac11839a0a2
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: #,##0
+		lineageTag: ab77ce02-bb72-4766-8b8d-38a4d352e91b
+		summarizeBy: none
+		sourceColumn: Ano
+
+	column MesNumero
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 76064819-99ae-4187-bd32-5459a1f22782
+		summarizeBy: none
+		sourceColumn: MesNumero
+
+	column Mes
+		dataType: string
+		lineageTag: 12909a28-e4db-45da-8244-41e451f87717
+		summarizeBy: none
+		sourceColumn: Mes
+		sortByColumn: MesNumero
+
+	column AnoMes
+		dataType: string
+		lineageTag: 91210366-99bd-4187-a4d1-4bf095b85b1c
+		summarizeBy: none
+		sourceColumn: AnoMes
+
+	column MesRotulo
+		dataType: string
+		lineageTag: 8bd89ecd-4d44-4625-a7cc-01a90bd622f5
+		summarizeBy: none
+		sourceColumn: MesRotulo
+		sortByColumn: AnoMes
+
+	partition d_calendario = m
+		mode: import
+		source =
+				let
+				 Inicio=Date.StartOfYear(List.Min(f_os_fechamento[DataFechamento])),
+				 Fim=Date.EndOfYear(List.Max(f_os_fechamento[DataFechamento])),
+				 Datas=Table.FromList(List.Dates(Inicio,Duration.Days(Fim-Inicio)+1,#duration(1,0,0,0)),Splitter.SplitByNothing(),{"Data"}),
+				 Tipos=Table.TransformColumnTypes(Datas,{{"Data",type date}}),
+				 Ano=Table.AddColumn(Tipos,"Ano",each Date.Year([Data]),Int64.Type),
+				 MesNumero=Table.AddColumn(Ano,"MesNumero",each Date.Month([Data]),Int64.Type),
+				 Mes=Table.AddColumn(MesNumero,"Mes",each Date.ToText([Data],"MMM","pt-BR"),type text),
+				 AnoMes=Table.AddColumn(Mes,"AnoMes",each Date.ToText([Data],"yyyy-MM","en-US"),type text),
+				 MesRotulo=Table.AddColumn(AnoMes,"MesRotulo",each Text.Middle("JanFevMarAbrMaiJunJulAgoSetOutNovDez",(Date.Month([Data])-1)*3,3) & "/" & Text.From(Date.Year([Data])),type text)
+				in MesRotulo
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

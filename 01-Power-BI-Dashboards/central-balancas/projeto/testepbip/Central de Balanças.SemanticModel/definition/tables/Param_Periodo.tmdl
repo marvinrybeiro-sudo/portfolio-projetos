@@ -1,0 +1,20 @@
+/// Datas do período de análise da Simulação (tabela desconectada, sem relação com a planilha nem com Dim_Calendario): de hoje até 371 dias à frente (sem passado: a fonte eAM não tem histórico).
+/// Segmentador de data no modo Entre; vazio = vale o horizonte em semanas.
+table Param_Periodo
+	lineageTag: a05f77f7-8e62-4598-88ec-ad2f51ade019
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3c770c8d-c69f-41a4-a80c-51c4e949c081
+		summarizeBy: none
+		sourceColumn: [Data]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Param_Periodo = calculated
+		mode: import
+		source = SELECTCOLUMNS(CALENDAR(TODAY(), TODAY() + 371), "Data", [Date])
+

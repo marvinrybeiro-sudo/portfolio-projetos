@@ -1,0 +1,1938 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Simulação do horizonte: 5 cartões (HH no horizonte, ocorrências, atrasadas, pico semanal, fim do horizonte) e HH previsto por semana ISO empilhado por Diretoria, com a coluna Atrasadas à esquerda. As semanas vêm da data de referência ao fim do horizonte (sinais ref/fim, das medidas). Clique numa semana (ou em Atrasadas) filtra a lista; 2º clique limpa. Aviso discreto (Aviso da Simulação) com dica das TAGs quando a aba ATIVIDADES diverge do modelo. Campos: Semana, Ordem (Atividade_Ocorrencia[SemanaISO]/[SemanaISOOrdem]), Diretoria (Dim_Area_Diretoria), HH ([HH no Horizonte]), HHAtraso ([HH Atrasado]), Ocorr ([Ocorrências no Horizonte]), Atras ([Atividades Atrasadas]), Semanas ([Horizonte (Semanas)]), Ref ([Data de Referência]), Fim ([Fim do Horizonte]), Aviso ([Aviso da Simulação]), AvisoTags ([TAGs com Diretoria Divergente]). Cores das diretorias em data 'estilo'. Entrada ao carregar: cartões contando e barras crescendo por semana (passoEntrada); duracaoEntrada = 0 desliga.",
+  "width": {
+    "signal": "pbiContainerWidth"
+  },
+  "height": {
+    "signal": "pbiContainerHeight"
+  },
+  "autosize": {
+    "type": "none"
+  },
+  "padding": 0,
+  "signals": [
+    {
+      "name": "duracaoEntrada",
+      "value": 600
+    },
+    {
+      "name": "passoEntrada",
+      "value": 15
+    },
+    {
+      "name": "t0",
+      "init": "now()"
+    },
+    {
+      "name": "t",
+      "init": "now()",
+      "on": [
+        {
+          "events": {
+            "type": "timer",
+            "throttle": 40
+          },
+          "update": "t - t0 < duracaoEntrada + 30 * passoEntrada + 80 ? now() : t"
+        }
+      ]
+    },
+    {
+      "name": "entrada",
+      "update": "duracaoEntrada > 0 ? t - t0 : 1e9"
+    },
+    {
+      "name": "pEntrada",
+      "update": "(1 - pow(1 - clamp(entrada / duracaoEntrada, 0, 1), 3))"
+    },
+    {
+      "name": "espaco",
+      "value": 8
+    },
+    {
+      "name": "cartoesA",
+      "value": 112
+    },
+    {
+      "name": "painelY",
+      "update": "cartoesA + 12"
+    },
+    {
+      "name": "painelA",
+      "update": "height - painelY"
+    },
+    {
+      "name": "larguraCartao",
+      "update": "(width - 4 * espaco) / 5"
+    },
+    {
+      "name": "cabecalhoA",
+      "value": 84
+    },
+    {
+      "name": "rodapeA",
+      "value": 50
+    },
+    {
+      "name": "eixoL",
+      "value": 64
+    },
+    {
+      "name": "plotX",
+      "update": "eixoL"
+    },
+    {
+      "name": "plotY",
+      "update": "painelY + cabecalhoA"
+    },
+    {
+      "name": "plotW",
+      "update": "width - eixoL - 20"
+    },
+    {
+      "name": "plotH",
+      "update": "max(40, painelA - cabecalhoA - rodapeA)"
+    },
+    {
+      "name": "atrasoW",
+      "value": 84
+    },
+    {
+      "name": "vaoAtraso",
+      "value": 24
+    },
+    {
+      "name": "d",
+      "update": "length(data('dataset')) ? data('dataset')[0] : {}"
+    },
+    {
+      "name": "ref",
+      "update": "isValid(d.Ref) ? time(toDate(d.Ref)) + 43200000 : now()"
+    },
+    {
+      "name": "fim",
+      "update": "isValid(d.Fim) ? time(toDate(d.Fim)) + 43200000 : ref + 83 * 86400000"
+    },
+    {
+      "name": "semanas",
+      "update": "d.Semanas || 12"
+    },
+    {
+      "name": "aviso",
+      "update": "d.Aviso || ''"
+    },
+    {
+      "name": "avisoTags",
+      "update": "d.AvisoTags || ''"
+    },
+    {
+      "name": "segRef",
+      "update": "ref - ((day(ref) + 6) % 7) * 86400000"
+    },
+    {
+      "name": "segFim",
+      "update": "fim - ((day(fim) + 6) % 7) * 86400000"
+    },
+    {
+      "name": "nSemanas",
+      "update": "max(1, round((segFim - segRef) / 604800000) + 1)"
+    },
+    {
+      "name": "semX0",
+      "update": "plotX + atrasoW + vaoAtraso"
+    },
+    {
+      "name": "banda",
+      "update": "(plotW - atrasoW - vaoAtraso) / nSemanas"
+    },
+    {
+      "name": "barraW",
+      "update": "max(2, min(56, banda * 0.7))"
+    },
+    {
+      "name": "barraAtrasoW",
+      "update": "min(56, atrasoW * 0.7)"
+    },
+    {
+      "name": "passoRotulo",
+      "update": "max(1, ceil(48 / banda))"
+    },
+    {
+      "name": "r",
+      "update": "length(data('resumo')) ? data('resumo')[0] : {}"
+    },
+    {
+      "name": "totalHH",
+      "update": "r.hh || 0"
+    },
+    {
+      "name": "totalOc",
+      "update": "r.oc || 0"
+    },
+    {
+      "name": "totalAt",
+      "update": "r.at || 0"
+    },
+    {
+      "name": "totalHHAtraso",
+      "update": "r.hha || 0"
+    },
+    {
+      "name": "pk",
+      "update": "length(data('pico')) && data('pico')[0].arg ? data('pico')[0].arg : {}"
+    },
+    {
+      "name": "pico",
+      "update": "pk.total || 0"
+    },
+    {
+      "name": "yMax",
+      "update": "pico > 0 ? pico : max(1, totalHHAtraso)"
+    },
+    {
+      "name": "magnitude",
+      "update": "pow(10, floor(log(yMax / 4) / LN10))"
+    },
+    {
+      "name": "passoY",
+      "update": "(yMax / 4) / magnitude <= 1 ? magnitude : (yMax / 4) / magnitude <= 2 ? 2 * magnitude : (yMax / 4) / magnitude <= 5 ? 5 * magnitude : 10 * magnitude"
+    },
+    {
+      "name": "yTopo",
+      "update": "ceil(yMax * 1.12 / passoY) * passoY"
+    },
+    {
+      "name": "atrasoCortado",
+      "update": "totalHHAtraso > yTopo * 0.96"
+    },
+    {
+      "name": "fatorAtraso",
+      "update": "atrasoCortado ? yTopo * 0.92 / totalHHAtraso : 1"
+    },
+    {
+      "name": "yCorte",
+      "update": "scale('y', yTopo * 0.8 * pEntrada)"
+    },
+    {
+      "name": "semanaInterna",
+      "value": "",
+      "on": [
+        {
+          "events": "@semana:click, @segmento:click",
+          "update": "indexof(semanasSel, datum.Ordem) >= 0 ? '' : datum.Ordem"
+        },
+        {
+          "events": "@colunaAtraso:click, @segAtraso:click, @fundo:click",
+          "update": "''"
+        }
+      ]
+    },
+    {
+      "name": "atrasoInterno",
+      "value": false,
+      "on": [
+        {
+          "events": "@colunaAtraso:click, @segAtraso:click",
+          "update": "!atrasoSel"
+        },
+        {
+          "events": "@semana:click, @segmento:click, @fundo:click",
+          "update": "false"
+        }
+      ]
+    },
+    {
+      "name": "semanasSel",
+      "update": "pluck(data('selSemanas'), 'Ordem')"
+    },
+    {
+      "name": "atrasoSel",
+      "update": "length(data('selAtraso')) > 0 || atrasoInterno"
+    },
+    {
+      "name": "filtroPbi",
+      "on": [
+        {
+          "events": "@semana:click, @segmento:click",
+          "update": "indexof(semanasSel, datum.Ordem) >= 0 ? pbiCrossFilterClear() : pbiCrossFilterApply(event, 'datum.Ordem == _{Ordem}_', {limit: 2500})"
+        },
+        {
+          "events": "@colunaAtraso:click, @segAtraso:click",
+          "update": "atrasoSel ? pbiCrossFilterClear() : pbiCrossFilterApply(event, 'datum.HHAtraso > 0', {limit: 2500})"
+        },
+        {
+          "events": "@fundo:click",
+          "update": "pbiCrossFilterClear()"
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "estilo",
+      "values": [
+        {
+          "Diretoria": "REDUÇÃO",
+          "cor": "#1F3A4D",
+          "pos": 1
+        },
+        {
+          "Diretoria": "REFINARIA",
+          "cor": "#B36A8F",
+          "pos": 2
+        },
+        {
+          "Diretoria": "PORTO",
+          "cor": "#3795BE",
+          "pos": 3
+        },
+        {
+          "Diretoria": "PAE",
+          "cor": "#A98C70",
+          "pos": 4
+        }
+      ]
+    },
+    {
+      "name": "dados",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "dir",
+          "expr": "datum.Diretoria || 'Sem diretoria'"
+        },
+        {
+          "type": "lookup",
+          "from": "estilo",
+          "key": "Diretoria",
+          "fields": [
+            "dir"
+          ],
+          "values": [
+            "cor",
+            "pos"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "cor",
+          "expr": "datum.cor || '#7D8D99'"
+        },
+        {
+          "type": "formula",
+          "as": "pos",
+          "expr": "datum.pos || 9"
+        },
+        {
+          "type": "formula",
+          "as": "hh",
+          "expr": "datum.HH || 0"
+        },
+        {
+          "type": "formula",
+          "as": "hha",
+          "expr": "datum.HHAtraso || 0"
+        },
+        {
+          "type": "formula",
+          "as": "oc",
+          "expr": "datum.Ocorr || 0"
+        },
+        {
+          "type": "formula",
+          "as": "at",
+          "expr": "datum.Atras || 0"
+        },
+        {
+          "type": "formula",
+          "as": "sel",
+          "expr": "datum.__selected__ == 'on' ? 1 : 0"
+        }
+      ]
+    },
+    {
+      "name": "resumo",
+      "source": "dados",
+      "transform": [
+        {
+          "type": "aggregate",
+          "ops": [
+            "sum",
+            "sum",
+            "sum",
+            "sum"
+          ],
+          "fields": [
+            "hh",
+            "oc",
+            "at",
+            "hha"
+          ],
+          "as": [
+            "hh",
+            "oc",
+            "at",
+            "hha"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "semanas",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": 0,
+          "stop": {
+            "signal": "nSemanas"
+          },
+          "as": "k"
+        },
+        {
+          "type": "formula",
+          "as": "inicio",
+          "expr": "segRef + datum.k * 604800000"
+        },
+        {
+          "type": "formula",
+          "as": "anoISO",
+          "expr": "year(datum.inicio + 3 * 86400000)"
+        },
+        {
+          "type": "formula",
+          "as": "seg1",
+          "expr": "datetime(datum.anoISO, 0, 4, 12) - ((day(datetime(datum.anoISO, 0, 4, 12)) + 6) % 7) * 86400000"
+        },
+        {
+          "type": "formula",
+          "as": "sem",
+          "expr": "floor((datum.inicio - datum.seg1) / 604800000 + 0.5) + 1"
+        },
+        {
+          "type": "formula",
+          "as": "Ordem",
+          "expr": "datum.anoISO * 100 + datum.sem"
+        },
+        {
+          "type": "formula",
+          "as": "rotulo",
+          "expr": "'S' + (datum.sem < 10 ? '0' : '') + datum.sem"
+        },
+        {
+          "type": "formula",
+          "as": "x",
+          "expr": "semX0 + datum.k * banda"
+        }
+      ]
+    },
+    {
+      "name": "porSemana",
+      "source": "dados",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.hh > 0"
+        },
+        {
+          "type": "aggregate",
+          "groupby": [
+            "Ordem"
+          ],
+          "ops": [
+            "sum",
+            "max"
+          ],
+          "fields": [
+            "hh",
+            "sel"
+          ],
+          "as": [
+            "total",
+            "s"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "semanasT",
+      "source": "semanas",
+      "transform": [
+        {
+          "type": "lookup",
+          "from": "porSemana",
+          "key": "Ordem",
+          "fields": [
+            "Ordem"
+          ],
+          "values": [
+            "total",
+            "s"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "total",
+          "expr": "datum.total || 0"
+        },
+        {
+          "type": "formula",
+          "as": "selecionada",
+          "expr": "datum.s == 1 || semanaInterna === datum.Ordem"
+        }
+      ]
+    },
+    {
+      "name": "selSemanas",
+      "source": "semanasT",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.selecionada"
+        }
+      ]
+    },
+    {
+      "name": "pico",
+      "source": "semanasT",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.total > 0"
+        },
+        {
+          "type": "aggregate",
+          "ops": [
+            "argmax"
+          ],
+          "fields": [
+            "total"
+          ],
+          "as": [
+            "arg"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "segmentos",
+      "source": "dados",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.hh > 0"
+        },
+        {
+          "type": "lookup",
+          "from": "semanas",
+          "key": "Ordem",
+          "fields": [
+            "Ordem"
+          ],
+          "values": [
+            "k",
+            "x",
+            "rotulo",
+            "inicio"
+          ]
+        },
+        {
+          "type": "filter",
+          "expr": "isValid(datum.k)"
+        },
+        {
+          "type": "stack",
+          "groupby": [
+            "Ordem"
+          ],
+          "sort": {
+            "field": "pos"
+          },
+          "field": "hh",
+          "as": [
+            "y0",
+            "y1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "atraso",
+      "source": "dados",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.hha > 0"
+        },
+        {
+          "type": "aggregate",
+          "groupby": [
+            "dir",
+            "cor",
+            "pos"
+          ],
+          "ops": [
+            "sum",
+            "sum",
+            "max"
+          ],
+          "fields": [
+            "hha",
+            "at",
+            "sel"
+          ],
+          "as": [
+            "hh",
+            "at",
+            "s"
+          ]
+        },
+        {
+          "type": "stack",
+          "sort": {
+            "field": "pos"
+          },
+          "field": "hh",
+          "as": [
+            "y0",
+            "y1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "selAtraso",
+      "source": "atraso",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.s == 1"
+        }
+      ]
+    },
+    {
+      "name": "grade",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": 0,
+          "stop": {
+            "signal": "yTopo + passoY / 2"
+          },
+          "step": {
+            "signal": "passoY"
+          },
+          "as": "v"
+        }
+      ]
+    },
+    {
+      "name": "legenda",
+      "source": "dados",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.hh > 0 || datum.hha > 0"
+        },
+        {
+          "type": "aggregate",
+          "groupby": [
+            "dir",
+            "cor",
+            "pos"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "w",
+          "expr": "26 + length(datum.dir) * 8.4 + 16"
+        },
+        {
+          "type": "window",
+          "sort": {
+            "field": "pos",
+            "order": "descending"
+          },
+          "ops": [
+            "sum"
+          ],
+          "fields": [
+            "w"
+          ],
+          "as": [
+            "acum"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "x1",
+          "expr": "width - 20 - (datum.acum - datum.w)"
+        }
+      ]
+    },
+    {
+      "name": "cartoes",
+      "values": [
+        {
+          "i": 0,
+          "titulo": "HH NO HORIZONTE"
+        },
+        {
+          "i": 1,
+          "titulo": "OCORRÊNCIAS"
+        },
+        {
+          "i": 2,
+          "titulo": "ATRASADAS"
+        },
+        {
+          "i": 3,
+          "titulo": "PICO SEMANAL"
+        },
+        {
+          "i": 4,
+          "titulo": "FIM DO HORIZONTE"
+        }
+      ],
+      "transform": [
+        {
+          "type": "formula",
+          "as": "x0",
+          "expr": "datum.i * (larguraCartao + espaco)"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "y",
+      "type": "linear",
+      "domain": [
+        0,
+        {
+          "signal": "yTopo"
+        }
+      ],
+      "zero": true,
+      "nice": false,
+      "range": [
+        {
+          "signal": "plotY + plotH"
+        },
+        {
+          "signal": "plotY"
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "width": {
+            "signal": "width"
+          },
+          "height": {
+            "signal": "height"
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "cornerRadius": {
+            "value": 0
+          }
+        }
+      },
+      "name": "fundo"
+    },
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(datum.x0) + 0.5"
+          },
+          "y": {
+            "signal": "0.5 + (1 - (1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 240), 0, 1), 3))) * 10"
+          },
+          "width": {
+            "signal": "(larguraCartao) - 1"
+          },
+          "height": {
+            "signal": "(cartoesA) - 1"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "cornerRadius": {
+            "value": 8
+          },
+          "stroke": {
+            "value": "#E3EBF0"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 240), 0, 1), 3))"
+          }
+        }
+      },
+      "from": {
+        "data": "cartoes"
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x0 + 1"
+          },
+          "y": {
+            "signal": "1 + (1 - (1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 240), 0, 1), 3))) * 10"
+          },
+          "width": {
+            "value": 5
+          },
+          "height": {
+            "signal": "cartoesA - 2"
+          },
+          "fill": {
+            "signal": "datum.i == 2 ? '#D84A52' : '#C5D8EA'"
+          },
+          "cornerRadius": {
+            "value": 0
+          },
+          "cornerRadiusTopLeft": {
+            "value": 8
+          },
+          "cornerRadiusBottomLeft": {
+            "value": 8
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 240), 0, 1), 3))"
+          }
+        }
+      },
+      "from": {
+        "data": "cartoes"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x0 + 20"
+          },
+          "y": {
+            "signal": "28 + (1 - (1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 240), 0, 1), 3))) * 10"
+          },
+          "text": {
+            "signal": "datum.titulo"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#123E60"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 240), 0, 1), 3))"
+          }
+        }
+      },
+      "from": {
+        "data": "cartoes"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x0 + 20"
+          },
+          "y": {
+            "signal": "76 + (1 - (1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 240), 0, 1), 3))) * 10"
+          },
+          "text": {
+            "signal": "datum.i == 0 ? replace(replace(replace(format(totalHH * (1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 240), 0, 1), 3)), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') : datum.i == 1 ? replace(replace(replace(format(round(totalOc * (1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 240), 0, 1), 3))), ',d'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') : datum.i == 2 ? replace(replace(replace(format(round(totalAt * (1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 240), 0, 1), 3))), ',d'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') : datum.i == 3 ? replace(replace(replace(format(pico * (1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 240), 0, 1), 3)), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') : timeFormat(fim, '%d/%m/%Y')"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "signal": "datum.i == 4 ? 32 : 40"
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "signal": "datum.i == 2 && totalAt > 0 ? '#B83740' : '#163247'"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 240), 0, 1), 3))"
+          }
+        }
+      },
+      "from": {
+        "data": "cartoes"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x0 + 20"
+          },
+          "y": {
+            "signal": "cartoesA - 14 + (1 - (1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 240), 0, 1), 3))) * 10"
+          },
+          "text": {
+            "signal": "datum.i == 0 ? replace(replace(replace(format(totalHH / max(1, semanas), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH/semana em média' : datum.i == 1 ? 'em ' + semanas + (semanas == 1 ? ' semana' : ' semanas') : datum.i == 2 ? replace(replace(replace(format(totalHHAtraso, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH · antes de ' + timeFormat(ref, '%d/%m') : datum.i == 3 ? (pico > 0 ? 'HH na semana ' + pk.rotulo + ' (' + timeFormat(pk.inicio, '%d/%m') + ')' : 'nenhuma semana com HH') : 'início em ' + timeFormat(ref, '%d/%m/%Y')"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - datum.i * 60) / max(1, duracaoEntrada - 240), 0, 1), 3))"
+          },
+          "limit": {
+            "signal": "larguraCartao - 28"
+          }
+        }
+      },
+      "from": {
+        "data": "cartoes"
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0.5
+          },
+          "y": {
+            "signal": "(painelY) + 0.5"
+          },
+          "width": {
+            "signal": "(width) - 1"
+          },
+          "height": {
+            "signal": "(painelA) - 1"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "cornerRadius": {
+            "value": 8
+          },
+          "stroke": {
+            "value": "#E3EBF0"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 20
+          },
+          "y": {
+            "signal": "painelY + 32"
+          },
+          "text": {
+            "signal": "'HH previsto por semana'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 20
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#123E60"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 20
+          },
+          "y": {
+            "signal": "painelY + 58"
+          },
+          "text": {
+            "signal": "'De ' + timeFormat(ref, '%d/%m/%Y') + ' a ' + timeFormat(fim, '%d/%m/%Y') + ' · ' + semanas + (semanas == 1 ? ' semana' : ' semanas') + ' · clique numa coluna para filtrar a lista'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x1 - datum.w"
+          },
+          "y": {
+            "signal": "painelY + 20"
+          },
+          "width": {
+            "value": 14
+          },
+          "height": {
+            "value": 14
+          },
+          "fill": {
+            "signal": "datum.cor"
+          },
+          "cornerRadius": {
+            "value": 3
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      },
+      "from": {
+        "data": "legenda"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x1 - datum.w + 20"
+          },
+          "y": {
+            "signal": "painelY + 32"
+          },
+          "text": {
+            "signal": "datum.dir"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      },
+      "from": {
+        "data": "legenda"
+      }
+    },
+    {
+      "type": "symbol",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 32 - min(560, length(aviso) * 6.75)"
+          },
+          "y": {
+            "signal": "painelY + 53"
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 196
+          },
+          "fill": {
+            "value": "#8A5A00"
+          },
+          "opacity": {
+            "signal": "aviso ? pEntrada : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 32 - min(560, length(aviso) * 6.75)"
+          },
+          "y": {
+            "signal": "painelY + 54"
+          },
+          "text": {
+            "signal": "aviso ? '!' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 12
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 20"
+          },
+          "y": {
+            "signal": "painelY + 58"
+          },
+          "text": {
+            "signal": "aviso"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#8A5A00"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          },
+          "limit": {
+            "value": 560
+          },
+          "cursor": {
+            "value": "help"
+          },
+          "tooltip": {
+            "signal": "avisoTags ? 'Corrigir na aba ATIVIDADES: ' + avisoTags : aviso"
+          }
+        }
+      },
+      "name": "aviso"
+    },
+    {
+      "type": "rule",
+      "from": {
+        "data": "grade"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX"
+          },
+          "x2": {
+            "signal": "plotX + plotW"
+          },
+          "y": {
+            "scale": "y",
+            "field": "v"
+          },
+          "stroke": {
+            "signal": "datum.v == 0 ? '#C5D8EA' : '#EEF2F5'"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX - 10"
+          },
+          "y": {
+            "signal": "scale('y', datum.v) + 5"
+          },
+          "text": {
+            "signal": "replace(replace(replace(format(datum.v, ',~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.')"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      },
+      "from": {
+        "data": "grade"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX - 10"
+          },
+          "y": {
+            "signal": "plotY - 12"
+          },
+          "text": {
+            "signal": "'HH'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX + atrasoW + vaoAtraso / 2"
+          },
+          "x2": {
+            "signal": "plotX + atrasoW + vaoAtraso / 2"
+          },
+          "y": {
+            "signal": "plotY - 6"
+          },
+          "y2": {
+            "signal": "plotY + plotH + 40"
+          },
+          "stroke": {
+            "value": "#C5D8EA"
+          },
+          "strokeDash": {
+            "value": [
+              4,
+              3
+            ]
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX"
+          },
+          "y": {
+            "signal": "plotY"
+          },
+          "width": {
+            "signal": "atrasoW"
+          },
+          "height": {
+            "signal": "plotH"
+          },
+          "fill": {
+            "signal": "atrasoSel ? '#FBEAEB' : 'transparent'"
+          },
+          "cornerRadius": {
+            "value": 6
+          },
+          "stroke": {
+            "signal": "atrasoSel ? '#B83740' : 'transparent'"
+          },
+          "strokeWidth": {
+            "value": 1.5
+          },
+          "cursor": {
+            "value": "pointer"
+          },
+          "tooltip": {
+            "signal": "'Atrasadas (Próx. Serviço antes de ' + timeFormat(ref, '%d/%m/%Y') + '): ' + totalAt + (totalAt == 1 ? ' atividade, ' : ' atividades, ') + replace(replace(replace(format(totalHHAtraso, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH. ' + (atrasoSel ? 'Clique de novo para limpar o filtro.' : 'Clique para filtrar a lista.')"
+          }
+        },
+        "hover": {
+          "fill": {
+            "signal": "atrasoSel ? '#FBEAEB' : '#F3F7F9'"
+          }
+        }
+      },
+      "name": "colunaAtraso"
+    },
+    {
+      "type": "rect",
+      "name": "segAtraso",
+      "from": {
+        "data": "atraso"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX + (atrasoW - barraAtrasoW) / 2"
+          },
+          "width": {
+            "signal": "barraAtrasoW"
+          },
+          "y": {
+            "scale": "y",
+            "signal": "datum.y1 * fatorAtraso * (1 - pow(1 - clamp(entrada / duracaoEntrada, 0, 1), 3))"
+          },
+          "y2": {
+            "scale": "y",
+            "signal": "datum.y0 * fatorAtraso * (1 - pow(1 - clamp(entrada / duracaoEntrada, 0, 1), 3))"
+          },
+          "fill": {
+            "signal": "datum.cor"
+          },
+          "stroke": {
+            "value": "#FFFFFF"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "cursor": {
+            "value": "pointer"
+          },
+          "opacity": {
+            "signal": "!atrasoSel && length(semanasSel) > 0 ? 0.45 : 1"
+          },
+          "tooltip": {
+            "signal": "'Atrasadas · ' + datum.dir + ': ' + datum.at + (datum.at == 1 ? ' atividade, ' : ' atividades, ') + replace(replace(replace(format(datum.hh, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + (atrasoCortado ? ' (coluna cortada: fora da escala das semanas)' : '')"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX + (atrasoW - barraAtrasoW) / 2 - 3"
+          },
+          "y": {
+            "signal": "yCorte - 4"
+          },
+          "width": {
+            "signal": "barraAtrasoW + 6"
+          },
+          "height": {
+            "value": 8
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "cornerRadius": {
+            "value": 0
+          },
+          "opacity": {
+            "signal": "atrasoCortado ? pEntrada : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX + (atrasoW - barraAtrasoW) / 2 - 4"
+          },
+          "x2": {
+            "signal": "plotX + (atrasoW + barraAtrasoW) / 2 + 4"
+          },
+          "y": {
+            "signal": "yCorte - 1"
+          },
+          "y2": {
+            "signal": "yCorte - 7"
+          },
+          "stroke": {
+            "value": "#566978"
+          },
+          "strokeWidth": {
+            "value": 1.5
+          },
+          "opacity": {
+            "signal": "atrasoCortado ? pEntrada : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX + (atrasoW - barraAtrasoW) / 2 - 4"
+          },
+          "x2": {
+            "signal": "plotX + (atrasoW + barraAtrasoW) / 2 + 4"
+          },
+          "y": {
+            "signal": "yCorte + 7"
+          },
+          "y2": {
+            "signal": "yCorte + 1"
+          },
+          "stroke": {
+            "value": "#566978"
+          },
+          "strokeWidth": {
+            "value": 1.5
+          },
+          "opacity": {
+            "signal": "atrasoCortado ? pEntrada : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX + atrasoW / 2"
+          },
+          "y": {
+            "signal": "scale('y', totalHHAtraso * fatorAtraso * pEntrada) - 8"
+          },
+          "text": {
+            "signal": "totalHHAtraso > 0 ? replace(replace(replace(format(totalHHAtraso, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#B83740"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX + atrasoW / 2"
+          },
+          "y": {
+            "signal": "plotY + plotH + 22"
+          },
+          "text": {
+            "signal": "'Atrasadas'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#B83740"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX + atrasoW / 2"
+          },
+          "y": {
+            "signal": "plotY + plotH + 40"
+          },
+          "text": {
+            "signal": "'antes de ' + timeFormat(ref, '%d/%m')"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x"
+          },
+          "y": {
+            "signal": "plotY"
+          },
+          "width": {
+            "signal": "banda"
+          },
+          "height": {
+            "signal": "plotH"
+          },
+          "fill": {
+            "signal": "datum.selecionada ? '#E6EFF8' : 'transparent'"
+          },
+          "cornerRadius": {
+            "value": 4
+          },
+          "stroke": {
+            "signal": "datum.selecionada ? '#0057A5' : 'transparent'"
+          },
+          "strokeWidth": {
+            "value": 1.5
+          },
+          "cursor": {
+            "value": "pointer"
+          },
+          "tooltip": {
+            "signal": "'Semana ' + datum.anoISO + '-' + datum.rotulo + ' (' + timeFormat(datum.inicio, '%d/%m') + ' a ' + timeFormat(datum.inicio + 6 * 86400000, '%d/%m') + '): ' + replace(replace(replace(format(datum.total, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH. ' + (datum.selecionada ? 'Clique de novo para limpar o filtro.' : 'Clique para filtrar a lista.')"
+          }
+        },
+        "hover": {
+          "fill": {
+            "signal": "datum.selecionada ? '#E6EFF8' : '#F3F7F9'"
+          }
+        }
+      },
+      "name": "semana",
+      "from": {
+        "data": "semanasT"
+      }
+    },
+    {
+      "type": "rect",
+      "name": "segmento",
+      "from": {
+        "data": "segmentos"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + (banda - barraW) / 2"
+          },
+          "width": {
+            "signal": "barraW"
+          },
+          "y": {
+            "scale": "y",
+            "signal": "datum.y1 * (1 - pow(1 - clamp((entrada - min(datum.k, 30) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          },
+          "y2": {
+            "scale": "y",
+            "signal": "datum.y0 * (1 - pow(1 - clamp((entrada - min(datum.k, 30) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          },
+          "fill": {
+            "signal": "datum.cor"
+          },
+          "stroke": {
+            "value": "#FFFFFF"
+          },
+          "strokeWidth": {
+            "signal": "barraW > 6 ? 1 : 0"
+          },
+          "cursor": {
+            "value": "pointer"
+          },
+          "opacity": {
+            "signal": "(length(semanasSel) > 0 || atrasoSel) && indexof(semanasSel, datum.Ordem) < 0 ? 0.45 : 1"
+          },
+          "tooltip": {
+            "signal": "'Semana ' + datum.rotulo + ' (' + timeFormat(datum.inicio, '%d/%m') + ') · ' + datum.dir + ': ' + replace(replace(replace(format(datum.hh, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH'"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + banda / 2"
+          },
+          "y": {
+            "signal": "scale('y', datum.total * (1 - pow(1 - clamp((entrada - min(datum.k, 30) * passoEntrada) / duracaoEntrada, 0, 1), 3))) - 8"
+          },
+          "text": {
+            "signal": "datum.total > 0 && banda >= 34 ? replace(replace(replace(format(datum.total, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(datum.k, 30) * passoEntrada) / duracaoEntrada, 0, 1), 3))"
+          }
+        }
+      },
+      "from": {
+        "data": "semanasT"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + banda / 2"
+          },
+          "y": {
+            "signal": "plotY + plotH + 22"
+          },
+          "text": {
+            "signal": "datum.k % passoRotulo == 0 ? datum.rotulo : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "signal": "datum.selecionada ? '#0057A5' : '#163247'"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      },
+      "from": {
+        "data": "semanasT"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + banda / 2"
+          },
+          "y": {
+            "signal": "plotY + plotH + 40"
+          },
+          "text": {
+            "signal": "datum.k % passoRotulo == 0 ? timeFormat(datum.inicio, '%d/%m') : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      },
+      "from": {
+        "data": "semanasT"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "semX0 + (plotW - atrasoW - vaoAtraso) / 2"
+          },
+          "y": {
+            "signal": "plotY + plotH / 2"
+          },
+          "text": {
+            "signal": "totalHH == 0 && totalHHAtraso == 0 ? 'Nenhuma atividade prevista no horizonte escolhido' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    }
+  ]
+}

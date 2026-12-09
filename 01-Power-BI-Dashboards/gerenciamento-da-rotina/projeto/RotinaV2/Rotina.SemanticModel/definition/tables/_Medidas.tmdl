@@ -1,0 +1,267 @@
+/// Tabela de medidas do modelo (catálogo: decisoes/measures-catalog.md). A coluna Oculta só existe porque toda tabela precisa de uma.
+table _Medidas
+	lineageTag: 6657f94d-7c11-4711-8781-3f360da5ff58
+
+	/// Data de hoje no fuso de Brasília (UTC−3), também no Serviço (que roda em UTC).
+	measure Hoje =
+			VAR Agora = UTCNOW () - 3 / 24
+			RETURN
+			    DATE ( YEAR ( Agora ), MONTH ( Agora ), DAY ( Agora ) )
+		formatString: Short Date
+		displayFolder: 9. Apoio
+		lineageTag: 7ee2d0bd-3360-4138-bad6-b1d48f8e706c
+
+	/// Data de corte de todas as medidas: a data escolhida em Param_Data_Referencia (só para QA) ou hoje. Não salvar seleção em página publicada.
+	measure 'Data de Referência' =
+			VAR Escolhida = SELECTEDVALUE ( Param_Data_Referencia[Data] )
+			RETURN
+			    COALESCE ( Escolhida, [Hoje] )
+		formatString: Short Date
+		displayFolder: 9. Apoio
+		lineageTag: 5e140efe-aaa1-4a02-8979-47d8df0b63de
+
+	/// Registros da rotina no contexto (pessoa, indicador, período) até a data de referência. Unidade: registros. Regra R37.
+	measure Realizado =
+			VAR Ref = [Data de Referência]
+			RETURN
+			    CALCULATE ( COUNTROWS ( fRegistroRotina ), KEEPFILTERS ( dCalendario[Data] <= Ref ) )
+		formatString: #,0
+		displayFolder: 1. Rotina
+		lineageTag: b7170cc3-c511-4980-bf7f-d2b56c92cc5f
+
+	/// Soma das cotas de meta dos dias úteis do contexto até a data de referência, sem descontar justificativas. Unidade: registros. Regra R34.
+	measure 'Meta Bruta' =
+			VAR Ref = [Data de Referência]
+			VAR Soma =
+			    CALCULATE ( SUM ( fMetaDia[Cota] ), KEEPFILTERS ( dCalendario[Data] <= Ref ) )
+			RETURN
+			    IF ( NOT ISBLANK ( Soma ), ROUND ( Soma, 4 ) )
+		formatString: #,0.0
+		displayFolder: 9. Apoio
+		lineageTag: 4a0c8e9c-a530-4354-8dd1-6862e6ff08bf
+
+	/// Meta do contexto até a data de referência, sem os dias úteis justificados (D-5). Vazia quando a pessoa/indicador não tem meta (ex.: Notificação, PARE, fora do público). Unidade: registros. Regras R34/R35.
+	measure 'Meta Descontada' =
+			VAR Ref = [Data de Referência]
+			VAR Bruta = [Meta Bruta]
+			VAR Soma =
+			    CALCULATE (
+			        SUM ( fMetaDia[Cota] ),
+			        KEEPFILTERS ( dCalendario[Data] <= Ref ),
+			        KEEPFILTERS ( fMetaDia[Justificado] = 0 )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( Bruta ), ROUND ( COALESCE ( Soma, 0 ), 4 ) )
+		formatString: #,0.0
+		displayFolder: 1. Rotina
+		lineageTag: 2fe00826-c0fe-4399-8e88-9bb4517f950c
+
+	/// Realizado − Meta Descontada (negativo = quanto falta), igual em todas as cadências. Só com um indicador no contexto (sem total entre indicadores). Regra R39.
+	measure Variação =
+			VAR Meta = [Meta Descontada]
+			RETURN
+			    IF (
+			        HASONEVALUE ( dIndicador[Indicador] ) && NOT ISBLANK ( Meta ),
+			        COALESCE ( [Realizado], 0 ) - Meta
+			    )
+		formatString: +#,0.0;-#,0.0;0
+		displayFolder: 1. Rotina
+		lineageTag: 8b432251-5805-4673-be44-6f25f337d924
+
+	/// Σ por pessoa de MIN(Realizado, Meta Descontada) ÷ Σ Meta Descontada, para um indicador (teto de 100% por pessoa; sem índice consolidado — D-5). Regra R40.
+	measure Aderência =
+			IF (
+			    HASONEVALUE ( dIndicador[Indicador] ),
+			    VAR PorPessoa =
+			        ADDCOLUMNS (
+			            VALUES ( dPessoa[ChavePessoa] ),
+			            "@Meta", [Meta Descontada],
+			            "@Real", COALESCE ( [Realizado], 0 )
+			        )
+			    VAR Meta = SUMX ( PorPessoa, [@Meta] )
+			    VAR RealComTeto = SUMX ( PorPessoa, IF ( NOT ISBLANK ( [@Meta] ), MIN ( [@Real], [@Meta] ) ) )
+			    RETURN
+			        DIVIDE ( RealComTeto, Meta )
+			)
+		formatString: 0.0%
+		displayFolder: 1. Rotina
+		lineageTag: ef1e4f72-2110-49f1-bdc5-d683005eec5f
+
+	/// Por pessoa × indicador: OK (realizado ≥ meta descontada) > Justificado (houve dia útil justificado) > Pendente. Vazio sem meta ou com mais de uma pessoa/indicador. Regra R38.
+	measure Status =
+			VAR Bruta = [Meta Bruta]
+			VAR Meta = [Meta Descontada]
+			VAR Real = COALESCE ( [Realizado], 0 )
+			RETURN
+			    IF (
+			        HASONEVALUE ( dPessoa[ChavePessoa] ) && HASONEVALUE ( dIndicador[Indicador] ) && NOT ISBLANK ( Bruta ),
+			        SWITCH (
+			            TRUE (),
+			            Real >= Meta && ( Meta > 0 || Real > 0 ), "OK",
+			            Bruta > Meta, "Justificado",
+			            "Pendente"
+			        )
+			    )
+		displayFolder: 1. Rotina
+		lineageTag: e3322b64-f211-4144-aff8-06784a2040f9
+
+	/// K1: número de pares pessoa × indicador com Status = Pendente no contexto.
+	measure 'Pendências sem Justificativa' =
+			VAR Pares =
+			    CROSSJOIN ( VALUES ( dPessoa[ChavePessoa] ), VALUES ( dIndicador[Indicador] ) )
+			RETURN
+			    COUNTROWS ( FILTER ( Pares, [Status] = "Pendente" ) )
+		formatString: #,0
+		displayFolder: 1. Rotina
+		lineageTag: 71b319ae-2673-46db-8d5b-f55fe304193c
+
+	/// K1: número de pares pessoa × indicador com Status = Justificado no contexto.
+	measure 'Pendências Justificadas' =
+			VAR Pares =
+			    CROSSJOIN ( VALUES ( dPessoa[ChavePessoa] ), VALUES ( dIndicador[Indicador] ) )
+			RETURN
+			    COUNTROWS ( FILTER ( Pares, [Status] = "Justificado" ) )
+		formatString: #,0
+		displayFolder: 1. Rotina
+		lineageTag: 809dc941-306e-4317-9300-8df72f87446d
+
+	/// Contagem de Notificações de Perigo (D-3: sem meta nem status). Reusa [Realizado].
+	measure 'Notificações de Perigo' =
+			CALCULATE ( [Realizado], KEEPFILTERS ( dIndicador[Indicador] = "NOTIF" ) )
+		formatString: #,0
+		displayFolder: 2. Notificação e PARE
+		lineageTag: 29a38a56-934b-4579-80a7-3edba42ca8b0
+
+	/// Contagem de PARE (D-3: sem meta nem status). Reusa [Realizado].
+	measure PARE =
+			CALCULATE ( [Realizado], KEEPFILTERS ( dIndicador[Indicador] = "PARE" ) )
+		formatString: #,0
+		displayFolder: 2. Notificação e PARE
+		lineageTag: 81210e35-f285-4f0e-8995-a096263a37ef
+
+	/// Foto de treinamento usada: a mais recente com data ≤ fim do período do contexto e ≤ data de referência. Igual para todas as pessoas (remove filtros da fato de propósito). Regra R42.
+	measure 'Data da Foto de Treinamento' =
+			VAR Ref = [Data de Referência]
+			VAR FimPeriodo = MIN ( MAX ( dCalendario[Data] ), Ref )
+			RETURN
+			    CALCULATE (
+			        MAX ( fTreinamentoFoto[DataFoto] ),
+			        REMOVEFILTERS ( fTreinamentoFoto ),
+			        fTreinamentoFoto[DataFoto] <= FimPeriodo
+			    )
+		formatString: Short Date
+		displayFolder: 3. Pessoas
+		lineageTag: 20b0ee02-30cb-46de-a5a1-01ac716f0d3d
+
+	/// 1 quando a pessoa do contexto participa da rotina e estava dentro da vigência na data da foto de treinamento. Feita para iterar dPessoa.
+	measure 'Pessoa Ativa na Foto (Linha)' =
+			VAR Foto = [Data da Foto de Treinamento]
+			VAR Participa = SELECTEDVALUE ( dPessoa[ParticipaRotina] )
+			VAR Entrada = SELECTEDVALUE ( dPessoa[DataEntrada] )
+			VAR Saida = SELECTEDVALUE ( dPessoa[DataSaida] )
+			RETURN
+			    IF (
+			        HASONEVALUE ( dPessoa[ChavePessoa] ) && NOT ISBLANK ( Foto ) && Participa = "Sim"
+			            && ( ISBLANK ( Entrada ) || Entrada <= Foto )
+			            && ( ISBLANK ( Saida ) || Saida >= Foto ),
+			        1
+			    )
+		formatString: 0
+		isHidden
+		displayFolder: 9. Apoio
+		lineageTag: f9e9b307-c6fc-49b3-ab05-77218b4e896d
+
+	/// Denominador do % Treinamento: participantes ativos na data da foto (D-7).
+	measure 'Pessoas do Cadastro (Treinamento)' =
+			COUNTROWS ( FILTER ( VALUES ( dPessoa[ChavePessoa] ), [Pessoa Ativa na Foto (Linha)] = 1 ) )
+		formatString: #,0
+		displayFolder: 3. Pessoas
+		lineageTag: 3fbed9d8-e93a-4bd0-ac2a-6521d9db8e21
+
+	/// Participantes ativos com pelo menos um treinamento 'Vencido' na foto usada (D-7).
+	measure 'Pessoas com Treinamento Vencido' =
+			VAR Foto = [Data da Foto de Treinamento]
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            VALUES ( dPessoa[ChavePessoa] ),
+			            [Pessoa Ativa na Foto (Linha)] = 1
+			                && CALCULATE (
+			                    COUNTROWS ( fTreinamentoFoto ),
+			                    REMOVEFILTERS ( dCalendario ),
+			                    fTreinamentoFoto[DataFoto] = Foto,
+			                    fTreinamentoFoto[Situacao] = "Vencido"
+			                ) > 0
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 3. Pessoas
+		lineageTag: 321f86e0-8bcb-47f6-8c0f-e3cb93c8e616
+
+	/// Pessoas sem treinamento vencido ÷ pessoas do cadastro (participantes ativos na data da foto) — D-7. Meta R005: 100% mensal. Regra R42.
+	measure '% Treinamento' =
+			VAR Cadastro = [Pessoas do Cadastro (Treinamento)]
+			RETURN
+			    DIVIDE ( Cadastro - COALESCE ( [Pessoas com Treinamento Vencido], 0 ), Cadastro )
+		formatString: 0.0%
+		displayFolder: 3. Pessoas
+		lineageTag: 5d128b67-7473-4f78-a9c8-0da1ddbb4176
+
+	/// Data do registro mais recente de cada origem (use com fRegistroRotina[Origem]); ignora o período selecionado.
+	measure 'Data de Corte da Fonte' =
+			CALCULATE ( MAX ( fRegistroRotina[Data] ), REMOVEFILTERS ( dCalendario ) )
+		formatString: Short Date
+		displayFolder: 9. Apoio
+		lineageTag: eac401c7-537b-4545-b7a6-affc8ca9caca
+
+	/// Data de modificação do arquivo lido para cada origem (vazio para listas SharePoint).
+	measure 'Data do Arquivo' =
+			CALCULATE ( MAX ( fRegistroRotina[DataArquivo] ), REMOVEFILTERS ( dCalendario ) )
+		formatString: Short Date
+		displayFolder: 9. Apoio
+		lineageTag: a8be98df-1fb7-4059-afa7-164f9d38f810
+
+	/// Data e hora (UTC−3) da última atualização do modelo.
+	measure 'Última Atualização' =
+			MAX ( Atualizacao[DataHoraAtualizacao] )
+		formatString: General Date
+		displayFolder: 9. Apoio
+		lineageTag: 3e6e5e19-2a8d-4c3b-97fe-aaf07e573bb0
+
+	/// Texto com problemas de dados (vazio quando está tudo certo): justificativas com texto sem categoria e participantes sem matrícula.
+	measure Aviso =
+			VAR SemCategoria =
+			    CALCULATE (
+			        COUNTROWS ( fJustificativa ),
+			        REMOVEFILTERS ( dCalendario ),
+			        REMOVEFILTERS ( dPessoa ),
+			        dMotivoJustificativa[CodMotivo] = "NAO_MAPEADO"
+			    )
+			VAR SemMatricula =
+			    CALCULATE (
+			        COUNTROWS ( dPessoa ),
+			        REMOVEFILTERS ( dPessoa ),
+			        dPessoa[ParticipaRotina] = "Sim",
+			        ISBLANK ( dPessoa[Matricula] )
+			    )
+			VAR T1 = IF ( SemCategoria > 0, SemCategoria & " dia(s) justificado(s) com texto sem categoria: atualizar a aba DePara de Motivos.xlsx" )
+			VAR T2 = IF ( SemMatricula > 0, SemMatricula & " participante(s) sem matrícula: Notificação/PARE e Treinamento não vinculam" )
+			VAR Texto = T1 & IF ( NOT ISBLANK ( T1 ) && NOT ISBLANK ( T2 ), " · " ) & T2
+			RETURN
+			    IF ( Texto <> "", Texto )
+		displayFolder: 9. Apoio
+		lineageTag: c81d51b6-f9af-48e3-9893-65256ded31a4
+
+	column Oculta
+		dataType: string
+		isHidden
+		lineageTag: e5118f18-33a0-4db9-bf1b-2c014d85a0c2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Oculta]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW ( "Oculta", "" )

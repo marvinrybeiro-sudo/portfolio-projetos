@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dicas da WO — protótipo (Horizonte e Programação)</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra-prototipo" id="barra">
+  <span><strong>Protótipo para aprovação</strong> · dicas com os dados da WO · 1600 × 900, ajustada à janela · passe o mouse nas linhas</span>
+  <div class="grupo" role="group" aria-label="Página">
+    <span>Página</span>
+    <div class="alterna">
+      <button type="button" data-pagina="horizonte" aria-pressed="true">Horizonte de Atividades</button>
+      <button type="button" data-pagina="programacao" aria-pressed="false">Programação semanal</button>
+    </div>
+  </div>
+  <div class="grupo" role="group" aria-label="Versão">
+    <span>Versão</span>
+    <div class="alterna">
+      <button type="button" data-modo="proposta" aria-pressed="true">Proposta</button>
+      <button type="button" data-modo="atual" aria-pressed="false">Atual</button>
+    </div>
+  </div>
+  <a href="#" id="abrirSo" target="_blank" rel="noopener">Abrir só a página ↗</a>
+  <a href="#rodape">Notas do protótipo ↓</a>
+</header>
+
+<iframe class="quadro" id="quadro" title="Página do relatório"></iframe>
+
+<footer class="rodape" id="rodape">
+  <section>
+    <h2>Três exemplos reais (proposta)</h2>
+    <p class="nota">Desenhadas como o Power BI mostra a dica do Deneb: uma linha por chave, nome à esquerda e valor à direita, na ordem escrita. A cor e o negrito seguem o tema no Desktop; aqui são aproximados.</p>
+    <div class="exemplos" id="exemplos"></div>
+  </section>
+
+  <section>
+    <h2>O que muda</h2>
+    <table>
+      <thead><tr><th>Onde</th><th>Proposta</th><th>No Power BI</th></tr></thead>
+      <tbody>
+        <tr><td>Horizonte · lista de ocorrências (cada linha)</td>
+          <td>Dica nova, até 8 linhas, nesta ordem: <strong>WO</strong> (nº · status em português; "atrasada há N dias" ou "reagendada (plano: dd/mm)" quando for o caso), <strong>Atividade</strong> (descrição legível), <strong>Data</strong> (dia da semana, data e "a cada N dias"), <strong>Início e fim</strong> (horário da WO), <strong>HH</strong> ("7 HH (1 pessoa × 7 h)"), <strong>Asset Number</strong>, <strong>Onde</strong> (LOCALIZAÇÃO · área · diretoria), <strong>Departamento da WO</strong>. Sem WO ("a lançar", "sem WO", Ideal): <em>WO = "ainda sem WO: falta lançar no eAM"</em>, Data com "(plano do eAM)", sem Início e fim nem departamento. Na visão Ideal, a data que já tem WO diz "já lançada no eAM (veja na visão Planejado)". Na linha, o departamento em cinza ao lado do selo (proposta de 01/12, lista 420 px).</td>
+          <td><strong>Deneb</strong> · <code>simulacao-lista.json</code>: troca o objeto do <code>tooltip</code> da linha; +7 campos na consulta (abaixo)</td></tr>
+        <tr><td>Horizonte · gráfico (segmento da barra)</td>
+          <td>Só o jargão: Origem "grade da Quasar" → <strong>"plano do eAM"</strong>; nas outras dicas do gráfico, "Sched" → "data programada", "Próxima Execução da Quasar" → "próxima execução no eAM", "grade da Quasar" → "plano do eAM". Totais da semana como estão; nenhuma lista de nomes.</td>
+          <td><strong>Deneb</strong> · textos de <code>simulacao.json</code> (via <code>construir_simulacao_dual.py</code>)</td></tr>
+        <tr><td>Programação semanal · cada linha (WO/atividade)</td>
+          <td>A mesma dica da lista do Horizonte (uma regra só). Na linha, o departamento da WO numa <strong>2ª linha da célula da WO</strong> (cinza, 14 px; cabeçalho "WO / depto."). Colunas: WO 96 → 110 px, Área 114 → 108, Recurso 92 → 84; número do ativo, descrição e dias iguais (decisão de 02/12). Exportação ganha "Departamento da WO" depois de "WO".</td>
+          <td><strong>Deneb</strong> · <code>programacao-semanal.json</code> (fórmula <code>dica</code>); +6 campos, todos colunas de <code>Atividade_Ocorrencia</code></td></tr>
+        <tr><td>Resto das páginas</td><td>Sem mudança.</td><td>Segmentadores, botões, cabeçalho, exportação: nativos, como estão.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Regras do conteúdo</h2>
+    <h3>Descrição legível (mesma regra no M)</h3>
+    <ol>
+      <li>Tira o prefixo de periodicidade ("168D "); a periodicidade vai para a linha Data ("a cada 168 dias").</li>
+      <li>Tira o Asset Number do fim quando é o da própria atividade (ele tem linha própria).</li>
+      <li>"ROTA ANUAL DE" / "ROTA SEMESTRAL DE" → "Rota de" (periodicidade já na Data).</li>
+      <li>Palavra sem dígito vai para minúscula, com acento pelo dicionário: <span id="tabAcentos"></span>. Palavra com dígito (código) fica como está.</li>
+      <li>Primeira letra maiúscula. Nenhuma palavra é trocada além disso (o "do pesos das balanças C13 e C14" do eAM fica como está).</li>
+    </ol>
+    <table><thead><tr><th>No eAM (um de cada padrão)</th><th>Legível</th><th class="n">Caract.</th></tr></thead><tbody id="tabDescricao"></tbody></table>
+    <p class="nota">Maior valor: 66 caracteres (as rotas "…dos pesos da balança Z30-BL-001"). Encurtar mais tiraria informação ("rota" ou "certificação").</p>
+    <h3>Status da WO</h3>
+    <table><thead><tr><th>eAM</th><th>Na dica</th></tr></thead><tbody id="tabStatus"></tbody></table>
+    <p class="nota">Canceladas não viram linha (já saem de <code>Atividade_Ocorrencia</code>); status desconhecido aparece em minúsculas, como veio.</p>
+    <h3>Demais linhas</h3>
+    <ul>
+      <li><strong>Início e fim</strong> = horas de Sched Start Date e Sched Completion Date da WO ("08:30 às 15:30"). Fim em outro dia: "08:30 de 18/01 às 15:30 de 19/01". Sem fim: início + duração (HH ÷ pessoas) e diz "(fim estimado: início + 7 h)". Hoje: 131 de 131 no mesmo dia, nenhuma sem fim.</li>
+      <li><strong>HH</strong> = HH da linha; pessoas = Qtde Técnicos da Quasar (<code>Atividade_Ocorrencia[Pessoas]</code>); horas = HH ÷ pessoas.</li>
+      <li><strong>Onde</strong> = LOCALIZAÇÃO da planilha (só balanças: 39 de 59) · área · diretoria; quando área = diretoria (REFINARIA no atendimento semanal), aparece uma vez. Até 60 caracteres.</li>
+      <li><strong>Departamento da WO</strong> = Owning Department; informativo (sem cor nem alerta: no Power BI a dica não tem cor por linha). Na linha da lista/grade fica em cinza <code>#566978</code> (5,69:1 sobre branco).</li>
+      <li>Linha sem valor é omitida (nada de "—").</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Como o Deneb mostra a dica (conferido no código-fonte)</h2>
+    <ul>
+      <li><code>packages/powerbi-host/src/lib/interactivity/tooltip.ts</code> (Deneb, ramo main): o objeto do <code>tooltip</code> passa por <code>getPrunedObject</code> e vira um item do Power BI por <code>Object.entries</code> (<code>displayName</code> = chave, <code>value</code> = texto). <strong>É chave–valor e a ordem escrita é mantida</strong> (regra do JavaScript para chaves de texto). Chave que parece número inteiro ("336") iria para o início: não usar.</li>
+      <li><strong>"title" não é especial</strong> (diferente do vega-tooltip): vira uma linha chamada "title". É o que acontece hoje na Programação (<code>{title: 'WO … · data · HH', …}</code>) — ver no modo Atual. A proposta não usa <code>title</code>.</li>
+      <li>Chave com valor <code>undefined</code> some (a poda é um JSON.stringify), então dá para omitir linha vazia na spec com <code>cond ? valor : datum.__nada</code>. <strong>Conferir no Desktop</strong>; se aparecer "undefined", trocar por objetos separados por caso (com WO / sem WO).</li>
+      <li>Valor é texto pronto (a formatação automática do Deneb só vale quando a chave tem o nome de um campo numérico): datas e HH já vão formatados em pt-BR pela spec.</li>
+      <li>Espaços repetidos viram <code>U+2800</code> (o Power BI os suprime); não afeta estes textos.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Mudança de modelo necessária (pedido ao especialista-dados)</h2>
+    <p>Hoje faltam: o horário da WO (<code>WOs_Base</code> converte Sched Start/Completion para data e perde a hora), o departamento e o horário em <code>Atividade_Ocorrencia</code> (<code>Fato_WO</code> é isolada; projetar coluna dela faria produto cruzado), a descrição legível e a LOCALIZAÇÃO. Proposta, toda no M (sem medida nova, sem leitura nova):</p>
+    <table>
+      <thead><tr><th>#</th><th>Consulta</th><th>Mudança</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><code>WOs_Base</code> (expressions.tmdl)</td><td>Antes de <code>Tratadas</code>, guardar a data e hora: colunas <code>InicioWO</code> = Sched Start Date e <code>FimWO</code> = Sched Completion Date, <code>type nullable datetime</code> (as duas já são obrigatórias; nada muda na trava). <code>SchedInicio</code>/<code>SchedFim</code> continuam datas.</td></tr>
+        <tr><td>2</td><td><code>Fato_WO</code></td><td>Recebe <code>InicioWO</code> e <code>FimWO</code> de <code>WOs_Base</code> (declarar as 2 colunas no .tmdl, ocultas). <code>Fato_WO_Duplicata</code> não muda (seleciona colunas).</td></tr>
+        <tr><td>3</td><td><code>Dim_Atividade_eAM</code></td><td><code>DescricaoLegivel</code> (texto, função M com a regra acima sobre <code>DescricaoAtividade</code> e <code>AssetNumber</code>) e <code>Localizacao</code> (texto: em <code>BalancasAgrupadas</code> incluir <code>LocalizacaoOperacional</code> de <code>Fato_Balanca_Calibracao</code> e <code>{"LocalizacaoBalanca", each List.First([LocalizacaoOperacional])}</code>; <code>Localizacao</code> = aparada, vazia → null, só quando <code>TipoAtivo = "Balança"</code>). Incluir as 2 na lista <code>Final</code>.</td></tr>
+        <tr><td>4</td><td><code>Atividade_Ocorrencia</code></td><td>4 colunas novas em <code>ColunasSaida</code>: <code>DescricaoLegivel</code> e <code>Localizacao</code> (de <code>Atividades</code>/<code>AtributosAtividade</code>, nas duas metades), <code>DepartamentoWO</code> (de <code>WOsValidas</code>; null na grade) e <code>HorarioWO</code> (texto pronto, null na grade; ver função abaixo; <code>WOsValidas</code> passa a selecionar também <code>DepartamentoWO</code>, <code>InicioWO</code>, <code>FimWO</code>).</td></tr>
+      </tbody>
+    </table>
+<pre>// Atividade_Ocorrencia: horário da WO (duração = HH da WO ÷ Pessoas, só quando falta o fim)
+Hora = (D as datetime) as text => DateTime.ToText(D, "HH:mm"),
+Horario = (Ini as nullable datetime, Fim as nullable datetime, Dur as nullable number) as nullable text =>
+    if Ini = null then null else
+    let FimEf = if Fim &lt;&gt; null then Fim else if Dur &lt;&gt; null then Ini + #duration(0, 0, Number.Round(Dur * 60), 0) else null
+    in if FimEf = null then Hora(Ini)
+       else if Date.From(FimEf) = Date.From(Ini) then Hora(Ini) &amp; " às " &amp; Hora(FimEf)
+            &amp; (if Fim = null then " (fim estimado: início + " &amp; Number.ToText(Dur, "0.#", "pt-BR") &amp; " h)" else "")
+       else Hora(Ini) &amp; " de " &amp; DateTime.ToText(Ini, "dd/MM") &amp; " às " &amp; Hora(FimEf) &amp; " de " &amp; DateTime.ToText(FimEf, "dd/MM"),
+
+// Dim_Atividade_eAM: descrição legível
+Acentos = [CALIBRACAO = "calibração", CERTIFICACAO = "certificação", BALANCA = "balança", BALANCAS = "balanças", ELABORACAO = "elaboração"],
+Periodos = {"ANUAL", "SEMESTRAL", "TRIMESTRAL", "MENSAL", "SEMANAL"},
+TemDigito = (P as text) as logical => Text.Select(P, {"0".."9"}) &lt;&gt; "",
+Legivel = (Descricao as nullable text, Ativo as nullable text) as nullable text =>
+    if Descricao = null then null else
+    let
+        P0 = List.Select(Text.Split(Text.Trim(Descricao), " "), each _ &lt;&gt; ""),
+        Prefixo = List.Count(P0) &gt; 0 and Text.Length(P0{0}) &gt; 1 and Text.End(P0{0}, 1) = "D"
+                  and Text.Select(Text.Start(P0{0}, Text.Length(P0{0}) - 1), {"0".."9"}) = Text.Start(P0{0}, Text.Length(P0{0}) - 1),
+        P1 = if Prefixo then List.Skip(P0, 1) else P0,
+        P2 = if List.Count(P1) &gt; 0 and List.Last(P1) = Ativo then List.RemoveLastN(P1, 1) else P1,
+        P3 = if List.Count(P2) &gt; 2 and P2{0} = "ROTA" and List.Contains(Periodos, P2{1}) then {P2{0}} &amp; List.Skip(P2, 2) else P2,
+        P4 = List.Transform(P3, each if TemDigito(_) then _ else Record.FieldOrDefault(Acentos, _, Text.Lower(_, "pt-BR"))),
+        T = Text.Combine(P4, " ")
+    in if T = "" then null else Text.Upper(Text.Start(T, 1), "pt-BR") &amp; Text.Range(T, 1),</pre>
+    <p><strong>Granularidade:</strong> as 4 colunas novas dependem só da atividade (<code>DescricaoLegivel</code>, <code>Localizacao</code>) ou da WO (<code>DepartamentoWO</code>, <code>HorarioWO</code>): nenhuma linha nova nos visuais e nenhum total muda. <code>Pessoas</code>, <code>StatusWO</code> e <code>Visao</code> já existem em <code>Atividade_Ocorrencia</code>. Tradução do status: na spec (dicionário curto).</p>
+    <p><strong>Depois do modelo (gerador, após aprovação):</strong> <code>simulacao-lista.json</code> + <code>coluna(OC, …)</code> de <code>StatusWO</code>, <code>Visao</code>, <code>Pessoas</code>, <code>DescricaoLegivel</code>, <code>Localizacao</code>, <code>DepartamentoWO</code>, <code>HorarioWO</code>; <code>programacao-semanal.json</code> + <code>Visao</code>, <code>Pessoas</code>, <code>DescricaoLegivel</code>, <code>Localizacao</code>, <code>DepartamentoWO</code>, <code>HorarioWO</code> — <strong>só colunas de <code>Atividade_Ocorrencia</code></strong> (área e diretoria seguem pelas medidas guardadas <code>[Área da Ocorrência]</code>/<code>[Diretoria da Ocorrência]</code>). Visão Ideal: "já lançada" = <code>Visao = "Ideal"</code> (data coberta por WO); "falta lançar" = <code>Visao = "Ambas"</code>.</p>
+  </section>
+
+  <section>
+    <h2>Decidido pelo usuário em 02/12 (protótipo aprovado)</h2>
+    <ol type="a">
+      <li><strong>Lista do Horizonte com 420 px</strong> (gráfico 900 px) para caber o departamento ao lado do selo.</li>
+      <li>Na Programação, o departamento numa <strong>2ª linha da célula da WO</strong> (não coluna "Depto."). Medido: o maior (134G-MANUT) tem 90 px em Arial 14 e não cabia nos 82 px da coluna WO; a coluna passou a 110 px tirando 6 px da Área (Lingotamento = 97 px cabe) e 8 do Recurso (CS-CALIB = 75 px). Linha continua com 40 px.</li>
+      <li><strong>Departamento na tabela de exportação</strong> da Programação (coluna "Departamento da WO", depois de "WO").</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Cortado ou deixado de fora</h2>
+    <ul>
+      <li>TAG, Periodicidade e "Diretoria · Área" como linhas separadas (dica atual): a TAG e a periodicidade já estão na linha do visual; a periodicidade entra na Data ("a cada N dias"); área e diretoria vão para "Onde".</li>
+      <li>Descrição bruta do eAM: só a legível (a bruta segue na exportação).</li>
+      <li>"Sched Start da WO nº" dentro da Data: o nº já está na 1ª linha.</li>
+      <li>Explicações de regra ("grade da Quasar sem WO", "Próxima Execução vencida"): viraram "ainda sem WO: falta lançar no eAM" e "atrasada há N dias".</li>
+      <li>"title" na dica da Programação: não é título no Deneb, aparecia como linha "title".</li>
+      <li>Não entram (decisão do usuário): tipo de balança, fabricante/capacidade, responsáveis. LOCALIZAÇÃO de rota de pesos: a planilha não tem; não foi inferida pela balança.</li>
+    </ul>
+    <p class="nota" id="notaDados"></p>
+  </section>
+</footer>
+
+<script src="dados.js"></script>
+<script src="dica.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

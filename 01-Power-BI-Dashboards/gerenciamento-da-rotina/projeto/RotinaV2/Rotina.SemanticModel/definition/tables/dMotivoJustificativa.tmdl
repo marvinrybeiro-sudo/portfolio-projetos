@@ -1,0 +1,62 @@
+/// Motivos de justificativa em lista fechada (config/Motivos.xlsx — D-5). Grão: 1 motivo. NAO_MAPEADO = texto novo da planilha sem de-para.
+table dMotivoJustificativa
+	lineageTag: cc36c3e8-f698-4474-b8a8-fa35eeda983b
+
+	column CodMotivo
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 0b17df9b-6bcb-40e4-b474-e42b0644cf6e
+		summarizeBy: none
+		sourceColumn: CodMotivo
+
+		annotation SummarizationSetBy = User
+
+	column Motivo
+		dataType: string
+		lineageTag: 3d71ad39-fba1-4425-938b-03975d7a67fd
+		summarizeBy: none
+		sourceColumn: Motivo
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = User
+
+	/// Sim = dia útil com este motivo sai da meta.
+	column DescontaMeta
+		dataType: string
+		lineageTag: 2f16bd6d-20c0-408d-8b34-d7be7b6ca23b
+		summarizeBy: none
+		sourceColumn: DescontaMeta
+
+		annotation SummarizationSetBy = User
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9b546378-13a9-4c51-a7f5-a4c5a8d929fc
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = User
+
+	column Descricao
+		dataType: string
+		lineageTag: 94289e44-d652-4103-aa36-80d5ae2adcae
+		summarizeBy: none
+		sourceColumn: Descricao
+
+		annotation SummarizationSetBy = User
+
+	partition dMotivoJustificativa = m
+		mode: import
+		queryGroup: Modelo
+		source =
+				let
+				    Fonte = stgMotivos,
+				    Texto = Table.TransformColumns(Fonte, {{"DescontaMeta", each if _ then "Sim" else "Não", type text}}),
+				    Final = Table.TransformColumnTypes(Texto, {{"CodMotivo", type text}, {"Motivo", type text}, {"DescontaMeta", type text}, {"Ordem", Int64.Type}, {"Descricao", type text}})
+				in
+				    Final
+
+	annotation PBI_ResultType = Table

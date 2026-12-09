@@ -1,0 +1,276 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Fluxograma da melhoria: antes e depois</title>
+<style>
+  @page { size: 420mm 297mm; margin: 0; }
+  :root {
+    --tinta:#1F2933; --suave:#52606D; --linha:#9AA5B1; --fundo:#F5F7FA; --cartao:#FFFFFF;
+    --gatilho:#6B46C1; --excel:#1E7145; --interno:#627D98; --sp:#03787C; --outlook:#0F6CBD; --laco:#C05621; --fim:#3E4C59;
+    --alerta:#B42318; --alerta-fundo:#FEF3F2; --novo:#0B7A4B; --novo-fundo:#E7F6EE; --empresax:#0057A5;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fundo); color:var(--tinta); font-family:"Segoe UI",Arial,sans-serif; width:1900px; }
+  @media print { html { zoom:.64; } body { margin:0 auto; } }
+  .pagina { padding:34px 44px 36px; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; }
+  header h1 { margin:0 0 6px; font-size:34px; letter-spacing:-.3px; }
+  header p { margin:0; color:var(--suave); font-size:17px; max-width:1500px; }
+  header .tag { font-size:14px; color:var(--empresax); font-weight:700; letter-spacing:.6px; text-transform:uppercase; }
+  .grade { display:grid; grid-template-columns:600px 640px 1fr; gap:28px; margin-top:22px; align-items:start; }
+  .col h2 { margin:0 0 12px; font-size:22px; display:flex; align-items:center; gap:10px; }
+  .col h2 .pill { font-size:14px; padding:4px 14px; border-radius:999px; color:#fff; background:var(--fim); }
+  .col.depois h2 .pill { background:var(--novo); }
+
+  .passo { position:relative; display:flex; gap:14px; background:var(--cartao); border:1px solid #D9E2EC; border-left:8px solid var(--cor); border-radius:12px; padding:12px 16px; box-shadow:0 1px 2px rgba(0,0,0,.05); }
+  .passo.novo { border:2px solid var(--novo); border-left:8px solid var(--novo); background:var(--novo-fundo); }
+  .num { flex:0 0 38px; height:38px; border-radius:50%; background:var(--cor); color:#fff; font-weight:700; font-size:18px; display:flex; align-items:center; justify-content:center; }
+  .novo .num { background:var(--novo); }
+  .corpo { flex:1; min-width:0; }
+  .acao { font-size:12.5px; color:var(--cor); font-weight:700; text-transform:uppercase; letter-spacing:.4px; margin-bottom:2px; }
+  .novo .acao { color:var(--novo); }
+  .titulo { font-size:18px; font-weight:700; margin:0 0 2px; }
+  .texto { font-size:15px; line-height:1.38; margin:0; }
+  .selo { position:absolute; top:-11px; right:12px; background:var(--novo); color:#fff; font-size:12.5px; font-weight:700; padding:2px 10px; border-radius:999px; letter-spacing:.4px; }
+  .seta { height:26px; display:flex; justify-content:center; }
+  .seta svg { display:block; }
+  .marcas { position:absolute; top:10px; right:12px; display:flex; gap:6px; }
+  .marca { width:28px; height:28px; border-radius:50%; background:var(--novo); color:#fff; font-weight:700; font-size:15px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; }
+  .marca.cego { background:var(--alerta); }
+  .novo .marcas { top:12px; right:14px; }
+
+  .laco { border:3px dashed var(--laco); border-radius:18px; padding:40px 14px 14px; position:relative; background:rgba(192,86,33,.04); }
+  .laco > .cab { position:absolute; top:-17px; left:18px; background:var(--laco); color:#fff; border-radius:999px; padding:5px 14px; font-weight:700; font-size:15px; }
+  .laco > .explica { position:absolute; top:14px; left:20px; right:20px; font-size:13.5px; color:var(--laco); font-weight:600; }
+  .laco.interno { border-color:#DD6B20; margin-top:0; }
+  .laco.interno > .cab { background:#DD6B20; }
+  .laco.interno > .explica { color:#9C4221; }
+
+  .ramos { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px; }
+  .ramo { border-radius:8px; padding:7px 10px; font-size:14px; line-height:1.35; border:1px solid; }
+  .ramo.ok { background:#fff; border-color:#79C9A1; } .ramo.ok b { color:var(--novo); }
+  .ramo.falha { background:#fff; border-color:#F1A9A2; } .ramo.falha b { color:var(--alerta); }
+  .mini { border-collapse:collapse; width:100%; font-size:13.5px; margin-top:6px; background:#fff; }
+  .mini th,.mini td { border:1px solid #CBD2D9; padding:3px 6px; text-align:left; }
+  .mini th { background:#EEF2F6; }
+  .mini td.f { color:var(--alerta); font-weight:700; } .mini td.e { color:var(--novo); font-weight:700; }
+  .cego-box { margin-top:12px; border:2px solid #F1A9A2; background:var(--alerta-fundo); border-radius:12px; padding:12px 14px; display:flex; gap:12px; }
+  .cego-box p { margin:0; font-size:15px; line-height:1.4; } .cego-box b.t { color:var(--alerta); }
+  .igual { margin-top:12px; border:2px solid var(--outlook); background:#EAF3FC; border-radius:12px; padding:10px 14px; font-size:15px; line-height:1.4; }
+  .igual b { color:var(--outlook); }
+
+  .lado .bloco { background:var(--cartao); border:1px solid #D9E2EC; border-radius:12px; padding:16px 18px; margin-bottom:18px; }
+  .lado h2 { font-size:20px; margin:0 0 10px; }
+  .legenda div { display:flex; align-items:center; gap:10px; font-size:14.5px; margin:6px 0; }
+  .legenda i { width:22px; height:14px; border-radius:4px; display:inline-block; flex:0 0 22px; }
+  .legenda i.tracejado { border:3px dashed var(--laco); height:16px; background:transparent; }
+  .legenda i.novo { background:var(--novo-fundo); border:2px solid var(--novo); }
+  .comp { border-collapse:collapse; width:100%; font-size:14px; }
+  .comp th,.comp td { border-bottom:1px solid #E1E7ED; padding:7px 6px; text-align:left; vertical-align:top; line-height:1.35; }
+  .comp th { color:var(--suave); font-size:13px; }
+  .comp td:first-child { font-weight:700; width:84px; }
+  .comp td.a { color:var(--alerta); } .comp td.d { color:var(--novo); font-weight:600; }
+  .nota { font-size:12.5px; color:var(--suave); line-height:1.4; margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <div>
+      <h1>Fluxo de cobrança de andaimes: antes e depois do relatório de envio</h1>
+      <p>Os e-mails aos gerentes continuam exatamente iguais. A melhoria só acrescenta um registro de cada envio, um relatório ao dono e o aviso de falha. Os acréscimos aparecem em verde, com as letras A a E.</p>
+    </div>
+    <div class="tag">Coordenação de contratos · 10/11/2026</div>
+  </header>
+
+  <div class="grade">
+    <!-- ================= ANTES ================= -->
+    <section class="col antes">
+      <h2><span class="pill">ANTES</span> Como é hoje</h2>
+
+      <div class="passo" style="--cor:var(--gatilho)">
+        <div class="num">⏰</div>
+        <div class="corpo"><div class="acao">Gatilho · recorrência</div><p class="titulo">Todo mês, no dia 10</p>
+          <p class="texto">O fluxo começa sozinho, sem ninguém clicar.</p></div>
+      </div>
+      <div class="seta"><svg width="24" height="26"><path d="M12 0v18" stroke="#9AA5B1" stroke-width="3"/><path d="M4 14l8 10 8-10" fill="#9AA5B1"/></svg></div>
+
+      <div class="passo" style="--cor:var(--excel)">
+        <div class="num">1</div>
+        <div class="corpo"><div class="acao">Excel · aba REPORT EMAIL</div><p class="titulo">Ler a planilha de andaimes</p>
+          <p class="texto">Cada linha é um andaime montado.</p></div>
+      </div>
+      <div class="seta"><svg width="24" height="26"><path d="M12 0v18" stroke="#9AA5B1" stroke-width="3"/><path d="M4 14l8 10 8-10" fill="#9AA5B1"/></svg></div>
+
+      <div class="passo" style="--cor:var(--interno)">
+        <div class="num">2</div>
+        <div class="corpo"><div class="acao">Ação interna</div><p class="titulo">Listar as áreas</p>
+          <p class="texto">Pega cada área uma só vez, por exemplo Área A, B e C.</p></div>
+      </div>
+      <div class="seta"><svg width="24" height="26"><path d="M12 0v18" stroke="#9AA5B1" stroke-width="3"/><path d="M4 14l8 10 8-10" fill="#9AA5B1"/></svg></div>
+
+      <div class="laco">
+        <span class="cab">🔁 PARA CADA ÁREA</span>
+        <div class="explica">Os passos 3 a 5 se repetem uma vez por área.</div>
+        <div class="passo" style="--cor:var(--sp)">
+          <div class="num">3</div>
+          <div class="corpo"><div class="acao">SharePoint · lista de responsáveis</div><p class="titulo">Buscar os gerentes da área</p></div>
+        </div>
+        <div class="seta"><svg width="24" height="26"><path d="M12 0v18" stroke="#9AA5B1" stroke-width="3"/><path d="M4 14l8 10 8-10" fill="#9AA5B1"/></svg></div>
+        <div class="passo" style="--cor:var(--interno)">
+          <div class="num">4</div>
+          <div class="corpo"><div class="acao">Ação interna</div><p class="titulo">Montar a tabela da área</p></div>
+        </div>
+        <div class="seta"><svg width="24" height="26"><path d="M12 0v18" stroke="#9AA5B1" stroke-width="3"/><path d="M4 14l8 10 8-10" fill="#9AA5B1"/></svg></div>
+        <div class="passo" style="--cor:var(--outlook)">
+          <div class="num">5</div>
+          <div class="corpo"><div class="acao">Outlook · caixa compartilhada</div><p class="titulo">Enviar o e-mail ao gerente</p>
+            <p class="texto">Um por responsável encontrado.</p></div>
+        </div>
+      </div>
+      <div class="seta"><svg width="24" height="26"><path d="M12 0v18" stroke="#9AA5B1" stroke-width="3"/><path d="M4 14l8 10 8-10" fill="#9AA5B1"/></svg></div>
+
+      <div class="passo" style="--cor:var(--fim)">
+        <div class="num">✓</div>
+        <div class="corpo"><div class="acao">Fim</div><p class="titulo">Execução concluída</p>
+          <p class="texto">Termina como Sucesso, ninguém é avisado.</p></div>
+      </div>
+
+      <div class="cego-box"><span class="marca cego">!</span>
+        <p><b class="t">Ponto cego.</b> Ninguém recebe o resumo do que saiu. Se um envio falhar, a falha fica só no histórico do Power Automate, e ninguém olha esse histórico.</p></div>
+    </section>
+
+    <!-- ================= DEPOIS ================= -->
+    <section class="col depois">
+      <h2><span class="pill">DEPOIS</span> Com o relatório de envio</h2>
+
+      <div class="passo" style="--cor:var(--gatilho)">
+        <div class="num">⏰</div>
+        <div class="corpo"><div class="acao">Gatilho · recorrência</div><p class="titulo">Todo mês, no dia 10</p>
+          <p class="texto">Igual a antes.</p></div>
+      </div>
+      <div class="seta"><svg width="24" height="26"><path d="M12 0v18" stroke="#9AA5B1" stroke-width="3"/><path d="M4 14l8 10 8-10" fill="#9AA5B1"/></svg></div>
+
+      <div class="passo novo">
+        <span class="selo">NOVO</span>
+        <div class="marcas"><span class="marca">A</span></div>
+        <div class="num">+</div>
+        <div class="corpo"><div class="acao">Ação interna · variáveis</div><p class="titulo">Criar a lista de registro</p>
+          <p class="texto">Começa vazia. Cada envio será anotado nela.</p></div>
+      </div>
+      <div class="seta"><svg width="24" height="26"><path d="M12 0v18" stroke="#9AA5B1" stroke-width="3"/><path d="M4 14l8 10 8-10" fill="#9AA5B1"/></svg></div>
+
+      <div class="passo" style="--cor:var(--excel)">
+        <div class="num">1</div>
+        <div class="corpo"><div class="acao">Excel · aba REPORT EMAIL</div><p class="titulo">Ler a planilha de andaimes</p><p class="texto">Igual a antes.</p></div>
+      </div>
+      <div class="seta"><svg width="24" height="26"><path d="M12 0v18" stroke="#9AA5B1" stroke-width="3"/><path d="M4 14l8 10 8-10" fill="#9AA5B1"/></svg></div>
+
+      <div class="passo" style="--cor:var(--interno)">
+        <div class="num">2</div>
+        <div class="corpo"><div class="acao">Ação interna</div><p class="titulo">Listar as áreas</p><p class="texto">Igual a antes.</p></div>
+      </div>
+      <div class="seta"><svg width="24" height="26"><path d="M12 0v18" stroke="#9AA5B1" stroke-width="3"/><path d="M4 14l8 10 8-10" fill="#9AA5B1"/></svg></div>
+
+      <div class="laco">
+        <span class="cab">🔁 PARA CADA ÁREA</span>
+        <div class="explica">Os passos 3 a 5 se repetem; o 5 agora é anotado.</div>
+        <div class="passo" style="--cor:var(--sp)">
+          <div class="num">3</div>
+          <div class="corpo"><div class="acao">SharePoint</div><p class="titulo">Buscar os gerentes da área</p></div>
+        </div>
+        <div class="seta"><svg width="24" height="26"><path d="M12 0v18" stroke="#9AA5B1" stroke-width="3"/><path d="M4 14l8 10 8-10" fill="#9AA5B1"/></svg></div>
+        <div class="passo" style="--cor:var(--interno)">
+          <div class="num">4</div>
+          <div class="corpo"><div class="acao">Ação interna</div><p class="titulo">Montar a tabela da área</p></div>
+        </div>
+        <div class="seta"><svg width="24" height="26"><path d="M12 0v18" stroke="#9AA5B1" stroke-width="3"/><path d="M4 14l8 10 8-10" fill="#9AA5B1"/></svg></div>
+        <div class="passo" style="--cor:var(--outlook)">
+          <div class="num">5</div>
+          <div class="corpo"><div class="acao">Outlook · caixa compartilhada</div><p class="titulo">Enviar o e-mail ao gerente</p>
+            <p class="texto">Idêntico ao de antes: mesmo Para, Cc, assunto e corpo.</p></div>
+        </div>
+        <div class="seta"><svg width="24" height="26"><path d="M12 0v18" stroke="#9AA5B1" stroke-width="3"/><path d="M4 14l8 10 8-10" fill="#9AA5B1"/></svg></div>
+        <div class="passo novo">
+          <span class="selo">NOVO</span>
+          <div class="marcas"><span class="marca">B</span></div>
+          <div class="num">+</div>
+          <div class="corpo"><div class="acao">Ação interna · registro</div><p class="titulo">Anotar o resultado do envio</p>
+            <div class="ramos">
+              <div class="ramo ok"><b>✔ Deu certo:</b> anota “Enviado”</div>
+              <div class="ramo falha"><b>✖ Falhou:</b> anota “Falhou” e o motivo; o laço continua</div>
+            </div></div>
+        </div>
+      </div>
+      <div class="seta"><svg width="24" height="26"><path d="M12 0v18" stroke="#9AA5B1" stroke-width="3"/><path d="M4 14l8 10 8-10" fill="#9AA5B1"/></svg></div>
+
+      <div class="passo novo">
+        <span class="selo">NOVO</span>
+        <div class="marcas"><span class="marca">C</span></div>
+        <div class="num">+</div>
+        <div class="corpo"><div class="acao">Outlook · e-mail ao dono do processo</div><p class="titulo">Enviar o relatório de envio</p>
+          <table class="mini">
+            <tr><th>Área</th><th>Linhas</th><th>Status</th></tr>
+            <tr><td>Área A</td><td>2</td><td class="e">● Enviado</td></tr>
+            <tr><td>Área B</td><td>1</td><td class="f">▲ Falhou</td></tr>
+            <tr><td>Área C</td><td>3</td><td class="e">● Enviado</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="seta"><svg width="24" height="26"><path d="M12 0v18" stroke="#9AA5B1" stroke-width="3"/><path d="M4 14l8 10 8-10" fill="#9AA5B1"/></svg></div>
+
+      <div class="passo novo">
+        <span class="selo">NOVO</span>
+        <div class="marcas"><span class="marca">D</span><span class="marca">E</span></div>
+        <div class="num">✓</div>
+        <div class="corpo"><div class="acao">Fim</div><p class="titulo">Houve falha? Marcar a execução</p>
+          <p class="texto"><b>D:</b> se algum envio falhou, a execução termina como <b>Falha</b> e aparece no histórico. <b>E:</b> o alerta de falha do Power Automate fica ligado.</p></div>
+      </div>
+
+      <div class="igual"><b>O que não muda:</b> os e-mails aos gerentes saem idênticos, com os mesmos destinatários, cópia, assunto e corpo.</div>
+    </section>
+
+    <!-- ================= LATERAL ================= -->
+    <aside class="lado">
+      <div class="bloco legenda">
+        <h2>Legenda</h2>
+        <div><i style="background:var(--gatilho)"></i>Gatilho (quando começa)</div>
+        <div><i style="background:var(--excel)"></i>Excel (lê a planilha)</div>
+        <div><i style="background:var(--interno)"></i>Ação interna (organiza dados)</div>
+        <div><i style="background:var(--sp)"></i>SharePoint (lista de responsáveis)</div>
+        <div><i style="background:var(--outlook)"></i>Outlook (envia e-mail)</div>
+        <div><i class="tracejado"></i>Laço (repete os passos de dentro)</div>
+        <div><i class="novo"></i>Acréscimo da melhoria</div>
+        <div><span class="marca">A</span>Letra do acréscimo, explicada ao lado</div>
+        <div><span class="marca cego">!</span>Ponto cego do fluxo de hoje</div>
+      </div>
+
+      <div class="bloco">
+        <h2>Os acréscimos</h2>
+        <div class="legenda">
+          <div><span class="marca">A</span>Lista de registro criada no início</div>
+          <div><span class="marca">B</span>Cada envio anotado, sem parar o laço</div>
+          <div><span class="marca">C</span>Relatório ao dono no final</div>
+          <div><span class="marca">D</span>Execução marcada como falha se algo falhou</div>
+          <div><span class="marca">E</span>Alerta de falha ligado</div>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <h2>Antes × depois</h2>
+        <table class="comp">
+          <tr><th></th><th>Antes</th><th>Depois</th></tr>
+          <tr><td>Rastreio</td><td class="a">Nenhum registro</td><td class="d">Cada envio anotado</td></tr>
+          <tr><td>Falhas</td><td class="a">Só no histórico</td><td class="d">No relatório e no histórico</td></tr>
+          <tr><td>Esforço</td><td class="a">Abrir o histórico ou perguntar</td><td class="d">Ler um e-mail</td></tr>
+          <tr><td>E-mails</td><td>Um por área</td><td class="d">Idênticos</td></tr>
+          <tr><td>Estrutura</td><td>Original</td><td class="d">Só acréscimos</td></tr>
+        </table>
+        <p class="nota">Exemplo com dados fictícios, como na prévia do relatório (aguardando aprovação do dono). Fonte: DOC.md do fluxo com relatório.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

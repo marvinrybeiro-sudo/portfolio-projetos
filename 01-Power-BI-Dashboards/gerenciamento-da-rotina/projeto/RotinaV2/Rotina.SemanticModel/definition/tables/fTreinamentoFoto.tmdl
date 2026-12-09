@@ -1,0 +1,80 @@
+/// Foto do export de treinamentos (D-7). Grão: 1 pessoa × treinamento × data da foto. Foto atual = arquivo mais recente em Pasta_Treinamento (data = modificação); fotos mensais guardadas em Pasta_TreinamentoFotos (nome começando por AAAA-MM-DD).
+table fTreinamentoFoto
+	lineageTag: 870beb8b-9066-48b8-b047-1a2b3db10cd5
+
+	column DataFoto
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: daaaddb4-2fc0-4da8-8850-272a8ae523e3
+		summarizeBy: none
+		sourceColumn: DataFoto
+
+		annotation SummarizationSetBy = User
+
+	column ChavePessoa
+		dataType: string
+		isHidden
+		lineageTag: d17ed8bf-3094-43f6-9f87-cbaec94d9b27
+		summarizeBy: none
+		sourceColumn: ChavePessoa
+
+		annotation SummarizationSetBy = User
+
+	column Treinamento
+		dataType: string
+		lineageTag: 4bcf2664-9b13-4733-843b-250e2dcb0798
+		summarizeBy: none
+		sourceColumn: Treinamento
+
+		annotation SummarizationSetBy = User
+
+	column Vencimento
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: bc239901-86e6-4cb7-bf26-3aaa76be51ca
+		summarizeBy: none
+		sourceColumn: Vencimento
+
+		annotation SummarizationSetBy = User
+
+	/// OK, Vencido, A Vencer 7/30/60/90 dias (texto do export).
+	column Situacao
+		dataType: string
+		lineageTag: 54a2592c-f950-4f08-9a2a-ede9a6c3569f
+		summarizeBy: none
+		sourceColumn: Situacao
+
+		annotation SummarizationSetBy = User
+
+	partition fTreinamentoFoto = m
+		mode: import
+		queryGroup: Modelo
+		source =
+				let
+				    Atual = fnArquivoRecente(fnPasta(SP_TIMEPLAN, Pasta_Treinamento, "Pasta_Treinamento"), "Perto do Vencimento", "Export de treinamentos"),
+				    ListaAtual = {[Content = Atual[Content], DataFoto = Date.From(Atual[Date modified]), Arquivo = Atual[Name]]},
+				    SemFotos = List.Contains({"", "NENHUMA"}, Text.Upper(Text.Trim(Pasta_TreinamentoFotos))),
+				    Fotos = if SemFotos then {} else
+				        let
+				            Pasta = fnPasta(SP_TIMEPLAN, Pasta_TreinamentoFotos, "Pasta_TreinamentoFotos"),
+				            Arquivos = Table.SelectRows(Pasta, each Value.Is([Content], type binary) and Text.EndsWith(Text.Lower([Name]), ".xlsx") and not Text.StartsWith([Name], "~$"))
+				        in
+				            List.Transform(Table.ToRecords(Arquivos), each [Content = [Content], DataFoto = (try Date.FromText(Text.Start([Name], 10), [Format = "yyyy-MM-dd"]) otherwise Date.From([Date modified])), Arquivo = [Name]]),
+				    Mapa = MatriculaParaChave,
+				    Ler = (f as record) as table =>
+				        let
+				            Aba = fnCabecalho(fnAba(f[Content], "Export", "Sheet", "Treinamentos " & f[Arquivo]), "Situação", "Treinamentos " & f[Arquivo]),
+				            Trava = fnTrava(Aba, {"ID", "Treinamentos", "Dia, Mês e Ano", "Situação"}, "Treinamentos " & f[Arquivo] & " > Export"),
+				            Colunas = Table.SelectColumns(Trava, {"ID", "Treinamentos", "Dia, Mês e Ano", "Situação"}),
+				            Base = Table.FromColumns({List.Transform(Colunas[ID], each let m = fnTexto(_) in if m = null then null else Record.FieldOrDefault(Mapa, m, null)), Colunas[Treinamentos], Colunas[#"Dia, Mês e Ano"], Colunas[Situação]}, {"ChavePessoa", "Treinamento", "Vencimento", "Situacao"}),
+				            DoCadastro = Table.SelectRows(Base, each [ChavePessoa] <> null)
+				        in
+				            Table.AddColumn(DoCadastro, "DataFoto", each f[DataFoto]),
+				    Juntas = Table.Combine(List.Transform(ListaAtual & Fotos, Ler)),
+				    Ativos = Table.SelectRows(Juntas, each fnAtivo([ChavePessoa], [DataFoto])),
+				    Limpo = Table.TransformColumns(Ativos, {{"Treinamento", fnTexto, type nullable text}, {"Vencimento", fnDataPt, type nullable date}, {"Situacao", fnTexto, type nullable text}}),
+				    Final = Table.TransformColumnTypes(Table.SelectColumns(Limpo, {"DataFoto", "ChavePessoa", "Treinamento", "Vencimento", "Situacao"}), {{"DataFoto", type date}, {"ChavePessoa", type text}, {"Treinamento", type text}, {"Vencimento", type date}, {"Situacao", type text}})
+				in
+				    Final
+
+	annotation PBI_ResultType = Table

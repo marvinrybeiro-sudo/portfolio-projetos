@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 — Otimização das consultas M (Power Query) · Gerenciamento da Rotina</title>
+<style>/* Design system EMPRESAX — variáveis CSS do site (HEX)
+   GERADO por design-system-empresax/tokens/gerar.py a partir de tokens/tokens.json — não editar à mão.
+   Mesmos nomes do shadcn/ui (--background, --primary...) + extensões EMPRESAX.
+   O modo escuro (.dark) vale só na tela; impresso, sempre claro. */
+
+:root {
+  /* Primitivos */
+  --cor-azul-empresax: #0057A5;
+  --cor-azul-descritor: #135B93;
+  --cor-azul-10: #E6EEF6;
+  --cor-traco-marca: #C5D8EA;
+  --cor-branco: #FFFFFF;
+  --cor-preto: #221F1F;
+  --cor-cinza-k90: #403F41;
+  --cor-cinza-k80: #57585A;
+  --cor-cinza-k60: #808284;
+  --cor-cinza-k30: #BBBDBF;
+  --cor-cinza-k10: #E6E7E8;
+  --cor-cinza-k05: #F1F2F2;
+  --cor-escuro-fundo: #17202A;
+  --cor-escuro-cartao: #1F2A36;
+  --cor-escuro-realce: #2A3644;
+  --cor-escuro-borda: #3A4756;
+  --cor-escuro-input: #7D8A97;
+  --cor-escuro-texto-secundario: #B4C0CB;
+  --cor-escuro-azul: #7FB0EA;
+  --cor-escuro-azul-realce: #112E49;
+  --cor-dashboard-texto: #163247;
+  --cor-dashboard-texto-secundario: #566978;
+  --cor-dashboard-pagina: #F3F7F9;
+  --cor-dashboard-cartao: #FFFFFF;
+  --cor-dashboard-borda: #E3EBF0;
+  /* Tema (claro) */
+  --radius: 0.375rem;
+  --background: #FFFFFF; /* branco */
+  --foreground: #221F1F; /* preto */
+  --card: #FFFFFF; /* branco */
+  --card-foreground: #221F1F; /* preto */
+  --popover: #FFFFFF; /* branco */
+  --popover-foreground: #221F1F; /* preto */
+  --primary: #0057A5; /* azul-empresax */
+  --primary-foreground: #FFFFFF; /* branco */
+  --secondary: #F1F2F2; /* cinza.k05 */
+  --secondary-foreground: #221F1F; /* preto */
+  --muted: #F1F2F2; /* cinza.k05 */
+  --muted-foreground: #57585A; /* cinza.k80 */
+  --accent: #E6EEF6; /* azul-10 */
+  --accent-foreground: #0057A5; /* azul-empresax */
+  --destructive: #B83740; /* status.claro.vencida.texto */
+  --destructive-foreground: #FFFFFF; /* branco */
+  --border: #E6E7E8; /* cinza.k10 */
+  --input: #808284; /* cinza.k60 */
+  --ring: #0057A5; /* azul-empresax */
+  --chart-1: #0057A5; /* azul-empresax */
+  --chart-2: #3795BE; /* serie.claro.ceu */
+  --chart-3: #A98C70; /* serie.claro.areia */
+  --chart-4: #B36A8F; /* serie.claro.malva */
+  --chart-5: #1F3A4D; /* serie.claro.petroleo */
+  --chart-6: #4A3B2A; /* serie.claro.cafe */
+  --sidebar: #F1F2F2; /* cinza.k05 */
+  --sidebar-foreground: #221F1F; /* preto */
+  --sidebar-primary: #0057A5; /* azul-empresax */
+  --sidebar-primary-foreground: #FFFFFF; /* branco */
+  --sidebar-accent: #E6EEF6; /* azul-10 */
+  --sidebar-accent-foreground: #0057A5; /* azul-empresax */
+  --sidebar-border: #E6E7E8; /* cinza.k10 */
+  --sidebar-ring: #0057A5; /* azul-empresax */
+  /* Extensões EMPRESAX */
+  --status-vencida: #D84A52; /* status.claro.vencida.grafico */
+  --status-vencida-texto: #B83740; /* status.claro.vencida.texto */
+  --status-vencida-fundo: #F9E2E3; /* status.claro.vencida.fundo */
+  --status-esta-semana: #8A5A00; /* status.claro.esta-semana.grafico */
+  --status-esta-semana-texto: #8A5A00; /* status.claro.esta-semana.texto */
+  --status-esta-semana-fundo: #F5EBD9; /* status.claro.esta-semana.fundo */
+  --status-ate-30: #C2820F; /* status.claro.ate-30.grafico */
+  --status-ate-30-texto: #8A5A00; /* status.claro.ate-30.texto */
+  --status-ate-30-fundo: #F5EBD9; /* status.claro.ate-30.fundo */
+  --status-em-dia: #239874; /* status.claro.em-dia.grafico */
+  --status-em-dia-texto: #17694F; /* status.claro.em-dia.texto */
+  --status-em-dia-fundo: #DCEFE9; /* status.claro.em-dia.fundo */
+  --status-sem-data: #7D8D99; /* status.claro.sem-data.grafico */
+  --status-sem-data-texto: #56697A; /* status.claro.sem-data.texto */
+  --status-sem-data-fundo: #EAEDEF; /* status.claro.sem-data.fundo */
+  --success: #17694F; /* status.claro.em-dia.texto */
+  --success-foreground: #FFFFFF; /* branco */
+  --warning: #8A5A00; /* status.claro.esta-semana.texto */
+  --warning-foreground: #FFFFFF; /* branco */
+  --info: #0057A5; /* azul-empresax */
+  --info-foreground: #FFFFFF; /* branco */
+  --serie-seq-1: #092340; /* serie-seq.claro.1 */
+  --serie-seq-2: #0057A5; /* azul-empresax */
+  --serie-seq-3: #5590CC; /* serie-seq.claro.3 */
+  --serie-seq-4: #A9C6E8; /* serie-seq.claro.4 */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 10px;
+  --radius-full: 9999px;
+  --font-sans: Helvetica, Arial, sans-serif;
+  --font-mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+  --shadow-xs: 0px 1px 2px 0px rgb(34 31 31 / 0.05);
+  --shadow-sm: 0px 1px 3px 0px rgb(34 31 31 / 0.1), 0px 1px 2px -1px rgb(34 31 31 / 0.1);
+  --shadow-md: 0px 4px 6px -1px rgb(34 31 31 / 0.1), 0px 2px 4px -2px rgb(34 31 31 / 0.1);
+}
+
+@media screen {
+  .dark {
+    color-scheme: dark;
+    --background: #17202A; /* escuro.fundo */
+    --foreground: #F1F2F2; /* cinza.k05 */
+    --card: #1F2A36; /* escuro.cartao */
+    --card-foreground: #F1F2F2; /* cinza.k05 */
+    --popover: #1F2A36; /* escuro.cartao */
+    --popover-foreground: #F1F2F2; /* cinza.k05 */
+    --primary: #7FB0EA; /* escuro.azul */
+    --primary-foreground: #17202A; /* escuro.fundo */
+    --secondary: #2A3644; /* escuro.realce */
+    --secondary-foreground: #F1F2F2; /* cinza.k05 */
+    --muted: #2A3644; /* escuro.realce */
+    --muted-foreground: #B4C0CB; /* escuro.texto-secundario */
+    --accent: #112E49; /* escuro.azul-realce */
+    --accent-foreground: #7FB0EA; /* escuro.azul */
+    --destructive: #F29CA0; /* status.escuro.vencida.texto */
+    --destructive-foreground: #17202A; /* escuro.fundo */
+    --border: #3A4756; /* escuro.borda */
+    --input: #7D8A97; /* escuro.input */
+    --ring: #7FB0EA; /* escuro.azul */
+    --chart-1: #6288E3; /* serie.escuro.azul */
+    --chart-2: #63BDE8; /* serie.escuro.ceu */
+    --chart-3: #E6BB91; /* serie.escuro.areia */
+    --chart-4: #BB7196; /* serie.escuro.malva */
+    --chart-5: #C2DCE9; /* serie.escuro.petroleo */
+    --chart-6: #A99C8F; /* serie.escuro.cafe */
+    --sidebar: #1F2A36; /* escuro.cartao */
+    --sidebar-foreground: #F1F2F2; /* cinza.k05 */
+    --sidebar-primary: #7FB0EA; /* escuro.azul */
+    --sidebar-primary-foreground: #17202A; /* escuro.fundo */
+    --sidebar-accent: #112E49; /* escuro.azul-realce */
+    --sidebar-accent-foreground: #7FB0EA; /* escuro.azul */
+    --sidebar-border: #3A4756; /* escuro.borda */
+    --sidebar-ring: #7FB0EA; /* escuro.azul */
+    /* Extensões EMPRESAX */
+    --status-vencida: #C35557; /* status.escuro.vencida.grafico */
+    --status-vencida-texto: #F29CA0; /* status.escuro.vencida.texto */
+    --status-vencida-fundo: #40333D; /* status.escuro.vencida.fundo */
+    --status-esta-semana: #F9D691; /* status.escuro.esta-semana.grafico */
+    --status-esta-semana-texto: #EBC26E; /* status.escuro.esta-semana.texto */
+    --status-esta-semana-fundo: #4B4C48; /* status.escuro.esta-semana.fundo */
+    --status-ate-30: #D4932C; /* status.escuro.ate-30.grafico */
+    --status-ate-30-texto: #EBC26E; /* status.escuro.ate-30.texto */
+    --status-ate-30-fundo: #433F34; /* status.escuro.ate-30.fundo */
+    --status-em-dia: #64B496; /* status.escuro.em-dia.grafico */
+    --status-em-dia-texto: #74D3B0; /* status.escuro.em-dia.texto */
+    --status-em-dia-fundo: #2D4649; /* status.escuro.em-dia.fundo */
+    --status-sem-data: #737F89; /* status.escuro.sem-data.grafico */
+    --status-sem-data-texto: #B9C3CA; /* status.escuro.sem-data.texto */
+    --status-sem-data-fundo: #303B47; /* status.escuro.sem-data.fundo */
+    --success: #74D3B0; /* status.escuro.em-dia.texto */
+    --success-foreground: #17202A; /* escuro.fundo */
+    --warning: #EBC26E; /* status.escuro.esta-semana.texto */
+    --warning-foreground: #17202A; /* escuro.fundo */
+    --info: #7FB0EA; /* escuro.azul */
+    --info-foreground: #17202A; /* escuro.fundo */
+    --serie-seq-1: #D3E3F6; /* serie-seq.escuro.1 */
+    --serie-seq-2: #8DB6E8; /* serie-seq.escuro.2 */
+    --serie-seq-3: #4F82C4; /* serie-seq.escuro.3 */
+    --serie-seq-4: #2D5486; /* serie-seq.escuro.4 */
+  }
+}
+</style><style>
+html{font-size:15px;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--font-sans);color:var(--cor-dashboard-texto);background:var(--cor-dashboard-pagina);line-height:1.5;font-variant-numeric:tabular-nums}
+a{color:var(--cor-azul-empresax)}
+.topo{background:var(--cor-azul-empresax);color:#fff;display:flex;align-items:center;gap:24px;padding:14px 32px;position:sticky;top:0;z-index:10;box-shadow:var(--shadow-md)}
+.topo img{height:46px;width:auto}
+.topo .traco{width:1px;height:40px;background:var(--cor-traco-marca);opacity:.8}
+.topo .area{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;opacity:.9}
+.topo .area b{display:block;font-size:1.05rem;letter-spacing:0;text-transform:none;opacity:1}
+.topo nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.topo nav a{color:#fff;text-decoration:none;font-size:.8rem;padding:6px 10px;border-radius:var(--radius-md);opacity:.85}
+.topo nav a:hover{background:rgb(255 255 255/.12);opacity:1}
+.topo nav a.ativo{background:#fff;color:var(--cor-azul-empresax);opacity:1;font-weight:700}
+.grade{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;max-width:1440px;margin:0 auto;padding:28px 32px 64px}
+.sumario{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;font-size:.82rem;padding-right:8px}
+.sumario h2{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--cor-dashboard-texto-secundario);margin:0 0 8px}
+.sumario a{display:block;text-decoration:none;color:var(--cor-dashboard-texto);padding:4px 8px;border-left:2px solid var(--cor-dashboard-borda)}
+.sumario a.n3{padding-left:20px;color:var(--cor-dashboard-texto-secundario);font-size:.78rem}
+.sumario a:hover{border-left-color:var(--cor-azul-empresax);color:var(--cor-azul-empresax);background:var(--cor-azul-10)}
+main{background:var(--cor-dashboard-cartao);border:1px solid var(--cor-dashboard-borda);border-radius:var(--radius-xl);padding:36px 44px;box-shadow:var(--shadow-xs);min-width:0}
+.cab-doc{border-bottom:3px solid var(--cor-azul-empresax);padding-bottom:16px;margin-bottom:24px}
+.cab-doc .rotulo{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--cor-azul-descritor);font-weight:700}
+.cab-doc h1{font-size:2rem;line-height:1.15;margin:6px 0 0;color:var(--cor-preto)}
+h2{font-size:1.4rem;color:var(--cor-azul-empresax);margin:40px 0 14px;padding-top:8px;border-top:1px solid var(--cor-dashboard-borda);scroll-margin-top:96px}
+h3{font-size:1.1rem;color:var(--cor-preto);margin:28px 0 10px;scroll-margin-top:96px}
+h4{font-size:1rem;margin:20px 0 8px}
+p,ul,ol{margin:0 0 14px;max-width:95ch}
+ul,ol{padding-left:1.4em}
+li+li{margin-top:4px}
+li>ul,li>ol{margin:6px 0 0}
+strong{color:var(--cor-preto)}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--cor-cinza-k05);border:1px solid var(--cor-cinza-k10);border-radius:var(--radius-sm);padding:0 4px;word-break:break-word}
+pre.codigo{background:var(--cor-escuro-fundo);color:#E6EEF6;padding:16px 18px;border-radius:var(--radius-lg);overflow:auto;font-size:.84rem;line-height:1.45;margin:0 0 16px}
+pre.codigo code{background:none;border:0;padding:0;color:inherit}
+.tabela{overflow-x:auto;margin:0 0 18px;border:1px solid var(--cor-dashboard-borda);border-radius:var(--radius-lg)}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th{background:var(--cor-azul-10);color:var(--cor-azul-descritor);text-align:left;font-weight:700;padding:9px 12px;border-bottom:2px solid var(--cor-azul-empresax);position:sticky;top:0;white-space:nowrap}
+td{padding:8px 12px;border-bottom:1px solid var(--cor-dashboard-borda);vertical-align:top}
+tbody tr:nth-child(even) td{background:#FAFCFD}
+tbody tr:hover td{background:var(--cor-azul-10)}
+hr{border:0;border-top:1px solid var(--cor-dashboard-borda);margin:28px 0}
+.nota{border-left:4px solid var(--cor-azul-empresax);background:var(--cor-azul-10);padding:12px 16px;border-radius:0 var(--radius-md) var(--radius-md) 0;margin:0 0 18px;font-size:.9rem}
+.nota p:last-child,.nota ul:last-child{margin-bottom:0}
+.selo{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:var(--radius-full);white-space:nowrap}
+.selo-vencida{background:var(--status-vencida-fundo);color:var(--status-vencida-texto)}
+.selo-ate-30{background:var(--status-ate-30-fundo);color:var(--status-ate-30-texto)}
+.selo-esta-semana{background:var(--status-esta-semana-fundo);color:var(--status-esta-semana-texto)}
+.selo-em-dia{background:var(--status-em-dia-fundo);color:var(--status-em-dia-texto)}
+.diagrama{margin:0 0 18px;padding:16px;border:1px solid var(--cor-dashboard-borda);border-radius:var(--radius-lg);overflow:auto;background:#fff}
+.diagrama pre{margin:0;font-size:.8rem}
+.rodape{max-width:1440px;margin:0 auto;padding:0 32px 32px;font-size:.75rem;color:var(--cor-dashboard-texto-secundario)}
+.confidencial{display:inline-block;background:var(--status-vencida-fundo);color:var(--status-vencida-texto);font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:var(--radius-sm);margin-left:8px}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:8px}
+.cartao{display:block;text-decoration:none;color:inherit;border:1px solid var(--cor-dashboard-borda);border-top:4px solid var(--cor-azul-empresax);border-radius:var(--radius-lg);padding:18px 20px;background:#fff;box-shadow:var(--shadow-xs);transition:box-shadow .15s,transform .15s}
+.cartao:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.cartao .num{font-size:.72rem;font-weight:700;color:var(--cor-azul-descritor);letter-spacing:.1em}
+.cartao h3{margin:6px 0 8px;font-size:1.05rem;color:var(--cor-azul-empresax)}
+.cartao p{margin:0;font-size:.85rem;color:var(--cor-dashboard-texto-secundario)}
+@media (max-width:1000px){.grade{grid-template-columns:1fr}.sumario{position:static;max-height:none}.topo nav{display:none}main{padding:24px}}
+@media print{
+  html{font-size:10pt}body{background:#fff}
+  .topo{position:static;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topo nav,.sumario{display:none}.grade{display:block;padding:0}
+  main{border:0;box-shadow:none;padding:0}
+  th,.selo,.nota,.confidencial{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2,h3{break-after:avoid}tr,pre{break-inside:avoid}
+  @page{size:A4;margin:14mm}
+}
+</style></head>
+<body>
+<header class="topo">
+  <img src="assets/empresax-assinatura-negativa.png" alt="EMPRESAX">
+  <span class="traco"></span>
+  <div class="area">Documentação BI<b>Gerenciamento da Rotina</b></div>
+  <nav><a href="index.html" class="">Início</a><a href="00-resumo-executivo.html" class="">00 · Resumo</a><a href="01-regras-de-negocio.html" class="">01 · Regras</a><a href="02-mapa-fontes-de-dados.html" class="">02 · Mapa</a><a href="03-melhorias-modelo.html" class="">03 · Melhorias</a><a href="04-melhorias-relatorio.html" class="">04 · Melhorias</a><a href="05-briefing-copilot.html" class="">05 · Briefing</a><a href="06-contexto-corporativo.html" class="">06 · Contexto</a><a href="07-otimizacao-consultas.html" class="ativo">07 · Otimizacao</a><a href="q-reconciliacao-2026-02.html" class="">Q · Reconciliação 2026-02</a><a href="q-reconciliacao-2026-11.html" class="">Q · Reconciliação 2026-11</a><a href="q-perfil-2026-12-02.html" class="">Q · Perfil 2026-12</a></nav>
+</header>
+<div class="grade">
+<aside class="sumario"><h2>Nesta página</h2><a class="n2" href="#1-resumo">1. Resumo</a><a class="n2" href="#2-mudanças-por-consulta">2. Mudanças por consulta</a><a class="n3" href="#e1-parâmetro-anoanalise">E1 — Parâmetro AnoAnalise</a><a class="n3" href="#e2e3-consultas-base-por-site-arquivos-pcstech-arquivos-pci">E2/E3 — Consultas-base por site (Arquivos_TIMEPLAN, Arquivos_PCI)</a><a class="n3" href="#e4-remoção-de-checkatpnome-e-medidas-">E4 — Remoção de CheckAtpNome e _Medidas_</a><a class="n3" href="#t1-atp">T1 — ATP</a><a class="n3" href="#t2-dds">T2 — DDS</a><a class="n3" href="#t3-inspeçãodeatividades">T3 — InspeçãodeAtividades</a><a class="n3" href="#t4-tmprodutividade">T4 — TMProdutividade</a><a class="n3" href="#t5-ccfv">T5 — CCFV</a><a class="n3" href="#t6-justificativagerenciamento">T6 — JustificativaGerenciamento</a><a class="n3" href="#t7-treinamento">T7 — Treinamento</a><a class="n3" href="#t8-inovempresaxatitude">T8 — InovEmpresaX/Atitude</a><a class="n3" href="#t9-ferias">T9 — Ferias</a><a class="n3" href="#t10-notificacaopare">T10 — notificacao/pare</a><a class="n2" href="#3-o-que-não-foi-aplicado-documentado-para-decisão">3. O que não foi aplicado (documentado para decisão)</a><a class="n3" href="#31-treinamento-ler-só-o-arquivo-mais-recente-ou-deduplicar">3.1 Treinamento — ler só o arquivo mais recente ou deduplicar</a><a class="n3" href="#32-treinamento-promover-cabeçalho-por-arquivo-antes-de-combi">3.2 Treinamento — promover cabeçalho por arquivo antes de combinar (R5)</a><a class="n3" href="#33-navegação-direta-sharepointcontents-para-justificativa-tr">3.3 Navegação direta (SharePoint.Contents) para Justificativa, Treinamento, CCFV, Inova e PARE</a><a class="n3" href="#34-aba-por-nome-em-justificativagerenciamento">3.4 Aba por nome em JustificativaGerenciamento</a><a class="n3" href="#35-atp-com-sharepointtables-20">3.5 ATP com SharePoint.Tables 2.0</a><a class="n3" href="#36-itens-de-regranegócio-fora-do-escopo">3.6 Itens de regra/negócio (fora do escopo)</a><a class="n2" href="#4-roteiro-de-validação-e-de-medição-antes-depois">4. Roteiro de validação e de medição (antes × depois)</a><a class="n3" href="#a-preparar-o-antes">A. Preparar o &quot;antes&quot;</a><a class="n3" href="#b-medir-igual-no-antes-e-no-depois-projeto-atual">B. Medir (igual no &quot;antes&quot; e no &quot;depois&quot; = projeto atual)</a><a class="n3" href="#c-critério-de-aceite">C. Critério de aceite</a><a class="n3" href="#d-reverter">D. Reverter</a><a class="n3" href="#e-serviço-para-especialista-governanca-não-configurado-aqui">E. Serviço (para especialista-governanca, não configurado aqui)</a><a class="n2" href="#5-arquivos-tocados">5. Arquivos tocados</a></aside>
+<main>
+<div class="cab-doc"><div class="rotulo">Documento 07<span class="confidencial">Uso interno</span></div><h1>07 — Otimização das consultas M (Power Query)</h1></div>
+<p><strong>Data das alterações:</strong> 02/12/2026 · <strong>Registro gravado:</strong> 06/12/2026 <strong>Escopo:</strong> <code>ProjetoPbipGR/Gerenciamento da Rotina.SemanticModel/definition</code> (<code>expressions.tmdl</code>, <code>model.tmdl</code>, <code>tables/*.tmdl</code>, só o bloco <code>source</code> das partições M). <strong>Backup:</strong> <code>_backup/SemanticModel-2026-12-02/</code> (cópia integral da pasta do modelo, com <code>LEIA-ME.txt</code>). <strong>Situação:</strong> gravado por arquivo, com o Desktop fechado. <strong>Ainda não foi validado no Desktop</strong> (ver seção 4).</p>
+<p>Regras seguidas: só desempenho e robustez; nenhuma regra de negócio alterada (metas, DAX, exclusões por nome, CCFV, ATP/AST/RC, filtro de gestores, de-para de aprovador, merges com <code>dResponsavel</code>); nada no relatório; nenhum <code>lineageTag</code>, coluna, medida ou relacionamento alterado (conferido por diff contra o backup: as únicas linhas diferentes estão dentro dos <code>source</code> M, de <code>expressions.tmdl</code> e da anotação <code>PBI_QueryOrder</code> de <code>model.tmdl</code>). Não havia <code>unappliedChanges.json</code> em <code>SemanticModel/.pbi/</code>.</p>
+<p>Validação feita sem o Desktop: verificador de sintaxe M (balanceamento de <code>()[]{}</code>, aspas, vírgula entre passos, todo <code>#&quot;passo&quot;</code> referenciado definido antes, passo final existente) rodado nas 15 consultas M — 0 erros nas consultas alteradas (os únicos alertas são falsos positivos em <code>Feriados</code>, <code>_Medidas</code> e <code>dResponsavel</code>, que não foram tocadas, e aparecem igual no backup). <code>referencia-gerador/validar_pbir.py</code> valida só o relatório (PBIR) e não se aplica.</p>
+<hr>
+<h2 id="1-resumo">1. Resumo</h2>
+<div class="tabela"><table><thead><tr><th>#</th><th>consulta</th><th>o que mudou</th><th>muda número de 2026?</th></tr></thead><tbody><tr><td>E1</td><td><code>AnoAnalise</code> (nova, parâmetro)</td><td><code>2026 meta [IsParameterQuery=true, Type=&quot;Number&quot;, …]</code> em <code>_Auxiliar</code></td><td>Não (vale 2026)</td></tr><tr><td>E2</td><td><code>Arquivos_TIMEPLAN</code> (nova, sem carga)</td><td><code>SharePoint.Files</code> do TIMEPLAN lida em um lugar, só 6 colunas</td><td>Não</td></tr><tr><td>E3</td><td><code>Arquivos_PCI</code> (nova, sem carga)</td><td>idem para o site PCI</td><td>Não</td></tr><tr><td>E4</td><td><code>CheckAtpNome</code>, <code>_Medidas_</code></td><td><strong>removidas</strong> (nenhuma referência no modelo nem no relatório)</td><td>Não</td></tr><tr><td>T1</td><td><code>ATP</code></td><td>sem <code>Table.Sort</code>; filtro <code>Ano = AnoAnalise</code></td><td>Não</td></tr><tr><td>T2</td><td><code>DDS</code></td><td><code>SelectColumns</code> antes de expandir <code>Created By</code>; <code>Ano = AnoAnalise</code></td><td>Não</td></tr><tr><td>T3</td><td><code>InspeçãodeAtividades</code></td><td><code>Ano = AnoAnalise</code></td><td>Não</td></tr><tr><td>T4</td><td><code>TMProdutividade</code></td><td>lista pelo Id (sem filtro por <code>Title</code>); sem os 2 <code>Table.Sort</code>; sem <code>DateTime.Date</code> repetido; <code>Ano = AnoAnalise</code></td><td>Não</td></tr><tr><td>T5</td><td><code>CCFV</code></td><td>base do site; <strong>arquivo mais recente por <code>Date modified</code></strong>; aba <code>Sheet1</code> por nome; colunas por nome; filtro de tipo antes de tipar; <code>Ano = AnoAnalise</code></td><td><strong>Só se</strong> o <code>{0}</code> de hoje não for o export mais recente (ver T5)</td></tr><tr><td>T6</td><td><code>JustificativaGerenciamento</code></td><td>base do site; <strong>arquivo mais recente</strong>; tipos sem a lista fixa de 368 colunas/365 datas</td><td>Não (só se houver 2 arquivos com o mesmo nome)</td></tr><tr><td>T7</td><td><code>Treinamento</code></td><td>só a fonte passa a ser <code>Arquivos_TIMEPLAN</code></td><td>Não</td></tr><tr><td>T8</td><td><code>InovEmpresaX/Atitude</code></td><td>só a fonte passa a ser <code>Arquivos_PCI</code></td><td>Não</td></tr><tr><td>T9</td><td><code>Ferias</code></td><td><code>SharePoint.Contents</code> direto na pasta <code>CONTROLE DE FERIAS</code>; nome do arquivo com <code>AnoAnalise</code>; ordena por <code>Date modified</code></td><td>Não (a consulta já falha hoje — ver T9)</td></tr><tr><td>T10</td><td><code>notificacao/pare</code></td><td>expande só 6 das 33 colunas; filtro de ano logo após a data; sem a coluna <code>Ano</code> criada e descartada</td><td>Não</td></tr></tbody></table></div>
+<p><strong>Não aplicado (e por quê):</strong> seção 3.</p>
+<hr>
+<h2 id="2-mudanças-por-consulta">2. Mudanças por consulta</h2>
+<p>Convenção: "antes" e "depois" mostram só os passos que mudaram. Reverter = copiar o arquivo correspondente de <code>_backup/SemanticModel-2026-12-02/definition/</code> por cima do atual, com o Desktop fechado (ou colar o trecho "antes" no Editor Avançado). Se reverter <code>CCFV</code>, <code>JustificativaGerenciamento</code>, <code>Treinamento</code> ou <code>InovEmpresaX/Atitude</code>, as bases <code>Arquivos_*</code> ficam sem uso (podem ficar; não carregam). Se reverter <strong>tudo</strong>, copiar a pasta inteira (inclui <code>expressions.tmdl</code> e <code>model.tmdl</code>).</p>
+<p>Contagens de referência: script <code>qualidade/scripts/contar_bases_otimizacao.py</code> (só biblioteca padrão; lê <code>contextocorporativo/Bases</code>, inclusive o <code>.xls</code> BIFF do CCFV, e reproduz os filtros do M). As bases locais são exports com data de corte própria — servem de ordem de grandeza. <strong>A conferência que vale é "mesma contagem antes × depois" no Desktop (seção 4).</strong></p>
+<div class="tabela"><table><thead><tr><th>tabela</th><th>base local</th><th>linhas brutas</th><th>esperado após filtros do M (2026)</th></tr></thead><tbody><tr><td><code>DDS</code></td><td>Controle de DDS.xlsx / BD</td><td>736</td><td>352</td></tr><tr><td><code>InspeçãodeAtividades</code></td><td>Inspeção de Atividades.xlsx</td><td>452</td><td>147</td></tr><tr><td><code>Treinamento</code></td><td>Tabela de Treinamentos….xlsx / Export (<strong>1 cópia</strong>)</td><td>75 453</td><td>359 por cópia (o modelo soma as cópias que casarem — ver 3.1)</td></tr><tr><td><code>InovEmpresaX/Atitude</code></td><td>REPORT_INOVEMPRESAX…30-11-2026.xlsx / Sheet1</td><td>4 024</td><td>89</td></tr><tr><td><code>CCFV</code></td><td>safetyincidentselfreport (51).xls / Sheet1</td><td>55 415</td><td>1 674</td></tr><tr><td><code>notificacao/pare</code></td><td>PARE e NOTIFICAÇÃO .xlsx / Export (<em>proxy</em>: não é a tabela do Forms)</td><td>24 665</td><td>18</td></tr><tr><td><code>dResponsavel</code></td><td>dados embutidos</td><td>29 brutas</td><td>27 (e-mails sem duplicata; 1 ID vazio)</td></tr></tbody></table></div>
+<h3 id="e1-parâmetro-anoanalise">E1 — Parâmetro <code>AnoAnalise</code></h3>
+<ul><li><strong>Depois</strong> (<code>expressions.tmdl</code>):</li></ul>
+<pre class="codigo"><code>expression AnoAnalise = 2026 meta [IsParameterQuery=true, Type=&quot;Number&quot;, IsParameterQueryRequired=true]</code></pre>
+<ul><li><strong>Motivo:</strong> o ano estava escrito em 6 filtros e no nome do arquivo de férias (R7/M23). Hoje dá o mesmo resultado; em 2027 basta trocar o valor (Página Inicial › Transformar dados › Editar parâmetros) — os demais pontos de 2027 (feriados, colunas da planilha de justificativa, arquivo de férias novo) continuam pendentes de decisão.</li><li><strong>Risco:</strong> baixo. <code>[Ano]</code> é <code>Int64.Type</code> e o parâmetro é número; <code>2026 = 2026</code> é verdadeiro. Parâmetro não dispara <code>Formula.Firewall</code>.</li><li><strong>Conferir:</strong> o parâmetro aparece no grupo <code>_Auxiliar</code> com valor 2026.</li></ul>
+<h3 id="e2e3-consultas-base-por-site-arquivos-pcstech-arquivos-pci">E2/E3 — Consultas-base por site (<code>Arquivos_TIMEPLAN</code>, <code>Arquivos_PCI</code>)</h3>
+<ul><li><strong>Depois</strong> (igual para PCI, com a URL do PCI; sem carga):</li></ul>
+<pre class="codigo"><code>Fonte = SharePoint.Files(&quot;https://contoso.sharepoint.com/teams/TIMEPLAN/&quot;, [ApiVersion = 15]),
+#&quot;Colunas Selecionadas&quot; = Table.SelectColumns(Fonte, {&quot;Content&quot;, &quot;Name&quot;, &quot;Extension&quot;, &quot;Date created&quot;, &quot;Date modified&quot;, &quot;Folder Path&quot;})</code></pre>
+<ul><li><strong>Motivo:</strong> a URL e a credencial ficam em um lugar só; <code>Justificativa</code> e <code>Treinamento</code> (TIMEPLAN) e <code>CCFV</code> e <code>Inova</code> (PCI) passam a referenciá-las. URL <strong>idêntica</strong> à anterior (com a barra final no TIMEPLAN), para usar a mesma credencial já gravada.</li><li><strong>Ganho esperado:</strong> <em>a medir</em>. Cada tabela carregada avalia a sua cópia da consulta-base; <code>Table.Buffer</code> não atravessa consultas. O ganho vem do cache de respostas do Power Query na mesma atualização (quando reaproveita a listagem) e da manutenção. O ganho certo está em T9 (uma varredura do site a menos) e nos passos removidos.</li><li><strong>Risco:</strong> baixo. As consultas que referenciam a base e também <code>dResponsavel</code> (<code>CCFV</code>, <code>Inova</code>) não acessam fonte diretamente (o <code>Excel.Workbook</code> lê o binário vindo da base), e <code>dResponsavel</code> não tem fonte externa — não há combinação entre fontes, logo não deve haver <code>Formula.Firewall</code>. Se aparecer, reverter a tabela afetada para o trecho "antes" (fonte direta) e registrar.</li><li><strong>Reverter:</strong> trocar <code>Fonte = Arquivos_PCI</code> / <code>Arquivos_TIMEPLAN</code> pela linha <code>SharePoint.Files(…)</code> original.</li></ul>
+<h3 id="e4-remoção-de-checkatpnome-e-medidas-">E4 — Remoção de <code>CheckAtpNome</code> e <code>_Medidas_</code></h3>
+<ul><li><strong>Antes:</strong> <code>CheckAtpNome</code> (mesmo conteúdo de <code>&#x27;CheckAtpNome (2)&#x27;</code>, 18 linhas) e <code>_Medidas_</code> (tabela vazia) em <code>expressions.tmdl</code>.</li><li><strong>Conferência de uso:</strong> busca em todo <code>ProjetoPbipGR</code> (modelo e relatório): nenhuma referência. <code>ATP</code> usa só <code>#&quot;CheckAtpNome (2)&quot;</code> (o texto <code>&quot;CheckAtpNome&quot;</code> que aparece em <code>ATP</code> é o <strong>nome da coluna</strong> criada pelo <code>NestedJoin</code>, não a consulta). <code>&#x27;CheckAtpNome (2)&#x27;</code> foi mantida sem alteração. <code>PBI_QueryOrder</code> em <code>model.tmdl</code> atualizado (sem as duas; com <code>AnoAnalise</code> e as bases no início).</li><li><strong>Reverter:</strong> recolocar os dois blocos a partir de <code>_backup/…/definition/expressions.tmdl</code>.</li></ul>
+<h3 id="t1-atp">T1 — <code>ATP</code></h3>
+<ul><li><strong>Antes:</strong></li></ul>
+<pre class="codigo"><code>#&quot;Linhas Classificadas&quot; = Table.Sort(#&quot;Colunas Renomeadas&quot;,{{&quot;Modified&quot;, Order.Descending}}),
+#&quot;Tipo Alterado&quot; = Table.TransformColumnTypes(#&quot;Linhas Classificadas&quot;,{{&quot;Modified&quot;, type date}}),
+...
+#&quot;Linhas Filtradas&quot; = Table.SelectRows(#&quot;Ano Inserido&quot;, each ([Ano] = 2026))</code></pre>
+<ul><li><strong>Depois:</strong></li></ul>
+<pre class="codigo"><code>#&quot;Tipo Alterado&quot; = Table.TransformColumnTypes(#&quot;Colunas Renomeadas&quot;,{{&quot;Modified&quot;, type date}}),
+...
+#&quot;Linhas Filtradas&quot; = Table.SelectRows(#&quot;Ano Inserido&quot;, each ([Ano] = AnoAnalise))</code></pre>
+<ul><li><strong>Motivo:</strong> ordenar antes de carregar não tem efeito no modelo (VertiPaq não guarda ordem) e obriga a materializar a lista inteira (R16).</li><li><strong>Não mudado:</strong> conector <code>SharePoint.Tables</code> 1.0 (<code>Implementation=null</code>) — trocar para 2.0 muda o formato de <code>Author</code> e exige teste lado a lado (R2); merge com <code>&#x27;CheckAtpNome (2)&#x27;</code> (de-para é regra de negócio; chaves sem duplicata, então não multiplica linhas).</li><li><strong>Conferir:</strong> <code>COUNTROWS(ATP)</code> igual antes × depois; <code>Dcalendario</code> continua 01/01/2026–31/12/2026.</li></ul>
+<h3 id="t2-dds">T2 — <code>DDS</code></h3>
+<ul><li><strong>Antes:</strong> <code>ExpandListColumn</code> e <code>ExpandRecordColumn</code> sobre a lista com todas as colunas, depois <code>SelectColumns({&quot;email&quot;, …})</code>.</li><li><strong>Depois:</strong></li></ul>
+<pre class="codigo"><code>#&quot;Outras Colunas Removidas&quot; = Table.SelectColumns(#&quot;346e3ec5-202f-5ba6-a5c2-d4bffe3f6517&quot;,{&quot;Created By&quot;, &quot;DATA DO DDS&quot;, &quot;CONTRATADA&quot;, &quot;CONTRATO&quot;, &quot;DIRETORIA&quot;, &quot;TAREFA&quot;, &quot;TEMA DO DDS COM FOCO NA TARD DO DIA&quot;, &quot;OBSERVAÇÃO&quot;}),
+#&quot;Created By Expandido&quot; = Table.ExpandListColumn(#&quot;Outras Colunas Removidas&quot;, &quot;Created By&quot;),
+#&quot;Created By Expandido1&quot; = Table.ExpandRecordColumn(#&quot;Created By Expandido&quot;, &quot;Created By&quot;, {&quot;email&quot;}, {&quot;email&quot;}),</code></pre>
+<ul><li><strong>Motivo:</strong> selecionar colunas cedo. Mesmo número de linhas (a expansão da lista depende só de <code>Created By</code>) e mesma ordem de colunas (<code>email</code> fica na posição de <code>Created By</code>, a 1ª).</li><li><strong>Conferir:</strong> <code>COUNTROWS(DDS)</code> igual; referência local ≈ 352.</li></ul>
+<h3 id="t3-inspeçãodeatividades">T3 — <code>InspeçãodeAtividades</code></h3>
+<ul><li>Só <code>each ([Ano] = AnoAnalise)</code>. Já selecionava colunas cedo. Referência local ≈ 147.</li></ul>
+<h3 id="t4-tmprodutividade">T4 — <code>TMProdutividade</code></h3>
+<ul><li><strong>Antes:</strong> <code>Table.SelectRows(Fonte, each Text.Contains([Title], &quot;Produtividade&quot;))</code> → item pelo Id → <code>Table.Sort(… &quot;Created&quot;)</code> → … → <code>Table.Sort(… &quot;Data de Inicio&quot;)</code> → renomeia → <code>DateTime.Date</code> de novo em <code>Data</code>.</li><li><strong>Depois:</strong></li></ul>
+<pre class="codigo"><code>#&quot;4c2ae453-a896-5f31-a02d-92a5547dd096&quot; = Fonte{[Id=&quot;4c2ae453-a896-5f31-a02d-92a5547dd096&quot;]}[Items],
+#&quot;Outras Colunas Removidas1&quot; = Table.SelectColumns(#&quot;4c2ae453-a896-5f31-a02d-92a5547dd096&quot;,{&quot;Descrição da Atividade&quot;, &quot;Data de Inicio&quot;, &quot;Created By&quot;}),
+... expansões, DateTime.Date (uma vez), renomeia, Ano ...
+#&quot;Linhas Filtradas&quot; = Table.SelectRows(#&quot;Ano Inserido&quot;, each ([Ano] = AnoAnalise))</code></pre>
+<ul><li><strong>Motivo:</strong> o Id já identifica a lista (o filtro por título só criava um ponto de quebra se a lista fosse renomeada); 2 ordenações sem efeito; segundo <code>DateTime.Date</code> sobre uma data é idempotente.</li><li><strong>Conferir:</strong> <code>COUNTROWS(TMProdutividade)</code> igual e <code>[TemposeMovimentos]</code> igual.</li></ul>
+<h3 id="t5-ccfv">T5 — <code>CCFV</code></h3>
+<ul><li><strong>Antes:</strong></li></ul>
+<pre class="codigo"><code>Fonte = SharePoint.Files(&quot;https://contoso.sharepoint.com/teams/SITEPLANEJAMENTO&quot;, [ApiVersion = 15]),
+#&quot;Linhas Filtradas&quot; = Table.SelectRows(Fonte, each Text.Contains([Name], &quot;safetyincidentselfreport&quot;)),
+...
+Data = #&quot;Conteudo Expandido&quot;{0}[Data],
+#&quot;Colunas Removidas&quot; = Table.RemoveColumns(Data,{&quot;Column1&quot;, &quot;Column5&quot;, &quot;Column8&quot;, &quot;Column9&quot;}),
+#&quot;Cabeçalhos Promovidos&quot; = Table.PromoteHeaders(#&quot;Colunas Removidas&quot;, [PromoteAllScalars=true]),
+#&quot;Tipo Alterado&quot; = ...,
+#&quot;Linhas Filtradas1&quot; = Table.SelectRows(#&quot;Tipo Alterado&quot;, each ([Event Report Type] = &quot;CCFV - Critical Control Field Verification&quot;)),</code></pre>
+<ul><li><strong>Depois:</strong></li></ul>
+<pre class="codigo"><code>Fonte = Arquivos_PCI,
+#&quot;Linhas Filtradas&quot; = Table.SelectRows(Fonte, each Text.Contains([Name], &quot;safetyincidentselfreport&quot;) and not Text.StartsWith([Name], &quot;~$&quot;)),
+#&quot;Arquivo Mais Recente&quot; = Table.FirstN(Table.Sort(#&quot;Linhas Filtradas&quot;, {{&quot;Date modified&quot;, Order.Descending}}), 1),
+Livro = Excel.Workbook(#&quot;Arquivo Mais Recente&quot;{0}[Content]),
+Data = Livro{[Item = &quot;Sheet1&quot;, Kind = &quot;Sheet&quot;]}[Data],
+#&quot;Cabeçalhos Promovidos&quot; = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+#&quot;Colunas Selecionadas&quot; = Table.SelectColumns(#&quot;Cabeçalhos Promovidos&quot;, {&quot;Entity&quot;, &quot;Description of Activity&quot;, &quot;CreatedBy&quot;, &quot;DateOccurred&quot;, &quot;Event Report Type&quot;}),
+#&quot;Linhas Filtradas1&quot; = Table.SelectRows(#&quot;Colunas Selecionadas&quot;, each ([Event Report Type] = &quot;CCFV - Critical Control Field Verification&quot;)),
+#&quot;Tipo Alterado&quot; = Table.TransformColumnTypes(#&quot;Linhas Filtradas1&quot;, {...mesmos 5 tipos...}),
+... minúsculas, merge com dResponsavel, Email &lt;&gt; null (inalterados) ...
+#&quot;Linhas Filtradas3&quot; = Table.SelectRows(#&quot;Ano Inserido&quot;, each ([Ano] = AnoAnalise))</code></pre>
+<ul><li><strong>Motivo:</strong> os exports se acumulam no site (<code>(50)</code> de 01/12 e <code>(51)</code> de 02/12) e o <code>{0}</code> pegava o primeiro da listagem, não o mais recente (R3). O <code>.xls</code> local <code>(51)</code> foi lido (cabeçalho: <code>SelfReportingNumber, Entity, Description of Activity, CreatedBy, Person Reporting, DateOccurred, Event Report Type, Contractor Location, Contractor Company</code>; uma aba, <code>Sheet1</code>): as colunas removidas por posição (1, 5, 8, 9) são exatamente <code>SelfReportingNumber</code>, <code>Person Reporting</code>, <code>Contractor Location</code>, <code>Contractor Company</code>, então selecionar as 5 por nome dá a mesma tabela. Filtrar o tipo antes de tipar evita converter datas de linhas descartadas. <code>~$</code> exclui arquivo de bloqueio do Excel.</li><li><strong>Risco / pode mudar número:</strong> se hoje o <code>{0}</code> cai no <code>(50)</code> (ou em outra cópia antiga), o CCFV de 2026 passa a refletir o <code>(51)</code> — o export <strong>correto</strong>. Não é mudança de regra (filtro, merge e ano iguais), mas pode mudar o valor exibido. Se a aba deixar de se chamar <code>Sheet1</code> ou uma das 5 colunas sumir, a atualização falha com mensagem clara (antes trocava a fonte em silêncio). A última avaliação salva já era <code>Exception</code> (R8) — conferir se o erro some.</li><li><strong>Conferir:</strong> no Editor, passo <code>#&quot;Arquivo Mais Recente&quot;</code>: deve ser <code>safetyincidentselfreport (51).xls</code> (ou o mais novo). Linhas: referência local com o <code>(51)</code> ≈ <strong>1 674</strong>. Anotar também qual arquivo o "antes" usava (no backup, passo <code>Conteudo Expandido</code>, coluna <code>Name</code> da 1ª linha) — se for o mesmo, a contagem tem de ser idêntica.</li><li><strong>Reverter:</strong> colar o trecho "antes" (ou copiar <code>CCFV.tmdl</code> do backup).</li></ul>
+<h3 id="t6-justificativagerenciamento">T6 — <code>JustificativaGerenciamento</code></h3>
+<ul><li><strong>Antes:</strong> <code>SharePoint.Files</code> do site → <code>StartsWith</code> + igual ao nome → <code>{0}[Data]</code> → <code>TransformColumnTypes</code> com <code>Column2…Column369</code> → <code>PromoteHeaders</code> → <code>TransformColumnTypes</code> com <code>Área</code>, <code>Função</code>, <code>Email</code> e as 365 datas <code>&quot;01/01/2026&quot;…&quot;31/12/2026&quot;</code> → <code>UnpivotOtherColumns</code> → <code>Data</code> = date.</li><li><strong>Depois:</strong></li></ul>
+<pre class="codigo"><code>Fonte = Arquivos_TIMEPLAN,
+#&quot;Linhas Filtradas2&quot; = Table.SelectRows(Fonte, each ([Name] = &quot;Gerenciamento da Rotina.xlsx&quot;)),
+#&quot;Arquivo Mais Recente&quot; = Table.FirstN(Table.Sort(#&quot;Linhas Filtradas2&quot;, {{&quot;Date modified&quot;, Order.Descending}}), 1),
+Livro = Excel.Workbook(#&quot;Arquivo Mais Recente&quot;{0}[Content]),
+Data = Livro{0}[Data],
+#&quot;Colunas Removidas&quot; = Table.RemoveColumns(Data,{&quot;Column1&quot;}),
+#&quot;Tipo Alterado&quot; = Table.TransformColumnTypes(#&quot;Colunas Removidas&quot;, List.Transform(Table.ColumnNames(#&quot;Colunas Removidas&quot;), each {_, type text})),
+#&quot;Cabeçalhos Promovidos&quot; = Table.PromoteHeaders(#&quot;Tipo Alterado&quot;, [PromoteAllScalars=true]),
+#&quot;Outras Colunas Não Dinâmicas&quot; = Table.UnpivotOtherColumns(#&quot;Cabeçalhos Promovidos&quot;, {&quot;Área&quot;, &quot;Função&quot;, &quot;Email&quot;}, &quot;Data&quot;, &quot;Valor&quot;),
+#&quot;Tipo Alterado2&quot; = Table.TransformColumnTypes(#&quot;Outras Colunas Não Dinâmicas&quot;,{{&quot;Área&quot;, type text}, {&quot;Função&quot;, type text}, {&quot;Email&quot;, type text}, {&quot;Data&quot;, type date}, {&quot;Valor&quot;, type text}})</code></pre>
+<ul><li><strong>Motivo:</strong> (a) a tipagem por lista fixa quebra em 2027 e se a planilha ganhar/perder uma coluna (R6/M24); a versão dinâmica tipa <strong>as mesmas colunas como texto antes de promover</strong> — por isso os cabeçalhos continuam virando <code>&quot;01/01/2026&quot;</code> como antes; o segundo <code>TransformColumnTypes</code> (texto → texto) era redundante e saiu; tipos finais explícitos. (b) arquivo mais recente em vez de <code>{0}</code>. O objeto do livro continua <code>{0}</code> (o nome da aba não aparece no código e não há cópia local para confirmar — ver 3.4).</li><li><strong>Risco:</strong> baixo. Muda número só se existir mais de um "Gerenciamento da Rotina.xlsx" no site (aí passa a valer o mais recente). O <code>UnpivotOtherColumns</code> continua descartando células vazias, como antes.</li><li><strong>Conferir:</strong> <code>COUNTROWS(JustificativaGerenciamento)</code> igual antes × depois; <code>[Data Inicio]</code> = 01/01/2026 e <code>[Data Fim]</code> ≤ 31/12/2026; passo <code>#&quot;Arquivo Mais Recente&quot;</code> mostra 1 linha. Sem base local para contagem absoluta.</li></ul>
+<h3 id="t7-treinamento">T7 — <code>Treinamento</code></h3>
+<ul><li><strong>Antes:</strong> <code>Fonte = SharePoint.Files(&quot;https://contoso.sharepoint.com/teams/TIMEPLAN/&quot;, [ApiVersion = 15]),</code></li><li><strong>Depois:</strong> <code>Fonte = Arquivos_TIMEPLAN,</code> — <strong>todo o resto igual</strong> (inclusive combinar todas as cópias e promover cabeçalho uma vez).</li><li><strong>Conferir:</strong> <code>COUNTROWS(Treinamento)</code> idêntico (mesma listagem, mesma ordem de arquivos). Referência: 359 linhas por cópia no arquivo local; com 3 cópias o total tende a ~3×.</li></ul>
+<h3 id="t8-inovempresaxatitude">T8 — <code>InovEmpresaX/Atitude</code></h3>
+<ul><li><strong>Antes:</strong> <code>Fonte = SharePoint.Files(&quot;https://contoso.sharepoint.com/teams/SITEPLANEJAMENTO&quot;, [ApiVersion = 15]),</code></li><li><strong>Depois:</strong> <code>Fonte = Arquivos_PCI,</code> — resto igual (já escolhia o mais recente por <code>Date created</code>).</li><li><strong>Conferir:</strong> <code>COUNTROWS(&#x27;InovEmpresaX/Atitude&#x27;)</code> igual; referência local (export até 30/11) ≈ 89.</li></ul>
+<h3 id="t9-ferias">T9 — <code>Ferias</code></h3>
+<ul><li><strong>Antes:</strong> <code>SharePoint.Files</code> do site inteiro → nome contém <code>&quot;Controle de férias PC&amp;S 2026&quot;</code> → <code>[Folder Path] = &quot;https://…/Shared Documents/PC&amp;S REF/02. Planejamento/DMS/Construção - Painel de Gestão/1º Fase/Base de Dados/CONTROLE DE FERIAS/&quot;</code> → …</li><li><strong>Depois:</strong></li></ul>
+<pre class="codigo"><code>Fonte = SharePoint.Contents(&quot;https://contoso.sharepoint.com/teams/TIMEPLAN/&quot;, [ApiVersion = 15]),
+Pasta = List.Accumulate({&quot;Shared Documents&quot;, &quot;PC&amp;S REF&quot;, &quot;02. Planejamento&quot;, &quot;DMS&quot;, &quot;Construção - Painel de Gestão&quot;, &quot;1º Fase&quot;, &quot;Base de Dados&quot;, &quot;CONTROLE DE FERIAS&quot;}, Fonte, (t, s) =&gt; t{[Name = s]}[Content]),
+#&quot;Linhas Filtradas&quot; = Table.SelectRows(Pasta, each Text.Contains([Name], &quot;Controle de férias PC&amp;S &quot; &amp; Text.From(AnoAnalise)) and Value.Is([Content], type binary)),
+#&quot;Arquivos Ordenados&quot; = Table.Sort(#&quot;Linhas Filtradas&quot;, {{&quot;Date modified&quot;, Order.Descending}}),
+#&quot;Personalização Adicionada&quot; = Table.AddColumn(#&quot;Arquivos Ordenados&quot;, &quot;Conteudo&quot;, each Excel.Workbook([Content])),
+... aba &quot;Férias&quot;, {0}, cabeçalho, tipos, erros → null, Text.Proper (inalterados)</code></pre>
+<ul><li><strong>Motivo:</strong> é a única consulta com a pasta exata no código; navegar direto evita listar o site TIMEPLAN inteiro (R1/M31) — uma das 3 varreduras do site some. <code>Value.Is(…, type binary)</code> reproduz o "só arquivos desta pasta" (subpastas ficam de fora, como no filtro de <code>Folder Path</code> exato). Se houver 2 cópias <strong>na mesma pasta</strong>, fica a mais recente que tenha a aba <code>Férias</code> (antes: a primeira da listagem).</li><li><strong>Achado importante (não corrigido):</strong> a base local <code>Controle de férias PC&amp;S 2026.xlsx</code>, aba <code>Férias</code>, tem 1ª linha de título (<code>Controle de Férias PC&amp;S - 2026</code>) e colunas <code>Célula, ID, Nome, Cargo, Saída, Dias, Retorno, Janeiro…</code> — <strong>não</strong> <code>Nome, Cargo, Centro operacional, Status, Cenário, Início, Dias, Fim</code>, que o M tipa. Isso explica <code>PBI_ResultType = Exception</code> (R8): a consulta provavelmente falha hoje (<code>Tipo Alterado</code> não acha <code>Centro operacional</code>). Ajustar a leitura ao novo layout muda o conteúdo da tabela e o <code>%Ferias</code> → decisão do dono do processo (qual cópia é a oficial e o que medir).</li><li><strong>Risco:</strong> médio-baixo. (a) Nome da biblioteca: <code>SharePoint.Contents</code> mostra a biblioteca pelo nome de URL <code>Shared Documents</code> (o mesmo que aparece no <code>Folder Path</code> antigo); se o Desktop acusar "chave não encontrada" num segmento, conferir o nome exato no navegador do passo <code>Fonte</code>. (b) Mesma URL e credencial do site.</li><li><strong>Conferir:</strong> passo <code>Pasta</code> lista o conteúdo de <code>CONTROLE DE FERIAS</code>; <code>#&quot;Arquivos Ordenados&quot;</code> mostra o(s) arquivo(s) e a data; o erro final deve ser <strong>o mesmo de antes</strong>. Se a consulta antiga <strong>não</strong> falhar no Desktop, comparar <code>COUNTROWS(Ferias)</code> (referência local: ~80 linhas brutas na aba).</li><li><strong>Reverter:</strong> copiar <code>Ferias.tmdl</code> do backup.</li></ul>
+<h3 id="t10-notificacaopare">T10 — <code>notificacao/pare</code></h3>
+<ul><li><strong>Antes:</strong> expandia as 33 colunas do <code>OfficeForms.Table</code> (renomeando a coluna <code>Data</code> do formulário para <code>Data.1</code>), criava <code>Ano</code> (descartado pelo <code>SelectColumns</code> seguinte), fazia 5 <code>ReplaceValue</code> + <code>Trim</code> + <code>Clean</code> em todas as linhas e só então filtrava <code>Ano = 2026</code>.</li><li><strong>Depois:</strong></li></ul>
+<pre class="codigo"><code>#&quot;Data Expandido&quot; = Table.ExpandTableColumn(#&quot;Outras Colunas Removidas1&quot;, &quot;Data&quot;, {&quot;Start time&quot;, &quot;ID1&quot;, &quot;Nome&quot;, &quot;Contratada - Observador&quot;, &quot;Perigo de Fatalidade&quot;, &quot;Ferramenta&quot;}, {&quot;Start time&quot;, &quot;ID1&quot;, &quot;Nome&quot;, &quot;Contratada - Observador&quot;, &quot;Perigo de Fatalidade&quot;, &quot;Ferramenta&quot;}),
+... renomeia Start time → Data; datetime en-US; DateTime.Date ...
+#&quot;Outras Colunas Removidas&quot; = Table.SelectColumns(#&quot;Data Extraída&quot;,{&quot;ID1&quot;, &quot;Nome&quot;, &quot;Contratada - Observador&quot;, &quot;Data&quot;, &quot;Perigo de Fatalidade&quot;, &quot;Ferramenta&quot;}),
+#&quot;Linhas Filtradas&quot; = Table.SelectRows(#&quot;Outras Colunas Removidas&quot;, each Date.Year([Data]) = AnoAnalise),
+... 5 ReplaceValue, Trim, Clean, ID1 texto, Ano (inalterados) ...
+#&quot;Consultas Mescladas&quot; = Table.NestedJoin(#&quot;Ano Inserido1&quot;, {&quot;ID1&quot;}, dResponsavel, {&quot;ID&quot;}, &quot;dResponsavel&quot;, JoinKind.LeftOuter),</code></pre>
+<ul><li><strong>Motivo:</strong> expandir e limpar só o que é usado; filtrar o ano antes das substituições de texto (as substituições só mexem em <code>Contratada</code>, então a ordem não altera o resultado; <code>Date.Year(null) = 2026</code> é falso como antes).</li><li><strong>Não mudado:</strong> de-para de contratadas, merge por <code>ID1</code> (inclusive o risco M22 de ID vazio) e <code>SharePoint.Files</code> do site EHS (pasta do arquivo não está no código; só uma consulta usa esse site).</li><li><strong>Conferir:</strong> <code>COUNTROWS(&#x27;notificacao/pare&#x27;)</code>, <code>[InspecaoPARE]</code> e <code>[InspecaoNOTIFICACAO]</code> iguais.</li></ul>
+<hr>
+<h2 id="3-o-que-não-foi-aplicado-documentado-para-decisão">3. O que não foi aplicado (documentado para decisão)</h2>
+<h3 id="31-treinamento-ler-só-o-arquivo-mais-recente-ou-deduplicar">3.1 <code>Treinamento</code> — ler só o arquivo mais recente ou deduplicar</h3>
+<p>Hoje o M combina <strong>todas</strong> as cópias de "…Perto do Vencimento…" em pastas com <code>TREINAMENTOS</code> (há 3: 02/07, "(3)" de 30/09 e 03/11). Cada cópia local tem ~359 linhas dos 3 gestores; ler só a mais recente (ou <code>Table.Distinct</code>) <strong>muda a contagem</strong> (cai para ~1/3) e todas as medidas de treinamento (<code>Vencidos</code>, <code>OK</code>, <code>%Treinamento</code>…). Pela regra, <strong>não aplicado</strong>. M pronto para quando o dono decidir (entrada de <code>#&quot;Personalização Adicionada&quot;</code>):</p>
+<pre class="codigo"><code>#&quot;Arquivo Mais Recente&quot; = Table.FirstN(Table.Sort(#&quot;Linhas Filtradas1&quot;, {{&quot;Date modified&quot;, Order.Descending}}), 1),</code></pre>
+<h3 id="32-treinamento-promover-cabeçalho-por-arquivo-antes-de-combi">3.2 <code>Treinamento</code> — promover cabeçalho por arquivo antes de combinar (R5)</h3>
+<p>Com cabeçalho único, as linhas de cabeçalho das cópias 2 e 3 viram dado, mas são descartadas pelo filtro de <code>Gestor</code> (valor "Gestor") — por isso não aparecem hoje. Porém o alinhamento é <strong>por posição</strong>: no export local, <code>Metodologia</code> está na 8ª coluna, antes de <code>Realização</code>; se as 3 cópias não tiverem a mesma ordem de colunas, hoje há colunas trocadas e promover por arquivo <strong>corrigiria valores</strong> — logo pode mudar números. Não aplicado. Teste sugerido: no Editor, ver o cabeçalho de cada cópia (<code>#&quot;Linhas Filtradas2&quot;</code>, clicar em cada <code>Data</code>). Se forem idênticos, a troca é segura:</p>
+<pre class="codigo"><code>#&quot;Promovidos&quot; = Table.TransformColumns(#&quot;Linhas Filtradas2&quot;, {{&quot;Data&quot;, each Table.PromoteHeaders(_, [PromoteAllScalars=true])}}),
+#&quot;Combinado&quot; = Table.Combine(#&quot;Promovidos&quot;[Data]),
+#&quot;Colunas&quot; = Table.SelectColumns(#&quot;Combinado&quot;, {&quot;ID&quot;, &quot;Colaborador&quot;, &quot;Centro de Custo&quot;, &quot;Escala&quot;, &quot;Cargo&quot;, &quot;Gestor&quot;, &quot;Treinamentos&quot;, &quot;Realização&quot;, &quot;Dia, Mês e Ano&quot;, &quot;Situação&quot;, &quot;Diretoria&quot;, &quot;Gerência&quot;, &quot;Departamento&quot;, &quot;Metodologia&quot;, &quot;Classificação&quot;, &quot;Elegível&quot;}, MissingField.UseNull),</code></pre>
+<h3 id="33-navegação-direta-sharepointcontents-para-justificativa-tr">3.3 Navegação direta (<code>SharePoint.Contents</code>) para Justificativa, Treinamento, CCFV, Inova e PARE</h3>
+<p>O código não traz a pasta desses arquivos (só nome ou "contém"). Sem a pasta, <code>SharePoint.Contents</code> não é possível sem adivinhar. <strong>Próximo passo de maior ganho:</strong> no Desktop, abrir <code>Arquivos_TIMEPLAN</code>/<code>Arquivos_PCI</code>, filtrar pelo nome e copiar o <code>Folder Path</code> de cada arquivo; com isso, cada consulta passa ao padrão de T9 e as bases <code>Arquivos_*</code> podem sair (o site deixa de ser listado inteiro).</p>
+<h3 id="34-aba-por-nome-em-justificativagerenciamento">3.4 Aba por nome em <code>JustificativaGerenciamento</code></h3>
+<p>O <code>{0}</code> foi mantido porque o nome da aba/tabela de "Gerenciamento da Rotina.xlsx" não aparece no código e não há cópia local. Ao abrir no Desktop, ver no passo <code>Livro</code> a coluna <code>Item</code>/<code>Kind</code> da linha 0 e trocar por <code>Livro{[Item = &quot;&lt;nome&gt;&quot;, Kind = &quot;Sheet&quot;]}[Data]</code>.</p>
+<h3 id="35-atp-com-sharepointtables-20">3.5 <code>ATP</code> com <code>SharePoint.Tables</code> 2.0</h3>
+<p>Não alterado (orientação: na dúvida, não mudar ATP). O 1.0 devolve <code>Author</code> como registro; o 2.0 devolveria <code>Created By</code> como lista — exige reescrever a expansão e comparar linhas lado a lado.</p>
+<h3 id="36-itens-de-regranegócio-fora-do-escopo">3.6 Itens de regra/negócio (fora do escopo)</h3>
+<p>Layout novo da planilha de férias (T9), M22 (ID vazio em <code>dResponsavel</code>), colunas sem uso (M32 — exige confirmação de uso), <code>Table.NestedJoin</code> com <code>dResponsavel</code>/<code>CheckAtpNome (2)</code> (tabelas de 18–27 linhas: custo desprezível; trocar por <code>List.Contains</code> mudaria a semântica se houvesse chave duplicada), data/hora automática (R11), feriados 2027.</p>
+<hr>
+<h2 id="4-roteiro-de-validação-e-de-medição-antes-depois">4. Roteiro de validação e de medição (antes × depois)</h2>
+<p>Pré-requisito: Desktop fechado ao copiar pastas; caminhos curtos (limite de 260 caracteres).</p>
+<h3 id="a-preparar-o-antes">A. Preparar o "antes"</h3>
+<ol><li>Copiar <code>ProjetoPbipGR</code> inteiro para <code>C:\pbi\gr-antes\</code> (caminho curto).</li><li>Em <code>C:\pbi\gr-antes\</code>, substituir o conteúdo de <code>Gerenciamento da Rotina.SemanticModel\</code> pelo de <code>_backup\SemanticModel-2026-12-02\</code> (sem o <code>LEIA-ME.txt</code>).</li></ol>
+<h3 id="b-medir-igual-no-antes-e-no-depois-projeto-atual">B. Medir (igual no "antes" e no "depois" = projeto atual)</h3>
+<ol><li>Abrir o <code>.pbip</code>. Fechar outros programas pesados; mesma rede nas duas medições.</li><li>Página Inicial › Transformar dados › Ferramentas › <strong>Iniciar diagnóstico</strong>; voltar e clicar <strong>Atualizar</strong>; ao terminar, <strong>Parar diagnóstico</strong>. Anotar também o tempo de relógio do "Atualizar" (do clique até sumir a janela de carga).</li><li>Repetir a atualização mais 2 vezes (3 no total) e usar a <strong>mediana</strong>. Anotar quais tabelas falharam (esperado nos dois: <code>Ferias</code>, se o layout novo da planilha estiver em uso).</li><li>Guardar os CSV do diagnóstico em <code>performance/dados/2026-12-DD-atualizacao-antes/</code> e <code>…-depois/</code> (pasta a criar). Leitura: somar a duração por consulta, contar quantas vezes aparece a listagem de cada site e o download de cada arquivo.</li><li>Na <strong>Exibição de consulta DAX</strong>, rodar e salvar o resultado:</li></ol>
+<pre class="codigo"><code>EVALUATE
+UNION (
+    ROW ( &quot;Tabela&quot;, &quot;ATP&quot;, &quot;Linhas&quot;, COUNTROWS ( ATP ) ),
+    ROW ( &quot;Tabela&quot;, &quot;DDS&quot;, &quot;Linhas&quot;, COUNTROWS ( DDS ) ),
+    ROW ( &quot;Tabela&quot;, &quot;InspeçãodeAtividades&quot;, &quot;Linhas&quot;, COUNTROWS ( &#x27;InspeçãodeAtividades&#x27; ) ),
+    ROW ( &quot;Tabela&quot;, &quot;TMProdutividade&quot;, &quot;Linhas&quot;, COUNTROWS ( TMProdutividade ) ),
+    ROW ( &quot;Tabela&quot;, &quot;CCFV&quot;, &quot;Linhas&quot;, COUNTROWS ( CCFV ) ),
+    ROW ( &quot;Tabela&quot;, &quot;JustificativaGerenciamento&quot;, &quot;Linhas&quot;, COUNTROWS ( JustificativaGerenciamento ) ),
+    ROW ( &quot;Tabela&quot;, &quot;Treinamento&quot;, &quot;Linhas&quot;, COUNTROWS ( Treinamento ) ),
+    ROW ( &quot;Tabela&quot;, &quot;InovEmpresaX/Atitude&quot;, &quot;Linhas&quot;, COUNTROWS ( &#x27;InovEmpresaX/Atitude&#x27; ) ),
+    ROW ( &quot;Tabela&quot;, &quot;notificacao/pare&quot;, &quot;Linhas&quot;, COUNTROWS ( &#x27;notificacao/pare&#x27; ) ),
+    ROW ( &quot;Tabela&quot;, &quot;Ferias&quot;, &quot;Linhas&quot;, COUNTROWS ( Ferias ) ),
+    ROW ( &quot;Tabela&quot;, &quot;dResponsavel&quot;, &quot;Linhas&quot;, COUNTROWS ( dResponsavel ) ),
+    ROW ( &quot;Tabela&quot;, &quot;Dcalendario&quot;, &quot;Linhas&quot;, COUNTROWS ( Dcalendario ) )
+)</code></pre>
+<p>e os números de referência das medidas:</p>
+<pre class="codigo"><code>EVALUATE
+ROW (
+    &quot;ATP&quot;, [ATP], &quot;TotalDDS&quot;, [TotalDDS], &quot;InspecaoAST&quot;, [InspecaoAST],
+    &quot;InspecaoAtividade&quot;, [InspecaoAtividade], &quot;InspecaoRiscosCriticos&quot;, [InspecaoRiscosCriticos],
+    &quot;TemposeMovimentos&quot;, [TemposeMovimentos], &quot;InoEmpresaX&quot;, [InoEmpresaX], &quot;ccfv&quot;, [ccfv],
+    &quot;InspecaoPARE&quot;, [InspecaoPARE], &quot;InspecaoNOTIFICACAO&quot;, [InspecaoNOTIFICACAO],
+    &quot;Vencidos&quot;, [Vencidos], &quot;OK&quot;, [OK], &quot;HSRealizado&quot;, [HSRealizado]
+)</code></pre>
+<h3 id="c-critério-de-aceite">C. Critério de aceite</h3>
+<ul><li>Contagens e medidas <strong>idênticas</strong> antes × depois em todas as tabelas, exceto:<ul><li><code>CCFV</code>: pode diferir <strong>somente</strong> se o arquivo usado no "antes" não for o mesmo do passo <code>#&quot;Arquivo Mais Recente&quot;</code> no "depois" — anotar os dois nomes; a referência local com o <code>(51)</code> é ~1 674 linhas;</li><li><code>JustificativaGerenciamento</code>: idem, se houver mais de um arquivo com o mesmo nome no site;</li><li><code>Ferias</code>: mesmo erro nos dois, ou mesma contagem se nenhum falhar.</li></ul></li><li>Nenhum <code>Formula.Firewall</code> (se aparecer, ver E2/E3).</li><li>Tempo de atualização (mediana) do "depois" ≤ "antes". Ganho &lt; 10 % não justifica manter as bases <code>Arquivos_*</code> por desempenho (mantêm-se por manutenção) — registrar o número.</li><li>No Desktop, sempre <strong>Fechar e aplicar</strong> (nunca fechar com alterações pendentes, para não gerar <code>unappliedChanges.json</code>). Salvar e conferir que o Desktop não reescreveu os <code>source</code> alterados.</li></ul>
+<h3 id="d-reverter">D. Reverter</h3>
+<ul><li>Uma tabela: copiar <code>_backup/SemanticModel-2026-12-02/definition/tables/&lt;Tabela&gt;.tmdl</code> por cima (Desktop fechado). Se a tabela revertida era a última a usar <code>AnoAnalise</code> ou <code>Arquivos_*</code>, essas consultas ficam sem uso e podem permanecer.</li><li>Tudo: copiar o conteúdo de <code>_backup/SemanticModel-2026-12-02/</code> por cima de <code>ProjetoPbipGR/Gerenciamento da Rotina.SemanticModel/</code>.</li></ul>
+<h3 id="e-serviço-para-especialista-governanca-não-configurado-aqui">E. Serviço (para <code>especialista-governanca</code>, não configurado aqui)</h3>
+<ul><li>As fontes continuam estáticas (URLs literais; o nome do arquivo de férias usa o parâmetro só na navegação, não na URL) — a atualização agendada não deve ganhar "fonte dinâmica".</li><li>Mesmas 3 credenciais de Conta organizacional (TIMEPLAN com a barra final, PCI, SITESEGURANCA). <code>SharePoint.Contents</code> usa a mesma URL do site que <code>SharePoint.Files</code>/<code>SharePoint.Tables</code> já usam; confirmar na tela de credenciais do modelo publicado.</li><li>Níveis de privacidade: "Organizacional" para os 3 sites (R13).</li></ul>
+<hr>
+<h2 id="5-arquivos-tocados">5. Arquivos tocados</h2>
+<ul><li><code>ProjetoPbipGR/Gerenciamento da Rotina.SemanticModel/definition/expressions.tmdl</code> (E1–E4)</li><li><code>…/definition/model.tmdl</code> (só <code>PBI_QueryOrder</code>)</li><li><code>…/definition/tables/</code>: <code>ATP</code>, <code>DDS</code>, <code>InspeçãodeAtividades</code>, <code>TMProdutividade</code>, <code>CCFV</code>, <code>JustificativaGerenciamento</code>, <code>Treinamento</code>, <code>InovEmpresaX%2FAtitude</code>, <code>Ferias</code>, <code>notificacao%2Fpare</code> (só o bloco <code>source</code>)</li><li>Novo: <code>qualidade/scripts/contar_bases_otimizacao.py</code> (contagens de referência a partir das bases locais; não imprime nomes nem e-mails)</li><li>Backup: <code>_backup/SemanticModel-2026-12-02/</code> (+ <code>LEIA-ME.txt</code>)</li><li>Pendente: o projeto não tem <code>CLAUDE.md</code> (só <code>CLAUDE.md.tmpl</code>) nem <code>templates/data-model-tmpl.md</code> preenchido para este modelo — registrar lá "consultas otimizadas em 02/12/2026; pendente validar no Desktop" quando existirem.</li></ul>
+</main>
+</div>
+<footer class="rodape">Gerado em 06/12/2026 a partir de <code>documentacao/*.md</code> · Design system EMPRESAX (tokens v0.3) · Documento interno — não publicar fora da EMPRESAX.</footer>
+
+</body></html>

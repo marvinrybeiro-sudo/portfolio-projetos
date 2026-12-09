@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil das bases — Gerenciamento da Rotina · Gerenciamento da Rotina</title>
+<style>/* Design system EMPRESAX — variáveis CSS do site (HEX)
+   GERADO por design-system-empresax/tokens/gerar.py a partir de tokens/tokens.json — não editar à mão.
+   Mesmos nomes do shadcn/ui (--background, --primary...) + extensões EMPRESAX.
+   O modo escuro (.dark) vale só na tela; impresso, sempre claro. */
+
+:root {
+  /* Primitivos */
+  --cor-azul-empresax: #0057A5;
+  --cor-azul-descritor: #135B93;
+  --cor-azul-10: #E6EEF6;
+  --cor-traco-marca: #C5D8EA;
+  --cor-branco: #FFFFFF;
+  --cor-preto: #221F1F;
+  --cor-cinza-k90: #403F41;
+  --cor-cinza-k80: #57585A;
+  --cor-cinza-k60: #808284;
+  --cor-cinza-k30: #BBBDBF;
+  --cor-cinza-k10: #E6E7E8;
+  --cor-cinza-k05: #F1F2F2;
+  --cor-escuro-fundo: #17202A;
+  --cor-escuro-cartao: #1F2A36;
+  --cor-escuro-realce: #2A3644;
+  --cor-escuro-borda: #3A4756;
+  --cor-escuro-input: #7D8A97;
+  --cor-escuro-texto-secundario: #B4C0CB;
+  --cor-escuro-azul: #7FB0EA;
+  --cor-escuro-azul-realce: #112E49;
+  --cor-dashboard-texto: #163247;
+  --cor-dashboard-texto-secundario: #566978;
+  --cor-dashboard-pagina: #F3F7F9;
+  --cor-dashboard-cartao: #FFFFFF;
+  --cor-dashboard-borda: #E3EBF0;
+  /* Tema (claro) */
+  --radius: 0.375rem;
+  --background: #FFFFFF; /* branco */
+  --foreground: #221F1F; /* preto */
+  --card: #FFFFFF; /* branco */
+  --card-foreground: #221F1F; /* preto */
+  --popover: #FFFFFF; /* branco */
+  --popover-foreground: #221F1F; /* preto */
+  --primary: #0057A5; /* azul-empresax */
+  --primary-foreground: #FFFFFF; /* branco */
+  --secondary: #F1F2F2; /* cinza.k05 */
+  --secondary-foreground: #221F1F; /* preto */
+  --muted: #F1F2F2; /* cinza.k05 */
+  --muted-foreground: #57585A; /* cinza.k80 */
+  --accent: #E6EEF6; /* azul-10 */
+  --accent-foreground: #0057A5; /* azul-empresax */
+  --destructive: #B83740; /* status.claro.vencida.texto */
+  --destructive-foreground: #FFFFFF; /* branco */
+  --border: #E6E7E8; /* cinza.k10 */
+  --input: #808284; /* cinza.k60 */
+  --ring: #0057A5; /* azul-empresax */
+  --chart-1: #0057A5; /* azul-empresax */
+  --chart-2: #3795BE; /* serie.claro.ceu */
+  --chart-3: #A98C70; /* serie.claro.areia */
+  --chart-4: #B36A8F; /* serie.claro.malva */
+  --chart-5: #1F3A4D; /* serie.claro.petroleo */
+  --chart-6: #4A3B2A; /* serie.claro.cafe */
+  --sidebar: #F1F2F2; /* cinza.k05 */
+  --sidebar-foreground: #221F1F; /* preto */
+  --sidebar-primary: #0057A5; /* azul-empresax */
+  --sidebar-primary-foreground: #FFFFFF; /* branco */
+  --sidebar-accent: #E6EEF6; /* azul-10 */
+  --sidebar-accent-foreground: #0057A5; /* azul-empresax */
+  --sidebar-border: #E6E7E8; /* cinza.k10 */
+  --sidebar-ring: #0057A5; /* azul-empresax */
+  /* Extensões EMPRESAX */
+  --status-vencida: #D84A52; /* status.claro.vencida.grafico */
+  --status-vencida-texto: #B83740; /* status.claro.vencida.texto */
+  --status-vencida-fundo: #F9E2E3; /* status.claro.vencida.fundo */
+  --status-esta-semana: #8A5A00; /* status.claro.esta-semana.grafico */
+  --status-esta-semana-texto: #8A5A00; /* status.claro.esta-semana.texto */
+  --status-esta-semana-fundo: #F5EBD9; /* status.claro.esta-semana.fundo */
+  --status-ate-30: #C2820F; /* status.claro.ate-30.grafico */
+  --status-ate-30-texto: #8A5A00; /* status.claro.ate-30.texto */
+  --status-ate-30-fundo: #F5EBD9; /* status.claro.ate-30.fundo */
+  --status-em-dia: #239874; /* status.claro.em-dia.grafico */
+  --status-em-dia-texto: #17694F; /* status.claro.em-dia.texto */
+  --status-em-dia-fundo: #DCEFE9; /* status.claro.em-dia.fundo */
+  --status-sem-data: #7D8D99; /* status.claro.sem-data.grafico */
+  --status-sem-data-texto: #56697A; /* status.claro.sem-data.texto */
+  --status-sem-data-fundo: #EAEDEF; /* status.claro.sem-data.fundo */
+  --success: #17694F; /* status.claro.em-dia.texto */
+  --success-foreground: #FFFFFF; /* branco */
+  --warning: #8A5A00; /* status.claro.esta-semana.texto */
+  --warning-foreground: #FFFFFF; /* branco */
+  --info: #0057A5; /* azul-empresax */
+  --info-foreground: #FFFFFF; /* branco */
+  --serie-seq-1: #092340; /* serie-seq.claro.1 */
+  --serie-seq-2: #0057A5; /* azul-empresax */
+  --serie-seq-3: #5590CC; /* serie-seq.claro.3 */
+  --serie-seq-4: #A9C6E8; /* serie-seq.claro.4 */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 10px;
+  --radius-full: 9999px;
+  --font-sans: Helvetica, Arial, sans-serif;
+  --font-mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+  --shadow-xs: 0px 1px 2px 0px rgb(34 31 31 / 0.05);
+  --shadow-sm: 0px 1px 3px 0px rgb(34 31 31 / 0.1), 0px 1px 2px -1px rgb(34 31 31 / 0.1);
+  --shadow-md: 0px 4px 6px -1px rgb(34 31 31 / 0.1), 0px 2px 4px -2px rgb(34 31 31 / 0.1);
+}
+
+@media screen {
+  .dark {
+    color-scheme: dark;
+    --background: #17202A; /* escuro.fundo */
+    --foreground: #F1F2F2; /* cinza.k05 */
+    --card: #1F2A36; /* escuro.cartao */
+    --card-foreground: #F1F2F2; /* cinza.k05 */
+    --popover: #1F2A36; /* escuro.cartao */
+    --popover-foreground: #F1F2F2; /* cinza.k05 */
+    --primary: #7FB0EA; /* escuro.azul */
+    --primary-foreground: #17202A; /* escuro.fundo */
+    --secondary: #2A3644; /* escuro.realce */
+    --secondary-foreground: #F1F2F2; /* cinza.k05 */
+    --muted: #2A3644; /* escuro.realce */
+    --muted-foreground: #B4C0CB; /* escuro.texto-secundario */
+    --accent: #112E49; /* escuro.azul-realce */
+    --accent-foreground: #7FB0EA; /* escuro.azul */
+    --destructive: #F29CA0; /* status.escuro.vencida.texto */
+    --destructive-foreground: #17202A; /* escuro.fundo */
+    --border: #3A4756; /* escuro.borda */
+    --input: #7D8A97; /* escuro.input */
+    --ring: #7FB0EA; /* escuro.azul */
+    --chart-1: #6288E3; /* serie.escuro.azul */
+    --chart-2: #63BDE8; /* serie.escuro.ceu */
+    --chart-3: #E6BB91; /* serie.escuro.areia */
+    --chart-4: #BB7196; /* serie.escuro.malva */
+    --chart-5: #C2DCE9; /* serie.escuro.petroleo */
+    --chart-6: #A99C8F; /* serie.escuro.cafe */
+    --sidebar: #1F2A36; /* escuro.cartao */
+    --sidebar-foreground: #F1F2F2; /* cinza.k05 */
+    --sidebar-primary: #7FB0EA; /* escuro.azul */
+    --sidebar-primary-foreground: #17202A; /* escuro.fundo */
+    --sidebar-accent: #112E49; /* escuro.azul-realce */
+    --sidebar-accent-foreground: #7FB0EA; /* escuro.azul */
+    --sidebar-border: #3A4756; /* escuro.borda */
+    --sidebar-ring: #7FB0EA; /* escuro.azul */
+    /* Extensões EMPRESAX */
+    --status-vencida: #C35557; /* status.escuro.vencida.grafico */
+    --status-vencida-texto: #F29CA0; /* status.escuro.vencida.texto */
+    --status-vencida-fundo: #40333D; /* status.escuro.vencida.fundo */
+    --status-esta-semana: #F9D691; /* status.escuro.esta-semana.grafico */
+    --status-esta-semana-texto: #EBC26E; /* status.escuro.esta-semana.texto */
+    --status-esta-semana-fundo: #4B4C48; /* status.escuro.esta-semana.fundo */
+    --status-ate-30: #D4932C; /* status.escuro.ate-30.grafico */
+    --status-ate-30-texto: #EBC26E; /* status.escuro.ate-30.texto */
+    --status-ate-30-fundo: #433F34; /* status.escuro.ate-30.fundo */
+    --status-em-dia: #64B496; /* status.escuro.em-dia.grafico */
+    --status-em-dia-texto: #74D3B0; /* status.escuro.em-dia.texto */
+    --status-em-dia-fundo: #2D4649; /* status.escuro.em-dia.fundo */
+    --status-sem-data: #737F89; /* status.escuro.sem-data.grafico */
+    --status-sem-data-texto: #B9C3CA; /* status.escuro.sem-data.texto */
+    --status-sem-data-fundo: #303B47; /* status.escuro.sem-data.fundo */
+    --success: #74D3B0; /* status.escuro.em-dia.texto */
+    --success-foreground: #17202A; /* escuro.fundo */
+    --warning: #EBC26E; /* status.escuro.esta-semana.texto */
+    --warning-foreground: #17202A; /* escuro.fundo */
+    --info: #7FB0EA; /* escuro.azul */
+    --info-foreground: #17202A; /* escuro.fundo */
+    --serie-seq-1: #D3E3F6; /* serie-seq.escuro.1 */
+    --serie-seq-2: #8DB6E8; /* serie-seq.escuro.2 */
+    --serie-seq-3: #4F82C4; /* serie-seq.escuro.3 */
+    --serie-seq-4: #2D5486; /* serie-seq.escuro.4 */
+  }
+}
+</style><style>
+html{font-size:15px;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--font-sans);color:var(--cor-dashboard-texto);background:var(--cor-dashboard-pagina);line-height:1.5;font-variant-numeric:tabular-nums}
+a{color:var(--cor-azul-empresax)}
+.topo{background:var(--cor-azul-empresax);color:#fff;display:flex;align-items:center;gap:24px;padding:14px 32px;position:sticky;top:0;z-index:10;box-shadow:var(--shadow-md)}
+.topo img{height:46px;width:auto}
+.topo .traco{width:1px;height:40px;background:var(--cor-traco-marca);opacity:.8}
+.topo .area{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;opacity:.9}
+.topo .area b{display:block;font-size:1.05rem;letter-spacing:0;text-transform:none;opacity:1}
+.topo nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.topo nav a{color:#fff;text-decoration:none;font-size:.8rem;padding:6px 10px;border-radius:var(--radius-md);opacity:.85}
+.topo nav a:hover{background:rgb(255 255 255/.12);opacity:1}
+.topo nav a.ativo{background:#fff;color:var(--cor-azul-empresax);opacity:1;font-weight:700}
+.grade{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;max-width:1440px;margin:0 auto;padding:28px 32px 64px}
+.sumario{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;font-size:.82rem;padding-right:8px}
+.sumario h2{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--cor-dashboard-texto-secundario);margin:0 0 8px}
+.sumario a{display:block;text-decoration:none;color:var(--cor-dashboard-texto);padding:4px 8px;border-left:2px solid var(--cor-dashboard-borda)}
+.sumario a.n3{padding-left:20px;color:var(--cor-dashboard-texto-secundario);font-size:.78rem}
+.sumario a:hover{border-left-color:var(--cor-azul-empresax);color:var(--cor-azul-empresax);background:var(--cor-azul-10)}
+main{background:var(--cor-dashboard-cartao);border:1px solid var(--cor-dashboard-borda);border-radius:var(--radius-xl);padding:36px 44px;box-shadow:var(--shadow-xs);min-width:0}
+.cab-doc{border-bottom:3px solid var(--cor-azul-empresax);padding-bottom:16px;margin-bottom:24px}
+.cab-doc .rotulo{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--cor-azul-descritor);font-weight:700}
+.cab-doc h1{font-size:2rem;line-height:1.15;margin:6px 0 0;color:var(--cor-preto)}
+h2{font-size:1.4rem;color:var(--cor-azul-empresax);margin:40px 0 14px;padding-top:8px;border-top:1px solid var(--cor-dashboard-borda);scroll-margin-top:96px}
+h3{font-size:1.1rem;color:var(--cor-preto);margin:28px 0 10px;scroll-margin-top:96px}
+h4{font-size:1rem;margin:20px 0 8px}
+p,ul,ol{margin:0 0 14px;max-width:95ch}
+ul,ol{padding-left:1.4em}
+li+li{margin-top:4px}
+li>ul,li>ol{margin:6px 0 0}
+strong{color:var(--cor-preto)}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--cor-cinza-k05);border:1px solid var(--cor-cinza-k10);border-radius:var(--radius-sm);padding:0 4px;word-break:break-word}
+pre.codigo{background:var(--cor-escuro-fundo);color:#E6EEF6;padding:16px 18px;border-radius:var(--radius-lg);overflow:auto;font-size:.84rem;line-height:1.45;margin:0 0 16px}
+pre.codigo code{background:none;border:0;padding:0;color:inherit}
+.tabela{overflow-x:auto;margin:0 0 18px;border:1px solid var(--cor-dashboard-borda);border-radius:var(--radius-lg)}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th{background:var(--cor-azul-10);color:var(--cor-azul-descritor);text-align:left;font-weight:700;padding:9px 12px;border-bottom:2px solid var(--cor-azul-empresax);position:sticky;top:0;white-space:nowrap}
+td{padding:8px 12px;border-bottom:1px solid var(--cor-dashboard-borda);vertical-align:top}
+tbody tr:nth-child(even) td{background:#FAFCFD}
+tbody tr:hover td{background:var(--cor-azul-10)}
+hr{border:0;border-top:1px solid var(--cor-dashboard-borda);margin:28px 0}
+.nota{border-left:4px solid var(--cor-azul-empresax);background:var(--cor-azul-10);padding:12px 16px;border-radius:0 var(--radius-md) var(--radius-md) 0;margin:0 0 18px;font-size:.9rem}
+.nota p:last-child,.nota ul:last-child{margin-bottom:0}
+.selo{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:var(--radius-full);white-space:nowrap}
+.selo-vencida{background:var(--status-vencida-fundo);color:var(--status-vencida-texto)}
+.selo-ate-30{background:var(--status-ate-30-fundo);color:var(--status-ate-30-texto)}
+.selo-esta-semana{background:var(--status-esta-semana-fundo);color:var(--status-esta-semana-texto)}
+.selo-em-dia{background:var(--status-em-dia-fundo);color:var(--status-em-dia-texto)}
+.diagrama{margin:0 0 18px;padding:16px;border:1px solid var(--cor-dashboard-borda);border-radius:var(--radius-lg);overflow:auto;background:#fff}
+.diagrama pre{margin:0;font-size:.8rem}
+.rodape{max-width:1440px;margin:0 auto;padding:0 32px 32px;font-size:.75rem;color:var(--cor-dashboard-texto-secundario)}
+.confidencial{display:inline-block;background:var(--status-vencida-fundo);color:var(--status-vencida-texto);font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:var(--radius-sm);margin-left:8px}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:8px}
+.cartao{display:block;text-decoration:none;color:inherit;border:1px solid var(--cor-dashboard-borda);border-top:4px solid var(--cor-azul-empresax);border-radius:var(--radius-lg);padding:18px 20px;background:#fff;box-shadow:var(--shadow-xs);transition:box-shadow .15s,transform .15s}
+.cartao:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.cartao .num{font-size:.72rem;font-weight:700;color:var(--cor-azul-descritor);letter-spacing:.1em}
+.cartao h3{margin:6px 0 8px;font-size:1.05rem;color:var(--cor-azul-empresax)}
+.cartao p{margin:0;font-size:.85rem;color:var(--cor-dashboard-texto-secundario)}
+@media (max-width:1000px){.grade{grid-template-columns:1fr}.sumario{position:static;max-height:none}.topo nav{display:none}main{padding:24px}}
+@media print{
+  html{font-size:10pt}body{background:#fff}
+  .topo{position:static;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topo nav,.sumario{display:none}.grade{display:block;padding:0}
+  main{border:0;box-shadow:none;padding:0}
+  th,.selo,.nota,.confidencial{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2,h3{break-after:avoid}tr,pre{break-inside:avoid}
+  @page{size:A4;margin:14mm}
+}
+</style></head>
+<body>
+<header class="topo">
+  <img src="assets/empresax-assinatura-negativa.png" alt="EMPRESAX">
+  <span class="traco"></span>
+  <div class="area">Documentação BI<b>Gerenciamento da Rotina</b></div>
+  <nav><a href="index.html" class="">Início</a><a href="00-resumo-executivo.html" class="">00 · Resumo</a><a href="01-regras-de-negocio.html" class="">01 · Regras</a><a href="02-mapa-fontes-de-dados.html" class="">02 · Mapa</a><a href="03-melhorias-modelo.html" class="">03 · Melhorias</a><a href="04-melhorias-relatorio.html" class="">04 · Melhorias</a><a href="05-briefing-copilot.html" class="">05 · Briefing</a><a href="06-contexto-corporativo.html" class="">06 · Contexto</a><a href="07-otimizacao-consultas.html" class="">07 · Otimizacao</a><a href="q-reconciliacao-2026-02.html" class="">Q · Reconciliação 2026-02</a><a href="q-reconciliacao-2026-11.html" class="">Q · Reconciliação 2026-11</a><a href="q-perfil-2026-12-02.html" class="ativo">Q · Perfil 2026-12</a></nav>
+</header>
+<div class="grade">
+<aside class="sumario"><h2>Nesta página</h2><a class="n2" href="#resumo">Resumo</a><a class="n2" href="#registros-por-indicador-ano-2026-depois-dos-filtros-do-m-ant">Registros por indicador (ano 2026, depois dos filtros do M anteriores ao vínculo)</a><a class="n2" href="#achados">Achados</a><a class="n3" href="#bloqueia">Bloqueia</a><a class="n3" href="#alto">Alto</a><a class="n3" href="#médio">Médio</a><a class="n3" href="#baixo">Baixo</a><a class="n2" href="#o-que-mudou-na-configuração-e-nos-scripts">O que mudou na configuração e nos scripts</a><a class="n2" href="#não-verificado-sem-cópia-local">Não verificado (sem cópia local)</a></aside>
+<main>
+<div class="cab-doc"><div class="rotulo">Qualidade · Perfil das bases · 2026-12-02<span class="confidencial">Uso interno</span></div><h1>Perfil das bases — Gerenciamento da Rotina</h1></div>
+<ul><li><strong>Data das bases:</strong> cópias locais de 02/12/2026 (<code>contextocorporativo/Bases</code>, <code>contextocorporativo/DMS e planejamento</code>), lidas somente para leitura.</li><li><strong>Executado em:</strong> 06/12/2026.</li><li><strong>Modelo de referência:</strong> <code>_backup/SemanticModel-2026-12-02/</code> (backup intacto; o PBIP está em edição por outro agente e não foi alterado). <code>dResponsavel</code> foi decodificado do TMDL do backup (Json + Deflate).</li><li><strong>Script:</strong> <code>python -I qualidade/scripts/perfil_rotina.py [--snapshot]</code>, configurado por <code>qualidade/config.json</code> (seção <code>fontes</code>).</li><li><strong>Snapshot de estrutura:</strong> <code>qualidade/snapshots/2026-12-02.json</code>. Guarda o cabeçalho, os tipos, as linhas e o hash das chaves de 10 fontes e do cadastro. Nenhuma chave fica em claro.</li><li><strong>Documento interno:</strong> contém dados reais e fica fora do Git e do portfólio. Pessoas são citadas pela linha da planilha ou do JSON, nunca pelo nome.</li></ul>
+<h2 id="resumo">Resumo</h2>
+<div class="tabela"><table><thead><tr><th>Severidade</th><th>Qtde</th><th>Principais</th></tr></thead><tbody><tr><td><strong>Bloqueia</strong></td><td>2</td><td>Férias: o layout do arquivo não é o que o M espera. Treinamento: o M empilha as 3 cópias do arquivo.</td></tr><tr><td><strong>Alto</strong></td><td>6</td><td>Não há legenda nas justificativas. O export local do PARE cobre só junho e é outro extrato. Uma pessoa ativa não tem ID. Uma pessoa do Organograma não está no cadastro.</td></tr><tr><td><strong>Médio</strong></td><td>12</td><td>Inova credita só quem envia. Treinamento tem datas em texto. Há linhas repetidas no PARE. Há divergências entre Organograma e cadastro. Justificativas foram lançadas em fim de semana.</td></tr><tr><td><strong>Baixo</strong></td><td>10</td><td>Espaços nas bordas, filtro morto, rodapés e domínio com erro de digitação.</td></tr></tbody></table></div>
+<p><strong>Perda no merge com <code>dResponsavel</code> (pergunta central):</strong> pessoas do cadastro <strong>não perdem nenhum registro</strong> por formatação (maiúsculas, espaço ou NBSP) em nenhum indicador. Também não foi encontrado nenhum e-mail alternativo de pessoa do cadastro. O registro some no M só quando o autor <strong>não está</strong> no cadastro. Isso é esperado, porque os exports cobrem a planta inteira. As perdas que importam vêm da estrutura das fontes (Férias e Treinamento) e de lacunas do cadastro (sem ID, fora do cadastro).</p>
+<h2 id="registros-por-indicador-ano-2026-depois-dos-filtros-do-m-ant">Registros por indicador (ano 2026, depois dos filtros do M anteriores ao vínculo)</h2>
+<div class="tabela"><table><thead><tr><th>Indicador (tabela)</th><th>Vínculo no M</th><th>Base 2026</th><th>Casam com o cadastro</th><th>Perdidos por formatação</th><th>Perdidos (pessoa da equipe fora do cadastro)</th><th>Fora do cadastro (resto da planta)</th><th>Pessoas do cadastro sem registro</th></tr></thead><tbody><tr><td>CCFV</td><td>merge inner por e-mail (<code>Text.Lower</code>)</td><td>53 181</td><td><strong>1 674</strong></td><td>0</td><td>0</td><td>51 507</td><td>9 de 27 (6 planejadores/analistas, 3 coordenadores)</td></tr><tr><td>InovEmpresaX/Atitude</td><td>merge inner por Remetente (<strong>sem</strong> <code>Text.Lower</code> antes do merge)</td><td>3 548 (sem Cancelado/Rascunho)</td><td><strong>89</strong></td><td>0</td><td>0</td><td>3 459</td><td>5 de 27</td></tr><tr><td>notificacao/pare ¹</td><td>merge inner por ID</td><td>24 663 (<strong>só 06/2026</strong>)</td><td><strong>18</strong></td><td>0</td><td>0</td><td>24 645</td><td>22 de 27</td></tr><tr><td>DDS</td><td>relação por e-mail</td><td>352 (384 de 2025 saem pelo filtro de ano)</td><td>352</td><td>0</td><td>0</td><td>0</td><td>10 de 27</td></tr><tr><td>Inspeção de Atividades</td><td>relação por e-mail</td><td>147 (305 de 2025 saem)</td><td>147</td><td>0</td><td>0</td><td>0</td><td>15 de 27</td></tr><tr><td>Justificativas</td><td>relação por e-mail</td><td>25 pessoas, 1 306 células</td><td>25 de 25</td><td>0</td><td>0</td><td>0</td><td>2 de 27 sem linha</td></tr><tr><td>Treinamento</td><td>sem vínculo; filtro fixo de 3 gestores no M</td><td>359 linhas no escopo (gestores com 22, 208 e 129 linhas)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Férias</td><td>sem vínculo</td><td><strong>a consulta não carrega</strong> (veja B1)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p>¹ O arquivo local <code>PARE e NOTIFICAÇÃO .xlsx</code> / aba <code>Export</code> <strong>não</strong> é a fonte do M (<code>Notificação de Perigo e PARE 3.xlsx</code> / <code>OfficeForms.Table</code>). As colunas foram mapeadas por sinônimo (ID→ID1, Data→Start time). Os números são uma aproximação, e só de junho.</p>
+<p>Riscos que <strong>ainda podem</strong> derrubar registros, embora não tenham derrubado nestas cópias:</p>
+<ul><li>InovEmpresaX compara o Remetente cru com o e-mail minúsculo. Se alguém do cadastro enviar com maiúscula, o registro some.</li><li>CCFV e PARE não aparam espaços. Há 24 CreatedBy com espaço, mas nenhum é de pessoa do cadastro.</li><li>Recomendação para o modelo: <code>Text.Lower(Text.Trim(Text.Clean(x)))</code> antes de todo merge.</li></ul>
+<h2 id="achados">Achados</h2>
+<h3 id="bloqueia">Bloqueia</h3>
+<div class="tabela"><table><thead><tr><th>#</th><th>Fonte</th><th>Achado</th><th>Linha</th><th>Recomendação</th><th>Quem corrige</th></tr></thead><tbody><tr><td>B1</td><td>Férias</td><td>O M promove a linha 1 (título "Controle de Férias PC&amp;S - 2026") e tipa Nome, Cargo, Centro operacional, Status, Cenário, Início, Dias e Fim. No arquivo, o cabeçalho está na <strong>linha 2</strong> (Célula, ID, Nome, Cargo, Saída, Dias, Retorno), seguido de 365 colunas de calendário e de <strong>2 linhas por pessoa</strong> (38 pessoas, 79 linhas). Faltam Centro operacional, Status, Cenário, Início e Fim. Isso explica <code>PBI_ResultType = Exception</code> em <code>Ferias</code>.</td><td>L1–L2</td><td>Confirmar qual das 2 cópias o <code>Folder Path</code> exato lê. Reescrever a consulta para o layout atual (Saída/Dias/Retorno) ou padronizar a planilha. Pôr a trava <code>ColunasObrigatorias</code>.</td><td>modelo + dono da planilha</td></tr><tr><td>B2</td><td>Treinamento</td><td>O M empilha <strong>todos</strong> os arquivos com "Perto" no nome em pasta que contém "TREINAMENTOS", e há 3 cópias no site (02/07, "(3)" de 30/09, 03/11). Nesta cópia há 359 linhas no escopo (359 pares colaborador × treinamento distintos, sem duplicata interna). No modelo, isso vira <strong>até ~1 077 linhas</strong>: cada par conta até 3 vezes. O <code>PromoteHeaders</code> roda uma vez só, então o cabeçalho das cópias 2 e 3 entra como dado, com datas em erro que viram null.</td><td>—</td><td>Ler 1 arquivo só, o mais recente (<code>Sort</code> por data + <code>FirstN 1</code>, como em InovEmpresaX), ou tirar as cópias antigas da pasta. Confirmar se as 3 estão sob "TREINAMENTOS".</td><td>dono da pasta + modelo</td></tr></tbody></table></div>
+<h3 id="alto">Alto</h3>
+<div class="tabela"><table><thead><tr><th>#</th><th>Fonte</th><th>Achado</th><th>Linha</th><th>Recomendação</th><th>Quem corrige</th></tr></thead><tbody><tr><td>A1</td><td>Justificativas</td><td><strong>Não há legenda.</strong> São 1 306 células (1 233 até hoje) com 81 textos livres, 68 depois de normalizar. Legenda de fato, agrupada: Avaliação PAS 519 · Restrita/Restrito 227 (significado a confirmar) · Férias 175 · Atestado/restrição médica 97 · Fim de semana 82 · Reunião/apresentação/workshop 66 · Feriado 29 · Outros 25 · "Férias de &lt;outra pessoa&gt;" 23 (cobertura?) · Apoio/processo 22 · RDO 22 · Treinamento/evento 19. O mesmo motivo aparece com grafias diferentes (Férias/férias/ferias; Sábado/sábado/sab/"Sábado "; Restrita/Restrito; "Restrição médica - area" com e sem espaço).</td><td>L3–L27</td><td>Lista suspensa com códigos fechados (as categorias acima são a proposta). Decidir o efeito de cada código na meta (D05/D06).</td><td>dono da planilha + dono do processo</td></tr><tr><td>A2</td><td>notificacao/pare</td><td>O export local tem rodapé "Applied filters: Data is on or after 6/1/2026 and is before 7/1/2026": <strong>cobre só junho/2026</strong>. Além disso, é outro extrato, sem ID1 e sem Start time.</td><td>L24666</td><td>Obter cópia da fonte do M (Forms, ano inteiro) antes de reconciliar.</td><td>usuário</td></tr><tr><td>A3</td><td>dResponsavel</td><td>1 pessoa ativa (Coordenador) <strong>sem ID</strong>. Nenhum registro de Notificação/PARE dela entra, porque o merge é por ID.</td><td>linha JSON 29</td><td>Preencher a matrícula.</td><td>dono do cadastro</td></tr><tr><td>A4</td><td>Organograma × dResponsavel</td><td>1 pessoa do Organograma (Planejador Contratada-C) <strong>não está</strong> no cadastro. Os registros dela não entrariam em CCFV, Inova ou PARE. Nestas cópias ela tem 0 registros, então a perda hoje é 0.</td><td>Organograma L20</td><td>Incluir no cadastro ou confirmar a saída.</td><td>dono do cadastro</td></tr><tr><td>A5</td><td>Férias</td><td>34 células de Retorno = 0 (fórmula sem Saída) e 1 Saída/Retorno com ano 1900. Hoje não afetam o M, que está quebrado (B1), mas vão afetar quando a consulta for refeita.</td><td>L10…, L55</td><td>Deixar vazio quando não houver data.</td><td>dono da planilha</td></tr><tr><td>A6</td><td>CCFV</td><td>O local é <code>(51)</code>, mas o M pega o <strong>1º</strong> arquivo que contém "safetyincidentselfreport", e os exports numerados se acumulam no site. O arquivo é <code>.xls</code> (BIFF8) de 16 MB, e a consulta está com <code>PBI_ResultType = Exception</code>. Nesta cópia, as posições das colunas removidas por índice (1, 5, 8, 9) <strong>conferem</strong>.</td><td>—</td><td>Ordenar por data e escolher explicitamente. Remover colunas por nome. Investigar a Exception no Desktop.</td><td>modelo</td></tr></tbody></table></div>
+<h3 id="médio">Médio</h3>
+<div class="tabela"><table><thead><tr><th>#</th><th>Fonte</th><th>Achado</th><th>Recomendação</th><th>Quem corrige</th></tr></thead><tbody><tr><td>M1</td><td>InovEmpresaX/Atitude</td><td>31 participações de 16 pessoas do cadastro em iniciativas que elas <strong>não enviaram</strong> (Sheet2 "Participantes", por matrícula). O M só credita o Remetente. Status vistos: Pendente 1 592, Aprovado 1 577, Devolvido 379, Rascunho 288, Cancelado 125. Pendente e Devolvido contam hoje.</td><td>Decidir a regra: conta quem envia, quem participa e quais status (R005: "Todos, 2/mês").</td><td>dono do processo</td></tr><tr><td>M2</td><td>Treinamento</td><td><code>Realização</code> e <code>Dia, Mês e Ano</code> estão como <strong>texto</strong> <code>dd/mmm/aa</code> com mês em português (75 451 células cada). A tipagem implícita pode falhar e virar null em silêncio (<code>returnErrorValuesAsNull</code>).</td><td><code>Date.FromText(x, [Format=&quot;dd/MMM/yy&quot;, Culture=&quot;pt-BR&quot;])</code> e medir os nulos.</td><td>modelo</td></tr><tr><td>M3</td><td>Treinamento</td><td><code>Elegível</code> = "LOCA E ATIVIDADES" (3 219 linhas, 9 no escopo) é grafia de "LOCAL E ATIVIDADE". Departamento está vazio em 1 833 linhas.</td><td>Mapear no M e avisar o dono do export.</td><td>modelo</td></tr><tr><td>M4</td><td>notificacao/pare</td><td>1 445 linhas repetem ID + Nome + Data + Hora + Ferramenta + Descrição.</td><td>Confirmar com o dono se são duplicatas do export e deduplicar no M.</td><td>dono do export</td></tr><tr><td>M5</td><td>Organograma × dResponsavel</td><td>23 de 24 casam. Há 5 divergências: 2 de Função (Organograma diz Planejador, o cadastro diz Coordenador/Analista), 1 de Área (Redução × Refinaria), 1 erro de digitação "Refnaria" e 1 pessoa do Organograma <strong>excluída por nome no M</strong>. 5 pessoas estão só no cadastro (4 Coordenadores, 1 Analista) e entram no denominador das metas.</td><td>Decidir o cadastro mestre (D12/D13).</td><td>dono do cadastro</td></tr><tr><td>M6</td><td>Justificativas</td><td>360 células em sábado/domingo; 4 rótulos "sábado/domingo" caem em dia útil. 2 pessoas ativas do cadastro (1 Analista, 1 Coordenador) <strong>não têm linha</strong> e, portanto, não conseguem justificar.</td><td>Definir se o fim de semana exige justificativa (D01) e incluir as linhas.</td><td>dono do processo / planilha</td></tr><tr><td>M7</td><td>Férias</td><td>5 nomes com espaço nas bordas.</td><td>Aparar.</td><td>dono da planilha</td></tr><tr><td>M8</td><td>DDS</td><td><code>DIRETORIA</code> inclui PAE (36) e SERVIÇOS TECNICOS (32), além de Redução/Refinaria/Porto. O domínio foi ampliado no config, mas o valor não corresponde às 3 áreas do cadastro.</td><td>Confirmar se essas diretorias entram nos indicadores.</td><td>dono do processo</td></tr></tbody></table></div>
+<h3 id="baixo">Baixo</h3>
+<ul><li><strong>dResponsavel:</strong><ul><li>1 das 2 exclusões por nome no M não encontra ninguém na tabela (filtro morto). O e-mail dessa pessoa só aparece na Planilha2 do Projeto Gerencial.</li><li>4 e-mails com maiúsculas (o M aplica <code>Text.Lower</code>).</li><li>5 pessoas com "Visão Semanal" vazio (a regra do campo não está documentada).</li><li>11 pessoas sem login.</li><li>Sem duplicatas de e-mail ou ID.</li></ul></li><li><strong>Justificativas:</strong><ul><li>40 células com espaço nas bordas.</li><li>2 linhas com Área/Função diferente do cadastro (a informação está duplicada).</li><li>As 365 colunas de data estão <strong>corretas</strong> (01/01–31/12/2026, em ordem) e os 25 e-mails são únicos e casam.</li></ul></li><li><strong>Treinamento:</strong><ul><li>2 512 nomes de curso com espaço no fim.</li><li>1 linha de rodapé (L75454).</li><li>Os 3 gestores do filtro fixo existem no arquivo, com a mesma grafia.</li></ul></li><li><strong>PARE:</strong><ul><li><code>Perigo de Fatalidade</code> vazio em 20 622 linhas.</li><li>"Contratada - Observador" vazio em 23 643 (esperado para quem é da EmpresaX).</li></ul></li><li><strong>Inspeção:</strong> <code>RISCO CRÍTICO IDENTIFICADO</code> vazio em 352 de 452 linhas. Isso é relevante para a hipótese da D02 (RC = SIM).</li><li><strong>CCFV:</strong><ul><li>2 233 linhas fora de 2026 (saem pelo filtro), das quais 23 são de 2006–2023 (datas antigas improváveis).</li><li>4 linhas sem descrição.</li><li>Nenhum SelfReportingNumber duplicado.</li></ul></li><li><strong>Organograma:</strong> "Refnaria" (L23).</li></ul>
+<h2 id="o-que-mudou-na-configuração-e-nos-scripts">O que mudou na configuração e nos scripts</h2>
+<ul><li><code>qualidade/config.json</code>:<ul><li>A configuração de exemplo foi substituída pela real: 9 fontes e o Organograma, cada uma com arquivo, aba, linha e coluna de cabeçalho, chave (ou chave composta), colunas obrigatórias iguais às exigidas pelo M, datas, domínios, vínculo com o cadastro e filtros.</li><li><code>modelo.tabelas</code> aponta para o backup.</li><li><code>abas</code> ficou vazio de propósito. <code>perfil.py</code> e <code>drift.py</code> genéricos tratam um arquivo só; o snapshot desta rodada segue o formato do <code>drift.comparar</code> (use <code>{&#x27;abas&#x27;: config[&#x27;fontes&#x27;]}</code>).</li></ul></li><li><code>qualidade/scripts/perfil_rotina.py</code> (novo): replica os passos do M que causam perda de linha e grava o snapshot.</li><li><code>qualidade/scripts/xlsx_lite.py</code>: agora lê em streaming (o arquivo de Treinamento tem 76 MB de XML), aceita <code>&lt;row&gt;</code>/<code>&lt;c&gt;</code> sem atributo <code>r</code> e tem o parâmetro <code>so_abas</code>.</li><li><code>qualidade/scripts/xls_lite.py</code>: leitor <code>.xls</code> BIFF8 em stdlib, usado no CCFV. A versão atual em disco é a ampliada, que também detecta HTML/XMLSS.</li></ul>
+<h2 id="não-verificado-sem-cópia-local">Não verificado (sem cópia local)</h2>
+<ul><li>ATP e TMProdutividade (listas).</li><li>A fonte real do PARE (Forms).</li><li>As outras 2 cópias de Treinamento e a 2ª cópia de Férias.</li><li>O conteúdo exato que o Desktop carrega. A conferência no Desktop fica para o <code>qualidade-reconciliador</code>.</li></ul>
+</main>
+</div>
+<footer class="rodape">Gerado em 06/12/2026 a partir de <code>documentacao/*.md</code> · Design system EMPRESAX (tokens v0.3) · Documento interno — não publicar fora da EMPRESAX.</footer>
+
+</body></html>

@@ -1,0 +1,58 @@
+table d_area
+	lineageTag: dfa9183b-f9b3-49bd-becc-3134cd236363
+
+	measure 'Custo Médio Executado por WO' =
+			
+			VAR WOsValidas =
+			    FILTER (
+			        VALUES ( f_os_fechamento[WO] ),
+			        NOT ISBLANK ( f_os_fechamento[WO] )
+			            && LEN ( TRIM ( f_os_fechamento[WO] ) ) > 0
+			    )
+			RETURN
+			    DIVIDE (
+			        [Valor Executado Informado],
+			        COUNTROWS ( WOsValidas )
+			    )
+		formatString: "R$"#,0.0;-"R$"#,0.0;"R$"#,0.0
+		lineageTag: 81b260fa-a557-49d6-819e-1ddee4208998
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-BR"}
+
+	column Area
+		dataType: string
+		isKey
+		lineageTag: 6ead5cad-377f-4c67-b707-a0e05a898c63
+		summarizeBy: none
+		sourceColumn: Area
+
+	/// Nome da área para exibição: só a caixa muda (Title Case; siglas CVI e PC&S e preposição "de" como no protótipo), por tabela de mapeamento explícita no M (16 áreas). Área nova fora do mapa aparece como na planilha (MAIÚSCULAS) até ser incluída. Ordenada por Area.
+	column AreaRotulo
+		dataType: string
+		lineageTag: ac7eb65e-4516-4e28-9065-2976ddf8bd3b
+		summarizeBy: none
+		sourceColumn: AreaRotulo
+		sortByColumn: Area
+
+	partition d_area = m
+		mode: import
+		source =
+				let
+				 Areas=Table.Distinct(Table.SelectColumns(f_os_fechamento,{"Area"})),
+				 Ordenadas=Table.Sort(Areas,{{"Area",Order.Ascending}}),
+				 MapaRotulo=[
+				  #"ALMOXARIFADO CENTRAL"="Almoxarifado Central", #"AREAS COMUNS"="Areas Comuns",
+				  #"ASSET INTEGRITY"="Asset Integrity", #"CALCINAÇÃO"="Calcinação",
+				  #"CLARIFICAÇÃO"="Clarificação", #"CVI"="CVI",
+				  #"DIGESTÃO"="Digestão", #"FACILITIES"="Facilities",
+				  #"OFICINA CENTRAL"="Oficina Central", #"OVERHAUL"="Overhaul",
+				  #"PC&S"="PC&S", #"PORTO"="Porto",
+				  #"PRECIPITAÇÃO"="Precipitação", #"SISTEMA DE FORÇA"="Sistema de Força",
+				  #"TIME DE CORREIAS"="Time de Correias", #"UTILIDADES"="Utilidades"],
+				 Rotulo=Table.AddColumn(Ordenadas,"AreaRotulo",each if [Area]=null then null else Record.FieldOrDefault(MapaRotulo,[Area],[Area]),type text)
+				in Rotulo
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

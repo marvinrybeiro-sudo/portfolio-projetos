@@ -1,0 +1,598 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Atividades por mês da próxima execução (data cadastrada no Quasar), em colunas de uma cor que começam em zero, com os meses sem atividade entre o primeiro e o último mantidos como lacuna e o ano embaixo. Clique numa coluna filtra a página (filtro cruzado em datum.Ordem, {limit: 2500}, modo avançado; Ctrl ou Shift = vários; 2º clique limpa). Campos: Mes (Dim_Atividade_eAM[MesProximo]), Ordem (Dim_Atividade_eAM[MesProximoOrdem]), Atividades ([Atividades eAM]), Tipos ([Tipos de Atividade (Texto)]). Entrada ao carregar: colunas crescendo; duracaoEntrada = 0 desliga.",
+  "width": {
+    "signal": "pbiContainerWidth"
+  },
+  "height": {
+    "signal": "pbiContainerHeight"
+  },
+  "autosize": {
+    "type": "none"
+  },
+  "padding": 0,
+  "signals": [
+    {
+      "name": "duracaoEntrada",
+      "value": 600
+    },
+    {
+      "name": "passoEntrada",
+      "value": 45
+    },
+    {
+      "name": "t0",
+      "init": "now()"
+    },
+    {
+      "name": "t",
+      "init": "now()",
+      "on": [
+        {
+          "events": {
+            "type": "timer",
+            "throttle": 40
+          },
+          "update": "t - t0 < duracaoEntrada + 30 * passoEntrada + 80 ? now() : t"
+        }
+      ]
+    },
+    {
+      "name": "entrada",
+      "update": "duracaoEntrada > 0 ? t - t0 : 1e9"
+    },
+    {
+      "name": "pEntrada",
+      "update": "(1 - pow(1 - clamp(entrada / duracaoEntrada, 0, 1), 3))"
+    },
+    {
+      "name": "pResumo",
+      "update": "(1 - pow(1 - clamp(entrada / (duracaoEntrada * 0.7), 0, 1), 3))"
+    },
+    {
+      "name": "selecionada",
+      "value": "",
+      "on": [
+        {
+          "events": "@coluna:click",
+          "update": "datum.n > 0 ? (datum.sel ? (pbiCrossFilterClear() ? '' : '') : (pbiCrossFilterApply(event, 'datum.Ordem == _{Ordem}_', {limit: 2500}) ? datum.ordem : datum.ordem)) : selecionada"
+        },
+        {
+          "events": "@fundo:click",
+          "update": "pbiCrossFilterClear() ? '' : ''"
+        }
+      ]
+    },
+    {
+      "name": "mn",
+      "update": "length(data('faixa')) ? data('faixa')[0].mn : 0"
+    },
+    {
+      "name": "mx",
+      "update": "length(data('faixa')) ? data('faixa')[0].mx : 0"
+    },
+    {
+      "name": "nM",
+      "update": "mn > 0 ? (floor(mx / 100) * 12 + mx % 100) - (floor(mn / 100) * 12 + mn % 100) + 1 : 0"
+    },
+    {
+      "name": "slot",
+      "update": "min(56, (width - 32) / max(1, nM))"
+    },
+    {
+      "name": "bw",
+      "update": "min(20, slot - 6)"
+    },
+    {
+      "name": "y0",
+      "value": 172
+    },
+    {
+      "name": "altMax",
+      "value": 80
+    },
+    {
+      "name": "maxN",
+      "update": "max(1, length(data('maximo')) ? data('maximo')[0].m : 1)"
+    },
+    {
+      "name": "algumSel",
+      "update": "length(data('selMeses')) > 0"
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "faixa",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "isValid(datum.Ordem)"
+        },
+        {
+          "type": "aggregate",
+          "ops": [
+            "min",
+            "max"
+          ],
+          "fields": [
+            "Ordem",
+            "Ordem"
+          ],
+          "as": [
+            "mn",
+            "mx"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "meses",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": 0,
+          "stop": {
+            "signal": "nM"
+          },
+          "as": "k"
+        },
+        {
+          "type": "formula",
+          "as": "idx",
+          "expr": "floor(mn / 100) * 12 + (mn % 100 - 1) + datum.k"
+        },
+        {
+          "type": "formula",
+          "as": "mes",
+          "expr": "datum.idx % 12"
+        },
+        {
+          "type": "formula",
+          "as": "ano",
+          "expr": "floor(datum.idx / 12)"
+        },
+        {
+          "type": "formula",
+          "as": "ordem",
+          "expr": "datum.ano * 100 + datum.mes + 1"
+        },
+        {
+          "type": "formula",
+          "as": "Ordem",
+          "expr": "datum.ordem"
+        },
+        {
+          "type": "lookup",
+          "from": "dataset",
+          "key": "Ordem",
+          "fields": [
+            "ordem"
+          ],
+          "values": [
+            "Atividades",
+            "Tipos",
+            "__selected__"
+          ],
+          "as": [
+            "n",
+            "tipos",
+            "selx"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "n",
+          "expr": "datum.n || 0"
+        },
+        {
+          "type": "formula",
+          "as": "sel",
+          "expr": "datum.selx == 'on' || selecionada === datum.ordem"
+        },
+        {
+          "type": "formula",
+          "as": "x",
+          "expr": "16 + datum.k * slot"
+        },
+        {
+          "type": "formula",
+          "as": "nome",
+          "expr": "['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][datum.mes]"
+        }
+      ]
+    },
+    {
+      "name": "selMeses",
+      "source": "meses",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.sel"
+        }
+      ]
+    },
+    {
+      "name": "maximo",
+      "source": "meses",
+      "transform": [
+        {
+          "type": "aggregate",
+          "ops": [
+            "max"
+          ],
+          "fields": [
+            "n"
+          ],
+          "as": [
+            "m"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "anos",
+      "source": "meses",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": [
+            "ano"
+          ],
+          "ops": [
+            "min",
+            "max"
+          ],
+          "fields": [
+            "k",
+            "k"
+          ],
+          "as": [
+            "k0",
+            "k1"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "xc",
+          "expr": "16 + (datum.k0 + datum.k1 + 1) / 2 * slot"
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "name": "fundo",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "width": {
+            "signal": "width"
+          },
+          "height": {
+            "signal": "height"
+          },
+          "fill": {
+            "value": "transparent"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 30
+          },
+          "text": {
+            "value": "Próxima execução"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 20
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#123E60"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 50
+          },
+          "text": {
+            "value": "mês da data cadastrada no Quasar"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          },
+          "limit": {
+            "signal": "width - 32"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x"
+          },
+          "y": {
+            "value": 66
+          },
+          "fill": {
+            "signal": "datum.sel ? '#E6EFF8' : 'transparent'"
+          },
+          "cornerRadius": {
+            "value": 4
+          },
+          "width": {
+            "signal": "slot"
+          },
+          "height": {
+            "value": 140
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(datum.k, 12) * 30) / duracaoEntrada, 0, 1), 3))"
+          },
+          "tooltip": {
+            "signal": "{'Mês': datum.nome + '/' + datum.ano, 'Atividades': datum.n + ' (' + (datum.tipos || 'nenhuma') + ')', 'Filtro': datum.n == 0 ? 'nenhuma atividade neste mês com os outros filtros' : datum.sel ? 'clique de novo para limpar' : 'clique para filtrar · Ctrl ou Shift para vários'}"
+          },
+          "cursor": {
+            "value": "pointer"
+          }
+        },
+        "hover": {
+          "fill": {
+            "signal": "datum.sel ? '#E6EFF8' : '#F3F7F9'"
+          }
+        }
+      },
+      "name": "coluna",
+      "from": {
+        "data": "meses"
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + (slot - bw) / 2"
+          },
+          "y": {
+            "signal": "y0 - round(altMax * datum.n / maxN * (1 - pow(1 - clamp((entrada - min(datum.k, 12) * 30) / duracaoEntrada, 0, 1), 3)))"
+          },
+          "fill": {
+            "value": "#0057A5"
+          },
+          "cornerRadius": {
+            "value": 2
+          },
+          "width": {
+            "signal": "bw"
+          },
+          "height": {
+            "signal": "round(altMax * datum.n / maxN * (1 - pow(1 - clamp((entrada - min(datum.k, 12) * 30) / duracaoEntrada, 0, 1), 3)))"
+          },
+          "opacity": {
+            "signal": "(algumSel && !datum.sel ? 0.4 : 1)"
+          }
+        }
+      },
+      "from": {
+        "data": "meses"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + slot / 2"
+          },
+          "y": {
+            "signal": "y0 - round(altMax * datum.n / maxN * (1 - pow(1 - clamp((entrada - min(datum.k, 12) * 30) / duracaoEntrada, 0, 1), 3))) - 6"
+          },
+          "text": {
+            "signal": "datum.n > 0 ? replace(replace(replace(format(datum.n, ',.0~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(algumSel && !datum.sel ? 0.4 : 1) * (1 - pow(1 - clamp((entrada - min(datum.k, 12) * 30) / duracaoEntrada, 0, 1), 3))"
+          }
+        }
+      },
+      "from": {
+        "data": "meses"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + slot / 2"
+          },
+          "y": {
+            "signal": "y0 + 18"
+          },
+          "text": {
+            "signal": "slot < 28 ? pad(datum.mes + 1, 2, '0', 'left') : datum.nome"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "signal": "datum.sel ? 'bold' : 'normal'"
+          },
+          "fill": {
+            "signal": "datum.sel ? '#0057A5' : '#566978'"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - min(datum.k, 12) * 30) / duracaoEntrada, 0, 1), 3))"
+          }
+        }
+      },
+      "from": {
+        "data": "meses"
+      }
+    },
+    {
+      "type": "rule",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "x2": {
+            "signal": "16 + nM * slot"
+          },
+          "y": {
+            "signal": "y0"
+          },
+          "y2": {
+            "signal": "y0"
+          },
+          "stroke": {
+            "value": "#C5D8EA"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.xc"
+          },
+          "y": {
+            "signal": "y0 + 38"
+          },
+          "text": {
+            "signal": "datum.ano"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      },
+      "from": {
+        "data": "anos"
+      }
+    }
+  ]
+}

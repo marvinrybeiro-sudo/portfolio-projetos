@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CentralContratada-A"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e28a7594-0b1a-4980-a9e1-00ef4d700e8b"
+  }
+}

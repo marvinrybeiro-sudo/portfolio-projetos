@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Encarte Antes × Depois e fluxo — CS-CALIB no eAM</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:640px;background:#fff;color:#1A1A1A;font:16px/1.35 Arial,Helvetica,sans-serif}
+  .enc{width:640px;overflow:hidden;background:#fff}
+  .faixa{height:8px;background:#0057A5}
+  .miolo{padding:19px 24px 22px}
+  .marca{display:flex;align-items:center}
+  .marca img{width:114px;height:77px;display:block}
+  .traco{width:1px;height:66px;background:#C5D8EA;margin:0 10px}
+  .area{color:#135B93;font-weight:bold;font-size:20px;line-height:1.15}
+  h1{color:#0057A5;font-size:26px;line-height:1.2;margin:20px 0 16px}
+  .cols{display:flex;gap:12px}
+  .col{border-radius:6px;padding:14px 16px 16px}
+  .antes{width:210px;background:#F2F2F2;color:#4D4D4F}
+  .depois{flex:1;border:2px solid #0057A5}
+  h2{font-size:16px;letter-spacing:1px;margin-bottom:4px}
+  .depois h2{color:#0057A5}
+  .sub{font-size:14px;color:#4D4D4F}
+  .item{border-top:1px solid #D1D3D4;padding:10px 0;margin:0}
+  .antes .item:first-of-type{margin-top:10px}
+  .antes .item:last-child{padding-bottom:0}
+  .nums{display:flex;gap:16px;margin:10px 0 4px;color:#0057A5}
+  .nums div{flex:1}
+  .nums b{display:block;font-size:48px;line-height:1}
+  .nums span{display:block;color:#1A1A1A;font-weight:bold}
+  .det{font-size:14px;color:#4D4D4F;margin-bottom:10px}
+  .depois .item:last-child{padding-bottom:0}
+  .pedido{background:#E6EFF8;border-radius:10px;padding:14px 16px;margin-top:14px}
+  .pedido h2{color:#0057A5;letter-spacing:0;font-size:18px;margin-bottom:6px}
+  .pedido p{margin-top:4px}
+  .fim{margin-top:14px;color:#0057A5;font-weight:bold;text-align:center}
+  .fluxo{margin-top:18px}
+  .fluxo h2{color:#0057A5;font-size:18px;letter-spacing:0;margin-bottom:10px}
+  .passo{display:flex;align-items:center;gap:12px;border:1px solid #C5D8EA;border-radius:6px;padding:9px 12px;font-size:15px;line-height:1.3}
+  .n{flex:none;width:28px;height:28px;border-radius:50%;background:#0057A5;color:#fff;font-weight:bold;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .seta{display:block;margin-left:19px}
+  .dec{display:flex;align-items:center;height:84px}
+  .los{flex:none;position:relative;width:196px;height:84px}
+  .los svg{position:absolute;left:0;top:0}
+  .los span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:15px;color:#0057A5}
+  .nao{flex:none;width:52px;text-align:center;font-size:14px;font-weight:bold}
+  .nao svg{display:block}
+  .aviso{flex:1;background:#E6EFF8;border-radius:6px;padding:8px 12px;font-size:14px;line-height:1.3}
+  .sim{display:flex;align-items:center;gap:6px;margin-left:91px;font-size:14px;font-weight:bold;height:24px}
+  .sim svg{display:block}
+</style>
+</head>
+<body>
+<div class="enc">
+  <div class="faixa"></div>
+  <div class="miolo">
+    <div class="marca">
+      <img src="../../templates/assets/empresax-assinatura-cor-456.png" alt="EMPRESAX — EmpresaX, Parceira-A, Parceira-B">
+      <div class="traco"></div>
+      <div class="area">Central de<br>Balanças</div>
+    </div>
+    <h1>Calibração de balanças e pesos (CS-CALIB) programada no eAM a partir de 14/12/2026</h1>
+    <div class="cols">
+      <div class="col antes">
+        <h2>ANTES</h2>
+        <p class="item">Atendimento sob demanda, sem previsão</p>
+        <p class="item">Vencimentos acompanhados em planilhas</p>
+        <p class="item">Difícil organizar a carga</p>
+      </div>
+      <div class="col depois">
+        <h2>DEPOIS</h2>
+        <p class="sub">Criado a partir de um estudo de Kaizen</p>
+        <div class="nums">
+          <div><b>95</b><span>atividades</span></div>
+          <div><b>139</b><span>WOs já lançadas</span></div>
+        </div>
+        <p class="det">59 balanças · 35 rotas de pesos · 1 atendimento semanal</p>
+        <p class="item">Recurso programado</p>
+        <p class="item">Carga balanceada semana a semana</p>
+        <p class="item">Calibração agendada pelo dia de parada de cada equipamento</p>
+      </div>
+    </div>
+    <div class="fluxo">
+      <h2>Como vai funcionar agora</h2>
+      <div class="passo"><span class="n">1</span><div><b>WO programada no eAM</b>, no recurso CS-CALIB (a partir de 21/12, já no departamento de cada área)</div></div><svg class="seta" width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0V12" stroke="#0057A5" stroke-width="2"/><path d="M1 10L7 18L13 10Z" fill="#0057A5"/></svg><div class="passo"><span class="n">2</span><div><b>A área consulta suas WOs</b> e confere com o calendário de paradas</div></div><svg class="seta" style="margin-left:91px" width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0V12" stroke="#0057A5" stroke-width="2"/><path d="M1 10L7 18L13 10Z" fill="#0057A5"/></svg>
+      <div class="dec">
+        <div class="los"><svg width="196" height="84" viewBox="0 0 196 84" aria-hidden="true"><path d="M98 2L194 42L98 82L2 42Z" fill="#fff" stroke="#0057A5" stroke-width="2"/></svg><span>A data atende?</span></div>
+        <div class="nao">Não<svg width="52" height="14" viewBox="0 0 52 14" aria-hidden="true"><path d="M0 7H43" stroke="#0057A5" stroke-width="2"/><path d="M41 1L51 7L41 13Z" fill="#0057A5"/></svg>&nbsp;</div>
+        <div class="aviso"><b>Avisar com pelo menos 3 semanas de antecedência</b> (Sérgio Vieira / Rafaela Campos) para ajuste da programação</div>
+      </div>
+      <div class="sim"><svg width="14" height="24" viewBox="0 0 14 24" aria-hidden="true"><path d="M7 0V17" stroke="#0057A5" stroke-width="2"/><path d="M1 15L7 24L13 15Z" fill="#0057A5"/></svg>Sim</div>
+      <div class="passo"><span class="n">3</span><div><b>A área libera o equipamento</b> na data programada</div></div><svg class="seta" width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0V12" stroke="#0057A5" stroke-width="2"/><path d="M1 10L7 18L13 10Z" fill="#0057A5"/></svg><div class="passo"><span class="n">4</span><div><b>Calibração executada</b> pelo recurso CS-CALIB (CONTRATADAC)</div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

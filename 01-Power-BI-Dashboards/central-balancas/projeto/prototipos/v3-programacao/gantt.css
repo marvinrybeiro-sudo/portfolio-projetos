@@ -1,0 +1,47 @@
+/* Regras próprias da Programação semanal; tokens e controles vêm de estilo.css (cópia da simulação dual). */
+.ctl-semana { width: 360px; }
+.ctl-semana svg { display: block; }
+.ctl-visao { width: 232px; }
+.ctl-filtro { width: 130px; }
+.ctl-semana .vaipara { cursor: pointer; }
+.ctl-semana .vaipara:hover rect { fill: #E6EFF8; }
+.ctl-semana .desab { cursor: default; }
+#nav text { pointer-events: none; }
+
+.bloco-export { flex: 1 1 auto !important; display: flex; align-items: center; gap: 12px; padding: 0 0 0 4px; }
+.exportar { flex: 0 0 auto; height: 40px; padding: 0 16px; font: bold 16px var(--fonte); color: #FFFFFF; background: var(--azul); border: 1px solid var(--azul); border-radius: var(--raio-botao); cursor: pointer; }
+.exportar:hover { background: var(--azul-hover); }
+.exportar:disabled { background: var(--surface-page); color: var(--text-secondary); border-color: var(--border-azul); cursor: not-allowed; }
+.secundario { height: 40px; padding: 0 16px; font: bold 16px var(--fonte); color: var(--azul); background: #FFFFFF; border: 1px solid var(--azul); border-radius: var(--raio-botao); cursor: pointer; }
+.secundario:hover { background: var(--surface-bloco); }
+.export-texto { flex: 1 1 auto; font-size: 14px; line-height: 18px; color: var(--text-secondary); }
+.export-texto strong { color: var(--text-primary); }
+
+/* grade (Deneb) */
+#grade .lin .fundo { fill: transparent; }
+#grade .lin:hover .fundo { fill: #F3F7F9; }
+#grade text { pointer-events: none; }
+#grade [data-dica] { cursor: help; }
+#grade .vaipara { cursor: pointer; }
+#grade .vaipara text { pointer-events: none; }
+
+/* simulação da página Exportar */
+.modal { position: absolute; inset: 0; z-index: 40; background: rgba(22, 50, 71, 0.45); display: flex; align-items: center; justify-content: center; }
+.modal[hidden] { display: none; }
+.modal-caixa { width: 1420px; max-height: 780px; padding: 20px 24px; background: var(--surface-card); border-radius: var(--raio-painel); display: flex; flex-direction: column; gap: 10px; }
+.modal-caixa h2 { margin: 0; font-size: 20px; color: var(--text-title); }
+.modal-nota { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+.modal-tabela { overflow: auto; border: 1px solid var(--border-subtle); border-radius: var(--raio-cartao); max-height: 520px; }
+.modal-tabela table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.modal-tabela th { position: sticky; top: 0; text-align: left; padding: 6px 10px; background: var(--surface-bloco); color: var(--text-title); border-bottom: 1px solid var(--border-azul); white-space: nowrap; }
+.modal-tabela td { padding: 6px 10px; border-bottom: 1px solid var(--border-subtle); white-space: nowrap; }
+.modal-tabela td.n { text-align: right; }
+.modal-tabela td.d { max-width: 400px; overflow: hidden; text-overflow: ellipsis; }
+.modal-acoes { display: flex; gap: 12px; }
+.captura .barra-prototipo { display: none; }
+#conferencia table { border-collapse: collapse; background: #FFFFFF; }
+#conferencia th, #conferencia td { padding: 6px 10px; border: 1px solid var(--border-subtle); text-align: left; font-size: 14px; }
+#conferencia th { background: var(--surface-bloco); color: var(--text-title); }
+#conferencia td.n { text-align: right; }
+#conferencia .ok { color: #17694F; font-weight: bold; }
+#conferencia .ruim { color: #B83740; font-weight: bold; }

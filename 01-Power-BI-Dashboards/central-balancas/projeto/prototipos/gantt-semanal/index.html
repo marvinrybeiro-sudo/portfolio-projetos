@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programação semanal — protótipo</title>
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="gantt.css">
+</head>
+<body>
+<header class="barra-prototipo">
+  <span><strong>Protótipo para aprovação</strong> · página nova Programação semanal · 1600 × 900, ajustada à janela</span>
+  <label><input type="checkbox" id="mostrarVisuais"> Destacar os visuais (nativo / Deneb)</label>
+  <label title="Dados FICTÍCIOS: move 6 WOs do 1º ciclo para dias úteis antes de hoje, para ver a barra vermelha de atrasada e o aviso de atrasadas em outras semanas"><input type="checkbox" id="exemploWO"> Exemplo fictício: WOs atrasadas</label>
+  <a href="#rodape">Notas do protótipo ↓</a>
+</header>
+
+<main class="palco-externo" id="palcoExterno">
+  <div class="palco" id="palco" aria-label="Página Programação semanal, 1600 por 900">
+
+    <!-- cabeçalho EMPRESAX (variação A aprovada em 27/10) -->
+    <div class="visual nativo" style="left:24px;top:24px;width:114px;height:77px" data-tipo="Nativo · Imagem">
+      <a href="#" class="logo-link" title="No Power BI: volta para a Início"><img src="img/empresax-assinatura-cor-456.png" alt="Assinatura EMPRESAX — voltar ao início" class="logo"></a>
+    </div>
+    <div class="visual nativo traco" style="left:148px;top:30px;width:1px;height:66px" data-tipo="Nativo · Caixa"></div>
+    <div class="visual nativo descritor" style="left:159px;top:24px;width:124px;height:77px" data-tipo="Nativo · Caixa de texto"><span>Central de</span><span>Balanças</span></div>
+    <nav class="menu" aria-label="Menu do relatório" id="menu"></nav>
+
+    <!-- controles nativos: uma linha de 76 px -->
+    <div class="linha-controles">
+      <div class="visual nativo segmentador ctl-semana" data-tipo="Nativo · Segmentador de semana ISO (lista, valor único) + botões">
+        <span class="seg-titulo" id="rotSemana">Semana ISO</span>
+        <div class="nav-semana">
+          <button type="button" id="semAnt" class="icone" aria-label="Semana anterior" title="Semana anterior">&#8249;</button>
+          <select id="semSel" aria-labelledby="rotSemana"></select>
+          <button type="button" id="semProx" class="icone" aria-label="Próxima semana" title="Próxima semana">&#8250;</button>
+          <button type="button" id="semHoje" class="texto" title="Volta para a semana de hoje">Hoje</button>
+        </div>
+      </div>
+      <div class="visual nativo segmentador ctl-visao" data-tipo="Nativo · Segmentador de 2 valores (Param_Visao)" title="Ideal: grade da Quasar. Planejado: WOs do eAM + o que falta lançar.">
+        <span class="seg-titulo" id="rotVisao">Visão</span>
+        <div class="alterna" role="radiogroup" aria-labelledby="rotVisao">
+          <button type="button" role="radio" data-visao="ideal" aria-checked="false">Ideal</button>
+          <button type="button" role="radio" data-visao="planejado" aria-checked="true">Planejado</button>
+        </div>
+      </div>
+      <div class="visual nativo segmentador ctl-filtro" data-tipo="Nativo · Segmentador">
+        <span class="seg-titulo" id="rotDiretoria">Diretoria</span><div class="lista-suspensa" id="segDiretoria"></div>
+      </div>
+      <div class="visual nativo segmentador ctl-filtro" data-tipo="Nativo · Segmentador">
+        <span class="seg-titulo" id="rotArea">Área</span><div class="lista-suspensa" id="segArea"></div>
+      </div>
+      <div class="visual nativo bloco-export" data-tipo="Nativo · Botão (vai à página Exportar) + caixa de texto de medida">
+        <button type="button" id="btnExportar" class="exportar" title="No Power BI: navega para a página Exportar (tabela nativa; … › Exportar dados)">Exportar Excel</button>
+        <div class="export-texto" id="exportTexto" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- Deneb: grade com barras -->
+    <div class="visual deneb conteiner-borda" style="left:24px;top:208px;width:1552px;height:668px" data-tipo="Deneb · programacao-semanal.json">
+      <svg id="grade" width="1552" height="668" role="img" aria-label="Programação da semana: uma linha por atividade, em ordem crescente de data, com WO, número do ativo, área, descrição e data; uma barra no dia do serviço com as horas dentro; total de horas por dia e capacidade no rodapé."></svg>
+    </div>
+
+    <div class="dica" id="dica" role="tooltip" hidden></div>
+
+    <!-- simulação da página Exportar -->
+    <div class="modal" id="modal" hidden>
+      <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+        <h2 id="modalTitulo">Página Exportar (simulação)</h2>
+        <p class="modal-nota" id="modalNota"></p>
+        <div class="modal-tabela" id="modalTabela"></div>
+        <div class="modal-acoes">
+          <button type="button" id="baixar" class="exportar">Baixar CSV (simula "… › Exportar dados")</button>
+          <button type="button" id="fechar" class="secundario">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="rodape" id="rodape">
+  <section>
+    <h2>O que cada bloco vira no Power BI</h2>
+    <table>
+      <thead><tr><th>Parte da página</th><th>No Power BI</th></tr></thead>
+      <tbody>
+        <tr><td>Assinatura, traço, "Central de / Balanças" e menu</td><td><strong>Nativo</strong>: imagem, caixa de 1 px, caixa de texto e <strong>6 botões</strong> de navegação (entra "Programação semanal"). Seis botões não cabem na posição atual dos cinco: as outras páginas teriam de ser regeradas com o menu novo (botões começam mais à esquerda).</td></tr>
+        <tr><td>Semana ISO (‹ lista ›, Hoje)</td><td><strong>Nativo</strong>: segmentador de lista, valor único, sobre uma tabela de semanas (ou <code>Dim_Calendario[SemanaISO]</code>); padrão = semana de hoje. <em>Hoje</em> = indicador (bookmark). <strong>‹ ›</strong> não existem como botão nativo: opção a decidir (ver dúvidas).</td></tr>
+        <tr><td>Visão (Ideal × Planejado), Diretoria, Área</td><td><strong>Nativo</strong>: os mesmos segmentadores do Horizonte (<code>Param_Visao</code>, <code>Dim_Area_Diretoria</code>); Planejado é o padrão. A capacidade (35 HH/semana = 7 por dia) vem dos mesmos parâmetros do Horizonte, sem segmentadores aqui.</td></tr>
+        <tr><td>Grade: colunas, barras com HH, total e capacidade por dia, legenda</td><td><strong>Deneb</strong> (Vega), um visual: <code>programacao-semanal.json</code>. Linhas por data crescente; barra no dia do serviço com o HH dentro; rolagem se passar de 12 linhas; dicas com os detalhes (diretoria, periodicidade, WO). Não precisa de filtro cruzado.</td></tr>
+        <tr><td>Exportar Excel + texto "Exportará: …"</td><td><strong>Nativo</strong>: botão de navegação para a página <strong>Exportar</strong> e caixa de texto ligada a uma medida de texto (semana, visão, filtros, linhas). <strong>O Deneb não baixa arquivos.</strong> O arquivo sai de uma <strong>tabela nativa</strong> nessa página (colunas WO, Número do ativo, Área, Diretoria, Descrição, Data, Semana ISO, HH, Origem/situação) pelo menu do visual: <em>… › Exportar dados</em> (.xlsx ou .csv). A <strong>política de exportação do tenant ainda não foi confirmada</strong> (pode estar desligada ou limitada).</td></tr>
+        <tr><td>Botão Exportar desta simulação</td><td>Abre uma prévia da página Exportar e baixa um CSV (separador ;, decimal vírgula, abre no Excel) só para mostrar as colunas. No Power BI esse download direto pelo relatório não existe.</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Regras e premissas</h2>
+    <ul>
+      <li><strong>Fonte:</strong> a mesma do Horizonte (<code>Atividade_Ocorrencia</code>: Quasar CS-CALIB + WOs do Orbit, extração de <span id="notaExtr"></span>). Uma atividade por rota de pesos (nunca uma linha por peso); o atendimento semanal (7 HH) cai em REFINARIA.</li>
+      <li><strong>Barra:</strong> WO lançada = azul sólido; "a lançar" (grade depois da última WO, a confirmar) = mesmo azul a 42 % com contorno tracejado; atrasada = vermelho. No Ideal não há WO: toda barra é a grade da Quasar (sólida, sem "a lançar").</li>
+      <li><strong>HH inteiro no dia do serviço</strong> (a planilha não divide por dia). O total por dia é comparado com 7 HH (1 técnico × 7 h); acima disso aparece ▲. Sábado: capacidade 0.</li>
+      <li><strong>Atrasada</strong> aparece na semana da data da WO (passada) e, quando existe, o aviso "N atrasadas em semanas anteriores" leva até ela. Nos dados fictícios de 23/11: 0 (use o exemplo fictício da barra de cima).</li>
+      <li><strong>Hoje (23/11) a semana corrente, 2026-S48, está vazia</strong>: a primeira Próxima Execução é 14/12/2026 (2026-S51). Esta prévia abre na S51 para mostrar a grade; no Power BI abriria na semana de hoje, com a mensagem de vazio e o atalho para a próxima semana com atividades (clique em "Hoje" aqui para ver).</li>
+    </ul>
+    <h2>Redundâncias cortadas</h2>
+    <ul>
+      <li><strong>ST e Empresa:</strong> fora (pedido). <strong>Recurso:</strong> fora da grade e da exportação, porque tudo é CS-CALIB; a frase "já temos" foi lida como "retirar" (confirmar).</li>
+      <li><strong>Diretoria</strong> fora da grade (a Área já a identifica e há o filtro); fica na dica e na exportação.</li>
+      <li><strong>Final do texto da descrição</strong> repetia o número do ativo (ex.: "… BALANCA SCAL-LC14-Z11-BL-002"): cortado na grade; o texto original vai na exportação. A caixa alta do eAM virou frase.</li>
+      <li>Sem coluna de HH separada (o HH está dentro da barra), sem coluna de semana (a semana é o filtro) e sem coluna de dia da semana (o cabeçalho dos dias já diz).</li>
+      <li>Capacidade e folga da semana numa só linha do rodapé; a legenda mostra só o que existe na semana.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Conferência com a referência de 23/11/2026 (calculada ao abrir)</h2>
+    <div id="conferencia"></div>
+    <p class="nota" id="notaDados"></p>
+  </section>
+  <section>
+    <h2>Dúvidas em aberto</h2>
+    <ol>
+      <li>Recurso: confirmar que a coluna sai (leitura de "já temos").</li>
+      <li>‹ › da semana: o segmentador de lista e o botão Hoje são nativos; as setas poderiam ser (a) omitidas, (b) um segmentador de semana em lista horizontal, ou (c) setas desenhadas no Deneb com filtro cruzado na tabela de semanas (precisa de teste no Desktop).</li>
+      <li>Menu de 6 botões em todas as páginas: aprovar a nova largura.</li>
+      <li>Exportação: confirmar com a TI se "Exportar dados" está habilitado no tenant e para quais usuários; se não estiver, a alternativa é um botão que abre um link (Power Automate ou relatório paginado).</li>
+      <li>Semana corrente vazia hoje: aceitar a mensagem de vazio ou abrir por padrão na próxima semana com atividades (exige medida).</li>
+      <li>Ideal: barras sólidas e coluna WO em "—" (como está) ou ocultar a coluna WO nessa visão.</li>
+    </ol>
+  </section>
+</footer>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

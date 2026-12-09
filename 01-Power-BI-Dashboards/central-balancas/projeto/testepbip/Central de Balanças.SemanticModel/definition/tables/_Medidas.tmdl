@@ -1,0 +1,1251 @@
+table _Medidas
+	lineageTag: 6ac75683-b73c-4ebe-a719-4a22131b3b8f
+
+	measure 'Total de Balanças' = COUNTROWS(Fato_Balanca_Calibracao)
+		formatString: #,##0
+		displayFolder: Cadastro
+		lineageTag: 5824801b-bec1-4e7e-9212-c0f0601ddfa0
+
+	/// Pesos no contexto. Sem marcar "Incluir desativados" (Opcao_Pesos), conta só os pesos ativos;
+	/// com a caixa marcada, conta ativos e desativados. Todas as medidas de pesos derivam desta.
+	measure 'Total de Pesos' =
+			IF(
+			    ISFILTERED(Opcao_Pesos[Opcao]),
+			    COUNTROWS(Fato_Peso_Calibracao),
+			    CALCULATE(
+			        COUNTROWS(Fato_Peso_Calibracao),
+			        KEEPFILTERS(Fato_Peso_Calibracao[StatusCadastro] = "Ativo")
+			    )
+			)
+		formatString: #,##0
+		displayFolder: Cadastro
+		lineageTag: dfc46b7f-c533-49f9-8225-aa875c0a56dd
+
+	measure 'Balanças Vencidas' =
+			VAR DataReferencia = [Data de Referência]
+			RETURN
+			    CALCULATE(
+			        [Total de Balanças],
+			        KEEPFILTERS(
+			            NOT ISBLANK(Fato_Balanca_Calibracao[ProximaCalibracao])
+			                && Fato_Balanca_Calibracao[ProximaCalibracao] < DataReferencia
+			        )
+			    )
+		formatString: #,##0
+		displayFolder: Prazos - Balanças
+		lineageTag: 6f95c0e3-a439-4eae-ac1b-d567e43d0789
+
+	measure 'Balanças Vencendo em Até 30 Dias' =
+			VAR DataReferencia = [Data de Referência]
+			RETURN
+			    CALCULATE(
+			        [Total de Balanças],
+			        KEEPFILTERS(
+			            Fato_Balanca_Calibracao[ProximaCalibracao] >= DataReferencia
+			                && Fato_Balanca_Calibracao[ProximaCalibracao] <= DataReferencia + 30
+			        )
+			    )
+		formatString: #,##0
+		displayFolder: Prazos - Balanças
+		lineageTag: f2ac103a-7ef1-4a2d-8a7f-07b406267711
+
+	measure 'Balanças em Dia' =
+			VAR DataReferencia = [Data de Referência]
+			RETURN
+			    CALCULATE(
+			        [Total de Balanças],
+			        KEEPFILTERS(Fato_Balanca_Calibracao[ProximaCalibracao] > DataReferencia + 30)
+			    )
+		formatString: #,##0
+		displayFolder: Prazos - Balanças
+		lineageTag: 84c109f1-8041-4c6b-8de7-4ee143f67843
+
+	measure 'Balanças sem Data de Próxima Calibração' =
+			CALCULATE(
+			    [Total de Balanças],
+			    KEEPFILTERS(ISBLANK(Fato_Balanca_Calibracao[ProximaCalibracao]))
+			)
+		formatString: #,##0
+		displayFolder: Prazos - Balanças
+		lineageTag: a1280d12-6a03-4496-bb94-8472311604f0
+
+	/// Pesos ativos com certificado vencido (ValidadeCertificado = última calibração + 730 dias, antes da data de referência).
+	measure 'Pesos Vencidos' =
+			VAR DataReferencia = [Data de Referência]
+			RETURN
+			    CALCULATE(
+			        [Total de Pesos],
+			        KEEPFILTERS(
+			            NOT ISBLANK(Fato_Peso_Calibracao[ValidadeCertificado])
+			                && Fato_Peso_Calibracao[ValidadeCertificado] < DataReferencia
+			        )
+			    )
+		formatString: #,##0
+		displayFolder: Prazos - Pesos
+		lineageTag: 27df66ec-c069-4d5d-9382-286228774c58
+
+	/// Pesos cujo certificado vence da data de referência até +30 dias.
+	measure 'Pesos Vencendo em Até 30 Dias' =
+			VAR DataReferencia = [Data de Referência]
+			RETURN
+			    CALCULATE(
+			        [Total de Pesos],
+			        KEEPFILTERS(
+			            Fato_Peso_Calibracao[ValidadeCertificado] >= DataReferencia
+			                && Fato_Peso_Calibracao[ValidadeCertificado] <= DataReferencia + 30
+			        )
+			    )
+		formatString: #,##0
+		displayFolder: Prazos - Pesos
+		lineageTag: b90fe34f-7273-41ad-be00-87f01c14f600
+
+	/// Pesos com certificado válido por mais de 30 dias além da data de referência.
+	measure 'Pesos em Dia' =
+			VAR DataReferencia = [Data de Referência]
+			RETURN
+			    CALCULATE(
+			        [Total de Pesos],
+			        KEEPFILTERS(Fato_Peso_Calibracao[ValidadeCertificado] > DataReferencia + 30)
+			    )
+		formatString: #,##0
+		displayFolder: Prazos - Pesos
+		lineageTag: a435c273-32e7-474d-a63a-bcbc53f105e6
+
+	/// Pesos sem última calibração (sem validade do certificado calculável).
+	measure 'Pesos sem Data de Próxima Calibração' =
+			CALCULATE(
+			    [Total de Pesos],
+			    KEEPFILTERS(ISBLANK(Fato_Peso_Calibracao[ValidadeCertificado]))
+			)
+		formatString: #,##0
+		displayFolder: Prazos - Pesos
+		lineageTag: 2a5a8e54-68b7-4bf7-b4e1-002cca6cafdc
+
+	/// Data usada para classificar os prazos: a data escolhida em Param_Data_Referencia ou, sem seleção, hoje.
+	measure 'Data de Referência' =
+			VAR DataSelecionada = SELECTEDVALUE(Param_Data_Referencia[Data])
+			RETURN
+			    COALESCE(DataSelecionada, TODAY())
+		formatString: Short Date
+		displayFolder: Prazos
+		lineageTag: 11e6fdd1-e275-4309-8ede-a57759d0d7b5
+
+	/// Balanças + pesos no contexto (vazio quando nenhum ativo passa pelos filtros).
+	measure Ativos = [Total de Balanças] + [Total de Pesos]
+		formatString: #,##0
+		displayFolder: Árvore e listas
+		lineageTag: d3816cfb-e8e9-42a0-8ce9-54f21838836e
+
+	/// Menor prazo entre balanças e pesos do contexto: nas balanças, a próxima calibração; nos pesos, a validade do certificado (última calibração + 730 dias).
+	measure 'Próxima Calibração' =
+			VAR ProximaBalanca = MIN(Fato_Balanca_Calibracao[ProximaCalibracao])
+			VAR ProximaPeso = MIN(Fato_Peso_Calibracao[ValidadeCertificado])
+			RETURN
+			    IF(
+			        ISBLANK(ProximaBalanca),
+			        ProximaPeso,
+			        IF(ISBLANK(ProximaPeso), ProximaBalanca, MIN(ProximaBalanca, ProximaPeso))
+			    )
+		formatString: dd/mm/yyyy
+		displayFolder: Árvore e listas
+		lineageTag: ed0911c7-d0ff-4357-9e1c-99aa312268ff
+
+	measure 'Próxima Calibração Texto' =
+			VAR Proxima = [Próxima Calibração]
+			RETURN
+			    IF(NOT ISBLANK(Proxima), FORMAT(Proxima, "dd/mm/yyyy"))
+		displayFolder: Árvore e listas
+		lineageTag: 2a7c59f9-023f-42d5-b683-aafb24b7734b
+
+	/// Última calibração registrada no contexto (numa linha de ativo, a do próprio ativo).
+	measure 'Última Calibração' =
+			VAR UltimaBalanca = MAX(Fato_Balanca_Calibracao[UltimaCalibracao])
+			VAR UltimaPeso = MAX(Fato_Peso_Calibracao[UltimaCalibracao])
+			RETURN
+			    IF(
+			        ISBLANK(UltimaBalanca),
+			        UltimaPeso,
+			        IF(ISBLANK(UltimaPeso), UltimaBalanca, MAX(UltimaBalanca, UltimaPeso))
+			    )
+		formatString: dd/mm/yyyy
+		displayFolder: Árvore e listas
+		lineageTag: 4a7e9c2b-6d1f-4b38-a5e0-9c3f7b1d8e46
+
+	measure 'Última Calibração Texto' =
+			VAR Ultima = [Última Calibração]
+			RETURN
+			    IF(NOT ISBLANK(Ultima), FORMAT(Ultima, "dd/mm/yyyy"))
+		displayFolder: Árvore e listas
+		lineageTag: 9d3b6f1e-2c8a-4e57-b1d4-7a0e5c9f3b28
+
+	/// Dias entre a data de referência e a próxima calibração (negativo = vencida).
+	measure 'Dias até a Calibração' =
+			VAR Proxima = [Próxima Calibração]
+			RETURN
+			    IF(NOT ISBLANK(Proxima), INT(Proxima - [Data de Referência]))
+		formatString: 0
+		displayFolder: Árvore e listas
+		lineageTag: 3c1e8f0a-5b7d-4e2a-9c61-7f4d2b8a9e10
+
+	/// Mesma regra das medidas de prazo: Vencida (< referência), Até 30 dias (referência a +30), Em dia (> +30), Sem data.
+	measure 'Situação do Prazo' =
+			VAR Dias = [Dias até a Calibração]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK([Ativos]), BLANK(),
+			        ISBLANK(Dias), "Sem data",
+			        Dias < 0, "Vencida",
+			        Dias <= 30, "Até 30 dias",
+			        "Em dia"
+			    )
+		displayFolder: Árvore e listas
+		lineageTag: 5e9a2c47-1d3b-4f86-a0e5-c28b7d6f3a91
+
+	/// Valor do cartão da linha de Situacao_Prazo (0 quando não há ocorrências).
+	measure 'Balanças na Situação' =
+			VAR Situacao = SELECTEDVALUE(Situacao_Prazo[Situacao])
+			VAR Valor =
+			    SWITCH(
+			        Situacao,
+			        "Vencida", [Balanças Vencidas],
+			        "Até 30 dias", [Balanças Vencendo em Até 30 Dias],
+			        "Em dia", [Balanças em Dia],
+			        "Esta semana", [Balanças a Calibrar Nesta Semana]
+			    )
+			RETURN
+			    COALESCE(Valor, 0)
+		formatString: #,##0
+		displayFolder: Interação por situação
+		lineageTag: 1f6c8e43-2a9d-4b75-8e31-d4a7c0b2e958
+
+	/// Valor do cartão da linha de Situacao_Prazo (0 quando não há ocorrências).
+	measure 'Pesos na Situação' =
+			VAR Situacao = SELECTEDVALUE(Situacao_Prazo[Situacao])
+			VAR Valor =
+			    SWITCH(
+			        Situacao,
+			        "Vencida", [Pesos Vencidos],
+			        "Até 30 dias", [Pesos Vencendo em Até 30 Dias],
+			        "Em dia", [Pesos em Dia],
+			        "Esta semana", [Pesos a Calibrar Nesta Semana]
+			    )
+			RETURN
+			    COALESCE(Valor, 0)
+		formatString: #,##0
+		displayFolder: Interação por situação
+		lineageTag: 6a2d9b17-4c8e-4f30-b9e6-0e5f3a7c1d82
+
+	/// [Ativos] filtrado pelo cartão clicado. Sem cartão clicado, todos os ativos (inclusive um eventual "Sem data").
+	measure 'Ativos no Filtro de Situação' =
+			VAR Escolhidas = VALUES(Situacao_Prazo[Situacao])
+			VAR Situacao = [Situação do Prazo]
+			VAR Dias = [Dias até a Calibração]
+			VAR DiasAteDomingo = INT([Fim da Semana de Referência] - [Data de Referência])
+			VAR Passa =
+			    NOT ISFILTERED(Situacao_Prazo[Situacao])
+			        || Situacao IN Escolhidas
+			        || ("Esta semana" IN Escolhidas && NOT ISBLANK(Dias) && Dias >= 0 && Dias <= DiasAteDomingo)
+			RETURN
+			    IF(Passa, [Ativos])
+		formatString: #,##0
+		displayFolder: Interação por situação
+		lineageTag: c84e2f19-7d3a-4b06-95e1-2f8a6d4c0b37
+
+	/// Balanças a calibrar (a partir da data de referência, sem limite de horizonte) conforme o cartão clicado.
+	measure 'Balanças na Agenda' =
+			VAR Escolhidas = VALUES(Situacao_Prazo[Situacao])
+			VAR SoEstaSemana = ISFILTERED(Situacao_Prazo[Situacao]) && "Esta semana" IN Escolhidas && NOT ("Até 30 dias" IN Escolhidas)
+			RETURN
+			    IF(
+			        SoEstaSemana,
+			        [Balanças a Calibrar Nesta Semana],
+			        IF("Até 30 dias" IN Escolhidas, [Balanças Vencendo em Até 30 Dias])
+			            + IF("Em dia" IN Escolhidas, [Balanças em Dia])
+			    )
+		formatString: #,##0
+		displayFolder: Interação por situação
+		lineageTag: 0d7b3e58-9f2c-4a14-8b6d-5e1c9a2f7b04
+
+	/// Pesos a calibrar (a partir da data de referência, sem limite de horizonte) conforme o cartão clicado.
+	measure 'Pesos na Agenda' =
+			VAR Escolhidas = VALUES(Situacao_Prazo[Situacao])
+			VAR SoEstaSemana = ISFILTERED(Situacao_Prazo[Situacao]) && "Esta semana" IN Escolhidas && NOT ("Até 30 dias" IN Escolhidas)
+			RETURN
+			    IF(
+			        SoEstaSemana,
+			        [Pesos a Calibrar Nesta Semana],
+			        IF("Até 30 dias" IN Escolhidas, [Pesos Vencendo em Até 30 Dias])
+			            + IF("Em dia" IN Escolhidas, [Pesos em Dia])
+			    )
+		formatString: #,##0
+		displayFolder: Interação por situação
+		lineageTag: e3a9c6d1-5b8f-4e27-a0c4-8d2f1b6e9a53
+
+	measure 'Balanças Atrasadas na Agenda' = IF("Vencida" IN VALUES(Situacao_Prazo[Situacao]), [Balanças Vencidas])
+		formatString: #,##0
+		displayFolder: Interação por situação
+		lineageTag: 5b1e7d4a-3c9f-4086-b2a7-f6d0c8e3a915
+
+	measure 'Pesos Atrasados na Agenda' = IF("Vencida" IN VALUES(Situacao_Prazo[Situacao]), [Pesos Vencidos])
+		formatString: #,##0
+		displayFolder: Interação por situação
+		lineageTag: 8f4c2a6e-1d7b-4e93-a5c8-3b9e0f2d6c71
+
+	/// Último dia (domingo) da semana ISO que contém a data de referência.
+	measure 'Fim da Semana de Referência' =
+			VAR DataReferencia = [Data de Referência]
+			RETURN
+			    DataReferencia + 7 - WEEKDAY(DataReferencia, 2)
+		formatString: dd/mm/yyyy
+		displayFolder: Prazos
+		lineageTag: b6e2d9f4-1a7c-4e38-9d05-3c8f6a2e7b19
+
+	/// Balanças a calibrar da data de referência até o domingo da semana (subconjunto de "Até 30 dias").
+	measure 'Balanças a Calibrar Nesta Semana' =
+			VAR DataReferencia = [Data de Referência]
+			VAR FimSemana = [Fim da Semana de Referência]
+			RETURN
+			    CALCULATE(
+			        [Total de Balanças],
+			        KEEPFILTERS(
+			            Fato_Balanca_Calibracao[ProximaCalibracao] >= DataReferencia
+			                && Fato_Balanca_Calibracao[ProximaCalibracao] <= FimSemana
+			        )
+			    )
+		formatString: #,##0
+		displayFolder: Prazos - Balanças
+		lineageTag: 2c9a5e71-8f3d-4b46-a1e9-6d0b7c4f2a83
+
+	/// Pesos com certificado vencendo da data de referência até o domingo da semana (subconjunto de "Até 30 dias").
+	measure 'Pesos a Calibrar Nesta Semana' =
+			VAR DataReferencia = [Data de Referência]
+			VAR FimSemana = [Fim da Semana de Referência]
+			RETURN
+			    CALCULATE(
+			        [Total de Pesos],
+			        KEEPFILTERS(
+			            Fato_Peso_Calibracao[ValidadeCertificado] >= DataReferencia
+			                && Fato_Peso_Calibracao[ValidadeCertificado] <= FimSemana
+			        )
+			    )
+		formatString: #,##0
+		displayFolder: Prazos - Pesos
+		lineageTag: 7e4b1f8c-3d6a-4c92-b5e0-9a2d8f1c6e47
+
+	/// Semanas do horizonte escolhidas em Param_Horizonte; sem seleção, 12.
+	measure 'Horizonte (Semanas)' = SELECTEDVALUE(Param_Horizonte[Semanas], 12)
+		formatString: 0
+		displayFolder: Simulação
+		lineageTag: 0eca0de5-13fa-4970-a9bf-0e02f7907bbe
+
+	/// Último dia do horizonte: data de referência + 7 × semanas − 1.
+	measure 'Fim do Horizonte' = [Data de Referência] + 7 * [Horizonte (Semanas)] - 1
+		formatString: dd/mm/yyyy
+		displayFolder: Simulação
+		lineageTag: d96aa3e0-5685-476f-8145-00415cddc5d4
+
+	/// Visão da Simulação escolhida em Param_Visao: Ideal (grade pura da Quasar) ou Planejado (WOs do eAM + a lançar). Sem seleção ou com as duas, Planejado.
+	measure 'Visão Selecionada' = SELECTEDVALUE(Param_Visao[Visao], "Planejado")
+		displayFolder: Simulação - Visão
+		lineageTag: 0119b6fd-2baf-4f45-b27a-b6a5329bfc4a
+
+	/// HH das ocorrências da visão escolhida (linhas "Ambas" entram nas duas). Base das medidas de horizonte.
+	measure 'HH da Visão' =
+				VAR Visao = [Visão Selecionada]
+				RETURN
+				    CALCULATE(
+				        SUM(Atividade_Ocorrencia[HH]),
+				        KEEPFILTERS(Atividade_Ocorrencia[Visao] IN {Visao, "Ambas"})
+				    )
+		formatString: #,##0.0
+		displayFolder: Simulação - Visão
+		lineageTag: 9a6ea410-e30f-4691-adab-957ad7f1f8cc
+
+	/// Ocorrências da visão escolhida.
+	measure 'Ocorrências da Visão' =
+				VAR Visao = [Visão Selecionada]
+				RETURN
+				    CALCULATE(
+				        COUNTROWS(Atividade_Ocorrencia),
+				        KEEPFILTERS(Atividade_Ocorrencia[Visao] IN {Visao, "Ambas"})
+				    )
+		formatString: #,##0
+		displayFolder: Simulação - Visão
+		lineageTag: 433d1022-d6d4-47e4-9c83-45cafb533e0c
+
+	/// HH da visão escolhida da data de referência (ou início do período) até o fim da janela de análise.
+	measure 'HH no Horizonte' =
+				VAR Inicio = [Início do Futuro]
+				VAR Fim = [Fim da Análise]
+				RETURN
+				    CALCULATE(
+				        [HH da Visão],
+				        KEEPFILTERS(Atividade_Ocorrencia[Data] >= Inicio && Atividade_Ocorrencia[Data] <= Fim)
+				    )
+		formatString: #,##0.0
+		displayFolder: Simulação
+		lineageTag: df75a126-b5d0-4382-89a4-bf8740795cdd
+
+	/// Ocorrências da visão escolhida da data de referência (ou início do período) até o fim da janela de análise.
+	measure 'Ocorrências no Horizonte' =
+				VAR Inicio = [Início do Futuro]
+				VAR Fim = [Fim da Análise]
+				RETURN
+				    CALCULATE(
+				        [Ocorrências da Visão],
+				        KEEPFILTERS(Atividade_Ocorrencia[Data] >= Inicio && Atividade_Ocorrencia[Data] <= Fim)
+				    )
+		formatString: #,##0
+		displayFolder: Simulação
+		lineageTag: 7ec1bccf-30c4-4529-b8a0-49442c783f7d
+
+	/// Atrasadas na visão escolhida: WO aberta com Sched antes da data de referência (só no Planejado) ou 1ª data da grade (Ordem 0) antes da referência (Ideal e "a lançar" do Planejado). Repetições da grade antes da referência são ignoradas. Nunca entra em [HH no Horizonte] (Data < referência), então não soma duas vezes.
+	measure 'Atividades Atrasadas' =
+				VAR Referencia = [Data de Referência]
+				VAR Visao = [Visão Selecionada]
+				RETURN
+				    CALCULATE(
+				        COUNTROWS(Atividade_Ocorrencia),
+				        KEEPFILTERS(Atividade_Ocorrencia[Visao] IN {Visao, "Ambas"}),
+				        KEEPFILTERS(Atividade_Ocorrencia[Atrasavel] = 1),
+				        KEEPFILTERS(Atividade_Ocorrencia[Data] < Referencia)
+				    )
+		formatString: #,##0
+		displayFolder: Simulação
+		lineageTag: 4dc8c2c7-5b56-433f-b9eb-3e1761fecef9
+
+	/// HH das atividades atrasadas (ver [Atividades Atrasadas]): inclui as WOs abertas vencidas no Planejado. Alimenta [HH Previsto], [Saldo com Atrasadas (HH)] e [Atrasadas em Semanas].
+	measure 'HH Atrasado' =
+				VAR Referencia = [Data de Referência]
+				VAR Visao = [Visão Selecionada]
+				RETURN
+				    CALCULATE(
+				        SUM(Atividade_Ocorrencia[HH]),
+				        KEEPFILTERS(Atividade_Ocorrencia[Visao] IN {Visao, "Ambas"}),
+				        KEEPFILTERS(Atividade_Ocorrencia[Atrasavel] = 1),
+				        KEEPFILTERS(Atividade_Ocorrencia[Data] < Referencia)
+				    )
+		formatString: #,##0.0
+		displayFolder: Simulação
+		lineageTag: 93cd9dac-18e2-4feb-b256-72e4fb72a918
+
+	/// HH no horizonte + HH atrasado (linhas da lista de ocorrências). Sem passado: a fonte eAM não tem histórico.
+	measure 'HH Previsto' = [HH no Horizonte] + [HH Atrasado]
+		formatString: #,##0.0
+		displayFolder: Simulação
+		lineageTag: 0cfa1e0d-8b5f-4f4e-9a3c-2f6e1d7b8a51
+
+	/// DESLIGADA em 23/11/2026: a fonte (Quasar + WOs) não tem passado real nem simulado. Fica vazia para não quebrar as specs que ainda a consultam.
+	measure 'HH Passado' = BLANK()
+		formatString: #,##0.0
+		displayFolder: Simulação - Período
+		lineageTag: 764f4ae6-e041-4b1d-b378-1c58ec3062fe
+
+	/// Maior HH de uma semana ISO dentro do horizonte.
+	measure 'Pico de HH Semanal' = MAXX(VALUES(Atividade_Ocorrencia[SemanaISOOrdem]), [HH no Horizonte])
+		formatString: #,##0.0
+		displayFolder: Simulação
+		lineageTag: 3b7d9f2e-5c1a-4e8b-a6d4-9e0f2c7b1a63
+
+	/// HH no horizonte dividido pelas semanas do horizonte.
+	measure 'HH Médio por Semana' = DIVIDE([HH no Horizonte], ([Fim da Análise] - [Início do Futuro] + 1) / 7)
+		formatString: #,##0.0
+		displayFolder: Simulação
+		lineageTag: 8e2c4a6f-1d3b-4f5e-b7a9-0c6d8e2f4a17
+
+	/// Dias da data de referência até a ocorrência (negativo = atrasada); vazio fora do horizonte.
+	measure 'Dias até a Ocorrência' =
+				VAR DataOcorrencia = MIN(Atividade_Ocorrencia[Data])
+				RETURN
+				    IF(NOT ISBLANK([HH Previsto]), INT(DataOcorrencia) - INT([Data de Referência]))
+		formatString: 0
+		displayFolder: Simulação
+		lineageTag: 5f1e3d7c-9a2b-4c6e-8d0f-7b3a1e5c9d24
+
+	/// HH das WOs do eAM (não canceladas) na janela de análise. Independe da visão escolhida.
+	measure 'HH Lançado (WO)' =
+				VAR Inicio = [Início do Futuro]
+				VAR Fim = [Fim da Análise]
+				RETURN
+				    CALCULATE(
+				        SUM(Atividade_Ocorrencia[HH]),
+				        KEEPFILTERS(Atividade_Ocorrencia[Origem] = "WO"),
+				        KEEPFILTERS(Atividade_Ocorrencia[Data] >= Inicio && Atividade_Ocorrencia[Data] <= Fim)
+				    )
+		formatString: #,##0.0
+		displayFolder: Simulação - Visão
+		lineageTag: 0566776c-f79c-4ee0-93a0-9ed02d33f4f0
+
+	/// HH da grade da Quasar com data depois da última Sched da atividade ("a lançar" no eAM) na janela de análise. Comparação só por data; PENDENTE de confirmação do usuário como parte do Planejado.
+	measure 'HH a Lançar' =
+				VAR Inicio = [Início do Futuro]
+				VAR Fim = [Fim da Análise]
+				RETURN
+				    CALCULATE(
+				        SUM(Atividade_Ocorrencia[HH]),
+				        KEEPFILTERS(Atividade_Ocorrencia[Origem] = "Simulada"),
+				        KEEPFILTERS(Atividade_Ocorrencia[Visao] = "Ambas"),
+				        KEEPFILTERS(Atividade_Ocorrencia[Data] >= Inicio && Atividade_Ocorrencia[Data] <= Fim)
+				    )
+		formatString: #,##0.0
+		displayFolder: Simulação - Visão
+		lineageTag: 7d70bd26-e389-4e02-9965-f7988508dfa1
+
+	/// Ocorrências da grade da Quasar depois da última Sched da atividade ("a lançar") na janela de análise.
+	measure 'Ocorrências a Lançar' =
+				VAR Inicio = [Início do Futuro]
+				VAR Fim = [Fim da Análise]
+				RETURN
+				    CALCULATE(
+				        COUNTROWS(Atividade_Ocorrencia),
+				        KEEPFILTERS(Atividade_Ocorrencia[Origem] = "Simulada"),
+				        KEEPFILTERS(Atividade_Ocorrencia[Visao] = "Ambas"),
+				        KEEPFILTERS(Atividade_Ocorrencia[Data] >= Inicio && Atividade_Ocorrencia[Data] <= Fim)
+				    )
+		formatString: #,##0
+		displayFolder: Simulação - Visão
+		lineageTag: 3cfb4f0a-7b96-404e-9880-738581208f59
+
+	/// HH da grade da Quasar (ideal) na janela de análise, independente da visão escolhida. Denominador de [Cobertura de WO].
+	measure 'HH da Grade' =
+				VAR Inicio = [Início do Futuro]
+				VAR Fim = [Fim da Análise]
+				RETURN
+				    CALCULATE(
+				        SUM(Atividade_Ocorrencia[HH]),
+				        KEEPFILTERS(Atividade_Ocorrencia[Origem] = "Simulada"),
+				        KEEPFILTERS(Atividade_Ocorrencia[Data] >= Inicio && Atividade_Ocorrencia[Data] <= Fim)
+				    )
+		formatString: #,##0.0
+		displayFolder: Simulação - Visão
+		lineageTag: 07d11287-e180-45b0-8a37-a29aa4a48597
+
+	/// Cobertura de WO: HH das WOs lançadas ([HH Lançado (WO)]) ÷ HH da grade da Quasar ([HH da Grade]) na janela, travada em 100% no resultado final (WO a mais que a grade, por reagendamento ou duplicata, não passa de 100%). Vazia sem grade na janela; 0% com grade e sem WO. Por semana ISO, a trava vale para cada semana.
+	measure 'Cobertura de WO' =
+				VAR Grade = [HH da Grade]
+				RETURN
+				    IF(Grade > 0, MIN(1, COALESCE(DIVIDE([HH Lançado (WO)], Grade), 0)))
+		formatString: 0%
+		displayFolder: Simulação - Visão
+		lineageTag: 44dbecbf-d2d0-4008-a9aa-cb75e68ee939
+
+	/// Data da extração dos relatórios do Orbit (Generated Date, ReportDetails); a mais antiga entre a Quasar e as WOs. Ignora os filtros.
+	measure 'Data da Extração eAM' =
+				VAR Quasar = CALCULATE(MIN(Dim_Atividade_eAM[ExtracaoEAM]), REMOVEFILTERS())
+				VAR WOs = CALCULATE(MIN(Fato_WO[ExtracaoEAM]), REMOVEFILTERS())
+				RETURN
+				    IF(ISBLANK(Quasar), WOs, IF(ISBLANK(WOs), Quasar, MIN(Quasar, WOs)))
+		formatString: dd/mm/yyyy
+		displayFolder: Simulação - Conferência
+		lineageTag: a934853d-cac2-4447-8b74-a604c2a24a48
+
+	/// 1 quando os relatórios da Quasar e de WOs foram extraídos em dias diferentes. Ignora os filtros.
+	measure 'Relatórios eAM com Datas Diferentes' =
+				VAR Quasar = CALCULATE(MIN(Dim_Atividade_eAM[ExtracaoEAM]), REMOVEFILTERS())
+				VAR WOs = CALCULATE(MIN(Fato_WO[ExtracaoEAM]), REMOVEFILTERS())
+				RETURN
+				    IF(NOT ISBLANK(Quasar) && NOT ISBLANK(WOs) && Quasar <> WOs, 1, 0)
+		formatString: 0
+		displayFolder: Simulação - Conferência
+		lineageTag: 0a890f97-03c8-4747-8b79-a1bef3bbf04f
+
+	/// Atividades cuja sigla de diretoria no código (RED, REF, POR, PAE) difere da Diretoria do modelo (área da balança, da rota ou REFINARIA no atendimento semanal). Ignora os filtros.
+	measure 'Atividades com Diretoria Divergente' =
+				CALCULATE(
+				    COUNTROWS(
+				        FILTER(
+				            Dim_Atividade_eAM,
+				            VAR DiretoriaModelo =
+				                LOOKUPVALUE(Dim_Area_Diretoria[Diretoria], Dim_Area_Diretoria[Area], Dim_Atividade_eAM[Area])
+				            RETURN
+				                NOT ISBLANK(DiretoriaModelo)
+				                    && NOT ISBLANK(Dim_Atividade_eAM[DiretoriaCodigo])
+				                    && DiretoriaModelo <> Dim_Atividade_eAM[DiretoriaCodigo]
+				        )
+				    ),
+				    REMOVEFILTERS()
+				)
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: 2a6c8e0b-4d1f-4a3c-9e5b-6f8d0a2c4e71
+
+	/// TAGs das atividades com Diretoria divergente: "TAG (código X, área Y)".
+	measure 'TAGs com Diretoria Divergente' =
+				CALCULATE(
+				    VAR Divergentes =
+				        FILTER(
+				            ADDCOLUMNS(
+				                Dim_Atividade_eAM,
+				                "@Diretoria",
+				                    LOOKUPVALUE(Dim_Area_Diretoria[Diretoria], Dim_Area_Diretoria[Area], Dim_Atividade_eAM[Area])
+				            ),
+				            NOT ISBLANK([@Diretoria])
+				                && NOT ISBLANK(Dim_Atividade_eAM[DiretoriaCodigo])
+				                && [@Diretoria] <> Dim_Atividade_eAM[DiretoriaCodigo]
+				        )
+				    RETURN
+				        CONCATENATEX(
+				            Divergentes,
+				            Dim_Atividade_eAM[TagAtivo] & " (código " & Dim_Atividade_eAM[DiretoriaCodigo] & ", área " & [@Diretoria] & ")",
+				            "; ",
+				            Dim_Atividade_eAM[TagAtivo],
+				            ASC
+				        ),
+				    REMOVEFILTERS()
+				)
+		displayFolder: Simulação - Conferência
+		lineageTag: 6e8a0c2d-5f7b-4d9e-a1c3-4b6d8f0a2c53
+
+	/// Atividades de balança da Quasar cujo Número do Ativo não corresponde a exatamente uma balança do modelo (inclui balança com Manutenível = 0). Ignora os filtros.
+	measure 'Atividades sem Balança' =
+				CALCULATE(
+				    COUNTROWS(Dim_Atividade_eAM),
+				    REMOVEFILTERS(),
+				    Dim_Atividade_eAM[TipoAtivo] = "Balança",
+				    ISBLANK(Dim_Atividade_eAM[ChaveAtivo])
+				)
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: 9d3b5f7a-2c4e-4b6d-8f1a-3e5c7a9b1d42
+
+	/// Atividades com família de código desconhecida (diferente de SCAL, ROUT e BLDG). Ignora os filtros.
+	measure 'Atividades com Tipo Desconhecido' =
+				CALCULATE(
+				    COUNTROWS(Dim_Atividade_eAM),
+				    REMOVEFILTERS(),
+				    ISBLANK(Dim_Atividade_eAM[TipoAtivo])
+				)
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: 3f42f731-d673-4886-875e-5336aa51acd7
+
+	/// Atividades sem Próxima Execução ou sem Intervalo na Quasar: não geram grade e ficam fora da simulação. Ignora os filtros.
+	measure 'Atividades sem Próx. Serviço' =
+				CALCULATE(
+				    COUNTROWS(Dim_Atividade_eAM),
+				    REMOVEFILTERS(),
+				    ISBLANK(Dim_Atividade_eAM[PrimeiraData])
+				)
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: 92910a92-4822-4559-9897-5bd1a0536914
+
+	/// Atividades cujo último serviço é estimado (Próxima Execução − Intervalo) porque a Quasar ainda não traz Dt Ultimo Serviço. Ignora os filtros.
+	measure 'Atividades com Último Serviço Estimado' =
+				CALCULATE(
+				    COUNTROWS(Dim_Atividade_eAM),
+				    REMOVEFILTERS(),
+				    Dim_Atividade_eAM[UltimoServicoOrigem] = "Estimado"
+				)
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: 547c6b64-89aa-44b0-813f-a309341e229e
+
+	/// Atividades da Quasar sem nenhuma WO não cancelada no eAM. Ignora os filtros.
+	measure 'Atividades sem WO' =
+				CALCULATE(
+				    VAR ComWO =
+				        CALCULATETABLE(VALUES(Fato_WO[Atividade]), Fato_WO[StatusGrupo] <> "Cancelada")
+				    RETURN
+				        COUNTROWS(
+				            FILTER(
+				                VALUES(Dim_Atividade_eAM[Atividade]),
+				                NOT (Dim_Atividade_eAM[Atividade] IN ComWO)
+				            )
+				        ),
+				    REMOVEFILTERS()
+				)
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: 06722933-4ae0-439a-9d7d-9c1ccab914fd
+
+	/// WOs cujo Asset Number difere do Número do Ativo da atividade na Quasar. A carga só traz WOs das atividades da Quasar; WOs de outras atividades (antigas, duplicatas) ficam fora e não são contadas. Ignora os filtros.
+	measure 'WOs com Ativo Diferente da Atividade' =
+				CALCULATE(
+				    COUNTROWS(
+				        FILTER(
+				            Fato_WO,
+				            Fato_WO[StatusGrupo] <> "Cancelada"
+				                && Fato_WO[AssetNumber]
+				                    <> LOOKUPVALUE(Dim_Atividade_eAM[AssetNumber], Dim_Atividade_eAM[Atividade], Fato_WO[Atividade])
+				        )
+				    ),
+				    REMOVEFILTERS()
+				)
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: 42013b29-3103-408f-8fef-1332efcf4766
+
+	/// WOs não canceladas com Total Estimated Hours diferente do HH da atividade na Quasar. Ignora os filtros.
+	measure 'WOs com HH Diferente' =
+				CALCULATE(
+				    COUNTROWS(
+				        FILTER(
+				            Fato_WO,
+				            Fato_WO[StatusGrupo] <> "Cancelada"
+				                && ABS(
+				                    COALESCE(Fato_WO[HHEstimado], 0)
+				                        - COALESCE(LOOKUPVALUE(Dim_Atividade_eAM[HH], Dim_Atividade_eAM[Atividade], Fato_WO[Atividade]), 0)
+				                ) > 0.001
+				        )
+				    ),
+				    REMOVEFILTERS()
+				)
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: db24385c-f898-4121-a6bf-0340e761ef6d
+
+	/// Pares atividade + data (Sched) com mais de uma WO não cancelada. Ignora os filtros.
+	measure 'WOs Duplicadas na Mesma Data' =
+				CALCULATE(
+				    VAR Abertas =
+				        SELECTCOLUMNS(
+				            FILTER(Fato_WO, Fato_WO[StatusGrupo] <> "Cancelada"),
+				            "@Atividade", Fato_WO[Atividade],
+				            "@Data", Fato_WO[SchedInicio]
+				        )
+				    VAR PorData = GROUPBY(Abertas, [@Atividade], [@Data], "@Qtd", SUMX(CURRENTGROUP(), 1))
+				    RETURN
+				        COUNTROWS(FILTER(PorData, [@Qtd] > 1)),
+				    REMOVEFILTERS()
+				)
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: f651302f-e3b4-4dc8-9969-be0c2e4f9b11
+
+	/// WOs canceladas com data anterior à última WO não cancelada da atividade: deixam um buraco na série do Planejado (não corrige, só avisa). Ignora os filtros.
+	measure 'WOs Canceladas no Meio da Série' =
+				CALCULATE(
+				    COUNTROWS(
+				        FILTER(
+				            Fato_WO,
+				            VAR Atv = Fato_WO[Atividade]
+				            VAR UltimaAberta =
+				                MAXX(
+				                    FILTER(ALL(Fato_WO), Fato_WO[Atividade] = Atv && Fato_WO[StatusGrupo] <> "Cancelada"),
+				                    Fato_WO[SchedInicio]
+				                )
+				            RETURN
+				                Fato_WO[StatusGrupo] = "Cancelada"
+				                    && NOT ISBLANK(UltimaAberta)
+				                    && Fato_WO[SchedInicio] < UltimaAberta
+				        )
+				    ),
+				    REMOVEFILTERS()
+				)
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: 9171a740-5cab-4cae-98e2-0561b99d80c7
+
+	/// WOs abertas (não concluídas nem canceladas) com Sched Start antes da data de referência: contam como atrasadas no Planejado ([Atividades Atrasadas], [HH Atrasado]). Ignora os filtros.
+	measure 'WOs Abertas Atrasadas' =
+				VAR Referencia = [Data de Referência]
+				RETURN
+				    CALCULATE(
+				        COUNTROWS(FILTER(Fato_WO, Fato_WO[StatusGrupo] = "Aberta" && Fato_WO[SchedInicio] < Referencia)),
+				        REMOVEFILTERS()
+				    )
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: 82386647-992c-4b3a-a256-8c511328b781
+
+	/// WOs abertas (nem concluídas nem canceladas) cuja Sched Start não cai numa data da grade da Quasar da própria atividade (último serviço + k × Intervalo, k ≥ 1): a WO foi reagendada no eAM ou a série andou. Regra por data, sem Cycle Id (o Cycle Id perde a referência quando a Próxima Execução avança). Ignora os filtros.
+	measure 'WOs Reagendadas' =
+				CALCULATE(
+				    COUNTROWS(
+				        FILTER(
+				            Fato_WO,
+				            VAR Ultimo = LOOKUPVALUE(Dim_Atividade_eAM[UltimoServico], Dim_Atividade_eAM[Atividade], Fato_WO[Atividade])
+				            VAR Passo = LOOKUPVALUE(Dim_Atividade_eAM[PeriodicidadeDias], Dim_Atividade_eAM[Atividade], Fato_WO[Atividade])
+				            VAR Dif = INT(Fato_WO[SchedInicio]) - INT(Ultimo)
+				            RETURN
+				                Fato_WO[StatusGrupo] = "Aberta"
+				                    && NOT ISBLANK(Fato_WO[SchedInicio])
+				                    && NOT ISBLANK(Ultimo)
+				                    && NOT ISBLANK(Passo)
+				                    && Passo > 0
+				                    && (Dif < Passo || MOD(Dif, Passo) <> 0)
+				        )
+				    ),
+				    REMOVEFILTERS()
+				) + 0
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: 4717d18b-266f-4b0f-b487-1073426470d9
+
+	/// TAGs das WOs reagendadas (dica do aviso): "TAG (WO nº em dd/mm/aaaa; grade dd/mm/aaaa)", com a data da grade mais próxima.
+	measure 'TAGs com WO Reagendada' =
+				CALCULATE(
+				    VAR Casos =
+				        FILTER(
+				            ADDCOLUMNS(
+				                Fato_WO,
+				                "@Ultimo", LOOKUPVALUE(Dim_Atividade_eAM[UltimoServico], Dim_Atividade_eAM[Atividade], Fato_WO[Atividade]),
+				                "@Passo", LOOKUPVALUE(Dim_Atividade_eAM[PeriodicidadeDias], Dim_Atividade_eAM[Atividade], Fato_WO[Atividade]),
+				                "@Tag", LOOKUPVALUE(Dim_Atividade_eAM[TagAtivo], Dim_Atividade_eAM[Atividade], Fato_WO[Atividade])
+				            ),
+				            Fato_WO[StatusGrupo] = "Aberta"
+				                && NOT ISBLANK(Fato_WO[SchedInicio])
+				                && NOT ISBLANK([@Ultimo])
+				                && NOT ISBLANK([@Passo])
+				                && [@Passo] > 0
+				                && (
+				                    INT(Fato_WO[SchedInicio]) - INT([@Ultimo]) < [@Passo]
+				                        || MOD(INT(Fato_WO[SchedInicio]) - INT([@Ultimo]), [@Passo]) <> 0
+				                )
+				        )
+				    RETURN
+				        CONCATENATEX(
+				            Casos,
+				            [@Tag] & " (WO " & Fato_WO[WorkOrder] & " em " & FORMAT(Fato_WO[SchedInicio], "dd/mm/yyyy")
+				                & "; grade "
+				                & FORMAT(
+				                    [@Ultimo] + [@Passo] * MAX(1, ROUND(DIVIDE(INT(Fato_WO[SchedInicio]) - INT([@Ultimo]), [@Passo]), 0)),
+				                    "dd/mm/yyyy"
+				                )
+				                & ")",
+				            "; ",
+				            [@Tag],
+				            ASC
+				        ),
+				    REMOVEFILTERS()
+				)
+		displayFolder: Simulação - Conferência
+		lineageTag: d60759ae-5cf9-423d-b1d6-5eb87c8b3b47
+
+	/// Rotas dos pesos (Asset Route) sem atividade na Quasar: a demanda delas falta na simulação. Ignora os filtros.
+	measure 'Rotas sem Atividade' =
+				CALCULATE(
+				    VAR ComAtividade = VALUES(Dim_Atividade_eAM[AssetNumber])
+				    RETURN
+				        COUNTROWS(
+				            FILTER(
+				                VALUES(Fato_Peso_Calibracao[AssetRoute]),
+				                NOT ISBLANK(Fato_Peso_Calibracao[AssetRoute])
+				                    && NOT (Fato_Peso_Calibracao[AssetRoute] IN ComAtividade)
+				            )
+				        ),
+				    REMOVEFILTERS()
+				)
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: db3ac492-a1c8-4e9c-94d0-fb6d5c8d0671
+
+	/// Atividades de rota da Quasar sem nenhum peso com aquele Asset Route. A rota continua na simulação, sem área. Ignora os filtros.
+	measure 'Rotas sem Peso' =
+				CALCULATE(
+				    VAR ComPeso = VALUES(Fato_Peso_Calibracao[AssetRoute])
+				    RETURN
+				        COUNTROWS(
+				            FILTER(
+				                Dim_Atividade_eAM,
+				                Dim_Atividade_eAM[TipoAtivo] = "Rota" && NOT (Dim_Atividade_eAM[AssetNumber] IN ComPeso)
+				            )
+				        ),
+				    REMOVEFILTERS()
+				)
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: c6fa9ee5-537f-47f9-8b2d-88586c54bf36
+
+	/// Pesos ativos sem rota (Asset Route vazio). Ignora os filtros.
+	measure 'Pesos sem Rota' =
+				CALCULATE(
+				    COUNTROWS(Fato_Peso_Calibracao),
+				    REMOVEFILTERS(),
+				    Fato_Peso_Calibracao[StatusCadastro] = "Ativo",
+				    ISBLANK(Fato_Peso_Calibracao[AssetRoute])
+				)
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: 81a3ffc1-8b81-4004-aeed-e3f3c7dbb2c0
+
+	/// Rotas com pesos em mais de uma área: a rota fica sem área e só aparece com a página sem filtro de Diretoria/Área. Ignora os filtros.
+	measure 'Rotas com Mais de uma Área' =
+				CALCULATE(
+				    VAR Pares =
+				        DISTINCT(
+				            SELECTCOLUMNS(
+				                FILTER(Fato_Peso_Calibracao, NOT ISBLANK(Fato_Peso_Calibracao[AssetRoute])),
+				                "@Rota", Fato_Peso_Calibracao[AssetRoute],
+				                "@Area", Fato_Peso_Calibracao[Area]
+				            )
+				        )
+				    VAR PorRota = GROUPBY(Pares, [@Rota], "@Qtd", SUMX(CURRENTGROUP(), 1))
+				    RETURN
+				        COUNTROWS(FILTER(PorRota, [@Qtd] > 1)),
+				    REMOVEFILTERS()
+				)
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: a8136bfd-873e-4c90-ab64-1c920efb83d5
+
+	/// Rotas com pesos em datas de última calibração diferentes (a validade do certificado usa a menor). Ignora os filtros.
+	measure 'Rotas com Datas Divergentes' =
+				CALCULATE(
+				    VAR Pares =
+				        DISTINCT(
+				            SELECTCOLUMNS(
+				                FILTER(Fato_Peso_Calibracao, NOT ISBLANK(Fato_Peso_Calibracao[AssetRoute])),
+				                "@Rota", Fato_Peso_Calibracao[AssetRoute],
+				                "@Data", Fato_Peso_Calibracao[UltimaCalibracao]
+				            )
+				        )
+				    VAR PorRota = GROUPBY(Pares, [@Rota], "@Qtd", SUMX(CURRENTGROUP(), 1))
+				    RETURN
+				        COUNTROWS(FILTER(PorRota, [@Qtd] > 1)),
+				    REMOVEFILTERS()
+				)
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: f8d2b4cf-3425-4f06-9203-eddbea1750c4
+
+	/// Dias entre a rota dos pesos e a emissão do certificado novo (regra do usuário: até 10 dias). Constante do alerta de certificado.
+	measure 'Dias para o Certificado Sair' = 10
+		formatString: 0
+		displayFolder: Simulação - Conferência
+		lineageTag: 50ccfbdc-2d8e-482d-9bac-cdd5f8412bcd
+
+	/// Balanças programadas (da referência ao fim da análise, na visão escolhida) numa data em que o certificado dos pesos da rota delas não vale: vencido na data e sem rota nova na grade com pelo menos [Dias para o Certificado Sair] dias de antecedência. Balança sem Rota dos pesos (NA) não entra. Ignora os filtros.
+	measure 'Balanças com Certificado Vencido' =
+				VAR DataReferencia = [Data de Referência]
+				VAR Fim = [Fim da Análise]
+				VAR Dias = [Dias para o Certificado Sair]
+				VAR Visao = [Visão Selecionada]
+				VAR Casos =
+				    FILTER(
+				        ALL(Atividade_Ocorrencia),
+				        VAR Validade = RELATED(Dim_Atividade_eAM[ValidadeCertificado])
+				        VAR PrimeiraRota = RELATED(Dim_Atividade_eAM[PrimeiraDataRota])
+				        RETURN
+				            Atividade_Ocorrencia[TipoAtivo] = "Balança"
+				                && Atividade_Ocorrencia[Visao] IN {Visao, "Ambas"}
+				                && Atividade_Ocorrencia[Data] >= DataReferencia
+				                && Atividade_Ocorrencia[Data] <= Fim
+				                && NOT ISBLANK(Validade)
+				                && Atividade_Ocorrencia[Data] > Validade
+				                && NOT (
+				                    NOT ISBLANK(PrimeiraRota)
+				                        && PrimeiraRota >= DataReferencia
+				                        && PrimeiraRota + Dias <= Atividade_Ocorrencia[Data]
+				                )
+				    )
+				RETURN
+				    COUNTROWS(DISTINCT(SELECTCOLUMNS(Casos, "@Balanca", Atividade_Ocorrencia[AssetNumber])))
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: 71e3ca13-4787-48b2-bd2f-b9872f814003
+
+	/// TAGs das balanças de [Balanças com Certificado Vencido], com a primeira data programada sem certificado válido (dica do aviso).
+	measure 'TAGs com Certificado Vencido' =
+				VAR DataReferencia = [Data de Referência]
+				VAR Fim = [Fim da Análise]
+				VAR Dias = [Dias para o Certificado Sair]
+				VAR Visao = [Visão Selecionada]
+				VAR Casos =
+				    FILTER(
+				        ALL(Atividade_Ocorrencia),
+				        VAR Validade = RELATED(Dim_Atividade_eAM[ValidadeCertificado])
+				        VAR PrimeiraRota = RELATED(Dim_Atividade_eAM[PrimeiraDataRota])
+				        RETURN
+				            Atividade_Ocorrencia[TipoAtivo] = "Balança"
+				                && Atividade_Ocorrencia[Visao] IN {Visao, "Ambas"}
+				                && Atividade_Ocorrencia[Data] >= DataReferencia
+				                && Atividade_Ocorrencia[Data] <= Fim
+				                && NOT ISBLANK(Validade)
+				                && Atividade_Ocorrencia[Data] > Validade
+				                && NOT (
+				                    NOT ISBLANK(PrimeiraRota)
+				                        && PrimeiraRota >= DataReferencia
+				                        && PrimeiraRota + Dias <= Atividade_Ocorrencia[Data]
+				                )
+				    )
+				VAR PorTag =
+				    ADDCOLUMNS(
+				        DISTINCT(SELECTCOLUMNS(Casos, "@Tag", Atividade_Ocorrencia[TagAtivo])),
+				        "@Primeira", MINX(FILTER(Casos, Atividade_Ocorrencia[TagAtivo] = [@Tag]), Atividade_Ocorrencia[Data])
+				    )
+				RETURN
+				    CONCATENATEX(PorTag, [@Tag] & " (" & FORMAT([@Primeira], "dd/mm/yyyy") & ")", "; ", [@Tag], ASC)
+		displayFolder: Simulação - Conferência
+		lineageTag: 6c3e8b2b-10bc-4a97-8a4c-47b446aeba01
+
+	/// Balanças cuja Rota dos pesos não existe como atividade de rota na Quasar (o alerta de certificado não consegue avaliá-las). Ignora os filtros.
+	measure 'Balanças com Rota Desconhecida' =
+				VAR Rotas =
+				    SELECTCOLUMNS(
+				        FILTER(ALL(Dim_Atividade_eAM), Dim_Atividade_eAM[TipoAtivo] = "Rota"),
+				        "@Rota", Dim_Atividade_eAM[AssetNumber]
+				    )
+				RETURN
+				    COUNTROWS(
+				        FILTER(
+				            ALL(Fato_Balanca_Calibracao),
+				            NOT ISBLANK(Fato_Balanca_Calibracao[RotaPesos]) && NOT (Fato_Balanca_Calibracao[RotaPesos] IN Rotas)
+				        )
+				    )
+		formatString: #,##0
+		displayFolder: Simulação - Conferência
+		lineageTag: d804233a-c8cb-4336-847f-db080253a5a3
+
+	/// Aviso discreto da página Simulação; vazio quando a Quasar, as WOs, as rotas e o modelo batem entre si.
+	measure 'Aviso da Simulação' =
+				VAR Divergentes = [Atividades com Diretoria Divergente]
+				VAR SemBalanca = [Atividades sem Balança]
+				VAR SemColuna =
+				    CALCULATE(COUNTROWS(Fato_Balanca_Calibracao), Fato_Balanca_Calibracao[ColunaManutenivel] = "Não", REMOVEFILTERS())
+				        + CALCULATE(COUNTROWS(Fato_Peso_Calibracao), Fato_Peso_Calibracao[ColunaManutenivel] = "Não", REMOVEFILTERS())
+				VAR TipoDesconhecido = [Atividades com Tipo Desconhecido]
+				VAR SemProximo = [Atividades sem Próx. Serviço]
+				VAR Estimados = [Atividades com Último Serviço Estimado]
+				VAR SemWO = [Atividades sem WO]
+				VAR WOAtivo = [WOs com Ativo Diferente da Atividade]
+				VAR WOHH = [WOs com HH Diferente]
+				VAR WODuplicada = [WOs Duplicadas na Mesma Data]
+				VAR WOBuraco = [WOs Canceladas no Meio da Série]
+				VAR WOAtrasada = [WOs Abertas Atrasadas]
+				VAR WOReagendada = [WOs Reagendadas]
+				VAR DatasDiferentes = [Relatórios eAM com Datas Diferentes]
+				VAR RotasSemAtividade = [Rotas sem Atividade]
+				VAR RotasSemPeso = [Rotas sem Peso]
+				VAR PesosSemRota = [Pesos sem Rota]
+				VAR RotasVariasAreas = [Rotas com Mais de uma Área]
+				VAR RotasDatas = [Rotas com Datas Divergentes]
+				VAR CertificadoVencido = [Balanças com Certificado Vencido]
+				VAR RotaDesconhecida = [Balanças com Rota Desconhecida]
+				VAR SemRotaPesos = CALCULATE(COUNTROWS(Fato_Balanca_Calibracao), Fato_Balanca_Calibracao[ColunaRotaPesos] = "Não", REMOVEFILTERS())
+				VAR Textos =
+				    FILTER(
+				        {
+				            (1, IF(Divergentes > 0, FORMAT(Divergentes, "0") & IF(Divergentes = 1, " atividade", " atividades") & " com a sigla do código diferente da diretoria do modelo")),
+				            (2, IF(SemBalanca > 0, FORMAT(SemBalanca, "0") & IF(SemBalanca = 1, " atividade", " atividades") & " de balança sem balança correspondente no modelo (Asset Number)")),
+				            (3, IF(TipoDesconhecido > 0, FORMAT(TipoDesconhecido, "0") & IF(TipoDesconhecido = 1, " atividade", " atividades") & " com família de código desconhecida (SCAL, ROUT ou BLDG)")),
+				            (4, IF(SemProximo > 0, FORMAT(SemProximo, "0") & IF(SemProximo = 1, " atividade", " atividades") & " sem Próxima Execução ou Intervalo, fora da simulação")),
+				            (5, IF(Estimados > 0, FORMAT(Estimados, "0") & IF(Estimados = 1, " atividade", " atividades") & " com último serviço estimado (Próxima Execução − Intervalo): a Quasar ainda não traz Dt Ultimo Serviço")),
+				            (6, IF(SemWO > 0, FORMAT(SemWO, "0") & IF(SemWO = 1, " atividade", " atividades") & " sem WO no eAM")),
+				            (7, IF(WOAtivo > 0, FORMAT(WOAtivo, "0") & IF(WOAtivo = 1, " WO", " WOs") & " com ativo diferente do da atividade")),
+				            (8, IF(WOHH > 0, FORMAT(WOHH, "0") & IF(WOHH = 1, " WO", " WOs") & " com HH diferente do HH da atividade")),
+				            (9, IF(WODuplicada > 0, FORMAT(WODuplicada, "0") & IF(WODuplicada = 1, " data", " datas") & " com WO duplicada na mesma atividade")),
+				            (10, IF(WOBuraco > 0, FORMAT(WOBuraco, "0") & IF(WOBuraco = 1, " WO cancelada", " WOs canceladas") & " no meio da série (buraco no Planejado)")),
+				            (11, IF(WOAtrasada > 0, FORMAT(WOAtrasada, "0") & IF(WOAtrasada = 1, " WO aberta", " WOs abertas") & " com data antes da referência (contam como atrasadas)")),
+				            (12, IF(WOReagendada > 0, FORMAT(WOReagendada, "0") & IF(WOReagendada = 1, " WO reagendada", " WOs reagendadas") & " (data fora da grade da Quasar)")),
+				            (13, IF(DatasDiferentes > 0, "relatórios da Quasar e de WOs extraídos em dias diferentes")),
+				            (14, IF(RotasSemAtividade > 0, FORMAT(RotasSemAtividade, "0") & IF(RotasSemAtividade = 1, " rota", " rotas") & " dos pesos sem atividade na Quasar")),
+				            (15, IF(RotasSemPeso > 0, FORMAT(RotasSemPeso, "0") & IF(RotasSemPeso = 1, " rota", " rotas") & " sem peso correspondente (Asset Route)")),
+				            (16, IF(PesosSemRota > 0, FORMAT(PesosSemRota, "0") & IF(PesosSemRota = 1, " peso ativo", " pesos ativos") & " sem rota (Asset Route)")),
+				            (17, IF(RotasVariasAreas > 0, FORMAT(RotasVariasAreas, "0") & IF(RotasVariasAreas = 1, " rota", " rotas") & " com pesos em mais de uma área")),
+				            (18, IF(RotasDatas > 0, FORMAT(RotasDatas, "0") & IF(RotasDatas = 1, " rota", " rotas") & " com pesos em datas de calibração diferentes")),
+				            (19, IF(SemColuna > 0, "coluna Manutenível ausente na planilha do SharePoint — ativos desativados aparecem")),
+				            (20, IF(CertificadoVencido > 0, FORMAT(CertificadoVencido, "0") & IF(CertificadoVencido = 1, " balança programada", " balanças programadas") & " com o certificado dos pesos vencido na data")),
+				            (21, IF(RotaDesconhecida > 0, FORMAT(RotaDesconhecida, "0") & IF(RotaDesconhecida = 1, " balança", " balanças") & " com Rota dos pesos que não existe na Quasar")),
+				            (22, IF(SemRotaPesos > 0, "coluna Rota dos pesos ausente na planilha do SharePoint — alerta de certificado desligado"))
+				        },
+				        NOT ISBLANK([Value2])
+				    )
+				RETURN
+				    IF(NOT ISEMPTY(Textos), CONCATENATEX(Textos, [Value2], " · ", [Value1], ASC))
+		displayFolder: Simulação - Conferência
+		lineageTag: 1c3e5a7b-9d0f-4e2a-b4c6-8a0c2e4f6b85
+
+	/// Técnicos escolhidos em Param_Tecnicos; sem seleção, 1.
+	measure Técnicos = SELECTEDVALUE(Param_Tecnicos[Tecnicos], 1)
+		formatString: 0
+		displayFolder: Simulação - Capacidade
+		lineageTag: d5e10986-bf22-463d-b287-f7709e2616af
+
+	/// Horas por dia de segunda a sexta (Param_Horas_Uteis); sem seleção, 7.
+	measure 'Horas Seg-Sex' = SELECTEDVALUE(Param_Horas_Uteis[Horas], 7)
+		formatString: #,##0.0
+		displayFolder: Simulação - Capacidade
+		lineageTag: 6c69794d-2306-431a-bd1b-37970812315e
+
+	/// Horas no sábado (Param_Horas_Sabado); sem seleção, 0 (padrão de 23/11/2026: 35 HH por semana = 1 técnico × 7 h × 5 dias). Domingo não tem capacidade.
+	measure 'Horas Sábado' = SELECTEDVALUE(Param_Horas_Sabado[Horas], 0)
+		formatString: #,##0.0
+		displayFolder: Simulação - Capacidade
+		lineageTag: 03876d9e-5f7f-429a-9af2-f0b8c205307a
+
+	/// Capacidade de referência de uma semana cheia: técnicos × (5 × horas seg–sex + horas sábado) = 35 HH com os padrões.
+	measure 'Capacidade por Semana (HH)' = [Técnicos] * (5 * [Horas Seg-Sex] + [Horas Sábado])
+		formatString: #,##0.0
+		displayFolder: Simulação - Capacidade
+		lineageTag: 8a063222-e02b-44bd-b164-45359e183583
+
+	/// Capacidade da data de referência ao fim do horizonte, dia a dia (seg–sex, sábado, domingo = 0). Feriados não considerados.
+	measure 'Capacidade no Horizonte (HH)' =
+				VAR DataReferencia = [Início do Futuro]
+				VAR FimHorizonte = [Fim da Análise]
+				VAR HorasUteis = [Horas Seg-Sex]
+				VAR HorasSabado = [Horas Sábado]
+				RETURN
+				    IF(
+				        FimHorizonte >= DataReferencia,
+				        [Técnicos]
+				            * SUMX(
+				                CALENDAR(DataReferencia, FimHorizonte),
+				                SWITCH(WEEKDAY([Date], 2), 6, HorasSabado, 7, 0, HorasUteis)
+				            ),
+				        0
+				    )
+		formatString: #,##0.0
+		displayFolder: Simulação - Capacidade
+		lineageTag: d00d3189-5950-49e0-8b9c-4b789c7ae690
+
+	/// Capacidade da semana ISO no contexto (1ª e última semana só com os dias da janela de análise); sem semana no contexto, a capacidade do horizonte.
+	measure 'Capacidade da Semana (HH)' =
+				VAR Inicio = [Início do Futuro]
+				VAR Fim = [Fim da Análise]
+				VAR Tecnicos = [Técnicos]
+				VAR HorasUteis = [Horas Seg-Sex]
+				VAR HorasSabado = [Horas Sábado]
+				VAR Segunda = MIN(Atividade_Ocorrencia[InicioSemana])
+				VAR DiaInicial = MAX(Inicio, Segunda)
+				VAR DiaFinal = MIN(Fim, Segunda + 6)
+				RETURN
+				    IF(
+				        HASONEVALUE(Atividade_Ocorrencia[SemanaISOOrdem]) && NOT ISBLANK(Segunda),
+				        IF(
+				            DiaFinal >= DiaInicial,
+				            Tecnicos
+				                * SUMX(
+				                    CALENDAR(DiaInicial, DiaFinal),
+				                    SWITCH(WEEKDAY([Date], 2), 6, HorasSabado, 7, 0, HorasUteis)
+				                ),
+				            0
+				        ),
+				        [Capacidade no Horizonte (HH)]
+				    )
+		formatString: #,##0.0
+		displayFolder: Simulação - Capacidade
+		lineageTag: 50b90945-6eeb-4728-88fa-505d0d7db117
+
+	/// Capacidade da semana − HH da visão escolhida (positivo = folga; negativo = estouro). Por semana ISO no gráfico/lista; sem semana no contexto = saldo do horizonte. Base da decisão de quais WOs editar no eAM.
+	measure 'Folga até a Capacidade (HH)' = [Capacidade da Semana (HH)] - COALESCE([HH no Horizonte], 0)
+		formatString: +#,##0.0;-#,##0.0;0
+		displayFolder: Simulação - Capacidade
+		lineageTag: 1affc7c6-fdd3-4aab-90c5-419db697d3d7
+
+	/// Capacidade no horizonte − HH no horizonte (positivo = sobra).
+	measure 'Saldo no Horizonte (HH)' = [Capacidade no Horizonte (HH)] - [HH no Horizonte]
+		formatString: +#,##0.0;-#,##0.0;0
+		displayFolder: Simulação - Capacidade
+		lineageTag: 8c2f5377-babf-4934-bc1d-adb3b771d4eb
+
+	/// Saldo no horizonte descontando também o HH das atividades atrasadas.
+	measure 'Saldo com Atrasadas (HH)' = [Saldo no Horizonte (HH)] - [HH Atrasado]
+		formatString: +#,##0.0;-#,##0.0;0
+		displayFolder: Simulação - Capacidade
+		lineageTag: a03ad5be-7dc6-4b9f-98f7-16f8f3495e6c
+
+	/// HH atrasado expresso em semanas cheias de trabalho da equipe.
+	measure 'Atrasadas em Semanas' = DIVIDE([HH Atrasado], [Capacidade por Semana (HH)])
+		formatString: #,##0.0
+		displayFolder: Simulação - Capacidade
+		lineageTag: 99c6eb2d-3f8c-42ba-a1ed-73e0e4e833d0
+
+	/// Semanas ISO do horizonte em que o HH da visão escolhida passa da capacidade daquela semana (1ª e última semana só com os dias do horizonte).
+	measure 'Semanas Acima da Capacidade' =
+				VAR DataReferencia = [Início do Futuro]
+				VAR FimHorizonte = [Fim da Análise]
+				VAR Tecnicos = [Técnicos]
+				VAR HorasUteis = [Horas Seg-Sex]
+				VAR HorasSabado = [Horas Sábado]
+				VAR Dias =
+				    ADDCOLUMNS(
+				        CALENDAR(DataReferencia, MAX(DataReferencia, FimHorizonte)),
+				        "@Semana", YEAR([Date] - WEEKDAY([Date], 2) + 4) * 100 + WEEKNUM([Date], 21),
+				        "@Capacidade", Tecnicos * SWITCH(WEEKDAY([Date], 2), 6, HorasSabado, 7, 0, HorasUteis)
+				    )
+				VAR Semanas =
+				    GROUPBY(Dias, [@Semana], "@CapacidadeSemana", SUMX(CURRENTGROUP(), [@Capacidade]))
+				RETURN
+				    IF(
+				        FimHorizonte < DataReferencia,
+				        0,
+				        COUNTROWS(
+				            FILTER(
+				                Semanas,
+				                VAR Semana = [@Semana]
+				                RETURN
+				                    CALCULATE([HH no Horizonte], Atividade_Ocorrencia[SemanaISOOrdem] = Semana) > [@CapacidadeSemana]
+				            )
+				        ) + 0
+				    )
+		formatString: 0
+		displayFolder: Simulação - Capacidade
+		lineageTag: d97aacbd-f816-44de-84e6-5a1896d9bf4b
+
+	/// 1 nas linhas da lista quando o clique numa semana do gráfico filtra a página; vazio sem filtro.
+	measure 'Filtro de Semana Ativo' =
+				IF(
+				    ISFILTERED(Atividade_Ocorrencia[SemanaISOOrdem]) && NOT ISBLANK([HH Previsto]),
+				    1
+				)
+		formatString: 0
+		displayFolder: Simulação
+		lineageTag: 0996be4a-9037-4ec7-8a48-799736d3426b
+
+	/// Técnicos, só nas linhas com HH previsto (a lista da Simulação não multiplica linhas por constantes).
+	measure 'Técnicos (Linha)' = IF(NOT ISBLANK([HH Previsto]), [Técnicos])
+		formatString: #,##0.0
+		displayFolder: Simulação
+		lineageTag: 40fc76f7-b679-407e-92a2-42da3fccf9ec
+
+	/// Horas seg–sex por técnico, só nas linhas com HH previsto.
+	measure 'Horas Seg-Sex (Linha)' = IF(NOT ISBLANK([HH Previsto]), [Horas Seg-Sex])
+		formatString: #,##0.0
+		displayFolder: Simulação
+		lineageTag: 52a9fdc2-ab82-42df-9328-02924636dab9
+
+	/// Horas de sábado por técnico, só nas linhas com HH previsto.
+	measure 'Horas Sábado (Linha)' = IF(NOT ISBLANK([HH Previsto]), [Horas Sábado])
+		formatString: #,##0.0
+		displayFolder: Simulação
+		lineageTag: 07028c9a-174c-4e76-bace-aacb029a3291
+
+	/// Janela da análise: início = início do período escolhido (Param_Periodo) ou, sem período, a data de referência. O período só vale daqui em diante (sem passado nesta fonte).
+	measure 'Início da Análise' = IF(ISFILTERED(Param_Periodo[Data]), MIN(Param_Periodo[Data]), [Data de Referência])
+		formatString: dd/mm/yyyy
+		displayFolder: Simulação - Período
+		lineageTag: 097bdc29-e4ce-4675-ad40-7736d18a1f8c
+
+	/// Janela da análise: fim = fim do período escolhido ou, sem período, o fim do horizonte em semanas.
+	measure 'Fim da Análise' = IF(ISFILTERED(Param_Periodo[Data]), MAX(Param_Periodo[Data]), [Fim do Horizonte])
+		formatString: dd/mm/yyyy
+		displayFolder: Simulação - Período
+		lineageTag: 3c2c1af6-e340-46a3-bbd4-524efbc77565
+
+	/// Parte futura da janela: começa na data de referência (ou no início do período, se for depois). Demanda, capacidade e saldo só valem daqui em diante.
+	measure 'Início do Futuro' = MAX([Data de Referência], [Início da Análise])
+		formatString: dd/mm/yyyy
+		displayFolder: Simulação - Período
+		lineageTag: 2763d7e3-edca-45fb-9d98-16d20b5715e7
+
+	/// Início da análise só nas linhas com HH previsto (a lista da Simulação não multiplica linhas por constantes).
+	measure 'Início da Análise (Linha)' = IF(NOT ISBLANK([HH Previsto]), [Início da Análise])
+		formatString: dd/mm/yyyy
+		displayFolder: Simulação - Período
+		lineageTag: f60375e9-6035-4404-bf3f-66db41b49c29
+
+	/// Fim da análise só nas linhas com HH previsto.
+	measure 'Fim da Análise (Linha)' = IF(NOT ISBLANK([HH Previsto]), [Fim da Análise])
+		formatString: dd/mm/yyyy
+		displayFolder: Simulação - Período
+		lineageTag: 10de4efe-b0c5-46c9-8ff4-076a80e4f96f
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 191fe45f-cf18-49ba-ba35-a33da68a24fd
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Medidas = m
+		mode: import
+		source =
+				#table(
+				    type table [Placeholder = text],
+				    {{null}}
+				)
+

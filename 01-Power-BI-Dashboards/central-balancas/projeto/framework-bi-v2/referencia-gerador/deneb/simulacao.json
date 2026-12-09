@@ -1,0 +1,2881 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Simulação dual (protótipo aprovado em 23/11/2026): a demanda de HH cabe na capacidade? Visão Ideal (grade da Quasar) ou Planejado (WOs do eAM + o que falta lançar), escolhida no segmentador nativo Param_Visao (sem seleção = Planejado). Resumo (conclusão + demanda, capacidade, folga, cobertura de WO) e gráfico por semana ISO: barras empilhadas por periodicidade (serie-seq do design system); no Planejado, WO sólida e 'a lançar' esmaecida com contorno tracejado; folga até a linha de capacidade; coluna 'Atrasadas' (estoque de hoje, fora das semanas) só com N > 0; selo âmbar de alertas (Aviso da Simulação, WOs reagendadas); rodapé com a data da extração do eAM e 'último serviço estimado'. Clique numa semana (ou na coluna Atrasadas) filtra a lista (filtro cruzado em Ordem / HHAtraso > 0); 2º clique limpa. Campos: Semana, Ordem (Atividade_Ocorrencia[SemanaISO]/[SemanaISOOrdem]), Per (PeriodicidadeDias), Origem (WO | Simulada), VisaoSel ([Visão Selecionada]), HH ([HH no Horizonte]), HHAtraso ([HH Atrasado]), Ocorr ([Ocorrências no Horizonte]), Atras ([Atividades Atrasadas]), Semanas ([Horizonte (Semanas)]), Ref ([Data de Referência]), Ini ([Início da Análise]), Fim ([Fim da Análise]), Tecnicos ([Técnicos]), HorasUteis ([Horas Seg-Sex]), HorasSabado ([Horas Sábado]), Aviso ([Aviso da Simulação]), Reag ([TAGs com WO Reagendada]), WOReag ([WOs Reagendadas]), Cobertura ([Cobertura de WO]), HHWO ([HH Lançado (WO)]), HHGrade ([HH da Grade]), Extracao ([Data da Extração eAM]). Sem passado: a fonte (Quasar + WOs) não tem execução registrada. Entrada ao carregar: resumo contando, barras crescendo por semana; duracaoEntrada = 0 desliga.",
+  "width": {
+    "signal": "pbiContainerWidth"
+  },
+  "height": {
+    "signal": "pbiContainerHeight"
+  },
+  "autosize": {
+    "type": "none"
+  },
+  "padding": 0,
+  "signals": [
+    {
+      "name": "duracaoEntrada",
+      "value": 600
+    },
+    {
+      "name": "passoEntrada",
+      "value": 15
+    },
+    {
+      "name": "t0",
+      "init": "now()"
+    },
+    {
+      "name": "t",
+      "init": "now()",
+      "on": [
+        {
+          "events": {
+            "type": "timer",
+            "throttle": 40
+          },
+          "update": "t - t0 < duracaoEntrada + 30 * passoEntrada + 80 ? now() : t"
+        }
+      ]
+    },
+    {
+      "name": "entrada",
+      "update": "duracaoEntrada > 0 ? t - t0 : 1e9"
+    },
+    {
+      "name": "pEntrada",
+      "update": "(1 - pow(1 - clamp(entrada / duracaoEntrada, 0, 1), 3))"
+    },
+    {
+      "name": "pResumo",
+      "update": "(1 - pow(1 - clamp(entrada / (duracaoEntrada * 0.7), 0, 1), 3))"
+    },
+    {
+      "name": "resumoA",
+      "value": 112
+    },
+    {
+      "name": "painelY",
+      "update": "resumoA + 12"
+    },
+    {
+      "name": "painelA",
+      "update": "height - painelY"
+    },
+    {
+      "name": "plotX",
+      "value": 64
+    },
+    {
+      "name": "plotY",
+      "update": "painelY + 112"
+    },
+    {
+      "name": "plotH",
+      "update": "max(40, painelA - 112 - 92)"
+    },
+    {
+      "name": "d",
+      "update": "length(data('dataset')) ? data('dataset')[0] : {}"
+    },
+    {
+      "name": "ref",
+      "update": "isValid(d.Ref) ? time(toDate(d.Ref)) + 43200000 : now()"
+    },
+    {
+      "name": "fim",
+      "update": "isValid(d.Fim) ? time(toDate(d.Fim)) + 43200000 : ref + 83 * 86400000"
+    },
+    {
+      "name": "ini",
+      "update": "isValid(d.Ini) ? time(toDate(d.Ini)) + 43200000 : ref"
+    },
+    {
+      "name": "fut0",
+      "update": "max(ref, ini)"
+    },
+    {
+      "name": "extracao",
+      "update": "isValid(d.Extracao) ? time(toDate(d.Extracao)) + 43200000 : null"
+    },
+    {
+      "name": "futuroVazio",
+      "update": "fim < fut0"
+    },
+    {
+      "name": "planejado",
+      "update": "(d.VisaoSel || 'Planejado') != 'Ideal'"
+    },
+    {
+      "name": "tecnicos",
+      "update": "isValid(d.Tecnicos) ? d.Tecnicos : 1"
+    },
+    {
+      "name": "horasUteis",
+      "update": "isValid(d.HorasUteis) ? d.HorasUteis : 7"
+    },
+    {
+      "name": "horasSabado",
+      "update": "isValid(d.HorasSabado) ? d.HorasSabado : 0"
+    },
+    {
+      "name": "capCheia",
+      "update": "tecnicos * (5 * horasUteis + horasSabado)"
+    },
+    {
+      "name": "aviso",
+      "update": "d.Aviso || ''"
+    },
+    {
+      "name": "reagTags",
+      "update": "d.Reag || ''"
+    },
+    {
+      "name": "nReag",
+      "update": "d.WOReag || 0"
+    },
+    {
+      "name": "estimado",
+      "update": "indexof(aviso, 'último serviço estimado') >= 0"
+    },
+    {
+      "name": "segRef",
+      "update": "fut0 - ((day(fut0) + 6) % 7) * 86400000"
+    },
+    {
+      "name": "segFim",
+      "update": "max(fim, fut0) - ((day(max(fim, fut0)) + 6) % 7) * 86400000"
+    },
+    {
+      "name": "nSemanas",
+      "update": "max(1, round((segFim - segRef) / 604800000) + 1)"
+    },
+    {
+      "name": "r",
+      "update": "length(data('resumo')) ? data('resumo')[0] : {}"
+    },
+    {
+      "name": "demanda",
+      "update": "r.hh || 0"
+    },
+    {
+      "name": "ocorr",
+      "update": "r.oc || 0"
+    },
+    {
+      "name": "hhAtraso",
+      "update": "r.hha || 0"
+    },
+    {
+      "name": "nAtrasadas",
+      "update": "r.at || 0"
+    },
+    {
+      "name": "temAtr",
+      "update": "nAtrasadas > 0 && hhAtraso > 0"
+    },
+    {
+      "name": "atrW",
+      "update": "temAtr ? 88 : 0"
+    },
+    {
+      "name": "plotW",
+      "update": "width - plotX - 124"
+    },
+    {
+      "name": "px",
+      "update": "plotX + atrW"
+    },
+    {
+      "name": "semX0",
+      "update": "px + 8"
+    },
+    {
+      "name": "banda",
+      "update": "(plotW - atrW - 8) / nSemanas"
+    },
+    {
+      "name": "barraW",
+      "update": "max(3, min(56, banda * 0.7))"
+    },
+    {
+      "name": "passoRotulo",
+      "update": "max(1, ceil(48 / banda))"
+    },
+    {
+      "name": "capacidade",
+      "update": "length(data('capTotal')) ? data('capTotal')[0].cap : 0"
+    },
+    {
+      "name": "folgaTot",
+      "update": "round(capacidade) - round(demanda)"
+    },
+    {
+      "name": "nAcima",
+      "update": "length(data('acima'))"
+    },
+    {
+      "name": "maior",
+      "update": "length(data('maiorExcesso')) && data('maiorExcesso')[0].arg ? data('maiorExcesso')[0].arg : {}"
+    },
+    {
+      "name": "pico",
+      "update": "length(data('picoSemana')) && data('picoSemana')[0].arg ? data('picoSemana')[0].arg : {}"
+    },
+    {
+      "name": "primeira",
+      "update": "length(data('primeiraSemana')) && data('primeiraSemana')[0].arg ? data('primeiraSemana')[0].arg : {}"
+    },
+    {
+      "name": "cabe",
+      "update": "nAcima == 0"
+    },
+    {
+      "name": "vazio",
+      "update": "demanda == 0"
+    },
+    {
+      "name": "mx",
+      "update": "length(data('maximos')) ? data('maximos')[0] : {}"
+    },
+    {
+      "name": "yMax",
+      "update": "max(1, mx.total || 0, mx.cap || 0)"
+    },
+    {
+      "name": "magnitude",
+      "update": "pow(10, floor(log(yMax / 4) / LN10))"
+    },
+    {
+      "name": "passoY",
+      "update": "(yMax / 4) / magnitude <= 1 ? magnitude : (yMax / 4) / magnitude <= 2 ? 2 * magnitude : (yMax / 4) / magnitude <= 5 ? 5 * magnitude : 10 * magnitude"
+    },
+    {
+      "name": "yTopo",
+      "update": "ceil(yMax * 1.12 / passoY) * passoY"
+    },
+    {
+      "name": "yCapAtr",
+      "update": "plotY + 28"
+    },
+    {
+      "name": "estouraAtr",
+      "update": "temAtr && plotY + plotH - hhAtraso / yTopo * plotH < yCapAtr"
+    },
+    {
+      "name": "hhGrade",
+      "update": "r.hg || 0"
+    },
+    {
+      "name": "hhWO",
+      "update": "r.hw || 0"
+    },
+    {
+      "name": "cobertura",
+      "update": "hhGrade > 0 ? min(1, hhWO / hhGrade) : 0"
+    },
+    {
+      "name": "nSelAtr",
+      "update": "r.sa || 0"
+    },
+    {
+      "name": "semanasSel",
+      "update": "pluck(data('selSemanas'), 'Ordem')"
+    },
+    {
+      "name": "selAtr",
+      "update": "semanaInterna === 'atr' || (semanaInterna === '' && nSelAtr > 0)"
+    },
+    {
+      "name": "algumaSel",
+      "update": "length(semanasSel) > 0 || selAtr"
+    },
+    {
+      "name": "semanaInterna",
+      "value": "",
+      "on": [
+        {
+          "events": "@semana:click, @seg:click, @folga:click, @excRot:click",
+          "update": "indexof(semanasSel, datum.Ordem) >= 0 ? '' : datum.Ordem"
+        },
+        {
+          "events": "@atrCol:click, @atrSeg:click",
+          "update": "selAtr ? '' : 'atr'"
+        },
+        {
+          "events": "@fundo:click",
+          "update": "''"
+        }
+      ]
+    },
+    {
+      "name": "filtroPbi",
+      "on": [
+        {
+          "events": "@semana:click, @seg:click, @folga:click, @excRot:click",
+          "update": "indexof(semanasSel, datum.Ordem) >= 0 ? pbiCrossFilterClear() : pbiCrossFilterApply(event, 'datum.Ordem == _{Ordem}_', {limit: 2500})"
+        },
+        {
+          "events": "@atrCol:click, @atrSeg:click",
+          "update": "selAtr ? pbiCrossFilterClear() : pbiCrossFilterApply(event, 'datum.HHAtraso > 0', {limit: 2500})"
+        },
+        {
+          "events": "@fundo:click",
+          "update": "pbiCrossFilterClear()"
+        }
+      ]
+    },
+    {
+      "name": "avisoN",
+      "update": "length(data('avisoLinhas'))"
+    },
+    {
+      "name": "avisoMax",
+      "update": "avisoN + (nReag > 0 ? 1 : 0) > 3 ? 3 - (nReag > 0 ? 1 : 0) - 1 : avisoN"
+    },
+    {
+      "name": "avisoMais",
+      "update": "max(0, avisoN - avisoMax)"
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "dados",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "isValid(datum.Ordem)"
+        },
+        {
+          "type": "formula",
+          "as": "hh",
+          "expr": "datum.HH || 0"
+        },
+        {
+          "type": "formula",
+          "as": "hha",
+          "expr": "datum.HHAtraso || 0"
+        },
+        {
+          "type": "formula",
+          "as": "oc",
+          "expr": "datum.Ocorr || 0"
+        },
+        {
+          "type": "formula",
+          "as": "at",
+          "expr": "datum.Atras || 0"
+        },
+        {
+          "type": "formula",
+          "as": "per",
+          "expr": "datum.Per || 0"
+        },
+        {
+          "type": "formula",
+          "as": "aL",
+          "expr": "planejado && datum.Origem == 'Simulada' ? 1 : 0"
+        },
+        {
+          "type": "formula",
+          "as": "hg",
+          "expr": "datum.HHGrade || 0"
+        },
+        {
+          "type": "formula",
+          "as": "hw",
+          "expr": "datum.HHWO || 0"
+        },
+        {
+          "type": "formula",
+          "as": "sel",
+          "expr": "datum.__selected__ == 'on' ? 1 : 0"
+        },
+        {
+          "type": "formula",
+          "as": "sa",
+          "expr": "datum.hha > 0 && datum.hh == 0 && datum.sel == 1 ? 1 : 0"
+        }
+      ]
+    },
+    {
+      "name": "resumo",
+      "source": "dados",
+      "transform": [
+        {
+          "type": "aggregate",
+          "ops": [
+            "sum",
+            "sum",
+            "sum",
+            "sum",
+            "sum",
+            "sum",
+            "sum",
+            "sum"
+          ],
+          "fields": [
+            "hh",
+            "oc",
+            "at",
+            "hha",
+            "sa",
+            "sel",
+            "hg",
+            "hw"
+          ],
+          "as": [
+            "hh",
+            "oc",
+            "at",
+            "hha",
+            "sa",
+            "sel",
+            "hg",
+            "hw"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "semanas",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": 0,
+          "stop": {
+            "signal": "nSemanas"
+          },
+          "as": "k"
+        },
+        {
+          "type": "formula",
+          "as": "inicio",
+          "expr": "segRef + datum.k * 604800000"
+        },
+        {
+          "type": "formula",
+          "as": "anoISO",
+          "expr": "year(datum.inicio + 3 * 86400000)"
+        },
+        {
+          "type": "formula",
+          "as": "seg1",
+          "expr": "datetime(datum.anoISO, 0, 4, 12) - ((day(datetime(datum.anoISO, 0, 4, 12)) + 6) % 7) * 86400000"
+        },
+        {
+          "type": "formula",
+          "as": "sem",
+          "expr": "floor((datum.inicio - datum.seg1) / 604800000 + 0.5) + 1"
+        },
+        {
+          "type": "formula",
+          "as": "Ordem",
+          "expr": "datum.anoISO * 100 + datum.sem"
+        },
+        {
+          "type": "formula",
+          "as": "rotulo",
+          "expr": "'S' + (datum.sem < 10 ? '0' : '') + datum.sem"
+        },
+        {
+          "type": "formula",
+          "as": "x",
+          "expr": "semX0 + datum.k * banda"
+        },
+        {
+          "type": "formula",
+          "as": "dias",
+          "expr": "((datum.inicio + 0 * 86400000 >= fut0 - 3600000 && datum.inicio + 0 * 86400000 <= fim + 3600000) ? 1 : 0) + ((datum.inicio + 1 * 86400000 >= fut0 - 3600000 && datum.inicio + 1 * 86400000 <= fim + 3600000) ? 1 : 0) + ((datum.inicio + 2 * 86400000 >= fut0 - 3600000 && datum.inicio + 2 * 86400000 <= fim + 3600000) ? 1 : 0) + ((datum.inicio + 3 * 86400000 >= fut0 - 3600000 && datum.inicio + 3 * 86400000 <= fim + 3600000) ? 1 : 0) + ((datum.inicio + 4 * 86400000 >= fut0 - 3600000 && datum.inicio + 4 * 86400000 <= fim + 3600000) ? 1 : 0) + ((datum.inicio + 5 * 86400000 >= fut0 - 3600000 && datum.inicio + 5 * 86400000 <= fim + 3600000) ? 1 : 0) + ((datum.inicio + 6 * 86400000 >= fut0 - 3600000 && datum.inicio + 6 * 86400000 <= fim + 3600000) ? 1 : 0)"
+        },
+        {
+          "type": "formula",
+          "as": "cap",
+          "expr": "tecnicos * (((datum.inicio + 0 * 86400000 >= fut0 - 3600000 && datum.inicio + 0 * 86400000 <= fim + 3600000) ? horasUteis : 0) + ((datum.inicio + 1 * 86400000 >= fut0 - 3600000 && datum.inicio + 1 * 86400000 <= fim + 3600000) ? horasUteis : 0) + ((datum.inicio + 2 * 86400000 >= fut0 - 3600000 && datum.inicio + 2 * 86400000 <= fim + 3600000) ? horasUteis : 0) + ((datum.inicio + 3 * 86400000 >= fut0 - 3600000 && datum.inicio + 3 * 86400000 <= fim + 3600000) ? horasUteis : 0) + ((datum.inicio + 4 * 86400000 >= fut0 - 3600000 && datum.inicio + 4 * 86400000 <= fim + 3600000) ? horasUteis : 0) + ((datum.inicio + 5 * 86400000 >= fut0 - 3600000 && datum.inicio + 5 * 86400000 <= fim + 3600000) ? horasSabado : 0) + ((datum.inicio + 6 * 86400000 >= fut0 - 3600000 && datum.inicio + 6 * 86400000 <= fim + 3600000) ? 0 : 0))"
+        }
+      ]
+    },
+    {
+      "name": "capTotal",
+      "source": "semanas",
+      "transform": [
+        {
+          "type": "aggregate",
+          "ops": [
+            "sum",
+            "sum"
+          ],
+          "fields": [
+            "cap",
+            "dias"
+          ],
+          "as": [
+            "cap",
+            "diasFut"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pilhaBase",
+      "source": "dados",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.hh > 0"
+        },
+        {
+          "type": "aggregate",
+          "groupby": [
+            "Ordem",
+            "per",
+            "aL"
+          ],
+          "ops": [
+            "sum",
+            "max"
+          ],
+          "fields": [
+            "hh",
+            "sel"
+          ],
+          "as": [
+            "hh",
+            "s"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pivotado",
+      "source": "pilhaBase",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "chave",
+          "expr": "datum.per + '_' + datum.aL"
+        },
+        {
+          "type": "pivot",
+          "field": "chave",
+          "value": "hh",
+          "groupby": [
+            "Ordem"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "porSemana",
+      "source": "pilhaBase",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": [
+            "Ordem"
+          ],
+          "ops": [
+            "sum",
+            "max"
+          ],
+          "fields": [
+            "hh",
+            "s"
+          ],
+          "as": [
+            "total",
+            "s"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "semanasT",
+      "source": "semanas",
+      "transform": [
+        {
+          "type": "lookup",
+          "from": "porSemana",
+          "key": "Ordem",
+          "fields": [
+            "Ordem"
+          ],
+          "values": [
+            "total",
+            "s"
+          ]
+        },
+        {
+          "type": "lookup",
+          "from": "pivotado",
+          "key": "Ordem",
+          "fields": [
+            "Ordem"
+          ],
+          "as": [
+            "pv"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "total",
+          "expr": "datum.total || 0"
+        },
+        {
+          "type": "formula",
+          "as": "folga",
+          "expr": "datum.cap - datum.total"
+        },
+        {
+          "type": "formula",
+          "as": "fora",
+          "expr": "max(0, datum.total - datum.cap)"
+        },
+        {
+          "type": "formula",
+          "as": "selecionada",
+          "expr": "datum.s == 1 || semanaInterna === datum.Ordem"
+        }
+      ]
+    },
+    {
+      "name": "selSemanas",
+      "source": "semanasT",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.selecionada"
+        }
+      ]
+    },
+    {
+      "name": "maximos",
+      "source": "semanasT",
+      "transform": [
+        {
+          "type": "aggregate",
+          "ops": [
+            "max",
+            "max"
+          ],
+          "fields": [
+            "total",
+            "cap"
+          ],
+          "as": [
+            "total",
+            "cap"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "acima",
+      "source": "semanasT",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.dias > 0 && datum.fora > 0.000001"
+        }
+      ]
+    },
+    {
+      "name": "maiorExcesso",
+      "source": "acima",
+      "transform": [
+        {
+          "type": "aggregate",
+          "ops": [
+            "argmax"
+          ],
+          "fields": [
+            "fora"
+          ],
+          "as": [
+            "arg"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "picoSemana",
+      "source": "semanasT",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.total > 0"
+        },
+        {
+          "type": "aggregate",
+          "ops": [
+            "argmax"
+          ],
+          "fields": [
+            "total"
+          ],
+          "as": [
+            "arg"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "primeiraSemana",
+      "source": "semanasT",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.total > 0"
+        },
+        {
+          "type": "aggregate",
+          "ops": [
+            "argmin"
+          ],
+          "fields": [
+            "k"
+          ],
+          "as": [
+            "arg"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "comFolga",
+      "source": "semanasT",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.total > 0 && datum.fora <= 0.000001 && datum.dias > 0"
+        }
+      ]
+    },
+    {
+      "name": "degraus",
+      "source": "semanasT",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.dias > 0"
+        },
+        {
+          "type": "formula",
+          "as": "xs",
+          "expr": "[datum.x, datum.x + banda]"
+        },
+        {
+          "type": "flatten",
+          "fields": [
+            "xs"
+          ],
+          "as": [
+            "xx"
+          ]
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "xx"
+          }
+        }
+      ]
+    },
+    {
+      "name": "pilha",
+      "source": "pilhaBase",
+      "transform": [
+        {
+          "type": "lookup",
+          "from": "semanas",
+          "key": "Ordem",
+          "fields": [
+            "Ordem"
+          ],
+          "values": [
+            "k",
+            "x",
+            "rotulo",
+            "inicio"
+          ]
+        },
+        {
+          "type": "filter",
+          "expr": "isValid(datum.k)"
+        },
+        {
+          "type": "stack",
+          "groupby": [
+            "Ordem"
+          ],
+          "sort": {
+            "field": [
+              "per",
+              "aL"
+            ],
+            "order": [
+              "descending",
+              "ascending"
+            ]
+          },
+          "field": "hh",
+          "as": [
+            "y0",
+            "y1"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "selecionada",
+          "expr": "datum.s == 1 || semanaInterna === datum.Ordem"
+        }
+      ]
+    },
+    {
+      "name": "pilhaAtr",
+      "source": "dados",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.hha > 0"
+        },
+        {
+          "type": "aggregate",
+          "groupby": [
+            "per"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "fields": [
+            "hha"
+          ],
+          "as": [
+            "hh"
+          ]
+        },
+        {
+          "type": "stack",
+          "sort": {
+            "field": "per",
+            "order": "descending"
+          },
+          "field": "hh",
+          "as": [
+            "y0",
+            "y1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "atrTexto",
+      "source": "pilhaAtr",
+      "transform": [
+        {
+          "type": "collect",
+          "sort": {
+            "field": "per",
+            "order": "descending"
+          }
+        },
+        {
+          "type": "formula",
+          "as": "linha",
+          "expr": "datum.per == 336 ? 'Anual · 336 d' : datum.per == 168 ? 'Semestral · 168 d' : datum.per == 84 ? 'Trimestral · 84 d' : datum.per == 7 ? 'Semanal · 7 d' : (datum.per ? datum.per + ' d' : 'Sem periodicidade') + ': ' + replace(replace(replace(format(datum.hh, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH'"
+        }
+      ]
+    },
+    {
+      "name": "grade",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": 0,
+          "stop": {
+            "signal": "yTopo + passoY / 2"
+          },
+          "step": {
+            "signal": "passoY"
+          },
+          "as": "v"
+        }
+      ]
+    },
+    {
+      "name": "legenda",
+      "values": [
+        {
+          "p": 336
+        },
+        {
+          "p": 168
+        },
+        {
+          "p": 84
+        },
+        {
+          "p": 7
+        },
+        {
+          "p": -1
+        },
+        {
+          "p": -2
+        },
+        {
+          "p": -3
+        }
+      ],
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.p > 0 || datum.p == -3 || planejado"
+        },
+        {
+          "type": "formula",
+          "as": "nome",
+          "expr": "datum.p > 0 ? (datum.p == 336 ? 'Anual · 336 d' : datum.p == 168 ? 'Semestral · 168 d' : datum.p == 84 ? 'Trimestral · 84 d' : datum.p == 7 ? 'Semanal · 7 d' : (datum.p ? datum.p + ' d' : 'Sem periodicidade')) : datum.p == -1 ? 'WO do eAM' : datum.p == -2 ? 'A lançar (sem WO)' : 'Folga'"
+        },
+        {
+          "type": "formula",
+          "as": "larg",
+          "expr": "22 + length(datum.nome) * 6.9 + 14 + (datum.p == -1 ? 8 : 0)"
+        },
+        {
+          "type": "window",
+          "ops": [
+            "sum"
+          ],
+          "fields": [
+            "larg"
+          ],
+          "as": [
+            "fimX"
+          ],
+          "frame": [
+            null,
+            0
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "lx",
+          "expr": "20 + datum.fimX - datum.larg"
+        }
+      ]
+    },
+    {
+      "name": "numeros",
+      "values": [
+        {
+          "i": 0,
+          "rotulo": "Demanda (HH)"
+        },
+        {
+          "i": 1,
+          "rotulo": "Capacidade (HH)"
+        },
+        {
+          "i": 2,
+          "rotulo": "Folga (HH)"
+        },
+        {
+          "i": 3,
+          "rotulo": "Cobertura WO"
+        }
+      ],
+      "transform": [
+        {
+          "type": "formula",
+          "as": "x",
+          "expr": "372 + datum.i * ((width - 384) / 4)"
+        }
+      ]
+    },
+    {
+      "name": "avisoBase",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": 0,
+          "stop": {
+            "signal": "length(split(aviso, ' · '))"
+          },
+          "as": "i"
+        },
+        {
+          "type": "formula",
+          "as": "t",
+          "expr": "split(aviso, ' · ')[datum.i]"
+        },
+        {
+          "type": "filter",
+          "expr": "datum.t && indexof(datum.t, 'último serviço estimado') < 0 && indexof(datum.t, 'reagendad') < 0"
+        },
+        {
+          "type": "window",
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "n"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "avisoLinhas",
+      "source": "avisoBase",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "yy",
+          "expr": "(nReag > 0 ? 1 : 0) * 18 + (datum.n - 1) * 18"
+        }
+      ]
+    },
+    {
+      "name": "avisoMostra",
+      "source": "avisoLinhas",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.n <= avisoMax"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "y",
+      "type": "linear",
+      "domain": [
+        0,
+        {
+          "signal": "yTopo"
+        }
+      ],
+      "zero": true,
+      "nice": false,
+      "range": [
+        {
+          "signal": "plotY + plotH"
+        },
+        {
+          "signal": "plotY"
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "cornerRadius": {
+            "value": 0
+          },
+          "width": {
+            "signal": "width"
+          },
+          "height": {
+            "signal": "height"
+          }
+        }
+      },
+      "name": "fundo"
+    },
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0.5
+          },
+          "y": {
+            "signal": "0.5 + (1 - pResumo) * 10"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "cornerRadius": {
+            "value": 6
+          },
+          "width": {
+            "signal": "width - 1"
+          },
+          "height": {
+            "signal": "resumoA - 1"
+          },
+          "stroke": {
+            "value": "#E3EBF0"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "opacity": {
+            "signal": "pResumo"
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 38
+          },
+          "y": {
+            "signal": "36 + (1 - pResumo) * 10"
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 784
+          },
+          "fill": {
+            "signal": "vazio ? '#566978' : cabe ? '#239874' : '#D84A52'"
+          },
+          "opacity": {
+            "signal": "pResumo"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 38
+          },
+          "y": {
+            "signal": "37 + (1 - pResumo) * 10"
+          },
+          "text": {
+            "signal": "vazio ? 'i' : cabe ? '✓' : '!'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "opacity": {
+            "signal": "pResumo"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 64
+          },
+          "y": {
+            "signal": "42 + (1 - pResumo) * 10"
+          },
+          "text": {
+            "signal": "futuroVazio ? 'Período inteiro no passado' : vazio ? 'Sem atividades na janela' : cabe ? 'Cabe na capacidade' : nAcima + (nAcima == 1 ? ' semana' : ' semanas') + ' acima do limite'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 20
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#123E60"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pResumo"
+          },
+          "limit": {
+            "value": 300
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 64
+          },
+          "y": {
+            "signal": "64 + (1 - pResumo) * 10"
+          },
+          "text": {
+            "signal": "futuroVazio ? 'O Horizonte só olha de hoje em diante' : vazio ? 'Nenhuma atividade prevista com estes filtros' : cabe ? 'Pico de ' + replace(replace(replace(format(pico.total || 0, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH na ' + (pico.rotulo || '') + ' (limite ' + replace(replace(replace(format(capCheia, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ')' : 'Maior excesso: +' + replace(replace(replace(format(maior.fora || 0, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH na ' + (maior.rotulo || '') + ' (' + timeFormat(maior.inicio || 0, '%d/%m') + ')'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pResumo"
+          },
+          "limit": {
+            "value": 300
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 64
+          },
+          "y": {
+            "signal": "84 + (1 - pResumo) * 10"
+          },
+          "text": {
+            "signal": "(planejado ? 'Planejado' : 'Ideal') + ' · ' + timeFormat(fut0, '%d/%m/%Y') + ' a ' + timeFormat(max(fim, fut0), '%d/%m/%Y')"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pResumo"
+          },
+          "limit": {
+            "value": 300
+          },
+          "tooltip": {
+            "signal": "planejado ? 'Planejado: WOs do eAM + o que falta lançar (grade da Quasar depois da cobertura por WO de cada atividade).' : 'Ideal: grade da Quasar (último serviço + k × Intervalo), sem olhar as WOs.'"
+          },
+          "cursor": {
+            "value": "help"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 64
+          },
+          "y": {
+            "signal": "103 + (1 - pResumo) * 10"
+          },
+          "text": {
+            "signal": "temAtr ? 'Atrasadas: ' + nAtrasadas + (nAtrasadas == 1 ? ' ocorrência · ' : ' ocorrências · ') + replace(replace(replace(format(hhAtraso, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#B83740"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pResumo"
+          },
+          "limit": {
+            "value": 300
+          },
+          "tooltip": {
+            "signal": "'Atrasadas: ' + (planejado ? 'WO aberta com Sched antes de hoje, ou Próxima Execução da Quasar já vencida sem WO' : 'Próxima Execução da Quasar antes de hoje (a WO não entra no Ideal)') + '. Ficam fora das semanas e da demanda; não dependem do horizonte nem do período.'"
+          },
+          "cursor": {
+            "value": "help"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x"
+          },
+          "x2": {
+            "signal": "datum.x"
+          },
+          "y": {
+            "value": 20
+          },
+          "y2": {
+            "signal": "resumoA - 20"
+          },
+          "stroke": {
+            "value": "#E3EBF0"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "opacity": {
+            "signal": "pResumo"
+          }
+        }
+      },
+      "from": {
+        "data": "numeros"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + 14"
+          },
+          "y": {
+            "signal": "34 + (1 - pResumo) * 10"
+          },
+          "text": {
+            "signal": "datum.rotulo"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#123E60"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pResumo"
+          }
+        }
+      },
+      "from": {
+        "data": "numeros"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + 14"
+          },
+          "y": {
+            "signal": "78 + (1 - pResumo) * 10"
+          },
+          "text": {
+            "signal": "replace(datum.i == 0 ? (vazio ? '—' : format(round(demanda * pResumo), ',.0f')) : datum.i == 1 ? format(round(capacidade * pResumo), ',.0f') : datum.i == 2 ? (vazio ? '—' : (round(folgaTot * pResumo) > 0 ? '+' : round(folgaTot * pResumo) < 0 ? '−' : '') + format(abs(round(folgaTot * pResumo)), ',.0f')) : round(100 * cobertura * pResumo) + '%', regexp(',', 'g'), '.')"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 40
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "signal": "datum.i == 2 && !vazio ? (folgaTot >= 0 ? '#17694F' : '#B83740') : vazio && datum.i != 1 ? '#566978' : '#163247'"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pResumo"
+          }
+        }
+      },
+      "from": {
+        "data": "numeros"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + 14"
+          },
+          "y": {
+            "signal": "98 + (1 - pResumo) * 10"
+          },
+          "text": {
+            "signal": "datum.i == 0 ? (vazio ? '' : replace(replace(replace(format(demanda / max(1, ((length(data('capTotal')) ? data('capTotal')[0].diasFut : 7) / 7)), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' por semana') : datum.i == 1 ? replace(replace(replace(format(capCheia, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' por semana' : datum.i == 2 ? (vazio ? '' : folgaTot >= 0 ? 'livres' : 'acima') : replace(replace(replace(format(min(hhWO, hhGrade), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' de ' + replace(replace(replace(format(hhGrade, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.')"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pResumo"
+          },
+          "limit": {
+            "signal": "(width - 384) / 4 - 16"
+          },
+          "tooltip": {
+            "signal": "datum.i == 0 ? 'Demanda: ' + replace(replace(replace(format(demanda, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH em ' + ocorr + ' ocorrências, de ' + timeFormat(fut0, '%d/%m/%Y') + ' a ' + timeFormat(max(fim, fut0), '%d/%m/%Y') + (temAtr ? '. Não inclui as atrasadas (coluna e linha próprias).' : '') : datum.i == 1 ? 'Capacidade: ' + replace(replace(replace(format(capacidade, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH (' + tecnicos + ' × ' + replace(replace(replace(format(horasUteis, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' h seg–sex + ' + replace(replace(replace(format(horasSabado, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' h sáb por semana; 1ª e última semana só com os dias da janela; sem feriados).' : datum.i == 2 ? 'Folga = capacidade − demanda: ' + replace(replace(replace(format(capacidade - demanda, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH. É o espaço que sobra para decidir quais WOs editar no eAM; nada é preenchido nem sugerido.' : 'WOs do eAM cobrem ' + replace(replace(replace(format(hhWO, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' de ' + replace(replace(replace(format(hhGrade, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH previstos pela grade da Quasar na janela (limitada a 100%). O resto ainda precisa de WO.'"
+          },
+          "cursor": {
+            "value": "help"
+          }
+        }
+      },
+      "from": {
+        "data": "numeros"
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0.5
+          },
+          "y": {
+            "signal": "painelY + 0.5"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "cornerRadius": {
+            "value": 6
+          },
+          "width": {
+            "signal": "width - 1"
+          },
+          "height": {
+            "signal": "painelA - 1"
+          },
+          "stroke": {
+            "value": "#E3EBF0"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 20
+          },
+          "y": {
+            "signal": "painelY + 32"
+          },
+          "text": {
+            "value": "Demanda × capacidade por semana"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 20
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#123E60"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 20
+          },
+          "y": {
+            "signal": "painelY + 58"
+          },
+          "text": {
+            "value": "HH por periodicidade · clique numa semana para ver o resumo"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          },
+          "limit": {
+            "value": 400
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.lx"
+          },
+          "y": {
+            "signal": "painelY + 84"
+          },
+          "fill": {
+            "signal": "datum.p > 0 ? (datum.p == 336 ? '#092340' : datum.p == 168 ? '#0057A5' : datum.p == 84 ? '#5590CC' : datum.p == 7 ? '#A9C6E8' : '#7D8D99') : datum.p == -3 ? '#FFFFFF' : '#0057A5'"
+          },
+          "cornerRadius": {
+            "value": 0
+          },
+          "width": {
+            "value": 14
+          },
+          "height": {
+            "value": 14
+          },
+          "stroke": {
+            "signal": "datum.p > 0 ? (datum.p == 336 ? '#092340' : datum.p == 168 ? '#0057A5' : datum.p == 84 ? '#5590CC' : datum.p == 7 ? '#5590CC' : '#566978') : datum.p == -3 ? '#C5D8EA' : '#0057A5'"
+          },
+          "strokeWidth": {
+            "value": 1.5
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          },
+          "fillOpacity": {
+            "signal": "datum.p == -2 ? 0.42 : datum.p == -3 ? 0.01 : 1"
+          },
+          "strokeDash": {
+            "signal": "datum.p == -2 ? [3, 2] : [1, 0]"
+          }
+        }
+      },
+      "from": {
+        "data": "legenda"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.lx + 22"
+          },
+          "y": {
+            "signal": "painelY + 96"
+          },
+          "text": {
+            "signal": "datum.nome"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          },
+          "tooltip": {
+            "signal": "datum.p == 7 ? 'Atendimento semanal (REFINARIA): 7 HH por semana, como na Quasar. Não é preenchido até a capacidade.' : datum.p == -2 ? 'Parte da grade da Quasar que cai depois da cobertura por WO da atividade (última Sched, ou a data esperada do ciclo, a maior): ainda sem WO. Comparação só por data.' : ''"
+          },
+          "cursor": {
+            "value": "help"
+          }
+        }
+      },
+      "from": {
+        "data": "legenda"
+      }
+    },
+    {
+      "type": "rule",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX"
+          },
+          "x2": {
+            "signal": "plotX + plotW"
+          },
+          "y": {
+            "signal": "scale('y', datum.v)"
+          },
+          "y2": {
+            "signal": "scale('y', datum.v)"
+          },
+          "stroke": {
+            "signal": "datum.v == 0 ? '#C5D8EA' : '#EEF2F5'"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      },
+      "from": {
+        "data": "grade"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX - 10"
+          },
+          "y": {
+            "signal": "scale('y', datum.v) + 5"
+          },
+          "text": {
+            "signal": "replace(replace(replace(format(datum.v, ',.0~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.')"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      },
+      "from": {
+        "data": "grade"
+      }
+    },
+    {
+      "type": "rule",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX + 88 - 3"
+          },
+          "x2": {
+            "signal": "plotX + 88 - 3"
+          },
+          "y": {
+            "signal": "plotY"
+          },
+          "y2": {
+            "signal": "plotY + plotH"
+          },
+          "stroke": {
+            "value": "#C5D8EA"
+          },
+          "strokeWidth": {
+            "value": 1.5
+          },
+          "strokeDash": {
+            "value": [
+              3,
+              3
+            ]
+          },
+          "opacity": {
+            "signal": "temAtr ? pEntrada : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX + 4"
+          },
+          "y": {
+            "signal": "plotY"
+          },
+          "fill": {
+            "signal": "selAtr ? '#E6EFF8' : 'transparent'"
+          },
+          "cornerRadius": {
+            "value": 2
+          },
+          "width": {
+            "signal": "temAtr ? 76 : 0"
+          },
+          "height": {
+            "signal": "plotH"
+          },
+          "stroke": {
+            "signal": "selAtr ? '#0057A5' : 'transparent'"
+          },
+          "strokeWidth": {
+            "value": 1.5
+          },
+          "opacity": {
+            "signal": "temAtr ? 1 : 0"
+          },
+          "tooltip": {
+            "signal": "{'Atrasadas': nAtrasadas + (nAtrasadas == 1 ? ' ocorrência' : ' ocorrências') + ' · ' + replace(replace(replace(format(hhAtraso, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + ' ≈ ' + replace(replace(replace(format((capCheia > 0 ? hhAtraso / capCheia : 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' semana(s) de capacidade', 'O que é': planejado ? 'WO aberta com Sched antes de hoje, ou Próxima Execução da Quasar já vencida sem WO' : 'Próxima Execução da Quasar antes de hoje (a WO não entra no Ideal)', 'Nota': 'fora da escala das semanas e fora da demanda (não conta duas vezes)', 'Filtro': selAtr ? 'clique de novo para limpar' : 'clique para ver as atrasadas na lista'}"
+          },
+          "cursor": {
+            "value": "pointer"
+          }
+        }
+      },
+      "name": "atrCol"
+    },
+    {
+      "type": "rect",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX + 4 + 38 - 22"
+          },
+          "y": {
+            "signal": "max(yCapAtr, scale('y', datum.y1 * pEntrada))"
+          },
+          "fill": {
+            "signal": "datum.per == 336 ? '#092340' : datum.per == 168 ? '#0057A5' : datum.per == 84 ? '#5590CC' : datum.per == 7 ? '#A9C6E8' : '#7D8D99'"
+          },
+          "cornerRadius": {
+            "value": 0
+          },
+          "width": {
+            "value": 44
+          },
+          "y2": {
+            "signal": "max(yCapAtr, scale('y', datum.y0 * pEntrada))"
+          },
+          "stroke": {
+            "value": "#FFFFFF"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "opacity": {
+            "signal": "temAtr ? (algumaSel && !selAtr ? 0.45 : 1) : 0"
+          },
+          "tooltip": {
+            "signal": "{'Atrasadas': nAtrasadas + (nAtrasadas == 1 ? ' ocorrência' : ' ocorrências') + ' · ' + replace(replace(replace(format(hhAtraso, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + ' ≈ ' + replace(replace(replace(format((capCheia > 0 ? hhAtraso / capCheia : 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' semana(s) de capacidade', 'O que é': planejado ? 'WO aberta com Sched antes de hoje, ou Próxima Execução da Quasar já vencida sem WO' : 'Próxima Execução da Quasar antes de hoje (a WO não entra no Ideal)', 'Nota': 'fora da escala das semanas e fora da demanda (não conta duas vezes)', 'Filtro': selAtr ? 'clique de novo para limpar' : 'clique para ver as atrasadas na lista'}"
+          },
+          "cursor": {
+            "value": "pointer"
+          }
+        }
+      },
+      "name": "atrSeg",
+      "from": {
+        "data": "pilhaAtr"
+      }
+    },
+    {
+      "type": "path",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "path": {
+            "signal": "estouraAtr && pEntrada > 0.98 ? 'M' + (plotX + 4 + 38 - 27) + ',' + (yCapAtr + 18) + ' L' + (plotX + 4 + 38 + 27) + ',' + (yCapAtr + 10) + ' L' + (plotX + 4 + 38 + 27) + ',' + (yCapAtr + 17) + ' L' + (plotX + 4 + 38 - 27) + ',' + (yCapAtr + 25) + ' Z' : ''"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX + 4 + 38 - 27"
+          },
+          "x2": {
+            "signal": "plotX + 4 + 38 + 27"
+          },
+          "y": {
+            "signal": "yCapAtr + 18 + 0"
+          },
+          "y2": {
+            "signal": "yCapAtr + 10 + 0"
+          },
+          "stroke": {
+            "value": "#566978"
+          },
+          "strokeWidth": {
+            "value": 1.5
+          },
+          "opacity": {
+            "signal": "estouraAtr && pEntrada > 0.98 ? 1 : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX + 4 + 38 - 27"
+          },
+          "x2": {
+            "signal": "plotX + 4 + 38 + 27"
+          },
+          "y": {
+            "signal": "yCapAtr + 18 + 7"
+          },
+          "y2": {
+            "signal": "yCapAtr + 10 + 7"
+          },
+          "stroke": {
+            "value": "#566978"
+          },
+          "strokeWidth": {
+            "value": 1.5
+          },
+          "opacity": {
+            "signal": "estouraAtr && pEntrada > 0.98 ? 1 : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX + 4 + 38"
+          },
+          "y": {
+            "signal": "max(yCapAtr, scale('y', hhAtraso * pEntrada)) - 8"
+          },
+          "text": {
+            "signal": "temAtr ? replace(replace(replace(format(hhAtraso, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#B83740"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX + 4 + 38"
+          },
+          "y": {
+            "signal": "plotY + plotH + 22"
+          },
+          "text": {
+            "signal": "temAtr ? 'Atrasadas' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#B83740"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX + 4 + 38"
+          },
+          "y": {
+            "signal": "plotY + plotH + 40"
+          },
+          "text": {
+            "signal": "temAtr ? nAtrasadas + ' ocorr.' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x"
+          },
+          "y": {
+            "signal": "plotY"
+          },
+          "fill": {
+            "signal": "datum.selecionada ? '#E6EFF8' : 'transparent'"
+          },
+          "cornerRadius": {
+            "value": 2
+          },
+          "width": {
+            "signal": "banda"
+          },
+          "height": {
+            "signal": "plotH"
+          },
+          "stroke": {
+            "signal": "datum.selecionada ? '#0057A5' : 'transparent'"
+          },
+          "strokeWidth": {
+            "value": 1.5
+          },
+          "tooltip": {
+            "signal": "datum.total == 0 ? {'Semana': datum.anoISO + '-' + datum.rotulo + ' (' + timeFormat(datum.inicio, '%d/%m') + ' a ' + timeFormat(datum.inicio + 6 * 86400000, '%d/%m') + ')', 'Demanda': 'sem atividades nesta semana'} : {'Semana': datum.anoISO + '-' + datum.rotulo + ' (' + timeFormat(datum.inicio, '%d/%m') + ' a ' + timeFormat(datum.inicio + 6 * 86400000, '%d/%m') + ')', 'Demanda': replace(replace(replace(format(datum.total, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' de ' + replace(replace(replace(format(datum.cap, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + (datum.fora > 0.000001 ? ' · ACIMA: +' + replace(replace(replace(format(datum.fora, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') : ' · folga de ' + replace(replace(replace(format(datum.folga, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH'), 'Anual · 336 d': (((datum.pv && datum.pv['336_0']) || 0) + ((datum.pv && datum.pv['336_1']) || 0)) > 0 ? replace(replace(replace(format((((datum.pv && datum.pv['336_0']) || 0) + ((datum.pv && datum.pv['336_1']) || 0)), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + (planejado ? ' (WO ' + replace(replace(replace(format(((datum.pv && datum.pv['336_0']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' · a lançar ' + replace(replace(replace(format(((datum.pv && datum.pv['336_1']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ')' : '') : '—', 'Semestral · 168 d': (((datum.pv && datum.pv['168_0']) || 0) + ((datum.pv && datum.pv['168_1']) || 0)) > 0 ? replace(replace(replace(format((((datum.pv && datum.pv['168_0']) || 0) + ((datum.pv && datum.pv['168_1']) || 0)), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + (planejado ? ' (WO ' + replace(replace(replace(format(((datum.pv && datum.pv['168_0']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' · a lançar ' + replace(replace(replace(format(((datum.pv && datum.pv['168_1']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ')' : '') : '—', 'Trimestral · 84 d': (((datum.pv && datum.pv['84_0']) || 0) + ((datum.pv && datum.pv['84_1']) || 0)) > 0 ? replace(replace(replace(format((((datum.pv && datum.pv['84_0']) || 0) + ((datum.pv && datum.pv['84_1']) || 0)), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + (planejado ? ' (WO ' + replace(replace(replace(format(((datum.pv && datum.pv['84_0']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' · a lançar ' + replace(replace(replace(format(((datum.pv && datum.pv['84_1']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ')' : '') : '—', 'Semanal · 7 d': (((datum.pv && datum.pv['7_0']) || 0) + ((datum.pv && datum.pv['7_1']) || 0)) > 0 ? replace(replace(replace(format((((datum.pv && datum.pv['7_0']) || 0) + ((datum.pv && datum.pv['7_1']) || 0)), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + (planejado ? ' (WO ' + replace(replace(replace(format(((datum.pv && datum.pv['7_0']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' · a lançar ' + replace(replace(replace(format(((datum.pv && datum.pv['7_1']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ')' : '') : '—', 'Filtro': datum.selecionada ? 'clique de novo para limpar' : 'clique para ver o resumo da semana'}"
+          },
+          "cursor": {
+            "value": "pointer"
+          }
+        },
+        "hover": {
+          "fill": {
+            "signal": "datum.selecionada ? '#E6EFF8' : '#F3F7F9'"
+          }
+        }
+      },
+      "name": "semana",
+      "from": {
+        "data": "semanasT"
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + (banda - barraW) / 2"
+          },
+          "y": {
+            "signal": "scale('y', datum.cap)"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "cornerRadius": {
+            "value": 0
+          },
+          "width": {
+            "signal": "barraW"
+          },
+          "y2": {
+            "signal": "scale('y', datum.total * (1 - pow(1 - clamp((entrada - min(datum.k, 30) * passoEntrada) / duracaoEntrada, 0, 1), 3)))"
+          },
+          "stroke": {
+            "value": "#C5D8EA"
+          },
+          "strokeWidth": {
+            "value": 1.5
+          },
+          "opacity": {
+            "signal": "algumaSel && !datum.selecionada ? 0.45 : 1"
+          },
+          "fillOpacity": {
+            "value": 0.01
+          },
+          "tooltip": {
+            "signal": "datum.total == 0 ? {'Semana': datum.anoISO + '-' + datum.rotulo + ' (' + timeFormat(datum.inicio, '%d/%m') + ' a ' + timeFormat(datum.inicio + 6 * 86400000, '%d/%m') + ')', 'Demanda': 'sem atividades nesta semana'} : {'Semana': datum.anoISO + '-' + datum.rotulo + ' (' + timeFormat(datum.inicio, '%d/%m') + ' a ' + timeFormat(datum.inicio + 6 * 86400000, '%d/%m') + ')', 'Demanda': replace(replace(replace(format(datum.total, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' de ' + replace(replace(replace(format(datum.cap, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + (datum.fora > 0.000001 ? ' · ACIMA: +' + replace(replace(replace(format(datum.fora, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') : ' · folga de ' + replace(replace(replace(format(datum.folga, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH'), 'Anual · 336 d': (((datum.pv && datum.pv['336_0']) || 0) + ((datum.pv && datum.pv['336_1']) || 0)) > 0 ? replace(replace(replace(format((((datum.pv && datum.pv['336_0']) || 0) + ((datum.pv && datum.pv['336_1']) || 0)), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + (planejado ? ' (WO ' + replace(replace(replace(format(((datum.pv && datum.pv['336_0']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' · a lançar ' + replace(replace(replace(format(((datum.pv && datum.pv['336_1']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ')' : '') : '—', 'Semestral · 168 d': (((datum.pv && datum.pv['168_0']) || 0) + ((datum.pv && datum.pv['168_1']) || 0)) > 0 ? replace(replace(replace(format((((datum.pv && datum.pv['168_0']) || 0) + ((datum.pv && datum.pv['168_1']) || 0)), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + (planejado ? ' (WO ' + replace(replace(replace(format(((datum.pv && datum.pv['168_0']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' · a lançar ' + replace(replace(replace(format(((datum.pv && datum.pv['168_1']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ')' : '') : '—', 'Trimestral · 84 d': (((datum.pv && datum.pv['84_0']) || 0) + ((datum.pv && datum.pv['84_1']) || 0)) > 0 ? replace(replace(replace(format((((datum.pv && datum.pv['84_0']) || 0) + ((datum.pv && datum.pv['84_1']) || 0)), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + (planejado ? ' (WO ' + replace(replace(replace(format(((datum.pv && datum.pv['84_0']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' · a lançar ' + replace(replace(replace(format(((datum.pv && datum.pv['84_1']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ')' : '') : '—', 'Semanal · 7 d': (((datum.pv && datum.pv['7_0']) || 0) + ((datum.pv && datum.pv['7_1']) || 0)) > 0 ? replace(replace(replace(format((((datum.pv && datum.pv['7_0']) || 0) + ((datum.pv && datum.pv['7_1']) || 0)), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + (planejado ? ' (WO ' + replace(replace(replace(format(((datum.pv && datum.pv['7_0']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' · a lançar ' + replace(replace(replace(format(((datum.pv && datum.pv['7_1']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ')' : '') : '—', 'Filtro': datum.selecionada ? 'clique de novo para limpar' : 'clique para ver o resumo da semana'}"
+          },
+          "cursor": {
+            "value": "pointer"
+          }
+        }
+      },
+      "name": "folga",
+      "from": {
+        "data": "comFolga"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + banda / 2"
+          },
+          "y": {
+            "signal": "scale('y', datum.cap) + 16"
+          },
+          "text": {
+            "signal": "replace(replace(replace(format(datum.folga, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.')"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "banda >= 34 && scale('y', datum.total) - scale('y', datum.cap) >= 20 ? pEntrada : 0"
+          }
+        }
+      },
+      "from": {
+        "data": "comFolga"
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + (banda - barraW) / 2"
+          },
+          "y": {
+            "signal": "scale('y', datum.y1 * (1 - pow(1 - clamp((entrada - min(datum.k, 30) * passoEntrada) / duracaoEntrada, 0, 1), 3)))"
+          },
+          "fill": {
+            "signal": "datum.per == 336 ? '#092340' : datum.per == 168 ? '#0057A5' : datum.per == 84 ? '#5590CC' : datum.per == 7 ? '#A9C6E8' : '#7D8D99'"
+          },
+          "cornerRadius": {
+            "value": 0
+          },
+          "width": {
+            "signal": "barraW"
+          },
+          "y2": {
+            "signal": "scale('y', datum.y0 * (1 - pow(1 - clamp((entrada - min(datum.k, 30) * passoEntrada) / duracaoEntrada, 0, 1), 3)))"
+          },
+          "stroke": {
+            "signal": "datum.aL ? (datum.per == 336 ? '#092340' : datum.per == 168 ? '#0057A5' : datum.per == 84 ? '#5590CC' : datum.per == 7 ? '#5590CC' : '#566978') : (datum.per == 7 ? '#5590CC' : '#FFFFFF')"
+          },
+          "strokeWidth": {
+            "signal": "datum.aL || datum.per == 7 ? 1.5 : 1"
+          },
+          "strokeDash": {
+            "signal": "datum.aL ? [4, 3] : [1, 0]"
+          },
+          "opacity": {
+            "signal": "algumaSel && !datum.selecionada ? 0.45 : 1"
+          },
+          "fillOpacity": {
+            "signal": "datum.aL ? 0.42 : 1"
+          },
+          "tooltip": {
+            "signal": "{'Semana': datum.rotulo + ' (' + timeFormat(datum.inicio, '%d/%m') + ' a ' + timeFormat(datum.inicio + 6 * 86400000, '%d/%m') + ')', 'Periodicidade': datum.per == 336 ? 'Anual · 336 d' : datum.per == 168 ? 'Semestral · 168 d' : datum.per == 84 ? 'Trimestral · 84 d' : datum.per == 7 ? 'Semanal · 7 d' : (datum.per ? datum.per + ' d' : 'Sem periodicidade'), 'HH': replace(replace(replace(format(datum.hh, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH', 'Origem': planejado ? (datum.aL ? 'a lançar (sem WO)' : 'WO do eAM') : 'grade da Quasar', 'Filtro': datum.selecionada ? 'clique de novo para limpar' : 'clique para ver o resumo da semana'}"
+          },
+          "cursor": {
+            "value": "pointer"
+          }
+        }
+      },
+      "name": "seg",
+      "from": {
+        "data": "pilha"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + banda / 2"
+          },
+          "y": {
+            "signal": "scale('y', datum.total * (1 - pow(1 - clamp((entrada - min(datum.k, 30) * passoEntrada) / duracaoEntrada, 0, 1), 3))) - 8"
+          },
+          "text": {
+            "signal": "banda >= 56 ? '▲ +' + replace(replace(replace(format(datum.fora, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') : banda >= 36 ? '+' + replace(replace(replace(format(datum.fora, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') : '▲'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#B83740"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          },
+          "tooltip": {
+            "signal": "datum.total == 0 ? {'Semana': datum.anoISO + '-' + datum.rotulo + ' (' + timeFormat(datum.inicio, '%d/%m') + ' a ' + timeFormat(datum.inicio + 6 * 86400000, '%d/%m') + ')', 'Demanda': 'sem atividades nesta semana'} : {'Semana': datum.anoISO + '-' + datum.rotulo + ' (' + timeFormat(datum.inicio, '%d/%m') + ' a ' + timeFormat(datum.inicio + 6 * 86400000, '%d/%m') + ')', 'Demanda': replace(replace(replace(format(datum.total, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' de ' + replace(replace(replace(format(datum.cap, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + (datum.fora > 0.000001 ? ' · ACIMA: +' + replace(replace(replace(format(datum.fora, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') : ' · folga de ' + replace(replace(replace(format(datum.folga, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH'), 'Anual · 336 d': (((datum.pv && datum.pv['336_0']) || 0) + ((datum.pv && datum.pv['336_1']) || 0)) > 0 ? replace(replace(replace(format((((datum.pv && datum.pv['336_0']) || 0) + ((datum.pv && datum.pv['336_1']) || 0)), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + (planejado ? ' (WO ' + replace(replace(replace(format(((datum.pv && datum.pv['336_0']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' · a lançar ' + replace(replace(replace(format(((datum.pv && datum.pv['336_1']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ')' : '') : '—', 'Semestral · 168 d': (((datum.pv && datum.pv['168_0']) || 0) + ((datum.pv && datum.pv['168_1']) || 0)) > 0 ? replace(replace(replace(format((((datum.pv && datum.pv['168_0']) || 0) + ((datum.pv && datum.pv['168_1']) || 0)), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + (planejado ? ' (WO ' + replace(replace(replace(format(((datum.pv && datum.pv['168_0']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' · a lançar ' + replace(replace(replace(format(((datum.pv && datum.pv['168_1']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ')' : '') : '—', 'Trimestral · 84 d': (((datum.pv && datum.pv['84_0']) || 0) + ((datum.pv && datum.pv['84_1']) || 0)) > 0 ? replace(replace(replace(format((((datum.pv && datum.pv['84_0']) || 0) + ((datum.pv && datum.pv['84_1']) || 0)), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + (planejado ? ' (WO ' + replace(replace(replace(format(((datum.pv && datum.pv['84_0']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' · a lançar ' + replace(replace(replace(format(((datum.pv && datum.pv['84_1']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ')' : '') : '—', 'Semanal · 7 d': (((datum.pv && datum.pv['7_0']) || 0) + ((datum.pv && datum.pv['7_1']) || 0)) > 0 ? replace(replace(replace(format((((datum.pv && datum.pv['7_0']) || 0) + ((datum.pv && datum.pv['7_1']) || 0)), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH' + (planejado ? ' (WO ' + replace(replace(replace(format(((datum.pv && datum.pv['7_0']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' · a lançar ' + replace(replace(replace(format(((datum.pv && datum.pv['7_1']) || 0), ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ')' : '') : '—', 'Filtro': datum.selecionada ? 'clique de novo para limpar' : 'clique para ver o resumo da semana'}"
+          },
+          "cursor": {
+            "value": "pointer"
+          }
+        }
+      },
+      "name": "excRot",
+      "from": {
+        "data": "acima"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + banda / 2"
+          },
+          "y": {
+            "signal": "plotY + plotH + 22"
+          },
+          "text": {
+            "signal": "datum.rotulo"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "signal": "datum.fora > 0.000001 ? '#B83740' : datum.selecionada ? '#0057A5' : '#163247'"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "datum.k % passoRotulo == 0 ? pEntrada : 0"
+          }
+        }
+      },
+      "from": {
+        "data": "semanasT"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.x + banda / 2"
+          },
+          "y": {
+            "signal": "plotY + plotH + 40"
+          },
+          "text": {
+            "signal": "timeFormat(datum.inicio, '%d/%m')"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "datum.k % passoRotulo == 0 ? pEntrada : 0"
+          }
+        }
+      },
+      "from": {
+        "data": "semanasT"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "semX0 + 6"
+          },
+          "y": {
+            "signal": "plotY + 18"
+          },
+          "text": {
+            "signal": "'A partir da ' + (primeira.rotulo || '') + ' (' + timeFormat(primeira.inicio || 0, '%d/%m') + ')'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "isValid(primeira.k) && primeira.k * banda >= 150 ? pEntrada : 0"
+          },
+          "limit": {
+            "signal": "max(0, (primeira.k || 0) * banda - 12)"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "interactive": false,
+      "from": {
+        "data": "degraus"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.xx"
+          },
+          "y": {
+            "signal": "scale('y', datum.cap)"
+          },
+          "stroke": {
+            "value": "#123E60"
+          },
+          "strokeWidth": {
+            "value": 2
+          },
+          "strokeDash": {
+            "value": [
+              6,
+              4
+            ]
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX + plotW + 10"
+          },
+          "y": {
+            "signal": "scale('y', capCheia) - 2"
+          },
+          "text": {
+            "value": "Capacidade"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#123E60"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "plotX + plotW + 10"
+          },
+          "y": {
+            "signal": "scale('y', capCheia) + 16"
+          },
+          "text": {
+            "signal": "replace(replace(replace(format(capCheia, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' HH/sem.'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#123E60"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "semX0 + (plotW - atrW) / 2"
+          },
+          "y": {
+            "signal": "plotY + plotH / 2"
+          },
+          "text": {
+            "signal": "vazio ? 'Nenhuma atividade prevista nesta janela' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(width - 440) - 16"
+          },
+          "y": {
+            "signal": "painelY + 17"
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 256
+          },
+          "fill": {
+            "value": "#8A5A00"
+          },
+          "opacity": {
+            "signal": "(nReag > 0 || avisoN > 0) ? pEntrada : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(width - 440) - 16"
+          },
+          "y": {
+            "signal": "painelY + 18"
+          },
+          "text": {
+            "value": "!"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "opacity": {
+            "signal": "(nReag > 0 || avisoN > 0) ? pEntrada : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(width - 440)"
+          },
+          "y": {
+            "signal": "painelY + 22"
+          },
+          "text": {
+            "signal": "nReag > 0 ? nReag + (nReag == 1 ? ' WO reagendada' : ' WOs reagendadas') : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#8A5A00"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          },
+          "limit": {
+            "value": 420
+          },
+          "tooltip": {
+            "signal": "'WO aberta com Sched fora da grade da própria atividade (grade = último serviço estimado + k × Intervalo): ' + replace(reagTags, regexp('; ', 'g'), '\\n') + '\\nSó avisado: a grade da Quasar não muda.'"
+          },
+          "cursor": {
+            "value": "help"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(width - 440)"
+          },
+          "y": {
+            "signal": "painelY + 22 + datum.yy"
+          },
+          "text": {
+            "signal": "datum.t"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#8A5A00"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          },
+          "limit": {
+            "value": 420
+          },
+          "tooltip": {
+            "signal": "datum.t"
+          },
+          "cursor": {
+            "value": "help"
+          }
+        }
+      },
+      "from": {
+        "data": "avisoMostra"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(width - 440)"
+          },
+          "y": {
+            "signal": "painelY + 22 + (nReag > 0 ? 1 : 0) * 18 + avisoMax * 18"
+          },
+          "text": {
+            "signal": "avisoMais > 0 ? 'e mais ' + avisoMais + (avisoMais == 1 ? ' aviso' : ' avisos') : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#8A5A00"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          },
+          "limit": {
+            "value": 420
+          },
+          "tooltip": {
+            "signal": "replace(aviso, regexp(' · ', 'g'), '\\n')"
+          },
+          "cursor": {
+            "value": "help"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 20
+          },
+          "y": {
+            "signal": "height - 16"
+          },
+          "text": {
+            "signal": "(isValid(extracao) ? 'Dados do eAM de ' + timeFormat(extracao, '%d/%m/%Y') + ' · ' : '') + (planejado ? 'Planejado = WOs do eAM + o que falta lançar' : 'Ideal = grade da Quasar') + (estimado ? ' · último serviço estimado (Próxima − Intervalo) até a Quasar trazer a data real' : '')"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          },
+          "limit": {
+            "signal": "width - 40"
+          }
+        }
+      }
+    }
+  ]
+}

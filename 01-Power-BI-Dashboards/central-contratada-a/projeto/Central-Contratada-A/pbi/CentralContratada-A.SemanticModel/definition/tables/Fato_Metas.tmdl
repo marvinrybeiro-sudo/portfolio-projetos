@@ -1,0 +1,89 @@
+/// Metas informadas (grão: 1 linha = contrato × indicador × fechamento; chave única, repetida = erro). Fonte: tabela Metas. Hoje só 'Tubos trocados' de TT-MON (1.300/mês, informado pelo usuário em 29/11/2026). Nenhuma meta é criada no modelo.
+table Fato_Metas
+	lineageTag: bf165fb0-bd9f-484b-b891-1d85a45aafe1
+
+	/// Fechamento AAAA-MM.
+	column Periodo_Fech
+		dataType: string
+		isHidden
+		lineageTag: 7197e340-45d5-493b-a784-f0c109ef06cf
+		summarizeBy: none
+		sourceColumn: Periodo_Fech
+
+		annotation SummarizationSetBy = User
+
+	/// Contrato.
+	column ID_Contrato
+		dataType: string
+		isHidden
+		lineageTag: f3635812-4271-421f-9571-02cc200f4d64
+		summarizeBy: none
+		sourceColumn: ID_Contrato
+
+		annotation SummarizationSetBy = User
+
+	/// Indicador (ex.: Tubos trocados).
+	column Indicador
+		dataType: string
+		lineageTag: 3fd73048-63a0-470b-8b8b-63fefa5bb6d8
+		summarizeBy: none
+		sourceColumn: Indicador
+
+		annotation SummarizationSetBy = User
+
+	/// Unidade da meta.
+	column Unidade
+		dataType: string
+		lineageTag: 6acd98a6-6c87-4e6d-ad25-f6f2bcc2ce8e
+		summarizeBy: none
+		sourceColumn: Unidade
+
+		annotation SummarizationSetBy = User
+
+	/// Valor da meta. Use [Meta de Tubos].
+	column Meta
+		dataType: double
+		isHidden
+		formatString: #,##0
+		lineageTag: 6402c682-17ea-4344-ab9d-e701d0d5482f
+		summarizeBy: none
+		sourceColumn: Meta
+
+		annotation SummarizationSetBy = User
+
+	/// Quem informou a meta e quando.
+	column Fonte_Meta
+		dataType: string
+		lineageTag: 4b582b0d-4041-4ae9-a3a6-6e3676636255
+		summarizeBy: none
+		sourceColumn: Fonte_Meta
+
+		annotation SummarizationSetBy = User
+
+	partition Fato_Metas = m
+		mode: import
+		source =
+				let
+				    Tabela = fnTabela("Metas", {"Periodo_Fech", "ID_Contrato", "Indicador", "Meta", "Fonte_Meta"}, {"Unidade"}),
+				    Tratada = Table.TransformColumns(Tabela, {
+				        {"Periodo_Fech", fnPeriodo, type nullable text},
+				        {"ID_Contrato", fnChave, type nullable text},
+				        {"Indicador", fnTexto, type nullable text},
+				        {"Unidade", fnTexto, type nullable text},
+				        {"Meta", fnNumero, type nullable number},
+				        {"Fonte_Meta", fnTexto, type nullable text}
+				    }),
+				    Fora = List.Buffer(Contratos_Fora),
+				    Validas = Table.SelectRows(Tratada, each [ID_Contrato] <> null and [Indicador] <> null and not List.Contains(Fora, [ID_Contrato])),
+				    ComChave = Table.AddColumn(
+				        Validas, "_Chave",
+				        each Text.Combine({if [Periodo_Fech] = null then "?" else [Periodo_Fech], [ID_Contrato], Text.Upper([Indicador])}, " | "),
+				        type text
+				    ),
+				    Checada = fnUnica(ComChave, "_Chave", "Metas"),
+				    Saida = Table.SelectColumns(Checada, {"Periodo_Fech", "ID_Contrato", "Indicador", "Unidade", "Meta", "Fonte_Meta"})
+				in
+				    Saida
+
+	annotation PBI_ResultType = Table
+

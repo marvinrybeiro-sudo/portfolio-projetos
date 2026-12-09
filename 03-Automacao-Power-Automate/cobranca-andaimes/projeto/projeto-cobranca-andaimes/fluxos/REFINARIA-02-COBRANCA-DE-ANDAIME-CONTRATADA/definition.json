@@ -1,0 +1,256 @@
+{
+  "metadata": {
+    "workflowEntityId": null,
+    "processAdvisorMetadata": null,
+    "flowChargedByPaygo": null,
+    "flowclientsuspensionreason": "None",
+    "flowclientsuspensiontime": null,
+    "flowclientsuspensionreasondetails": "",
+    "creator": {
+      "id": "c7aac056-8d6f-4f07-f7e4-ea3beb372f42",
+      "type": "User",
+      "tenantId": "fb0e1ee8-adec-4253-7c21-56a1fd1d404f"
+    },
+    "provisioningMethod": "FromDefinition",
+    "failureAlertSubscription": true,
+    "clientLastModifiedTime": "2026-10-14T12:43:25.7987344Z",
+    "lastModifiedBy": "c7aac056-8d6f-4f07-f7e4-ea3beb372f42",
+    "connectionKeySavedTimeKey": "2026-09-11T13:32:46.1794521Z",
+    "creationSource": null,
+    "modifiedSources": "Portal",
+    "clientCreatedTime": "2026-08-22T22:42:31Z",
+    "migrationSourceId": "/subscriptions/5bd78c4f-bc07-43c5-ad67-c5eaf716086c/resourceGroups/3cf173ff60e90471a944c2f58f12be64-default3cf173ff60e90471a944c2f58f12be64-env/providers/Microsoft.Logic/workflows/0630c228-19d2-4561-4a40-b84e1cecca2f-azshadow"
+  },
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "undefined",
+  "parameters": {
+    "$authentication": {
+      "defaultValue": {},
+      "type": "SecureObject"
+    },
+    "$connections": {
+      "defaultValue": {},
+      "type": "Object"
+    }
+  },
+  "triggers": {
+    "Recurrence": {
+      "recurrence": {
+        "frequency": "Month",
+        "interval": 1,
+        "timeZone": "E. South America Standard Time",
+        "startTime": "2026-07-10T11:30:00.000Z"
+      },
+      "evaluatedRecurrence": {
+        "frequency": "Month",
+        "interval": 1,
+        "timeZone": "E. South America Standard Time",
+        "startTime": "2026-07-10T11:30:00.000Z"
+      },
+      "metadata": {
+        "operationMetadataId": "5811c3d3-4202-4478-78e3-efce697d4ab7"
+      },
+      "type": "Recurrence"
+    }
+  },
+  "actions": {
+    "Listar_linhas_presentes_em_uma_tabela": {
+      "runAfter": {},
+      "metadata": {
+        "01FICTICIO200311B9340379B2D0969FF0": "/PLAN-REF/Planejamento/Andaimes/Fechamento/Contratada-C 2026/Base de Dados/PLANILHA FINANCEIRA ANDAIME.xlsx",
+        "tableId": "{DDAF9660-65B0-4D91-C279-88483FEE8C74}",
+        "operationMetadataId": "ea0e2265-063b-4e1e-1c3c-ada95c033bab"
+      },
+      "type": "OpenApiConnection",
+      "inputs": {
+        "parameters": {
+          "source": "groups/6057a3e1-1281-419a-2331-e12778585edf",
+          "drive": "b!ID-FICTICIO-DO-DRIVE-0000000000000000000000000000000000000",
+          "file": "01FICTICIO200311B9340379B2D0969FF0",
+          "table": "{DDAF9660-65B0-4D91-C279-88483FEE8C74}",
+          "extractSensitivityLabel": false,
+          "fetchSensitivityLabelMetadata": false
+        },
+        "host": {
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+          "connectionName": "shared_excelonlinebusiness-1",
+          "operationId": "GetItems"
+        },
+        "retryPolicy": {
+          "type": "none"
+        },
+        "authentication": "@parameters('$authentication')"
+      },
+      "runtimeConfiguration": {
+        "paginationPolicy": {
+          "minimumItemCount": 5000
+        }
+      }
+    },
+    "Selecionar_(dados_completos)": {
+      "runAfter": {
+        "Listar_linhas_presentes_em_uma_tabela": [
+          "Succeeded"
+        ]
+      },
+      "metadata": {
+        "operationMetadataId": "d365461d-e873-48e1-fafa-0ae792dad5be"
+      },
+      "type": "Select",
+      "inputs": {
+        "from": "@outputs('Listar_linhas_presentes_em_uma_tabela')?['body/value']",
+        "select": {
+          "Área": "@item()?['AREA']",
+          "TAG": "@item()?['TAG']",
+          "Tipo": "@item()?['TIPO DE ANDAIME']",
+          "Data de Montagem": "@item()?['DATA DE MONTAGEM 2']",
+          "Vigência (dias)": "@item()?['VIGÊNCIA']",
+          "Recorrência": "@formatNumber(float(item()?['RECORRÊNCIA']), '0')",
+          "Solicitante": "@item()?['SOLICITANTE']",
+          "Descrição": "@item()?['DESCRIÇÃO']",
+          "Status": "@item()?['STATUS']",
+          "Metragem (ml)": "@item()?['METRAGEM (ml)']",
+          "Valor": "@concat(\r\n    'R$ ',\r\n    formatNumber(\r\n        float(item()?['VALOR (R$)']),\r\n        'N2',\r\n        'pt-BR'\r\n    )\r\n)",
+          "Observações": ""
+        }
+      }
+    },
+    "For_each_2": {
+      "foreach": "@outputs('Compose_(Áreas_Únicas)')",
+      "actions": {
+        "Matriz_do_filtro": {
+          "runAfter": {
+            "Obter_itens": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "86db998a-55fe-4e0b-44c6-08bcd47b72e6"
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Selecionar_(dados_completos)')",
+            "where": "@equals(\nitem()?['Área'],\nitems('For_each_2')?['AREA']\n)"
+          }
+        },
+        "Criar_Tabela_HTML": {
+          "runAfter": {
+            "Matriz_do_filtro": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "64892374-83fb-4b7e-5a73-69644a4b3cb6"
+          },
+          "type": "Table",
+          "inputs": {
+            "from": "@body('Matriz_do_filtro')",
+            "format": "HTML"
+          }
+        },
+        "Compor": {
+          "runAfter": {
+            "Criar_Tabela_HTML": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a00eaf99-8f4c-4a78-69c3-7f66b6222bf8"
+          },
+          "type": "Compose",
+          "inputs": "@concat(\r\n'<style>\r\ntable{\r\n  border:3px solid #000000;\r\n  width:100%;\r\n  border-collapse:collapse;\r\n}\r\nth{\r\n  background:#CFCFCF;\r\n  border:1px solid #000000;\r\n  padding:5px;\r\n  font-weight:bold;\r\n}\r\ntd{\r\n  border:1px solid #000000;\r\n  padding:5px;\r\n}\r\n</style>',\r\nbody('Criar_Tabela_HTML')\r\n)"
+        },
+        "Obter_itens": {
+          "metadata": {
+            "operationMetadataId": "482747ea-f8b0-4f56-865e-fe482d1755bb"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "https://contoso.sharepoint.com/teams/TIMEPLAN",
+              "table": "1b7309a8-b6c6-4879-7ae4-b81ca62a5ed6",
+              "$filter": "@concat(\r\n'AREA eq ''',\r\nitems('For_each_2')?['AREA'],\r\n''''\r\n)"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetItems"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "For_each": {
+          "foreach": "@outputs('Obter_itens')?['body/value']",
+          "actions": {
+            "Enviar_um_email_de_uma_caixa_de_correio_compartilhada_(V2)": {
+              "metadata": {
+                "operationMetadataId": "6bf3abab-783f-4679-5df5-78c3bc3e7597"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "emailMessage/MailboxAddress": "usuario@exemplo.com",
+                  "emailMessage/To": "@{items('For_each')?['E_x002d__x0020_MAIL_x0020_GR_x00']} ; @{items('For_each')?['E_x002d_MAIL_x0020_GR_x0020_JR']}",
+                  "emailMessage/Subject": "ALERTA DESMONTAGEM DE ANDAIMES DA Contratada-C -  @{items('For_each')?['AREA']}",
+                  "emailMessage/Body": "<p class=\"editor-paragraph\">Prezados,<br><br>Segue a relação de andaimes montados com duração igual ou superior a 20 dias.<br><br>Conforme item contratual, a vigência do andaime é de 30 dias a partir da data de montagem e a desmontagem precisa ser realizada imediatamente após o encerramento da vigência.<br><br>⚠️ Atenção: Caso haja algum impedimento ou necessidade da utilização do andaime após o encerramento da vigência, responda este e-mail na coluna de observação com a justificativa para recobrança.<br><br>⚠️ Importante: Caso não haja manifestação até o dia 16, entenderemos que o andaime está liberado para desmontagem.</p><br><p class=\"editor-paragraph\"><br>@{outputs('Compor')}<br></p><br><p class=\"editor-paragraph\">Qualquer dúvida, estou à disposição!!!</p>",
+                  "emailMessage/Cc": "usuario@exemplo.com;usuario@exemplo.com;usuario@exemplo.com;usuario@exemplo.com;usuario@exemplo.com;usuario@exemplo.com;usuario@exemplo.com;usuario@exemplo.com",
+                  "emailMessage/Importance": "Normal"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                  "connectionName": "shared_office365",
+                  "operationId": "SharedMailboxSendEmailV2"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Compor": [
+              "Succeeded"
+            ]
+          },
+          "type": "Foreach"
+        }
+      },
+      "runAfter": {
+        "Compose_(Áreas_Únicas)": [
+          "Succeeded"
+        ]
+      },
+      "metadata": {
+        "operationMetadataId": "a241f692-fc26-4096-c299-49306d6e5af3"
+      },
+      "type": "Foreach"
+    },
+    "Selecionar_Áreas": {
+      "runAfter": {
+        "Selecionar_(dados_completos)": [
+          "Succeeded"
+        ]
+      },
+      "metadata": {
+        "operationMetadataId": "e055f760-169e-48e4-4bc6-76d790ca2ef4"
+      },
+      "type": "Select",
+      "inputs": {
+        "from": "@outputs('Listar_linhas_presentes_em_uma_tabela')?['body/value']",
+        "select": {
+          "AREA": "@item()?['AREA']"
+        }
+      }
+    },
+    "Compose_(Áreas_Únicas)": {
+      "runAfter": {
+        "Selecionar_Áreas": [
+          "Succeeded"
+        ]
+      },
+      "metadata": {
+        "operationMetadataId": "95861d57-6e9b-4a86-cc80-8e77b8d6b358"
+      },
+      "type": "Compose",
+      "inputs": "@union(\r\n    body('Selecionar_Áreas'),\r\n    body('Selecionar_Áreas')\r\n)"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Central de Balanças"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "59b1f4b3-a80e-490d-854a-f2a79ecaba6d"
+  }
+}

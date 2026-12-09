@@ -1,0 +1,97 @@
+table dResponsavel
+	lineageTag: eb0b4dbc-37b8-44d3-b346-c0bfafee2211
+
+	column Nome
+		dataType: string
+		lineageTag: f0d93fd0-6b4d-4cee-a867-0473c6a75e6d
+		summarizeBy: none
+		sourceColumn: Nome
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Área
+		dataType: string
+		lineageTag: 5b625d13-a40d-4bc2-a70a-21c887da737a
+		summarizeBy: none
+		sourceColumn: Área
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Função
+		dataType: string
+		lineageTag: 21f3b9a5-8209-4501-bb18-ef5ec6fec0d5
+		summarizeBy: none
+		sourceColumn: Função
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: 0380a775-b895-4288-8753-eda9604c7bcb
+		summarizeBy: none
+		sourceColumn: Email
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column login
+		dataType: string
+		lineageTag: cb04e1f0-ba45-4c03-8219-8392bc0ef32e
+		summarizeBy: none
+		sourceColumn: login
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Visão Semanal'
+		dataType: string
+		lineageTag: 4402bac7-cb00-4b71-8542-ca3405f6ad92
+		summarizeBy: none
+		sourceColumn: Visão Semanal
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: string
+		lineageTag: c9c1a36c-6c70-4373-820a-da1e1234f09d
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMPRESA
+		dataType: string
+		lineageTag: 8da21c09-785f-4776-a884-030649fdab06
+		summarizeBy: none
+		sourceColumn: EMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dResponsavel = m
+		mode: import
+		queryGroup: _Auxiliar
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("rZbNbtpAEIBfZcWplVyEyR+5FQz5kSBx7Yq2inIY8Nbdar3Trm0U5ZZHiXqocuhT+MU661KRtSERGMmS/+T5dmZnv/XNTesKE95yWsWD5kDns1wVv4tfSJejBISks8RYKDpPRUovWMgTUGBemOPWuWn1VaQh4g7zQCC7atPzgEf5/zgeoo64ggg13eVpDlrge37Hkx8S23NMVk87Ll2HlxMzkE6nvBtN/GAU9j/bpHFOY2BeA1LXInWrpAHqmKcOu86KxwVlFTRAHViog41JBZwKDSxqgDq0UIdV1IecC433DjvP0wwWWJK+ElQL2JJ0ZJGOqqQpSIhAmxKGxZOOqYT99qDdAHhsAY+rQF9DZmhBLpYV3A1zYmFOqpgzkHOaFoddggYWvgh6flhBPnJphupDLoGNGwy2Zw22V+V4kICOzWBj1GzQAHRqgU6roAlXEZI4wGEXXGQE83eHuZ3nsPLOngJU5UxPci0kMq/Nzhr0lWspx60pZwBphkQbc1RcssCgfNTZlivTtXzj1nxzDnJR9tUniBXXbLi7BFzLN+7BpvqFIqGUGnAs2bg12YQ400J9o5xIBhnlNNmxdJZq3JpqQvHTaI16b1q23nBHjCUYtyaYMcy5jogSYEqbT6Xj+rQlCnLqRsq/w0SuOWWCGsyEXJAWyP9vPJogshn58533tsLxJSj+/cV8rDR6ZRFW8azN7Ytx2F5xp+twQ/oso/3tissU1V6B3c464KojBsWjnu07y667Dhrwe7Kg+Tcp/izEnonddUSfizvMaH0NYSGWe9F2K9libP4xGRZPM+rR5Q6yNWIZvyaIqaB15LBRFIN+ZSt9LXZNCr5IOGlOGs3J1Q/cLgu2W1PBQIOKSltfpwuQETYYvRX79i8=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Nome = _t, Área = _t, Função = _t, Email = _t, login = _t, #"Visão Semanal" = _t, ID = _t, EMPRESA = _t]),
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Nome] <> "Nome")),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Linhas Filtradas",{{"Nome", type text}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado","","-",Replacer.ReplaceValue,{"Email", "login"}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Valor Substituído", each ([Nome] <> "Cardim, Mauro (Contratada-C)" and [Nome] <> "Falcão, Iara S")),
+				    #"Texto em Minúscula" = Table.TransformColumns(#"Linhas Filtradas1",{{"Email", Text.Lower, type text}})
+				in
+				    #"Texto em Minúscula"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

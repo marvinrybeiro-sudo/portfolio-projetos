@@ -1,0 +1,212 @@
+/* EMPRESAX — tema shadcn/ui para Tailwind CSS v4
+   GERADO por design-system-empresax/tokens/gerar.py a partir de tokens/tokens.json — não editar à mão.
+   Formato do shadcn/ui atual: :root (claro), .dark (escuro), @theme inline (utilitários).
+   Valores em OKLCH; o HEX de origem e o primitivo estão no comentário de cada linha.
+   Uso: colar no globals.css depois de @import "tailwindcss"; (ver shadcn/README.md).
+   shadcn/ui © shadcn — licença MIT — https://ui.shadcn.com */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.375rem;
+  --background: oklch(1 0 0); /* #FFFFFF · branco */
+  --foreground: oklch(0.243 0.005 17.474); /* #221F1F · preto */
+  --card: oklch(1 0 0); /* #FFFFFF · branco */
+  --card-foreground: oklch(0.243 0.005 17.474); /* #221F1F · preto */
+  --popover: oklch(1 0 0); /* #FFFFFF · branco */
+  --popover-foreground: oklch(0.243 0.005 17.474); /* #221F1F · preto */
+  --primary: oklch(0.459 0.144 253.599); /* #0057A5 · azul-empresax */
+  --primary-foreground: oklch(1 0 0); /* #FFFFFF · branco */
+  --secondary: oklch(0.96 0.001 197.138); /* #F1F2F2 · cinza.k05 */
+  --secondary-foreground: oklch(0.243 0.005 17.474); /* #221F1F · preto */
+  --muted: oklch(0.96 0.001 197.138); /* #F1F2F2 · cinza.k05 */
+  --muted-foreground: oklch(0.46 0.003 264.527); /* #57585A · cinza.k80 */
+  --accent: oklch(0.945 0.014 247.973); /* #E6EEF6 · azul-10 */
+  --accent-foreground: oklch(0.459 0.144 253.599); /* #0057A5 · azul-empresax */
+  --destructive: oklch(0.531 0.165 21.044); /* #B83740 · status.claro.vencida.texto */
+  --destructive-foreground: oklch(1 0 0); /* #FFFFFF · branco */
+  --border: oklch(0.927 0.002 247.84); /* #E6E7E8 · cinza.k10 */
+  --input: oklch(0.606 0.004 247.888); /* #808284 · cinza.k60 */
+  --ring: oklch(0.459 0.144 253.599); /* #0057A5 · azul-empresax */
+  --chart-1: oklch(0.459 0.144 253.599); /* #0057A5 · azul-empresax */
+  --chart-2: oklch(0.632 0.106 230.757); /* #3795BE · serie.claro.ceu */
+  --chart-3: oklch(0.66 0.053 65.695); /* #A98C70 · serie.claro.areia */
+  --chart-4: oklch(0.616 0.104 348.845); /* #B36A8F · serie.claro.malva */
+  --chart-5: oklch(0.336 0.047 240.795); /* #1F3A4D · serie.claro.petroleo */
+  --chart-6: oklch(0.364 0.035 69.904); /* #4A3B2A · serie.claro.cafe */
+  --sidebar: oklch(0.96 0.001 197.138); /* #F1F2F2 · cinza.k05 */
+  --sidebar-foreground: oklch(0.243 0.005 17.474); /* #221F1F · preto */
+  --sidebar-primary: oklch(0.459 0.144 253.599); /* #0057A5 · azul-empresax */
+  --sidebar-primary-foreground: oklch(1 0 0); /* #FFFFFF · branco */
+  --sidebar-accent: oklch(0.945 0.014 247.973); /* #E6EEF6 · azul-10 */
+  --sidebar-accent-foreground: oklch(0.459 0.144 253.599); /* #0057A5 · azul-empresax */
+  --sidebar-border: oklch(0.927 0.002 247.84); /* #E6E7E8 · cinza.k10 */
+  --sidebar-ring: oklch(0.459 0.144 253.599); /* #0057A5 · azul-empresax */
+  /* Extensões EMPRESAX */
+  --status-vencida: oklch(0.608 0.178 20.992); /* #D84A52 · status.claro.vencida.grafico */
+  --status-vencida-texto: oklch(0.531 0.165 21.044); /* #B83740 · status.claro.vencida.texto */
+  --status-vencida-fundo: oklch(0.932 0.025 14.602); /* #F9E2E3 · status.claro.vencida.fundo */
+  --status-esta-semana: oklch(0.508 0.108 73.298); /* #8A5A00 · status.claro.esta-semana.grafico */
+  --status-esta-semana-texto: oklch(0.508 0.108 73.298); /* #8A5A00 · status.claro.esta-semana.texto */
+  --status-esta-semana-fundo: oklch(0.943 0.026 82.385); /* #F5EBD9 · status.claro.esta-semana.fundo */
+  --status-ate-30: oklch(0.656 0.136 73.555); /* #C2820F · status.claro.ate-30.grafico */
+  --status-ate-30-texto: oklch(0.508 0.108 73.298); /* #8A5A00 · status.claro.ate-30.texto */
+  --status-ate-30-fundo: oklch(0.943 0.026 82.385); /* #F5EBD9 · status.claro.ate-30.fundo */
+  --status-em-dia: oklch(0.6079 0.1146 167.0866); /* #239874 · status.claro.em-dia.grafico */
+  --status-em-dia-texto: oklch(0.4661 0.0873 166.722); /* #17694F · status.claro.em-dia.texto */
+  --status-em-dia-fundo: oklch(0.936 0.022 174.983); /* #DCEFE9 · status.claro.em-dia.fundo */
+  --status-sem-data: oklch(0.635 0.026 240.323); /* #7D8D99 · status.claro.sem-data.grafico */
+  --status-sem-data-texto: oklch(0.512 0.035 245.575); /* #56697A · status.claro.sem-data.texto */
+  --status-sem-data-fundo: oklch(0.944 0.004 236.499); /* #EAEDEF · status.claro.sem-data.fundo */
+  --success: oklch(0.4661 0.0873 166.722); /* #17694F · status.claro.em-dia.texto */
+  --success-foreground: oklch(1 0 0); /* #FFFFFF · branco */
+  --warning: oklch(0.508 0.108 73.298); /* #8A5A00 · status.claro.esta-semana.texto */
+  --warning-foreground: oklch(1 0 0); /* #FFFFFF · branco */
+  --info: oklch(0.459 0.144 253.599); /* #0057A5 · azul-empresax */
+  --info-foreground: oklch(1 0 0); /* #FFFFFF · branco */
+  --serie-seq-1: oklch(0.254 0.063 253.598); /* #092340 · serie-seq.claro.1 */
+  --serie-seq-2: oklch(0.459 0.144 253.599); /* #0057A5 · azul-empresax */
+  --serie-seq-3: oklch(0.639 0.11 250.28); /* #5590CC · serie-seq.claro.3 */
+  --serie-seq-4: oklch(0.817 0.058 252.586); /* #A9C6E8 · serie-seq.claro.4 */
+}
+
+.dark {
+  --background: oklch(0.24 0.023 251.447); /* #17202A · escuro.fundo */
+  --foreground: oklch(0.96 0.001 197.138); /* #F1F2F2 · cinza.k05 */
+  --card: oklch(0.28 0.027 250.99); /* #1F2A36 · escuro.cartao */
+  --card-foreground: oklch(0.96 0.001 197.138); /* #F1F2F2 · cinza.k05 */
+  --popover: oklch(0.28 0.027 250.99); /* #1F2A36 · escuro.cartao */
+  --popover-foreground: oklch(0.96 0.001 197.138); /* #F1F2F2 · cinza.k05 */
+  --primary: oklch(0.745 0.099 253.212); /* #7FB0EA · escuro.azul */
+  --primary-foreground: oklch(0.24 0.023 251.447); /* #17202A · escuro.fundo */
+  --secondary: oklch(0.328 0.03 252.588); /* #2A3644 · escuro.realce */
+  --secondary-foreground: oklch(0.96 0.001 197.138); /* #F1F2F2 · cinza.k05 */
+  --muted: oklch(0.328 0.03 252.588); /* #2A3644 · escuro.realce */
+  --muted-foreground: oklch(0.802 0.02 245.696); /* #B4C0CB · escuro.texto-secundario */
+  --accent: oklch(0.294 0.06 249.197); /* #112E49 · escuro.azul-realce */
+  --accent-foreground: oklch(0.745 0.099 253.212); /* #7FB0EA · escuro.azul */
+  --destructive: oklch(0.78 0.103 16.676); /* #F29CA0 · status.escuro.vencida.texto */
+  --destructive-foreground: oklch(0.24 0.023 251.447); /* #17202A · escuro.fundo */
+  --border: oklch(0.393 0.031 252.237); /* #3A4756 · escuro.borda */
+  --input: oklch(0.627 0.025 248.223); /* #7D8A97 · escuro.input */
+  --ring: oklch(0.745 0.099 253.212); /* #7FB0EA · escuro.azul */
+  --chart-1: oklch(0.641 0.143 265.468); /* #6288E3 · serie.escuro.azul */
+  --chart-2: oklch(0.759 0.106 231.135); /* #63BDE8 · serie.escuro.ceu */
+  --chart-3: oklch(0.82 0.075 65.806); /* #E6BB91 · serie.escuro.areia */
+  --chart-4: oklch(0.64 0.104 349.087); /* #BB7196 · serie.escuro.malva */
+  --chart-5: oklch(0.879 0.033 229.299); /* #C2DCE9 · serie.escuro.petroleo */
+  --chart-6: oklch(0.7 0.024 67.418); /* #A99C8F · serie.escuro.cafe */
+  --sidebar: oklch(0.28 0.027 250.99); /* #1F2A36 · escuro.cartao */
+  --sidebar-foreground: oklch(0.96 0.001 197.138); /* #F1F2F2 · cinza.k05 */
+  --sidebar-primary: oklch(0.745 0.099 253.212); /* #7FB0EA · escuro.azul */
+  --sidebar-primary-foreground: oklch(0.24 0.023 251.447); /* #17202A · escuro.fundo */
+  --sidebar-accent: oklch(0.294 0.06 249.197); /* #112E49 · escuro.azul-realce */
+  --sidebar-accent-foreground: oklch(0.745 0.099 253.212); /* #7FB0EA · escuro.azul */
+  --sidebar-border: oklch(0.393 0.031 252.237); /* #3A4756 · escuro.borda */
+  --sidebar-ring: oklch(0.745 0.099 253.212); /* #7FB0EA · escuro.azul */
+  /* Extensões EMPRESAX */
+  --status-vencida: oklch(0.59 0.141 21.338); /* #C35557 · status.escuro.vencida.grafico */
+  --status-vencida-texto: oklch(0.78 0.103 16.676); /* #F29CA0 · status.escuro.vencida.texto */
+  --status-vencida-fundo: oklch(0.339 0.025 334.276); /* #40333D · status.escuro.vencida.fundo */
+  --status-esta-semana: oklch(0.89 0.095 83.734); /* #F9D691 · status.escuro.esta-semana.grafico */
+  --status-esta-semana-texto: oklch(0.833 0.113 83.916); /* #EBC26E · status.escuro.esta-semana.texto */
+  --status-esta-semana-fundo: oklch(0.414 0.007 118.109); /* #4B4C48 · status.escuro.esta-semana.fundo */
+  --status-ate-30: oklch(0.7109 0.1363 73.6942); /* #D4932C · status.escuro.ate-30.grafico */
+  --status-ate-30-texto: oklch(0.833 0.113 83.916); /* #EBC26E · status.escuro.ate-30.texto */
+  --status-ate-30-fundo: oklch(0.368 0.019 90.406); /* #433F34 · status.escuro.ate-30.fundo */
+  --status-em-dia: oklch(0.71 0.091 167.465); /* #64B496 · status.escuro.em-dia.grafico */
+  --status-em-dia-texto: oklch(0.7984 0.1045 167.7262); /* #74D3B0 · status.escuro.em-dia.texto */
+  --status-em-dia-fundo: oklch(0.375 0.031 205.395); /* #2D4649 · status.escuro.em-dia.fundo */
+  --status-sem-data: oklch(0.59 0.021 243.177); /* #737F89 · status.escuro.sem-data.grafico */
+  --status-sem-data-texto: oklch(0.812 0.015 238.059); /* #B9C3CA · status.escuro.sem-data.texto */
+  --status-sem-data-fundo: oklch(0.347 0.026 250.805); /* #303B47 · status.escuro.sem-data.fundo */
+  --success: oklch(0.7984 0.1045 167.7262); /* #74D3B0 · status.escuro.em-dia.texto */
+  --success-foreground: oklch(0.24 0.023 251.447); /* #17202A · escuro.fundo */
+  --warning: oklch(0.833 0.113 83.916); /* #EBC26E · status.escuro.esta-semana.texto */
+  --warning-foreground: oklch(0.24 0.023 251.447); /* #17202A · escuro.fundo */
+  --info: oklch(0.745 0.099 253.212); /* #7FB0EA · escuro.azul */
+  --info-foreground: oklch(0.24 0.023 251.447); /* #17202A · escuro.fundo */
+  --serie-seq-1: oklch(0.91 0.031 252.696); /* #D3E3F6 · serie-seq.escuro.1 */
+  --serie-seq-2: oklch(0.765 0.085 253.754); /* #8DB6E8 · serie-seq.escuro.2 */
+  --serie-seq-3: oklch(0.601 0.115 255.501); /* #4F82C4 · serie-seq.escuro.3 */
+  --serie-seq-4: oklch(0.442 0.094 255.486); /* #2D5486 · serie-seq.escuro.4 */
+}
+
+@theme inline {
+  --font-sans: Helvetica, Arial, sans-serif;
+  --font-mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-status-vencida: var(--status-vencida);
+  --color-status-vencida-texto: var(--status-vencida-texto);
+  --color-status-vencida-fundo: var(--status-vencida-fundo);
+  --color-status-esta-semana: var(--status-esta-semana);
+  --color-status-esta-semana-texto: var(--status-esta-semana-texto);
+  --color-status-esta-semana-fundo: var(--status-esta-semana-fundo);
+  --color-status-ate-30: var(--status-ate-30);
+  --color-status-ate-30-texto: var(--status-ate-30-texto);
+  --color-status-ate-30-fundo: var(--status-ate-30-fundo);
+  --color-status-em-dia: var(--status-em-dia);
+  --color-status-em-dia-texto: var(--status-em-dia-texto);
+  --color-status-em-dia-fundo: var(--status-em-dia-fundo);
+  --color-status-sem-data: var(--status-sem-data);
+  --color-status-sem-data-texto: var(--status-sem-data-texto);
+  --color-status-sem-data-fundo: var(--status-sem-data-fundo);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-serie-seq-1: var(--serie-seq-1);
+  --color-serie-seq-2: var(--serie-seq-2);
+  --color-serie-seq-3: var(--serie-seq-3);
+  --color-serie-seq-4: var(--serie-seq-4);
+  --shadow-xs: 0px 1px 2px 0px rgb(34 31 31 / 0.05);
+  --shadow-sm: 0px 1px 3px 0px rgb(34 31 31 / 0.1), 0px 1px 2px -1px rgb(34 31 31 / 0.1);
+  --shadow-md: 0px 4px 6px -1px rgb(34 31 31 / 0.1), 0px 2px 4px -2px rgb(34 31 31 / 0.1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

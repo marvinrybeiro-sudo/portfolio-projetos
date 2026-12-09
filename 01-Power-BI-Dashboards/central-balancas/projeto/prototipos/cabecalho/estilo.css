@@ -1,0 +1,197 @@
+/* Tokens do design system EMPRESAX. "Depois" = decisões de 23/10/2026 (azul #0057A5, descritor #135B93, raios 2/4/6/10).
+   "Antes" = o que está hoje no PBIP (azul #0058A6, raios 6/8/10). Nenhuma outra cor na página. */
+:root {
+  --azul: #0057A5;
+  --azul-hover: #004A8C;
+  --descritor: #135B93;
+  --surface-page: #F3F7F9;
+  --surface-card: #FFFFFF;
+  --surface-bloco: #E6EFF8;
+  --text-primary: #163247;
+  --text-title: #123E60;
+  --text-secondary: #566978;
+  --border-subtle: #E3EBF0;
+  --border-azul: #C5D8EA;
+  --campo: #C9D5DD;
+  --vencida: #D84A52; --vencida-texto: #B83740;
+  --semana: #8A5A00;
+  --ate30: #C2820F;
+  --emdia: #239874; --emdia-texto: #17694F;
+  --raio-selo: 2px; --raio-botao: 4px; --raio-cartao: 6px; --raio-painel: 10px;
+  --fonte: Arial, Helvetica, sans-serif;   /* Helvetica é a oficial; Arial no Power BI/web */
+}
+.palco.antes { --azul: #0058A6; --raio-botao: 6px; --raio-cartao: 8px; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #DDE5EB; font-family: var(--fonte); color: var(--text-primary); }
+
+/* ---------- barra do protótipo (fora da página do Power BI) ---------- */
+.barra-prototipo {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
+  padding: 8px 16px; font-size: 14px; background: #FFFFFF; border-bottom: 1px solid var(--border-subtle);
+}
+.grupo { display: inline-flex; align-items: center; gap: 4px; }
+.grupo .rot { color: var(--text-secondary); margin-right: 4px; }
+.grupo button {
+  font: bold 14px var(--fonte); color: #0057A5; background: #FFFFFF; cursor: pointer;
+  border: 1px solid var(--border-azul); border-radius: 4px; padding: 6px 10px;
+}
+.grupo button:hover { background: var(--surface-bloco); border-color: #0057A5; }
+.grupo button[aria-pressed="true"] { background: #0057A5; border-color: #0057A5; color: #FFFFFF; }
+.marcas label { display: inline-flex; align-items: center; gap: 4px; margin-right: 10px; cursor: pointer; }
+
+/* ---------- palco 1600 x 900, ajustado à janela (como "Ajustar à página") ---------- */
+.palco-externo { position: relative; overflow: hidden; margin: 12px auto; }
+.palco {
+  position: absolute; left: 0; top: 0; width: 1600px; height: 900px; overflow: hidden;
+  background: var(--surface-page); transform-origin: 0 0; box-shadow: 0 2px 10px rgba(22, 50, 71, 0.15);
+}
+.v { position: absolute; }
+
+/* ---------- cabeçalho ---------- */
+.assinatura img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.traco { background: var(--border-azul); }
+.descritor { display: flex; flex-direction: column; justify-content: center; color: var(--descritor);
+             font-weight: bold; font-size: 20px; line-height: 24px; white-space: nowrap; }
+.titulo-antes { display: flex; flex-direction: column; justify-content: center; white-space: nowrap; }
+.titulo-antes .produto { color: var(--azul); font-weight: bold; font-size: 16px; line-height: 22px; }
+.titulo-antes .sub { color: var(--text-title); font-weight: bold; font-size: 20px; line-height: 28px; }
+.nome-pagina { display: flex; align-items: center; color: var(--text-title); font-weight: bold; font-size: 20px; white-space: nowrap; }
+
+.botao-menu {
+  display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px;
+  background: var(--surface-card); color: var(--azul); border: 1px solid var(--border-azul);
+  border-radius: var(--raio-botao); cursor: pointer;
+}
+.botao-menu:hover { background: var(--surface-bloco); border-color: var(--azul); }
+.botao-menu.atual { background: var(--azul); color: #FFFFFF; border-color: var(--azul); }
+.botao-menu.atual:hover { background: var(--azul-hover); }
+.botao-contorno { display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px;
+  background: var(--surface-card); color: var(--azul); border: 1px solid var(--azul); border-radius: var(--raio-botao); }
+
+/* segmentador nativo: título 14 px + caixa (a caixa do segmentador clássico não tem canto arredondado) */
+.seg { padding: 2px 4px; }
+.seg .t { font-size: 14px; color: var(--text-secondary); line-height: 18px; white-space: nowrap; overflow: hidden; }
+.seg .c { margin-top: 6px; height: 30px; border: 1px solid var(--campo); background: #FFFFFF; display: flex; align-items: center;
+          justify-content: space-between; padding: 0 8px; font-size: 16px; color: var(--text-primary); }
+.seg .c::after { content: "⌄"; color: var(--text-secondary); font-size: 14px; }
+.seg.numero .c::after { content: ""; }
+
+/* ---------- corpo (blocos esquemáticos com dados reais) ---------- */
+.cartao-branco { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--raio-cartao); overflow: hidden; }
+.bloco-azul { background: var(--surface-bloco); border: 1px solid var(--border-azul); border-radius: var(--raio-painel); }
+.bloco-azul .b1 { margin: 10px 12px 0; font-weight: bold; font-size: 16px; color: var(--azul); }
+.bloco-azul .b2 { margin: 4px 12px 0; font-size: 14px; color: var(--text-secondary); }
+.tit-visual { position: absolute; left: 16px; top: 12px; font-weight: bold; font-size: 20px; color: var(--text-title); white-space: nowrap; }
+.meta { font-size: 14px; color: var(--text-secondary); }
+
+/* cartões de situação */
+.kpi { position: absolute; top: 0; height: 100%; background: var(--surface-card); border: 1px solid var(--border-subtle);
+       border-radius: var(--raio-cartao); overflow: hidden; }
+.kpi .faixa { position: absolute; left: 0; top: 0; bottom: 0; width: 5px; }
+.kpi .ic { position: absolute; left: 18px; width: 24px; height: 24px; border-radius: 50%; color: #FFFFFF; font-size: 14px;
+           font-weight: bold; display: flex; align-items: center; justify-content: center; }
+.kpi .ti { position: absolute; left: 54px; font-weight: bold; font-size: 16px; }
+.kpi .num { position: absolute; font-weight: bold; font-size: 40px; line-height: 40px; }
+.kpi .rot { position: absolute; font-size: 14px; color: var(--text-secondary); white-space: nowrap; }
+.kpi .div { position: absolute; width: 1px; background: var(--border-subtle); }
+.kpi .intervalo { position: absolute; font-size: 14px; color: var(--text-secondary); white-space: nowrap; }
+
+/* linhas da árvore e da lista */
+.linhas { position: absolute; left: 0; right: 0; }
+.linha { position: absolute; left: 0; right: 0; display: flex; align-items: center; gap: 10px; padding: 0 16px;
+         border-top: 1px solid var(--border-subtle); font-size: 16px; white-space: nowrap; }
+.linha.dir { font-weight: bold; color: var(--text-title); }
+.linha.area { padding-left: 40px; }
+.linha .q { margin-left: auto; font-size: 14px; color: var(--text-secondary); }
+.linha .mais { width: 20px; height: 20px; border: 1px solid var(--border-azul); border-radius: var(--raio-botao); font-size: 14px;
+               display: flex; align-items: center; justify-content: center; color: var(--azul); flex: none; }
+.esboco { height: 12px; border-radius: var(--raio-selo); background: var(--border-subtle); }
+.cortada { position: absolute; left: 0; right: 0; bottom: 0; height: 24px;
+           background: linear-gradient(to bottom, rgba(255,255,255,0), #FFFFFF); pointer-events: none; }
+
+/* Início */
+.heroi { position: absolute; left: 0; right: 0; top: 0; background: var(--azul); border-radius: var(--raio-cartao); color: #FFFFFF; overflow: hidden; }
+.heroi .sobre { position: absolute; left: 48px; font-size: 14px; font-weight: bold; }
+.heroi .grande { position: absolute; left: 48px; font-size: 56px; font-weight: bold; line-height: 60px; }
+.heroi .frase { position: absolute; left: 48px; font-size: 20px; }
+.heroi .frase2 { position: absolute; left: 48px; font-size: 16px; }
+.heroi .botao { position: absolute; left: 48px; width: 300px; height: 52px; background: #FFFFFF; color: var(--azul); border-radius: var(--raio-botao);
+                font-weight: bold; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.heroi .ilustra { position: absolute; right: 120px; width: 340px; border: 1px dashed rgba(255,255,255,0.6); border-radius: var(--raio-painel);
+                  display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.painel { position: absolute; background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--raio-cartao); }
+.painel .ti { position: absolute; left: 24px; top: 20px; font-weight: bold; font-size: 16px; }
+.painel .tot { position: absolute; right: 24px; top: 22px; font-size: 14px; color: var(--text-secondary); }
+.painel .pct { position: absolute; left: 24px; top: 56px; font-weight: bold; font-size: 40px; }
+.painel .pct span { font-size: 16px; font-weight: normal; color: var(--text-secondary); }
+.painel .barra { position: absolute; left: 24px; right: 24px; top: 112px; height: 28px; display: flex; gap: 2px; }
+.painel .leg { position: absolute; left: 24px; top: 158px; display: flex; gap: 40px; font-weight: bold; font-size: 16px; }
+.painel .sem { position: absolute; left: 24px; font-size: 14px; color: var(--text-secondary); }
+.card-menu .icone { position: absolute; left: 32px; top: 40px; width: 64px; height: 64px; border-radius: 50%; background: var(--surface-bloco);
+                    color: var(--azul); font-weight: bold; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+.card-menu .ti { left: 120px; top: 48px; font-size: 20px; color: var(--text-title); }
+.card-menu .de { position: absolute; left: 120px; top: 82px; font-size: 16px; color: var(--text-secondary); line-height: 22px; }
+.card-menu .ab { position: absolute; right: 28px; font-weight: bold; font-size: 16px; color: var(--azul); }
+
+/* Simulação */
+.bloco-cap { position: absolute; }
+.resumo { position: absolute; left: 0; right: 0; top: 0; height: 120px; background: var(--surface-card); border: 1px solid var(--border-subtle);
+          border-radius: var(--raio-cartao); display: flex; align-items: center; gap: 48px; padding: 0 24px; }
+.resumo .n { font-weight: bold; font-size: 40px; }
+.resumo .r { font-size: 14px; color: var(--text-secondary); }
+.resumo .conclusao { font-weight: bold; font-size: 20px; color: var(--emdia-texto); }
+.grafico { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--raio-cartao); }
+.grafico .barras { position: absolute; left: 64px; right: 24px; bottom: 48px; display: flex; align-items: flex-end; gap: 10px; }
+.grafico .barras div { flex: 1; background: var(--azul); border-radius: var(--raio-selo) var(--raio-selo) 0 0; }
+.grafico .cap { position: absolute; left: 64px; right: 24px; border-top: 2px dashed var(--text-title); }
+.grafico .cap span { position: absolute; right: 0; top: -22px; font-size: 14px; color: var(--text-title); }
+
+/* Como usar */
+.coluna-ajuda { padding: 20px 24px; }
+.coluna-ajuda h3 { margin: 0 0 18px; font-size: 20px; color: var(--text-title); }
+.coluna-ajuda b { display: block; color: var(--azul); font-size: 16px; }
+.coluna-ajuda p { margin: 2px 0 16px; font-size: 16px; line-height: 22px; }
+
+/* ---------- anotações do protótipo (não vão para o Power BI) ---------- */
+.medida {
+  position: absolute; z-index: 40; font: bold 14px var(--fonte); color: #FFFFFF; background: #163247;
+  padding: 2px 6px; border-radius: 3px; white-space: nowrap; pointer-events: none;
+}
+.medida.perde { background: #B83740; }
+.medida.ganha { background: #17694F; }
+.palco.sem-medidas .medida { display: none; }
+.respiro { position: absolute; z-index: 39; outline: 2px dashed #B83740; outline-offset: 0; pointer-events: none; display: none; }
+.respiro span { position: absolute; left: 4px; bottom: 0; line-height: 18px; font: bold 14px var(--fonte); color: #B83740; white-space: nowrap; }
+.palco.com-respiro .respiro { display: block; }
+.palco.com-tipos .v[data-tipo] { outline: 2px dashed #0057A5; outline-offset: -1px; }
+.palco.com-tipos .v[data-tipo^="Nativo"] { outline-color: var(--text-secondary); }
+.palco.com-tipos .v[data-tipo]::after {
+  content: attr(data-tipo); position: absolute; right: 2px; bottom: 2px; z-index: 41; font: bold 14px var(--fonte); color: #FFFFFF;
+  background: #0057A5; padding: 2px 6px; border-radius: 3px; white-space: nowrap; pointer-events: none;
+}
+.palco.com-tipos .v[data-tipo^="Nativo"]::after { background: var(--text-secondary); }
+.selo-estado {
+  position: absolute; z-index: 45; right: 8px; bottom: 2px; font: bold 14px var(--fonte); padding: 2px 8px; border-radius: 3px;
+  background: #163247; color: #FFFFFF; pointer-events: none;
+}
+
+/* ---------- rodapé ---------- */
+.rodape { max-width: 1400px; margin: 0 auto 32px; padding: 0 16px; font-size: 14px; line-height: 1.5; }
+.rodape section { background: #FFFFFF; border: 1px solid var(--border-subtle); border-radius: 6px; padding: 12px 20px; margin-top: 12px; }
+.rodape h2 { font-size: 20px; color: var(--text-title); margin: 8px 0; }
+.rodape table { border-collapse: collapse; width: 100%; }
+.rodape th, .rodape td { text-align: left; vertical-align: top; padding: 6px 10px; border: 1px solid var(--border-subtle); }
+.rodape th { background: var(--surface-bloco); color: var(--text-title); }
+.rodape td.n { text-align: right; white-space: nowrap; }
+.rodape td.perde { color: #B83740; font-weight: bold; }
+.rodape td.igual { color: var(--emdia-texto); font-weight: bold; }
+.rodape code { font-size: 13px; background: var(--surface-page); padding: 0 3px; border-radius: 2px; }
+.rodape .nota { color: var(--text-secondary); }
+.rodape .rec { font-size: 16px; background: var(--surface-bloco); border-left: 4px solid #0057A5; padding: 8px 12px; }
+
+/* modo captura (?captura=1): só a página, em 1:1 */
+body.captura { background: var(--surface-page); }
+body.captura .barra-prototipo, body.captura .rodape { display: none; }
+body.captura .palco-externo { margin: 0; }
+body.captura .palco { box-shadow: none; }

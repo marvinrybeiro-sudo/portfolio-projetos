@@ -1,0 +1,17 @@
+/// Técnicos da simulação de capacidade (1 a 10). Sem seleção, [Técnicos] = 1.
+table Param_Tecnicos
+	lineageTag: fbb51c2e-7aec-4c99-b880-d7240c7d124a
+
+	column Tecnicos
+		dataType: int64
+		formatString: 0
+		lineageTag: ad9c91df-4483-4d8f-a5ff-c147438dcba7
+		summarizeBy: none
+		sourceColumn: [Tecnicos]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Param_Tecnicos = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(1, 10, 1), "Tecnicos", [Value])
+

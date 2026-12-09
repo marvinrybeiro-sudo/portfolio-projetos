@@ -1,0 +1,17 @@
+/// Horizonte da simulação em semanas (1 a 52). Sem seleção, [Horizonte (Semanas)] = 12.
+table Param_Horizonte
+	lineageTag: 55bea350-651f-4929-94b3-bb9bb40712a8
+
+	column Semanas
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a68798e-7a0b-4683-8275-499ab7c78d34
+		summarizeBy: none
+		sourceColumn: [Semanas]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Param_Horizonte = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(1, 52, 1), "Semanas", [Value])
+

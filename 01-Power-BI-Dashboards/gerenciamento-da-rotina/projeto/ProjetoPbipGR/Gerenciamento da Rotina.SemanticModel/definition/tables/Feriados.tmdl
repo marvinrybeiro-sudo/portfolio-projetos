@@ -1,0 +1,57 @@
+table Feriados
+	lineageTag: bc28adbf-ed88-4e90-b379-a66e3641befb
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2dcb99c9-c807-404e-9b08-49abe741cb92
+		summarizeBy: none
+		sourceColumn: Data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Nome
+		dataType: string
+		lineageTag: c48eeaff-f1d8-4d5d-96c4-ec3c459b208f
+		summarizeBy: none
+		sourceColumn: Nome
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Feriados = m
+		mode: import
+		queryGroup: 'GerenciamentoRotina [Pessoas]'
+		source =
+				let
+				    Feriados2026 = #table(
+				        {"Data", "Nome"},
+				        {
+				            {#date(2026, 01, 01), "Confraternização Universal"},
+				            {#date(2026, 02, 16), "Carnaval (Segunda)"},
+				            {#date(2026, 02, 17), "Carnaval (Terça)"},
+				            {#date(2026, 04, 03), "Sexta-feira Santa"},
+				            {#date(2026, 04, 21), "Tiradentes"},
+				            {#date(2026, 05, 01), "Dia do Trabalho"},
+				            {#date(2026, 06, 04), "Corpus Christi"},
+				            {#date(2026, 09, 07), "Independência do Brasil"},
+				            {#date(2026, 10, 12), "Nossa Senhora Aparecida"},
+				            {#date(2026, 11, 02), "Finados"},
+				            {#date(2026, 11, 15), "Proclamação da República"},
+				            {#date(2026, 11, 20), "Consciência Negra"},
+				            {#date(2026, 12, 25), "Natal"}
+				        }
+				    ),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Feriados2026,{{"Data", type date}, {"Nome", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

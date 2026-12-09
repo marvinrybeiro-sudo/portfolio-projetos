@@ -1,0 +1,164 @@
+{
+ "_leia": "Configuração de Dashboard Consumo Pintura (Sheet1). 'colunas' = importância por coluna: critica (achado sobe um nível), normal, ignorar (achado só informativo) ou 'a classificar' (o squad pergunta ao usuário ANTES de auditar). Use 'A|B' para sinônimos de cabeçalho nas listas de abas.",
+ "_pendente": "CONFLITO A CONFIRMAR: N° OS está 'ignorar', mas é a chave deste config e do modelo (ChaveOSMes = N° OS|FECHAMENTO); a linha Excel 2126 com N° OS em branco derruba a carga. Decisão do usuário em 30/10/2026: trocar a chave para WO/ST/EDAP + FECHAMENTO. Análise (historico/2026-10-30-chave-wo-fechamento.md): NÃO viável como está (13 WO vazios e 90 combinações WO+FECHAMENTO duplicadas); chave mantida até nova decisão. 'obrigatorias' derivadas do stg_pintura (confirmar); datas/prazos ainda não configurados.",
+ "abas": {
+  "Sheet1": {
+   "linha_cabecalho": 1,
+   "chave": "N° OS",
+   "obrigatorias": [
+    "N° OS",
+    "FECHAMENTO",
+    "STATUS FINANCEIRO",
+    "ÁREA",
+    "VALOR EXECUTADO (R$)"
+   ],
+   "escopo_vazios": {
+    "_leia": "Aprovado em 30/10/2026: vazios nessas colunas só contam em linhas de cabeçalho (coluna_cabecalho preenchida); nos itens viram INFO. Duplicidade de chave só entre cabeçalhos, pela chave composta.",
+    "coluna_cabecalho": "STATUS FINANCEIRO",
+    "colunas": ["STATUS FINANCEIRO", "ÁREA", "VALOR EXECUTADO (R$)"],
+    "chave_duplicidade": ["N° OS", "FECHAMENTO"]
+   },
+   "opcionais": [],
+   "quebra": "ÁREA"
+  }
+ },
+ "colunas": {
+  "FECHAMENTO": {
+   "importancia": "critica",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "CONTROLE": {
+   "importancia": "normal",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "STATUS": {
+   "importancia": "normal",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "STATUS FINANCEIRO": {
+   "importancia": "critica",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "SEMANA": {
+   "importancia": "normal",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "N° OS": {
+   "importancia": "normal",
+   "motivo": "30/10/2026: é parte da chave N° OS+FECHAMENTO; usuário aceitou a reclassificação recomendada para eliminar o conflito de config; o usuário havia dito que não é importante para análise — a coluna segue como identificador técnico"
+  },
+  "VALOR EXECUTADO (R$)": {
+   "importancia": "critica",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "EXEC. (%)": {
+   "importancia": "normal",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "VALOR TOTAL (R$)": {
+   "importancia": "normal",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "m² TOTAL": {
+   "importancia": "critica",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "ÁREA": {
+   "importancia": "critica",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "SOLICITANTE": {
+   "importancia": "normal",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "DATA INÍCIO": {
+   "importancia": "normal",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "DATA FIM": {
+   "importancia": "normal",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "WO/ST/EDAP": {
+   "importancia": "normal",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "TAG": {
+   "importancia": "normal",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "DESCRIÇÃO DO ORÇAMENTO": {
+   "importancia": "normal",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "DESCRIÇÃO DO TRABALHO": {
+   "importancia": "normal",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "LINHAS": {
+   "importancia": "ignorar",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "DESCRIÇÃO DO ITEM DE FORNECIMENTO / SERVIÇO": {
+   "importancia": "normal",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "COMPR.": {
+   "importancia": "ignorar",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "LARG.": {
+   "importancia": "ignorar",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "ALT.": {
+   "importancia": "ignorar",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "QTD. LADOS": {
+   "importancia": "ignorar",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "DESC.": {
+   "importancia": "ignorar",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "M° ² TOTAL": {
+   "importancia": "normal",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "PREÇO HN (R$)": {
+   "importancia": "ignorar",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "PREÇO 50% (R$)": {
+   "importancia": "ignorar",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "PREÇO 100%": {
+   "importancia": "ignorar",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "TOTAL GERAL": {
+   "importancia": "normal",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "DATA JUNTA": {
+   "importancia": "ignorar",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "STATUS BASE": {
+   "importancia": "normal",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  },
+  "ÁREA BASE": {
+   "importancia": "normal",
+   "motivo": "declarado pelo usuário em 30/10/2026"
+  }
+ },
+ "pai_filho": [],
+ "dias_atencao": 30,
+ "ano_min": 2000,
+ "anos_a_frente": 5,
+ "volume_variacao_pct": 10
+}

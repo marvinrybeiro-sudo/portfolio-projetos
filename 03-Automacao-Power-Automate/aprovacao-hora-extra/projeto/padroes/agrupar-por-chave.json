@@ -1,0 +1,62 @@
+{
+  "_leia": "Gera uma tabela HTML por grupo. union(x, x) deixa só valores únicos; compare os grupos depois de aparar espaços, senão 'Área A' e 'Área A ' viram dois. Troque <LINHAS> e GRUPO. Comece por Normalizar_linhas para o restante do fluxo usar a chave limpa.",
+  "actions": {
+    "Normalizar_linhas": {
+      "type": "Select",
+      "runAfter": {},
+      "inputs": {
+        "from": "<LINHAS>",
+        "select": {
+          "Grupo": "@trim(string(coalesce(item()?['GRUPO'], '')))",
+          "Item": "@item()?['ITEM']"
+        }
+      }
+    },
+    "Listar_grupos": {
+      "type": "Select",
+      "runAfter": {
+        "Normalizar_linhas": ["Succeeded"]
+      },
+      "inputs": {
+        "from": "@body('Normalizar_linhas')",
+        "select": {
+          "Grupo": "@item()?['Grupo']"
+        }
+      }
+    },
+    "Grupos_unicos": {
+      "type": "Compose",
+      "runAfter": {
+        "Listar_grupos": ["Succeeded"]
+      },
+      "inputs": "@union(body('Listar_grupos'), body('Listar_grupos'))"
+    },
+    "Para_cada_grupo": {
+      "type": "Foreach",
+      "runAfter": {
+        "Grupos_unicos": ["Succeeded"]
+      },
+      "foreach": "@outputs('Grupos_unicos')",
+      "actions": {
+        "Filtrar_linhas_do_grupo": {
+          "type": "Query",
+          "runAfter": {},
+          "inputs": {
+            "from": "@body('Normalizar_linhas')",
+            "where": "@equals(item()?['Grupo'], items('Para_cada_grupo')?['Grupo'])"
+          }
+        },
+        "Montar_tabela_do_grupo": {
+          "type": "Table",
+          "runAfter": {
+            "Filtrar_linhas_do_grupo": ["Succeeded"]
+          },
+          "inputs": {
+            "from": "@body('Filtrar_linhas_do_grupo')",
+            "format": "HTML"
+          }
+        }
+      }
+    }
+  }
+}

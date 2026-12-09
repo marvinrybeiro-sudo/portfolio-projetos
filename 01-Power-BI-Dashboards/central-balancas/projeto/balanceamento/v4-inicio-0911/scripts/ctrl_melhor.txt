@@ -1,0 +1,2 @@
+A res_ctrl/A_11_13_39_p1.json {'acima': 0, 'acima_longo': 0, 'pico': 39.0, 'pico_longo': 39.0, 'hh52': 1704.5, 'movidas': 15, 'de_med': 1.89, 'de_max': 6.0, 'ideal': '33/33', 'vio': 0, 'zera': '2027-S04', 'zera_i': 11, 'dias_acima7': 36, 'maxdia': 21.0, 'excesso_dia': 280.5}
+C res_ctrl/C_11_13_39_p1.json {'acima': 0, 'acima_longo': 0, 'pico': 39.0, 'pico_longo': 39.0, 'hh52': 1704.5, 'movidas': 26, 'de_med': 2.3, 'de_max': 7.0, 'ideal': '33/33', 'vio': 0, 'zera': '2027-S04', 'zera_i': 11, 'dias_acima7': 9, 'maxdia': 14, 'excesso_dia': 42.5}

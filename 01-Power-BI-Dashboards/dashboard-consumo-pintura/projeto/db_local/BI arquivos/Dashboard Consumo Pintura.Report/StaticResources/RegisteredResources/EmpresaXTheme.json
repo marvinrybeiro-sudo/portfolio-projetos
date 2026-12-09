@@ -1,0 +1,32 @@
+{
+  "name": "EmpresaX - Consumo Pintura",
+  "dataColors": [
+    "#165788",
+    "#0073CF",
+    "#009EA0",
+    "#818A8F",
+    "#61C250",
+    "#EC7408",
+    "#EAAB00"
+  ],
+  "background": "#F2F3F4",
+  "foreground": "#19262E",
+  "tableAccent": "#165788",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Arial",
+      "fontSize": 32,
+      "color": "#165788"
+    },
+    "title": {
+      "fontFace": "Arial",
+      "fontSize": 14,
+      "color": "#19262E"
+    },
+    "label": {
+      "fontFace": "Arial",
+      "fontSize": 11,
+      "color": "#65727A"
+    }
+  }
+}

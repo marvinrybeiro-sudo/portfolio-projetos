@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo — Central Contratada-A · Troca de tubos / Hidrojato / SOI</title>
+<link rel="stylesheet" href="../_comum/estilo.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra-prototipo">
+  <strong>Protótipo para aprovação · Esqueleto das frentes sem dados</strong>
+  <span>Frente:</span>
+  <a class="bt" id="ir-tt">Troca de tubos</a>
+  <a class="bt" id="ir-hj">Hidrojato</a>
+  <a class="bt" id="ir-soi">SOI</a>
+  <span class="esp"></span>
+  <button data-painel="p-notas">Notas e perguntas</button>
+  <button data-painel="p-mapa">Deneb × nativo</button>
+</header>
+<main class="area">
+  <div class="palco" id="palco">
+    <div class="topo" id="topo"></div>
+    <section class="faixa" id="faixa"></section>
+    <section class="corpo-fr">
+      <article class="bloco" id="b-principal">
+        <h2 id="t-principal"></h2><div class="sub" id="s-principal"></div><div class="grafico" id="g-principal"></div>
+      </article>
+      <div class="coluna-dir">
+        <article class="bloco" id="b-segundo">
+          <h2 id="t-segundo"></h2><div class="sub" id="s-segundo"></div><div class="grafico" id="g-segundo"></div>
+        </article>
+        <article class="bloco" id="b-termos">
+          <h2>O que as justificativas mais citam</h2><div class="sub">Mesmo visual de Tanques e Vasos (variação escolhida lá)</div><div class="grafico" id="g-termos"></div>
+        </article>
+      </div>
+    </section>
+    <div class="meta-linha" id="meta"></div>
+  </div>
+
+  <aside class="painel-lateral" id="p-notas">
+    <button class="fechar">Fechar</button>
+    <h2>Notas do protótipo — Troca de tubos, Hidrojato e SOI</h2>
+    <p>As abas <b>Troca de Tubos</b>, <b>Hidrojato</b> e <b>SOI</b> da planilha de fechamento (e Hist_TT, Hist_HJ, Hist_SOI) estão <b>vazias</b> na cópia local. O layout fica pronto e cada lugar diz o que falta e quem lança. <b>Nenhum número de execução foi inventado.</b> O que é real aqui: saldo e consumo das OCs (Hist_Medicao), o objetivo de 1.300 tubos/mês (Metas) e as datas dos fechamentos.</p>
+    <h3>Mesma anatomia nas 4 frentes</h3>
+    <ul>
+      <li>Faixa: Saldo das OCs (mesmo componente da Visão geral) · indicador próprio da frente · Prazo (variação em dias) · PAS.</li>
+      <li>Corpo: indicador próprio por fechamento (esquerda, maior) · detalhe por tag/equipamento (direita, acima) · termos das justificativas (direita, abaixo).</li>
+    </ul>
+    <h3>Por frente (perguntas do brief)</h3>
+    <ul>
+      <li><b>Troca de tubos:</b> tubos trocados no fechamento × objetivo 1.300/mês (total do TT-MON, A1); tubos por tag agrupados por área. TT-FER: consumo em R$ + dias.</li>
+      <li><b>Hidrojato:</b> horas trabalhadas — HH (HJ-MON) e horas-máquina (HJ-FER), em <b>pequenos múltiplos com o mesmo eixo</b> (unidades diferentes não somam); disponibilidade = trabalhadas ÷ disponíveis, por equipamento (0–100%, sem meta). Fonte: RDO.</li>
+      <li><b>SOI:</b> HH realizadas por fechamento; saldo em HH = HH contratadas − acumulado (HH contratadas: A3). Sem PAS (SOI não tem).</li>
+    </ul>
+    <h3>Cortado por redundância</h3>
+    <ul>
+      <li>Gráfico "medição por fechamento" (já está na Visão geral, linha do contrato).</li>
+      <li>Total HH + h-máquina somados (unidades diferentes).</li>
+    </ul>
+    <h3>Perguntas para aprovação</h3>
+    <ol>
+      <li>Esqueleto aprovado para as 3 frentes? (O desenho final de cada gráfico vem com o 1º fechamento real; novo protótipo rápido antes da spec.)</li>
+      <li>TT: objetivo de 1.300 é do total do contrato no mês (A1)? Por tag não há objetivo, então as barras por tag ficam sem linha de meta.</li>
+      <li>HJ: disponibilidade por equipamento; e o HJ-MON (equipes)? Mostro só horas trabalhadas de equipe, sem disponibilidade?</li>
+      <li>Prazo (variação em dias) em TT/HJ/SOI depende do que tem data prevista (A2).</li>
+      <li>SOI: HH contratadas (A3) — sem elas o saldo em HH fica reservado.</li>
+    </ol>
+  </aside>
+
+  <aside class="painel-lateral" id="p-mapa">
+    <button class="fechar">Fechar</button>
+    <h2>O que vira Deneb e o que vira nativo</h2>
+    <table>
+      <tr><th>Elemento</th><th>Vira</th><th>Medidas / campos (pedir ao especialista-dados)</th></tr>
+      <tr><td>Topo, navegação, Fechamento, Limpar</td><td>Nativo (como nas outras páginas)</td><td>Fechamento[ID]</td></tr>
+      <tr><td>Saldo das OCs</td><td><b>Deneb</b> (mesmo componente)</td><td>[Consumo %], [Vigência decorrida %], [Saldo R$]</td></tr>
+      <tr><td>Indicador próprio, Prazo, PAS (cartões)</td><td>Nativo: cartão (novo); estado vazio por medida de texto ("aguardando 1º lançamento")</td><td>TT: [Tubos trocados], [Objetivo tubos]; HJ: [Horas trabalhadas], [Horas disponíveis], [Disponibilidade %]; SOI: [HH realizadas], [Saldo HH]; [Variação em dias]; [PAS]</td></tr>
+      <tr><td>Gráfico principal (por fechamento)</td><td><b>Deneb</b>: barras por fechamento + linha de objetivo (TT) / pequenos múltiplos (HJ) / barras (SOI); estado vazio desenhado na spec quando não há linhas</td><td>Fechamento[ID] (eixo desconectado, como em TV), medidas acima</td></tr>
+      <tr><td>Detalhe (direita, acima)</td><td><b>Deneb</b>: TT barras por tag agrupadas por área; HJ barras de disponibilidade por equipamento; SOI barra de saldo HH</td><td>Fech_TT[Tag], Tags[Area]; Fech_HJ[Equipamento]; Contratos[HH_Contratadas]</td></tr>
+      <tr><td>Termos das justificativas</td><td><b>Deneb</b>: a mesma spec de TV, trocando o campo de texto</td><td>Fech_TT/HJ/SOI[Justificativa]</td></tr>
+    </table>
+  </aside>
+</main>
+<footer class="rodape">
+  <strong>Vira Deneb:</strong> saldo das OCs, gráfico principal, detalhe por tag/equipamento, termos ·
+  <strong>Vira nativo:</strong> navegação, Fechamento, Limpar, cartões (indicador, prazo, PAS) ·
+  <strong>Sem número inventado:</strong> execução vazia na planilha; real = saldo, objetivo 1.300 e fechamentos
+</footer>
+<script src="../_comum/dados.js"></script>
+<script src="../_comum/comum.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Quatro cartões de KPI com a mesma anatomia (título 16 px, tag de área 14 px, valor 40 px, referência e variação 14 px). Um único visual, uma linha de dados. Campos (medidas de f_os_fechamento): TagKPI1 ([Tag KPI Consumo vs Media]), TagArea ([Tag Area Selecionada] = recorte de área/TAG; nos cartões 2 a 4 vira só 'área filtrada', 'tag filtrada' ou 'área e tag filtradas', sem repetir os nomes), Val1..Val4 ([KPI1..4 Valor]), Ref1..Ref4 ([KPI1..4 Linha 1]), Var1..Var4 ([KPI1..4 Linha 2]). Textos já formatados pelo DAX (pt-BR); a etiqueta de área já vem do modelo em Title Case (d_area[AreaRotulo]; sem conversão de caixa na spec desde 03/11/2026). Sem interação (cartões não filtram). Entrada: fade + deslize escalonado (duracaoEntrada; 0 = sem animação). Altura: 120.",
+  "width": {
+    "signal": "pbiContainerWidth"
+  },
+  "height": {
+    "signal": "pbiContainerHeight"
+  },
+  "autosize": {
+    "type": "none"
+  },
+  "padding": 0,
+  "signals": [
+    {
+      "name": "duracaoEntrada",
+      "value": 600
+    },
+    {
+      "name": "t0",
+      "init": "now()"
+    },
+    {
+      "name": "t",
+      "init": "now()",
+      "on": [
+        {
+          "events": {
+            "type": "timer",
+            "throttle": 40
+          },
+          "update": "t - t0 < duracaoEntrada + 600 ? now() : t"
+        }
+      ]
+    },
+    {
+      "name": "entrada",
+      "update": "duracaoEntrada > 0 ? t - t0 : 1e9"
+    },
+    {
+      "name": "espaco",
+      "value": 12
+    },
+    {
+      "name": "cw",
+      "update": "(width - 3 * 12) / 4"
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "titulos",
+      "values": [
+        {
+          "i": 1,
+          "titulo": "Consumo do mês vs média"
+        },
+        {
+          "i": 2,
+          "titulo": "Valor executado"
+        },
+        {
+          "i": 3,
+          "titulo": "m² executados"
+        },
+        {
+          "i": 4,
+          "titulo": "Custo por m²"
+        }
+      ]
+    },
+    {
+      "name": "cartoes",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "lista",
+          "expr": "[1, 2, 3, 4]"
+        },
+        {
+          "type": "flatten",
+          "fields": [
+            "lista"
+          ],
+          "as": [
+            "i"
+          ]
+        },
+        {
+          "type": "lookup",
+          "from": "titulos",
+          "key": "i",
+          "fields": [
+            "i"
+          ],
+          "values": [
+            "titulo"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "recorte",
+          "expr": "isValid(datum.TagArea) ? '' + datum.TagArea : ''"
+        },
+        {
+          "type": "formula",
+          "as": "temTag",
+          "expr": "indexof(datum.recorte, 'TAG ') >= 0 || indexof(datum.recorte, 'várias tags') >= 0"
+        },
+        {
+          "type": "formula",
+          "as": "temArea",
+          "expr": "length(datum.recorte) > 0 && (!datum.temTag || indexof(datum.recorte, ' · ') >= 0)"
+        },
+        {
+          "type": "formula",
+          "as": "tagCurta",
+          "expr": "datum.temArea && datum.temTag ? 'área e tag filtradas' : datum.temArea ? 'área filtrada' : datum.temTag ? 'tag filtrada' : ''"
+        },
+        {
+          "type": "formula",
+          "as": "tagRaw",
+          "expr": "datum.i == 1 ? datum.TagKPI1 : datum.tagCurta"
+        },
+        {
+          "type": "formula",
+          "as": "tag",
+          "expr": "isValid(datum.tagRaw) ? trim(datum.tagRaw) : ''"
+        },
+        {
+          "type": "formula",
+          "as": "val",
+          "expr": "datum['Val' + datum.i]"
+        },
+        {
+          "type": "formula",
+          "as": "ref",
+          "expr": "datum['Ref' + datum.i]"
+        },
+        {
+          "type": "formula",
+          "as": "var",
+          "expr": "datum['Var' + datum.i]"
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "from": {
+        "data": "cartoes"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(datum.i - 1) * (cw + 12) + 0.5"
+          },
+          "y": {
+            "signal": "0.5 + (1 - (1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))) * 8"
+          },
+          "width": {
+            "signal": "cw - 1"
+          },
+          "height": {
+            "signal": "height - 1"
+          },
+          "cornerRadius": {
+            "value": 6
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "stroke": {
+            "value": "#E3EBF0"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "cartoes"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(datum.i - 1) * (cw + 12) + 16"
+          },
+          "y": {
+            "signal": "25 + (1 - (1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))) * 8"
+          },
+          "text": {
+            "field": "titulo"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "cartoes"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(datum.i - 1) * (cw + 12) + cw - 16"
+          },
+          "y": {
+            "signal": "25 + (1 - (1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))) * 8"
+          },
+          "text": {
+            "field": "tag"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "cartoes"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(datum.i - 1) * (cw + 12) + 16"
+          },
+          "y": {
+            "signal": "68 + (1 - (1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))) * 8"
+          },
+          "text": {
+            "field": "val"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 40
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "signal": "cw - 32"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "cartoes"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(datum.i - 1) * (cw + 12) + 16"
+          },
+          "y": {
+            "signal": "90 + (1 - (1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))) * 8"
+          },
+          "text": {
+            "field": "ref"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "signal": "cw - 32"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "cartoes"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(datum.i - 1) * (cw + 12) + 16"
+          },
+          "y": {
+            "signal": "108 + (1 - (1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))) * 8"
+          },
+          "text": {
+            "field": "var"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "signal": "datum.i == 1 ? 'bold' : 'normal'"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "signal": "cw - 32"
+          },
+          "opacity": {
+            "signal": "(1 - pow(1 - clamp((entrada - (datum.i - 1) * 70) / max(1, duracaoEntrada - 210), 0, 1), 3))"
+          }
+        }
+      }
+    }
+  ]
+}

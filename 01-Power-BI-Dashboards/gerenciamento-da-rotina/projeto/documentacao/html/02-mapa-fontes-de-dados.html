@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 — Mapa de fontes de dados e linhagem · Gerenciamento da Rotina</title>
+<style>/* Design system EMPRESAX — variáveis CSS do site (HEX)
+   GERADO por design-system-empresax/tokens/gerar.py a partir de tokens/tokens.json — não editar à mão.
+   Mesmos nomes do shadcn/ui (--background, --primary...) + extensões EMPRESAX.
+   O modo escuro (.dark) vale só na tela; impresso, sempre claro. */
+
+:root {
+  /* Primitivos */
+  --cor-azul-empresax: #0057A5;
+  --cor-azul-descritor: #135B93;
+  --cor-azul-10: #E6EEF6;
+  --cor-traco-marca: #C5D8EA;
+  --cor-branco: #FFFFFF;
+  --cor-preto: #221F1F;
+  --cor-cinza-k90: #403F41;
+  --cor-cinza-k80: #57585A;
+  --cor-cinza-k60: #808284;
+  --cor-cinza-k30: #BBBDBF;
+  --cor-cinza-k10: #E6E7E8;
+  --cor-cinza-k05: #F1F2F2;
+  --cor-escuro-fundo: #17202A;
+  --cor-escuro-cartao: #1F2A36;
+  --cor-escuro-realce: #2A3644;
+  --cor-escuro-borda: #3A4756;
+  --cor-escuro-input: #7D8A97;
+  --cor-escuro-texto-secundario: #B4C0CB;
+  --cor-escuro-azul: #7FB0EA;
+  --cor-escuro-azul-realce: #112E49;
+  --cor-dashboard-texto: #163247;
+  --cor-dashboard-texto-secundario: #566978;
+  --cor-dashboard-pagina: #F3F7F9;
+  --cor-dashboard-cartao: #FFFFFF;
+  --cor-dashboard-borda: #E3EBF0;
+  /* Tema (claro) */
+  --radius: 0.375rem;
+  --background: #FFFFFF; /* branco */
+  --foreground: #221F1F; /* preto */
+  --card: #FFFFFF; /* branco */
+  --card-foreground: #221F1F; /* preto */
+  --popover: #FFFFFF; /* branco */
+  --popover-foreground: #221F1F; /* preto */
+  --primary: #0057A5; /* azul-empresax */
+  --primary-foreground: #FFFFFF; /* branco */
+  --secondary: #F1F2F2; /* cinza.k05 */
+  --secondary-foreground: #221F1F; /* preto */
+  --muted: #F1F2F2; /* cinza.k05 */
+  --muted-foreground: #57585A; /* cinza.k80 */
+  --accent: #E6EEF6; /* azul-10 */
+  --accent-foreground: #0057A5; /* azul-empresax */
+  --destructive: #B83740; /* status.claro.vencida.texto */
+  --destructive-foreground: #FFFFFF; /* branco */
+  --border: #E6E7E8; /* cinza.k10 */
+  --input: #808284; /* cinza.k60 */
+  --ring: #0057A5; /* azul-empresax */
+  --chart-1: #0057A5; /* azul-empresax */
+  --chart-2: #3795BE; /* serie.claro.ceu */
+  --chart-3: #A98C70; /* serie.claro.areia */
+  --chart-4: #B36A8F; /* serie.claro.malva */
+  --chart-5: #1F3A4D; /* serie.claro.petroleo */
+  --chart-6: #4A3B2A; /* serie.claro.cafe */
+  --sidebar: #F1F2F2; /* cinza.k05 */
+  --sidebar-foreground: #221F1F; /* preto */
+  --sidebar-primary: #0057A5; /* azul-empresax */
+  --sidebar-primary-foreground: #FFFFFF; /* branco */
+  --sidebar-accent: #E6EEF6; /* azul-10 */
+  --sidebar-accent-foreground: #0057A5; /* azul-empresax */
+  --sidebar-border: #E6E7E8; /* cinza.k10 */
+  --sidebar-ring: #0057A5; /* azul-empresax */
+  /* Extensões EMPRESAX */
+  --status-vencida: #D84A52; /* status.claro.vencida.grafico */
+  --status-vencida-texto: #B83740; /* status.claro.vencida.texto */
+  --status-vencida-fundo: #F9E2E3; /* status.claro.vencida.fundo */
+  --status-esta-semana: #8A5A00; /* status.claro.esta-semana.grafico */
+  --status-esta-semana-texto: #8A5A00; /* status.claro.esta-semana.texto */
+  --status-esta-semana-fundo: #F5EBD9; /* status.claro.esta-semana.fundo */
+  --status-ate-30: #C2820F; /* status.claro.ate-30.grafico */
+  --status-ate-30-texto: #8A5A00; /* status.claro.ate-30.texto */
+  --status-ate-30-fundo: #F5EBD9; /* status.claro.ate-30.fundo */
+  --status-em-dia: #239874; /* status.claro.em-dia.grafico */
+  --status-em-dia-texto: #17694F; /* status.claro.em-dia.texto */
+  --status-em-dia-fundo: #DCEFE9; /* status.claro.em-dia.fundo */
+  --status-sem-data: #7D8D99; /* status.claro.sem-data.grafico */
+  --status-sem-data-texto: #56697A; /* status.claro.sem-data.texto */
+  --status-sem-data-fundo: #EAEDEF; /* status.claro.sem-data.fundo */
+  --success: #17694F; /* status.claro.em-dia.texto */
+  --success-foreground: #FFFFFF; /* branco */
+  --warning: #8A5A00; /* status.claro.esta-semana.texto */
+  --warning-foreground: #FFFFFF; /* branco */
+  --info: #0057A5; /* azul-empresax */
+  --info-foreground: #FFFFFF; /* branco */
+  --serie-seq-1: #092340; /* serie-seq.claro.1 */
+  --serie-seq-2: #0057A5; /* azul-empresax */
+  --serie-seq-3: #5590CC; /* serie-seq.claro.3 */
+  --serie-seq-4: #A9C6E8; /* serie-seq.claro.4 */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 10px;
+  --radius-full: 9999px;
+  --font-sans: Helvetica, Arial, sans-serif;
+  --font-mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+  --shadow-xs: 0px 1px 2px 0px rgb(34 31 31 / 0.05);
+  --shadow-sm: 0px 1px 3px 0px rgb(34 31 31 / 0.1), 0px 1px 2px -1px rgb(34 31 31 / 0.1);
+  --shadow-md: 0px 4px 6px -1px rgb(34 31 31 / 0.1), 0px 2px 4px -2px rgb(34 31 31 / 0.1);
+}
+
+@media screen {
+  .dark {
+    color-scheme: dark;
+    --background: #17202A; /* escuro.fundo */
+    --foreground: #F1F2F2; /* cinza.k05 */
+    --card: #1F2A36; /* escuro.cartao */
+    --card-foreground: #F1F2F2; /* cinza.k05 */
+    --popover: #1F2A36; /* escuro.cartao */
+    --popover-foreground: #F1F2F2; /* cinza.k05 */
+    --primary: #7FB0EA; /* escuro.azul */
+    --primary-foreground: #17202A; /* escuro.fundo */
+    --secondary: #2A3644; /* escuro.realce */
+    --secondary-foreground: #F1F2F2; /* cinza.k05 */
+    --muted: #2A3644; /* escuro.realce */
+    --muted-foreground: #B4C0CB; /* escuro.texto-secundario */
+    --accent: #112E49; /* escuro.azul-realce */
+    --accent-foreground: #7FB0EA; /* escuro.azul */
+    --destructive: #F29CA0; /* status.escuro.vencida.texto */
+    --destructive-foreground: #17202A; /* escuro.fundo */
+    --border: #3A4756; /* escuro.borda */
+    --input: #7D8A97; /* escuro.input */
+    --ring: #7FB0EA; /* escuro.azul */
+    --chart-1: #6288E3; /* serie.escuro.azul */
+    --chart-2: #63BDE8; /* serie.escuro.ceu */
+    --chart-3: #E6BB91; /* serie.escuro.areia */
+    --chart-4: #BB7196; /* serie.escuro.malva */
+    --chart-5: #C2DCE9; /* serie.escuro.petroleo */
+    --chart-6: #A99C8F; /* serie.escuro.cafe */
+    --sidebar: #1F2A36; /* escuro.cartao */
+    --sidebar-foreground: #F1F2F2; /* cinza.k05 */
+    --sidebar-primary: #7FB0EA; /* escuro.azul */
+    --sidebar-primary-foreground: #17202A; /* escuro.fundo */
+    --sidebar-accent: #112E49; /* escuro.azul-realce */
+    --sidebar-accent-foreground: #7FB0EA; /* escuro.azul */
+    --sidebar-border: #3A4756; /* escuro.borda */
+    --sidebar-ring: #7FB0EA; /* escuro.azul */
+    /* Extensões EMPRESAX */
+    --status-vencida: #C35557; /* status.escuro.vencida.grafico */
+    --status-vencida-texto: #F29CA0; /* status.escuro.vencida.texto */
+    --status-vencida-fundo: #40333D; /* status.escuro.vencida.fundo */
+    --status-esta-semana: #F9D691; /* status.escuro.esta-semana.grafico */
+    --status-esta-semana-texto: #EBC26E; /* status.escuro.esta-semana.texto */
+    --status-esta-semana-fundo: #4B4C48; /* status.escuro.esta-semana.fundo */
+    --status-ate-30: #D4932C; /* status.escuro.ate-30.grafico */
+    --status-ate-30-texto: #EBC26E; /* status.escuro.ate-30.texto */
+    --status-ate-30-fundo: #433F34; /* status.escuro.ate-30.fundo */
+    --status-em-dia: #64B496; /* status.escuro.em-dia.grafico */
+    --status-em-dia-texto: #74D3B0; /* status.escuro.em-dia.texto */
+    --status-em-dia-fundo: #2D4649; /* status.escuro.em-dia.fundo */
+    --status-sem-data: #737F89; /* status.escuro.sem-data.grafico */
+    --status-sem-data-texto: #B9C3CA; /* status.escuro.sem-data.texto */
+    --status-sem-data-fundo: #303B47; /* status.escuro.sem-data.fundo */
+    --success: #74D3B0; /* status.escuro.em-dia.texto */
+    --success-foreground: #17202A; /* escuro.fundo */
+    --warning: #EBC26E; /* status.escuro.esta-semana.texto */
+    --warning-foreground: #17202A; /* escuro.fundo */
+    --info: #7FB0EA; /* escuro.azul */
+    --info-foreground: #17202A; /* escuro.fundo */
+    --serie-seq-1: #D3E3F6; /* serie-seq.escuro.1 */
+    --serie-seq-2: #8DB6E8; /* serie-seq.escuro.2 */
+    --serie-seq-3: #4F82C4; /* serie-seq.escuro.3 */
+    --serie-seq-4: #2D5486; /* serie-seq.escuro.4 */
+  }
+}
+</style><style>
+html{font-size:15px;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--font-sans);color:var(--cor-dashboard-texto);background:var(--cor-dashboard-pagina);line-height:1.5;font-variant-numeric:tabular-nums}
+a{color:var(--cor-azul-empresax)}
+.topo{background:var(--cor-azul-empresax);color:#fff;display:flex;align-items:center;gap:24px;padding:14px 32px;position:sticky;top:0;z-index:10;box-shadow:var(--shadow-md)}
+.topo img{height:46px;width:auto}
+.topo .traco{width:1px;height:40px;background:var(--cor-traco-marca);opacity:.8}
+.topo .area{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;opacity:.9}
+.topo .area b{display:block;font-size:1.05rem;letter-spacing:0;text-transform:none;opacity:1}
+.topo nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.topo nav a{color:#fff;text-decoration:none;font-size:.8rem;padding:6px 10px;border-radius:var(--radius-md);opacity:.85}
+.topo nav a:hover{background:rgb(255 255 255/.12);opacity:1}
+.topo nav a.ativo{background:#fff;color:var(--cor-azul-empresax);opacity:1;font-weight:700}
+.grade{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;max-width:1440px;margin:0 auto;padding:28px 32px 64px}
+.sumario{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;font-size:.82rem;padding-right:8px}
+.sumario h2{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--cor-dashboard-texto-secundario);margin:0 0 8px}
+.sumario a{display:block;text-decoration:none;color:var(--cor-dashboard-texto);padding:4px 8px;border-left:2px solid var(--cor-dashboard-borda)}
+.sumario a.n3{padding-left:20px;color:var(--cor-dashboard-texto-secundario);font-size:.78rem}
+.sumario a:hover{border-left-color:var(--cor-azul-empresax);color:var(--cor-azul-empresax);background:var(--cor-azul-10)}
+main{background:var(--cor-dashboard-cartao);border:1px solid var(--cor-dashboard-borda);border-radius:var(--radius-xl);padding:36px 44px;box-shadow:var(--shadow-xs);min-width:0}
+.cab-doc{border-bottom:3px solid var(--cor-azul-empresax);padding-bottom:16px;margin-bottom:24px}
+.cab-doc .rotulo{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--cor-azul-descritor);font-weight:700}
+.cab-doc h1{font-size:2rem;line-height:1.15;margin:6px 0 0;color:var(--cor-preto)}
+h2{font-size:1.4rem;color:var(--cor-azul-empresax);margin:40px 0 14px;padding-top:8px;border-top:1px solid var(--cor-dashboard-borda);scroll-margin-top:96px}
+h3{font-size:1.1rem;color:var(--cor-preto);margin:28px 0 10px;scroll-margin-top:96px}
+h4{font-size:1rem;margin:20px 0 8px}
+p,ul,ol{margin:0 0 14px;max-width:95ch}
+ul,ol{padding-left:1.4em}
+li+li{margin-top:4px}
+li>ul,li>ol{margin:6px 0 0}
+strong{color:var(--cor-preto)}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--cor-cinza-k05);border:1px solid var(--cor-cinza-k10);border-radius:var(--radius-sm);padding:0 4px;word-break:break-word}
+pre.codigo{background:var(--cor-escuro-fundo);color:#E6EEF6;padding:16px 18px;border-radius:var(--radius-lg);overflow:auto;font-size:.84rem;line-height:1.45;margin:0 0 16px}
+pre.codigo code{background:none;border:0;padding:0;color:inherit}
+.tabela{overflow-x:auto;margin:0 0 18px;border:1px solid var(--cor-dashboard-borda);border-radius:var(--radius-lg)}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th{background:var(--cor-azul-10);color:var(--cor-azul-descritor);text-align:left;font-weight:700;padding:9px 12px;border-bottom:2px solid var(--cor-azul-empresax);position:sticky;top:0;white-space:nowrap}
+td{padding:8px 12px;border-bottom:1px solid var(--cor-dashboard-borda);vertical-align:top}
+tbody tr:nth-child(even) td{background:#FAFCFD}
+tbody tr:hover td{background:var(--cor-azul-10)}
+hr{border:0;border-top:1px solid var(--cor-dashboard-borda);margin:28px 0}
+.nota{border-left:4px solid var(--cor-azul-empresax);background:var(--cor-azul-10);padding:12px 16px;border-radius:0 var(--radius-md) var(--radius-md) 0;margin:0 0 18px;font-size:.9rem}
+.nota p:last-child,.nota ul:last-child{margin-bottom:0}
+.selo{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:var(--radius-full);white-space:nowrap}
+.selo-vencida{background:var(--status-vencida-fundo);color:var(--status-vencida-texto)}
+.selo-ate-30{background:var(--status-ate-30-fundo);color:var(--status-ate-30-texto)}
+.selo-esta-semana{background:var(--status-esta-semana-fundo);color:var(--status-esta-semana-texto)}
+.selo-em-dia{background:var(--status-em-dia-fundo);color:var(--status-em-dia-texto)}
+.diagrama{margin:0 0 18px;padding:16px;border:1px solid var(--cor-dashboard-borda);border-radius:var(--radius-lg);overflow:auto;background:#fff}
+.diagrama pre{margin:0;font-size:.8rem}
+.rodape{max-width:1440px;margin:0 auto;padding:0 32px 32px;font-size:.75rem;color:var(--cor-dashboard-texto-secundario)}
+.confidencial{display:inline-block;background:var(--status-vencida-fundo);color:var(--status-vencida-texto);font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:var(--radius-sm);margin-left:8px}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:8px}
+.cartao{display:block;text-decoration:none;color:inherit;border:1px solid var(--cor-dashboard-borda);border-top:4px solid var(--cor-azul-empresax);border-radius:var(--radius-lg);padding:18px 20px;background:#fff;box-shadow:var(--shadow-xs);transition:box-shadow .15s,transform .15s}
+.cartao:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.cartao .num{font-size:.72rem;font-weight:700;color:var(--cor-azul-descritor);letter-spacing:.1em}
+.cartao h3{margin:6px 0 8px;font-size:1.05rem;color:var(--cor-azul-empresax)}
+.cartao p{margin:0;font-size:.85rem;color:var(--cor-dashboard-texto-secundario)}
+@media (max-width:1000px){.grade{grid-template-columns:1fr}.sumario{position:static;max-height:none}.topo nav{display:none}main{padding:24px}}
+@media print{
+  html{font-size:10pt}body{background:#fff}
+  .topo{position:static;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topo nav,.sumario{display:none}.grade{display:block;padding:0}
+  main{border:0;box-shadow:none;padding:0}
+  th,.selo,.nota,.confidencial{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2,h3{break-after:avoid}tr,pre{break-inside:avoid}
+  @page{size:A4;margin:14mm}
+}
+</style></head>
+<body>
+<header class="topo">
+  <img src="assets/empresax-assinatura-negativa.png" alt="EMPRESAX">
+  <span class="traco"></span>
+  <div class="area">Documentação BI<b>Gerenciamento da Rotina</b></div>
+  <nav><a href="index.html" class="">Início</a><a href="00-resumo-executivo.html" class="">00 · Resumo</a><a href="01-regras-de-negocio.html" class="">01 · Regras</a><a href="02-mapa-fontes-de-dados.html" class="ativo">02 · Mapa</a><a href="03-melhorias-modelo.html" class="">03 · Melhorias</a><a href="04-melhorias-relatorio.html" class="">04 · Melhorias</a><a href="05-briefing-copilot.html" class="">05 · Briefing</a><a href="06-contexto-corporativo.html" class="">06 · Contexto</a><a href="07-otimizacao-consultas.html" class="">07 · Otimizacao</a><a href="q-reconciliacao-2026-02.html" class="">Q · Reconciliação 2026-02</a><a href="q-reconciliacao-2026-11.html" class="">Q · Reconciliação 2026-11</a><a href="q-perfil-2026-12-02.html" class="">Q · Perfil 2026-12</a></nav>
+</header>
+<div class="grade">
+<aside class="sumario"><h2>Nesta página</h2><a class="n2" href="#1-inventário-de-fontes">1. Inventário de fontes</a><a class="n2" href="#2-linhagem-por-tabela-do-modelo">2. Linhagem por tabela do modelo</a><a class="n3" href="#21-fatos-vindas-de-listas-s1-sharepointtables">2.1 Fatos vindas de listas (S1, SharePoint.Tables)</a><a class="n3" href="#22-fatos-vindas-de-arquivos-excel-sharepointfiles-excelworkb">2.2 Fatos vindas de arquivos Excel (SharePoint.Files + Excel.Workbook)</a><a class="n3" href="#23-dimensões-auxiliares-e-dax">2.3 Dimensões, auxiliares e DAX</a><a class="n3" href="#24-leituras-repetidas-merges-e-dependências">2.4 Leituras repetidas, merges e dependências</a><a class="n2" href="#3-diagrama">3. Diagrama</a><a class="n2" href="#4-riscos-de-carga-e-de-atualização-no-serviço">4. Riscos de carga e de atualização no Serviço</a><a class="n2" href="#5-dono-provável-atualização-e-lacunas">5. Dono provável, atualização e lacunas</a></aside>
+<main>
+<div class="cab-doc"><div class="rotulo">Documento 02<span class="confidencial">Uso interno</span></div><h1>02 — Mapa de fontes de dados e linhagem</h1></div>
+<p>Projeto: Gerenciamento da Rotina (PBIP). Levantamento <strong>somente leitura</strong> em 2026-12-02 a partir de <code>ProjetoPbipGR/Gerenciamento da Rotina.SemanticModel/definition</code> (<code>model.tmdl</code>, <code>expressions.tmdl</code>, <code>relationships.tmdl</code>, <code>tables/*.tmdl</code>). Nada foi executado contra o SharePoint: volumes, donos e tempos estão marcados como "a confirmar".</p>
+<p>Contexto do modelo (de <code>model.tmdl</code> e <code>.pbi/</code>):</p>
+<ul><li><code>culture</code> e <code>sourceQueryCulture</code> = pt-BR; <code>dataAccessOptions</code>: <code>legacyRedirects</code>, <code>returnErrorValuesAsNull</code>.</li><li><code>__PBI_TimeIntelligenceEnabled = 1</code> (data/hora automática <strong>ligada</strong>): 7 <code>LocalDateTable_*</code> + 1 <code>DateTableTemplate_*</code>.</li><li><code>editorSettings.json</code>: <code>parallelQueryLoading: true</code>, <code>autodetectRelationships: true</code>, <code>typeDetectionEnabled: true</code>.</li><li>Não há <code>unappliedChanges.json</code> em <code>SemanticModel/.pbi/</code>.</li><li><code>localSettings.json</code> aponta para um modelo publicado (<code>datasetId</code> d4923145-1166-548c-a85e-96aa9fea0f28) — workspace não identificado no código.</li><li>Grupos de consulta: <code>GerenciamentoRotina [Pessoas]</code> (0), <code>GerenciamentoRotina [HS]</code> (1), <code>GerenciamentoRotina [Produtividade]</code> (2), <code>_Auxiliar</code> (3), <code>Dashboard Executivo/MainsKpis</code> (5) e <code>notificacaopare</code> (5 — mesma ordem que o anterior).</li></ul>
+<hr>
+<h2 id="1-inventário-de-fontes">1. Inventário de fontes</h2>
+<p>Sites (3): <strong>S1</strong> <code>https://contoso.sharepoint.com/teams/TIMEPLAN/</code> · <strong>S2</strong> <code>https://contoso.sharepoint.com/teams/SITEPLANEJAMENTO</code> · <strong>S3</strong> <code>https://contoso.sharepoint.com/teams/SITESEGURANCA</code>.</p>
+<div class="tabela"><table><thead><tr><th>id</th><th>tipo</th><th>site / biblioteca / lista</th><th>arquivo / aba / tabela / lista (GUID)</th><th>tabelas do modelo</th><th>conector e opções</th><th>grupo</th></tr></thead><tbody><tr><td>F01</td><td>Lista SharePoint</td><td>S1</td><td>lista Id <code>1500653d-58b9-5895-8519-25f8ef9923d2</code> (nome da lista não aparece no código)</td><td><code>ATP</code> (→ <code>Dcalendario</code>, <code>LocalDateTable_24c9…</code>)</td><td><code>SharePoint.Tables(S1, [Implementation=null, ApiVersion=&quot;Auto&quot;])</code> — conector <strong>1.0</strong></td><td>HS</td></tr><tr><td>F02</td><td>Lista SharePoint</td><td>S1</td><td>lista Id <code>346e3ec5-202f-5ba6-a5c2-d4bffe3f6517</code></td><td><code>DDS</code></td><td><code>SharePoint.Tables(S1, [Implementation=&quot;2.0&quot;, ViewMode=&quot;All&quot;])</code></td><td>HS</td></tr><tr><td>F03</td><td>Lista SharePoint</td><td>S1</td><td>lista Id <code>56d0a625-97ab-5df5-b770-4eef5ca5e617</code></td><td><code>InspeçãodeAtividades</code></td><td><code>SharePoint.Tables(S1, [Implementation=&quot;2.0&quot;, ViewMode=&quot;All&quot;])</code></td><td>HS</td></tr><tr><td>F04</td><td>Lista SharePoint</td><td>S1</td><td>listas com <code>Title</code> contendo "Produtividade" → Id <code>4c2ae453-a896-5f31-a02d-92a5547dd096</code> (o nome do passo cita outro GUID, <code>4f3d2edc-…</code>)</td><td><code>TMProdutividade</code></td><td><code>SharePoint.Tables(S1, [Implementation=&quot;2.0&quot;, ViewMode=&quot;All&quot;])</code></td><td>Produtividade</td></tr><tr><td>F05</td><td>Excel em biblioteca</td><td>S1, <code>Shared Documents/PC&amp;S REF/02. Planejamento/DMS/Construção - Painel de Gestão/1º Fase/Base de Dados/CONTROLE DE FERIAS/</code></td><td>nome contém "Controle de férias PC&amp;S 2026"; item <code>Férias</code></td><td><code>Ferias</code> (→ 2 <code>LocalDateTable_*</code>)</td><td><code>SharePoint.Files(S1, [ApiVersion = 15])</code> + <code>Excel.Workbook([Content])</code></td><td>Pessoas</td></tr><tr><td>F06</td><td>Excel em biblioteca</td><td>S1 (qualquer pasta)</td><td><code>Gerenciamento da Rotina.xlsx</code>; <strong>primeiro</strong> objeto do livro (<code>{0}</code>, sem nome de aba)</td><td><code>JustificativaGerenciamento</code></td><td><code>SharePoint.Files(S1, [ApiVersion = 15])</code> + <code>Excel.Workbook</code></td><td>Pessoas</td></tr><tr><td>F07</td><td>Excel em biblioteca</td><td>S1, pasta cujo caminho contém "TREINAMENTOS"</td><td>nome contém "Perto"; aba <code>Export</code> (todos os arquivos que casarem)</td><td><code>Treinamento</code> (→ <code>LocalDateTable_aabb…</code>)</td><td><code>SharePoint.Files(S1, [ApiVersion = 15])</code> + <code>Excel.Workbook</code></td><td>Dashboard Executivo/MainsKpis</td></tr><tr><td>F08</td><td>Excel em biblioteca</td><td>S2 (qualquer pasta)</td><td>nome contém "safetyincidentselfreport"; <strong>primeiro</strong> arquivo e <strong>primeiro</strong> objeto (<code>{0}</code>)</td><td><code>CCFV</code></td><td><code>SharePoint.Files(S2, [ApiVersion = 15])</code> + <code>Excel.Workbook</code></td><td>HS</td></tr><tr><td>F09</td><td>Excel em biblioteca</td><td>S2 (qualquer pasta)</td><td>nome começa com "REPORT_INOVEMPRESAX_-_CADASTRO_DE_INICIATIVAS_-_"; arquivo mais recente por <code>Date created</code>; aba <code>Sheet1</code></td><td><code>InovEmpresaX/Atitude</code></td><td><code>SharePoint.Files(S2, [ApiVersion = 15])</code> + <code>Excel.Workbook</code></td><td>Pessoas</td></tr><tr><td>F10</td><td>Excel em biblioteca</td><td>S3 (qualquer pasta)</td><td><code>Notificação de Perigo e PARE 3.xlsx</code>; tabela <code>OfficeForms.Table</code> (resposta de Microsoft Forms)</td><td><code>notificacao/pare</code></td><td><code>SharePoint.Files(S3, [ApiVersion = 15])</code> + <code>Excel.Workbook</code></td><td>notificacaopare</td></tr><tr><td>F11</td><td>Tabela digitada no modelo</td><td>—</td><td><code>dResponsavel</code> (Json.Document + Binary.Decompress; 29 linhas brutas × 8 colunas: Nome, Área, Função, Email, login, Visão Semanal, ID, EMPRESA)</td><td><code>dResponsavel</code>; usada em merge por <code>CCFV</code>, <code>InovEmpresaX/Atitude</code>, <code>notificacao/pare</code></td><td><code>Table.FromRows(Json.Document(Binary.Decompress(…)))</code></td><td>_Auxiliar</td></tr><tr><td>F12</td><td>Tabela digitada no modelo</td><td>—</td><td><code>dIndicador</code> (9 linhas × 7 colunas: Grupo, Indicador, Categoria, Diário, Semanal, Mensal, Peso) — metas e pesos</td><td><code>dIndicador</code></td><td>idem</td><td>(sem grupo)</td></tr><tr><td>F13</td><td>Tabela digitada no modelo (consulta sem carga)</td><td>—</td><td><code>CheckAtpNome (2)</code> (18 linhas: Aprovador → check) — de-para de nomes de aprovador</td><td>merge em <code>ATP</code></td><td>idem; em <code>expressions.tmdl</code></td><td>HS</td></tr><tr><td>F14</td><td>Tabela digitada no modelo (consulta sem carga)</td><td>—</td><td><code>CheckAtpNome</code> — <strong>conteúdo idêntico</strong> a F13 (mesmo base64); não é referenciada por nenhuma consulta</td><td>nenhuma</td><td>idem</td><td>HS</td></tr><tr><td>F15</td><td>Tabela digitada no modelo</td><td>—</td><td><code>_Medidas</code> (0 linhas, 0 colunas — tabela-contêiner de 68 medidas) e <code>_Medidas_</code> (cópia vazia em <code>expressions.tmdl</code>, não usada)</td><td><code>_Medidas</code></td><td>idem</td><td>_Auxiliar</td></tr><tr><td>F16</td><td>Tabela literal em M</td><td>—</td><td><code>Feriados</code> — <code>#table</code> com 13 feriados nacionais de <strong>2026</strong></td><td><code>Feriados</code> (→ <code>Dcalendario[Feriado]</code>)</td><td><code>#table</code></td><td>Pessoas</td></tr><tr><td>F17</td><td>Função de sistema em M</td><td>—</td><td><code>DateTimeZone.SwitchZone(DateTimeZone.LocalNow(), -3)</code></td><td><code>LastUpdate</code> (→ <code>LocalDateTable_5daa…</code>)</td><td>—</td><td>_Auxiliar</td></tr><tr><td>F18</td><td>DAX calculada</td><td>—</td><td><code>Dcalendario</code> = <code>CALENDAR</code> de 1/jan a 31/dez do ano de <code>MIN/MAX(ATP[Created])</code></td><td><code>Dcalendario</code></td><td>tabela calculada</td><td>—</td></tr><tr><td>F19</td><td>DAX calculada (seletores/parâmetros de campo)</td><td>—</td><td><code>_IndicadoresHS</code> (7 linhas), <code>_IndicadoresProdutividade</code> (1), <code>ParametrosPessoas</code> (2) — <code>NAMEOF(&#x27;_Medidas&#x27;[…])</code></td><td>idem</td><td>tabela calculada</td><td>—</td></tr><tr><td>F20</td><td>Data automática</td><td>—</td><td>7 <code>LocalDateTable_*</code> (de <code>LastUpdate[Data de Atualização]</code>, <code>ATP[Created]</code>, <code>Ferias[Início]</code>, <code>Ferias[Fim]</code>, <code>Treinamento[Realização]</code>, <code>Dcalendario[Date]</code>, <code>Dcalendario[Feriado]</code>) + <code>DateTableTemplate_2d2c51fa-…</code></td><td>idem</td><td>tabela calculada automática</td><td>—</td></tr></tbody></table></div>
+<p>Contagem: 4 listas (todas em S1), 6 arquivos Excel (3 em S1, 2 em S2, 1 em S3), 5 tabelas digitadas (2 carregadas com dado: <code>dResponsavel</code>, <code>dIndicador</code>; 1 usada em merge: <code>CheckAtpNome (2)</code>; 2 sem uso/vazias), 1 tabela literal M, 1 função de sistema, 4 tabelas DAX de negócio/seletor, 8 tabelas automáticas de data.</p>
+<hr>
+<h2 id="2-linhagem-por-tabela-do-modelo">2. Linhagem por tabela do modelo</h2>
+<h3 id="21-fatos-vindas-de-listas-s1-sharepointtables">2.1 Fatos vindas de listas (S1, <code>SharePoint.Tables</code>)</h3>
+<div class="tabela"><table><thead><tr><th>tabela</th><th>fonte</th><th>passos M principais</th></tr></thead><tbody><tr><td><code>ATP</code></td><td>F01</td><td>SelectColumns (TAG, Observação, Contrato, DIRETORIA, CENTROOPERACIONAL, Contratada, Created, Modified, ID, Aprovador, Author) → expande <code>Author.EMail</code> → renomeia <code>email</code>, <code>CENTRO OPERACIONAL</code> → <code>Created</code> para data → <strong>NestedJoin LeftOuter com <code>CheckAtpNome (2)</code></strong> por <code>Aprovador</code> → <code>Aprovador</code> = <code>check</code> se houver de-para → Sort <code>Modified</code> desc → <code>Modified</code> tipo date → coluna <code>Ano</code> → <strong>filtro <code>Ano = 2026</code></strong></td></tr><tr><td><code>DDS</code></td><td>F02</td><td>expande <code>Created By</code> (lista → registro <code>email</code>) → SelectColumns (email, DATA DO DDS, CONTRATADA, CONTRATO, DIRETORIA, TAREFA, TEMA DO DDS…, OBSERVAÇÃO) → data → <code>Ano</code> → <strong><code>Ano = 2026</code></strong></td></tr><tr><td><code>InspeçãodeAtividades</code></td><td>F03</td><td>SelectColumns (Created By, CONTRATADA, DATA DA INSPECAO, OPORTUNIDADE CPT, OPORTUNIDADE ATP, RISCO CRÍTICO IDENTIFICADO) → expande <code>Created By.email</code> → renomeia <code>DATA DA INSPECAO</code> → <code>Created</code> → data → <code>Ano</code> → <strong><code>Ano = 2026</code></strong></td></tr><tr><td><code>TMProdutividade</code></td><td>F04</td><td>filtra listas por <code>Title</code> contém "Produtividade" → item pelo Id → Sort <code>Created</code> desc → SelectColumns (Descrição da Atividade, Data de Inicio, Created By) → expande <code>Created By.email</code> → data → Sort → renomeia <code>Data</code> → <code>Ano</code> → <strong><code>Ano = 2026</code></strong></td></tr></tbody></table></div>
+<h3 id="22-fatos-vindas-de-arquivos-excel-sharepointfiles-excelworkb">2.2 Fatos vindas de arquivos Excel (<code>SharePoint.Files</code> + <code>Excel.Workbook</code>)</h3>
+<div class="tabela"><table><thead><tr><th>tabela</th><th>fonte</th><th>passos M principais</th></tr></thead><tbody><tr><td><code>Ferias</code></td><td>F05</td><td>lista <strong>todo o site S1</strong> → filtra nome contém "Controle de férias PC&amp;S 2026" → filtra <code>Folder Path</code> exato → <code>Excel.Workbook</code> → item <code>Férias</code> → <code>{0}</code> → PromoteHeaders → tipos (Nome, Cargo, Centro operacional, Status, Cenário, Início date, Dias Int64, Fim date) → <strong>ReplaceErrorValues → null</strong> em Início/Dias/Fim → <code>Text.Proper(Nome)</code></td></tr><tr><td><code>JustificativaGerenciamento</code></td><td>F06</td><td>lista <strong>todo o site S1</strong> → nome começa com / igual a "Gerenciamento da Rotina.xlsx" → <code>Excel.Workbook</code> → <strong><code>{0}[Data]</code></strong> (primeiro objeto do livro, sem nome) → remove <code>Column1</code> → tipo texto em <strong>Column2…Column369</strong> → PromoteHeaders → tipo texto em Área, Função, Email e <strong>365 colunas nomeadas "01/01/2026"…"31/12/2026"</strong> → <strong>UnpivotOtherColumns</strong> (Área, Função, Email) → <code>Data</code>, <code>Valor</code> → <code>Data</code> tipo date</td></tr><tr><td><code>Treinamento</code></td><td>F07</td><td>lista <strong>todo o site S1</strong> → <code>Folder Path</code> contém "TREINAMENTOS" → nome contém "Perto" → <code>Excel.Workbook</code> → item <code>Export</code> → expande Column1…Column16 de <strong>todos</strong> os arquivos que casarem → PromoteHeaders → 16 tipos (Realização e "Dia, Mês e Ano" date) → <strong>filtro fixo por 3 nomes de <code>Gestor</code></strong> escritos no código. Sem filtro de ano.</td></tr><tr><td><code>CCFV</code></td><td>F08</td><td>lista <strong>todo o site S2</strong> → nome contém "safetyincidentselfreport" → <code>Excel.Workbook</code> → <code>{0}[Data]</code> (primeiro arquivo, primeiro objeto) → <strong>remove Column1, Column5, Column8, Column9 por posição</strong> → PromoteHeaders → tipos → filtro <code>Event Report Type = &quot;CCFV - Critical Control Field Verification&quot;</code> → <code>Text.Lower(CreatedBy)</code> → <strong>NestedJoin LeftOuter com <code>dResponsavel</code></strong> (CreatedBy = Email) → mantém só quem está em <code>dResponsavel</code> → <code>Ano</code> → <strong><code>Ano = 2026</code></strong></td></tr><tr><td><code>InovEmpresaX/Atitude</code></td><td>F09</td><td>lista <strong>todo o site S2</strong> → nome começa com "REPORT_INOVEMPRESAX_-_CADASTRO_DE_INICIATIVAS_-_" → Sort <code>Date created</code> desc → FirstN 1 → aba <code>Sheet1</code> → expande Column1…Column29 → remove linhas <code>Column1 = &quot;Formulário&quot;</code> → PromoteHeaders → SelectColumns (Código, Remetente, Data Envio, Status, Iniciativa já implementada?) → exclui Status Cancelado/Rascunho → <strong>NestedJoin LeftOuter com <code>dResponsavel</code></strong> (Remetente = Email) → expande <code>Nome</code> → mantém <code>Nome &lt;&gt; null</code> → <code>Text.Lower(Remetente)</code>. Sem filtro de ano.</td></tr><tr><td><code>notificacao/pare</code></td><td>F10</td><td>lista <strong>todo o site S3</strong> → nome = "Notificação de Perigo e PARE 3.xlsx" → tabela <code>OfficeForms.Table</code> → expande 33 colunas → <code>Start time</code> vira <code>Data</code> (tipo datetime com cultura <strong>en-US</strong>) → data → SelectColumns (ID1, Nome, Contratada - Observador, Data, Perigo de Fatalidade, Ferramenta) → 5 <code>ReplaceValue</code> de nomes de contratada (CONTRATADA-I, CONTRATADA-J, CONTRATADA-D→CONTRATADA-D, CONTRATADA-G, CONTRATADA-H) → Trim/Clean → <strong><code>Ano = 2026</code></strong> → <strong>NestedJoin LeftOuter com <code>dResponsavel</code></strong> (ID1 = ID) → mantém só IDs encontrados. Coluna <code>Ano</code> é criada duas vezes (a primeira é descartada pelo SelectColumns).</td></tr></tbody></table></div>
+<h3 id="23-dimensões-auxiliares-e-dax">2.3 Dimensões, auxiliares e DAX</h3>
+<div class="tabela"><table><thead><tr><th>tabela</th><th>fonte</th><th>observação</th></tr></thead><tbody><tr><td><code>dResponsavel</code></td><td>F11</td><td>remove linha de cabeçalho repetida (<code>Nome &lt;&gt; &quot;Nome&quot;</code>) → <code>&quot;&quot;</code> → <code>&quot;-&quot;</code> em Email/login → <strong>exclui 2 pessoas por nome</strong> → <code>Text.Lower(Email)</code></td></tr><tr><td><code>dIndicador</code></td><td>F12</td><td>tipos; <code>Peso / 100</code> → Percentage</td></tr><tr><td><code>Feriados</code></td><td>F16</td><td>13 datas de 2026</td></tr><tr><td><code>LastUpdate</code></td><td>F17</td><td>1 linha com a hora da atualização em UTC−3</td></tr><tr><td><code>_Medidas</code></td><td>F15</td><td>vazia; contém as 68 medidas</td></tr><tr><td><code>Dcalendario</code></td><td>F18</td><td>depende de <code>ATP[Created]</code>; colunas DAX: <code>Feriado = RELATED(Feriados[Data])</code>, <code>DiaUtil</code>, <code>Até a Data de Hoje</code> (<code>TODAY()</code>), semanas do mês etc.</td></tr><tr><td><code>_IndicadoresHS</code>, <code>_IndicadoresProdutividade</code>, <code>ParametrosPessoas</code></td><td>F19</td><td>dependem das medidas de <code>_Medidas</code></td></tr></tbody></table></div>
+<h3 id="24-leituras-repetidas-merges-e-dependências">2.4 Leituras repetidas, merges e dependências</h3>
+<ul><li><strong>Mesmo conector/site lido várias vezes</strong> (cada consulta avalia a sua própria chamada; não há consulta-base compartilhada):<ul><li><code>SharePoint.Files(S1)</code> — 3× (<code>Ferias</code>, <code>JustificativaGerenciamento</code>, <code>Treinamento</code>), cada uma listando o site inteiro.</li><li><code>SharePoint.Files(S2)</code> — 2× (<code>CCFV</code>, <code>InovEmpresaX/Atitude</code>).</li><li><code>SharePoint.Tables(S1)</code> — 4× (<code>ATP</code> com Implementation 1.0; <code>DDS</code>, <code>InspeçãodeAtividades</code>, <code>TMProdutividade</code> com 2.0).</li></ul></li><li><strong>Merges entre consultas</strong> (todos <code>Table.NestedJoin</code> LeftOuter): Com <code>dResponsavel</code> carregada e também referenciada, ela é avaliada de novo dentro de cada consulta que a usa (é pequena e digitada, custo desprezível).<ul><li><code>ATP</code> ← <code>CheckAtpNome (2)</code> (de-para de aprovador).</li><li><code>CCFV</code> ← <code>dResponsavel</code> (Email).</li><li><code>InovEmpresaX/Atitude</code> ← <code>dResponsavel</code> (Email).</li><li><code>notificacao/pare</code> ← <code>dResponsavel</code> (ID).</li></ul></li><li><strong>Dependências DAX</strong>: <code>Dcalendario</code> ← <code>ATP</code>; <code>Dcalendario[Feriado]</code> ← <code>Feriados</code> (relação bidirecional 1:1); <code>LocalDateTable_*</code> ← colunas de data de <code>LastUpdate</code>, <code>ATP</code>, <code>Ferias</code>, <code>Treinamento</code>, <code>Dcalendario</code>; tabelas seletoras ← <code>_Medidas</code>.</li><li><strong>Relações para <code>dResponsavel</code></strong>: <code>TMProdutividade.email</code>, <code>DDS.email</code>, <code>InspeçãodeAtividades.email</code>, <code>InovEmpresaX/Atitude.Remetente</code>, <code>JustificativaGerenciamento.Email</code>, <code>CCFV.Email</code> (todas por Email) e <code>notificacao/pare.ID</code> (por ID). <code>ATP</code>, <code>Ferias</code> e <code>Treinamento</code> <strong>não</strong> se relacionam com <code>dResponsavel</code>.</li><li><strong>Relações para <code>Dcalendario</code></strong>: <code>DDS</code>, <code>TMProdutividade</code>, <code>InovEmpresaX/Atitude</code>, <code>InspeçãodeAtividades</code>, <code>ATP</code> (por <code>Modified</code>, não <code>Created</code>), <code>JustificativaGerenciamento</code>, <code>notificacao/pare</code>, <code>Treinamento</code> (<code>Dia, Mês e Ano</code>), <code>CCFV</code>. <code>Ferias</code> só se liga a <code>LocalDateTable_*</code>.</li></ul>
+<hr>
+<h2 id="3-diagrama">3. Diagrama</h2>
+<figure class="diagrama"><pre class="mermaid">flowchart LR
+  subgraph S1[&quot;teams/TIMEPLAN&quot;]
+    L1[&quot;Lista 1500653d…&quot;]
+    L2[&quot;Lista 346e3ec5…&quot;]
+    L3[&quot;Lista 56d0a625…&quot;]
+    L4[&quot;Lista 4c2ae453… (Title ~ Produtividade)&quot;]
+    X5[&quot;Controle de férias PC&amp;S 2026 / aba Férias&quot;]
+    X6[&quot;Gerenciamento da Rotina.xlsx / 1º objeto&quot;]
+    X7[&quot;TREINAMENTOS / *Perto* / aba Export&quot;]
+  end
+  subgraph S2[&quot;teams/SITEPLANEJAMENTO&quot;]
+    X8[&quot;*safetyincidentselfreport* / 1º objeto&quot;]
+    X9[&quot;REPORT_INOVEMPRESAX_…(mais recente) / Sheet1&quot;]
+  end
+  subgraph S3[&quot;teams/SITESEGURANCA&quot;]
+    X10[&quot;Notificação de Perigo e PARE 3.xlsx / OfficeForms.Table&quot;]
+  end
+  subgraph EMB[&quot;Dados digitados no modelo&quot;]
+    E11[&quot;dResponsavel (29 linhas)&quot;]
+    E12[&quot;dIndicador (9 linhas)&quot;]
+    E13[&quot;CheckAtpNome (2)&quot;]
+    E14[&quot;CheckAtpNome (sem uso)&quot;]
+    E16[&quot;Feriados 2026 (#table)&quot;]
+  end
+
+  L1 --&gt;|&quot;SharePoint.Tables 1.0&quot;| ATP
+  L2 --&gt;|&quot;SharePoint.Tables 2.0&quot;| DDS
+  L3 --&gt;|&quot;SharePoint.Tables 2.0&quot;| INS[&quot;InspeçãodeAtividades&quot;]
+  L4 --&gt;|&quot;SharePoint.Tables 2.0&quot;| TMP[&quot;TMProdutividade&quot;]
+  X5 --&gt;|&quot;SharePoint.Files&quot;| FER[&quot;Ferias&quot;]
+  X6 --&gt;|&quot;SharePoint.Files + unpivot&quot;| JUS[&quot;JustificativaGerenciamento&quot;]
+  X7 --&gt;|&quot;SharePoint.Files&quot;| TRE[&quot;Treinamento&quot;]
+  X8 --&gt;|&quot;SharePoint.Files&quot;| CCFV
+  X9 --&gt;|&quot;SharePoint.Files&quot;| INO[&quot;InovEmpresaX/Atitude&quot;]
+  X10 --&gt;|&quot;SharePoint.Files&quot;| NP[&quot;notificacao/pare&quot;]
+
+  E13 -.-&gt;|merge| ATP
+  E11 --&gt; DR[&quot;dResponsavel&quot;]
+  E11 -.-&gt;|merge| CCFV
+  E11 -.-&gt;|merge| INO
+  E11 -.-&gt;|merge| NP
+  E12 --&gt; DI[&quot;dIndicador&quot;]
+  E16 --&gt; FERI[&quot;Feriados&quot;]
+
+  ATP --&gt;|DAX MIN/MAX Created| DC[&quot;Dcalendario (DAX)&quot;]
+  FERI --&gt;|RELATED| DC
+  LU[&quot;LastUpdate (LocalNow -3)&quot;]
+  MED[&quot;_Medidas&quot;] --&gt; SEL[&quot;_IndicadoresHS / _IndicadoresProdutividade / ParametrosPessoas (DAX)&quot;]</pre></figure>
+<hr>
+<h2 id="4-riscos-de-carga-e-de-atualização-no-serviço">4. Riscos de carga e de atualização no Serviço</h2>
+<div class="tabela"><table><thead><tr><th>#</th><th>risco</th><th>onde</th><th>efeito provável</th><th>sugestão (para decisão do dono do modelo)</th></tr></thead><tbody><tr><td>R1</td><td><code>SharePoint.Files</code> no site inteiro</td><td><code>Ferias</code>, <code>JustificativaGerenciamento</code>, <code>Treinamento</code> (S1); <code>CCFV</code>, <code>InovEmpresaX/Atitude</code> (S2); <code>notificacao/pare</code> (S3)</td><td>6 varreduras completas de bibliotecas; tempo cresce com o número de arquivos do site; S1 é varrido 3×</td><td><code>SharePoint.Contents(site, [ApiVersion = 15])</code> navegando até a pasta (padrão da skill <code>power-query-sharepoint</code>), ou uma consulta-base por site sem carga</td></tr><tr><td>R2</td><td><code>SharePoint.Tables</code> com <code>Implementation</code> diferente</td><td><code>ATP</code> (null / ApiVersion Auto = conector 1.0) × <code>DDS</code>, <code>InspeçãodeAtividades</code>, <code>TMProdutividade</code> (2.0, ViewMode All)</td><td>formatos de coluna diferentes (ex.: <code>Author</code> registro em 1.0 × <code>Created By</code> lista em 2.0); trocar a implementação em <code>ATP</code> quebra os passos de expansão</td><td>padronizar com teste lado a lado; não mudar sem comparar linhas</td></tr><tr><td>R3</td><td>Dependência de posição/primeiro item</td><td><code>JustificativaGerenciamento</code> e <code>CCFV</code> usam <code>{0}[Data]</code> sem nome de aba; <code>CCFV</code> remove Column1/5/8/9 por posição antes de promover cabeçalho; <code>CCFV</code> pega o 1º arquivo cujo nome contém "safetyincidentselfreport" sem ordenar</td><td>aba nova ou reordenada, ou um segundo export no site, troca a fonte silenciosamente</td><td>filtrar por <code>Item</code>/<code>Kind</code>, ordenar por data e escolher explicitamente; trava <code>ColunasObrigatorias</code></td></tr><tr><td>R4</td><td>Dependência de nome de arquivo/pasta</td><td><code>Ferias</code> ("…2026" + <code>Folder Path</code> exato), <code>notificacao/pare</code> ("PARE 3.xlsx"), <code>Treinamento</code> ("Perto" + "TREINAMENTOS"), <code>InovEmpresaX/Atitude</code> (prefixo)</td><td>renomear/mover = falha ou tabela vazia</td><td>registrar no plano de publicação; trava de colunas</td></tr><tr><td>R5</td><td>Combinação de vários arquivos sem tratar cabeçalho</td><td><code>Treinamento</code> expande todos os arquivos que casarem e promove cabeçalho uma vez só</td><td>com 2+ arquivos, a linha de cabeçalho do 2º vira dado (erros de tipo em datas)</td><td>garantir 1 arquivo ou promover cabeçalho por arquivo antes de combinar</td></tr><tr><td>R6</td><td>Colunas fixas do ano</td><td><code>JustificativaGerenciamento</code> tipa Column2…Column369 e 365 colunas "dd/mm/2026"</td><td>em 2027 (ou se a planilha ganhar/perder colunas) a etapa de tipos falha</td><td>unpivot antes de tipar (sem listar colunas)</td></tr><tr><td>R7</td><td>Ano fixo 2026</td><td>filtros <code>Ano = 2026</code> em <code>ATP</code>, <code>DDS</code>, <code>InspeçãodeAtividades</code>, <code>TMProdutividade</code>, <code>CCFV</code>, <code>notificacao/pare</code>; <code>Feriados</code> só 2026; nome do arquivo de férias com 2026; <code>Dcalendario</code> derivado de <code>ATP</code> (logo só 2026)</td><td>virada do ano zera indicadores</td><td>parâmetro de ano ou filtro relativo — decisão de negócio</td></tr><tr><td>R8</td><td>Consultas com erro na última avaliação</td><td><code>CCFV</code> e <code>Ferias</code> têm <code>annotation PBI_ResultType = Exception</code></td><td>a última pré-visualização no Desktop terminou em erro; pode falhar no Serviço</td><td>abrir no Desktop e verificar o erro antes de publicar</td></tr><tr><td>R9</td><td>Tabelas digitadas (dado manual escondido)</td><td><code>dResponsavel</code> (pessoas, e-mails, IDs), <code>dIndicador</code> (metas e pesos), <code>CheckAtpNome (2)</code> (de-para)</td><td>só quem edita o PBIP consegue manter; sem histórico; exclusões por nome no M (2 pessoas em <code>dResponsavel</code>, 3 gestores em <code>Treinamento</code>)</td><td>mover para lista/planilha no SharePoint com dono definido</td></tr><tr><td>R10</td><td>Consultas duplicadas ou mortas</td><td><code>CheckAtpNome</code> = <code>CheckAtpNome (2)</code> (mesmo conteúdo; só a "(2)" é usada); <code>_Medidas_</code> vazia e sem uso</td><td>confusão na manutenção</td><td>remover as não usadas (após confirmar com o dono)</td></tr><tr><td>R11</td><td>Data/hora automática ligada</td><td>7 <code>LocalDateTable_*</code> + <code>DateTableTemplate_*</code>; relações ocultas para <code>LastUpdate</code>, <code>ATP.Created</code>, <code>Ferias</code>, <code>Treinamento.Realização</code>, <code>Dcalendario</code></td><td>tabelas e relações extras; <code>Dcalendario[Date]</code> e <code>[Feriado]</code> com calendário automático sobre o próprio calendário</td><td>desligar (<code>__PBI_TimeIntelligenceEnabled = 0</code>) e marcar <code>Dcalendario</code> como tabela de datas, após checar visuais que usam hierarquia automática</td></tr><tr><td>R12</td><td>Credenciais por site</td><td>3 sites (S1 com barra final na URL, S2 e S3 sem)</td><td>3 credenciais de Conta organizacional no Serviço; diferença de barra pode gerar entradas separadas</td><td>documentar no plano de publicação (<code>especialista-governanca</code>)</td></tr><tr><td>R13</td><td>Privacidade / <code>Formula.Firewall</code></td><td>merges de fontes SharePoint com consultas digitadas (<code>ATP</code>, <code>CCFV</code>, <code>InovEmpresaX/Atitude</code>, <code>notificacao/pare</code>)</td><td>risco baixo (dados digitados não são fonte externa), mas não há cruzamento entre sites hoje; se surgir, pode disparar firewall</td><td>níveis "Organizacional" para os 3 sites; confirmar na publicação</td></tr><tr><td>R14</td><td>Fuso</td><td><code>LastUpdate</code> usa <code>SwitchZone(LocalNow(), -3)</code> (correto no Serviço em UTC); <code>notificacao/pare</code> converte <code>Start time</code> com cultura en-US; <code>Dcalendario[Até a Data de Hoje]</code> usa <code>TODAY()</code> (UTC no Serviço)</td><td><code>TODAY()</code> pode adiantar o dia entre 21h e 24h de Brasília</td><td>avaliar com o dono</td></tr><tr><td>R15</td><td>Erros silenciados</td><td><code>returnErrorValuesAsNull</code> no modelo; <code>Ferias</code> troca erro por null em datas e dias</td><td>linhas com data inválida somem dos cálculos sem aviso</td><td>medir quantas linhas viram null (qualidade)</td></tr><tr><td>R16</td><td>Sort sem efeito na carga</td><td><code>ATP</code>, <code>TMProdutividade</code> ordenam antes de carregar</td><td>custo extra sem ganho no modelo</td><td>remover após medir</td></tr></tbody></table></div>
+<hr>
+<h2 id="5-dono-provável-atualização-e-lacunas">5. Dono provável, atualização e lacunas</h2>
+<div class="tabela"><table><thead><tr><th>fonte</th><th>dono provável (inferido)</th><th>atualização provável</th></tr></thead><tbody><tr><td>F01–F04 (listas S1)</td><td>equipe PC&amp;S (site TIMEPLAN) — formulários de ATP, DDS, Inspeção e Tempos e Movimentos</td><td>contínua (itens criados pelos usuários)</td></tr><tr><td>F05 Férias</td><td>PC&amp;S, pasta "PC&amp;S REF/02. Planejamento/DMS/Construção - Painel de Gestão"</td><td>manual</td></tr><tr><td>F06 Gerenciamento da Rotina.xlsx</td><td>PC&amp;S (justificativas diárias por pessoa)</td><td>manual, diária</td></tr><tr><td>F07 Treinamento</td><td>a confirmar (export de sistema de treinamentos, aba "Export")</td><td>export periódico</td></tr><tr><td>F08 CCFV</td><td>site PCI — export de relatório de incidentes ("safetyincidentselfreport")</td><td>export periódico</td></tr><tr><td>F09 InovEmpresaX</td><td>site PCI — export "REPORT_INOVEMPRESAX…" (o M pega o mais recente)</td><td>export periódico</td></tr><tr><td>F10 Notificação/PARE</td><td>site SITESEGURANCA — resposta de Microsoft Forms ("OfficeForms.Table")</td><td>contínua</td></tr><tr><td>F11–F14 digitadas</td><td>autor do PBIP</td><td>manual, só pelo Desktop</td></tr></tbody></table></div>
+<p>Lacunas a confirmar:</p>
+<ol><li>Nomes das listas por trás dos GUIDs <code>1500653d…</code>, <code>346e3ec5…</code>, <code>56d0a625…</code>, <code>4c2ae453…</code> (e por que o passo de <code>TMProdutividade</code> se chama <code>4f3d2edc…</code>).</li><li>Pasta real de F06, F08, F09 e F10 (o M não filtra pasta) e se há mais de um arquivo que casa com cada filtro.</li><li>Qual objeto é o <code>{0}</code> em F06 e F08 (aba ou tabela) e se a ordem é estável.</li><li>Erro atual de <code>CCFV</code> e <code>Ferias</code> (<code>PBI_ResultType = Exception</code>).</li><li>Workspace e agenda de atualização do modelo publicado (<code>datasetId</code> d4923145-…), credenciais e níveis de privacidade configurados.</li><li>Volume de arquivos em cada site (custo de R1) e tempo atual de atualização por tabela (linha de base ainda não medida).</li><li>Quem mantém <code>dResponsavel</code>, <code>dIndicador</code> e o de-para <code>CheckAtpNome (2)</code>; motivo das exclusões por nome.</li><li>Plano para 2027 (filtros <code>Ano = 2026</code>, feriados, colunas de data em F06, nome do arquivo de férias).</li><li>Regra de <code>Dcalendario[DiaUtil]</code>: hoje vale 1 para dia de semana <strong>ou</strong> feriado (<code>|| NOT(ISBLANK(Feriado))</code>) — confirmar se a intenção era excluir feriados.</li><li>Se algum visual usa as hierarquias automáticas antes de desligar a data/hora automática.</li></ol>
+</main>
+</div>
+<footer class="rodape">Gerado em 06/12/2026 a partir de <code>documentacao/*.md</code> · Design system EMPRESAX (tokens v0.3) · Documento interno — não publicar fora da EMPRESAX.</footer>
+<script type="module">
+try{const m=await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+m.default.initialize({startOnLoad:false,theme:'base',themeVariables:{primaryColor:'#E6EEF6',primaryBorderColor:'#0057A5',primaryTextColor:'#163247',lineColor:'#57585A',fontFamily:'Helvetica, Arial, sans-serif'}});
+await m.default.run({querySelector:'pre.mermaid'});}catch(e){console.warn('Mermaid offline: diagrama exibido como texto.',e)}
+</script>
+</body></html>

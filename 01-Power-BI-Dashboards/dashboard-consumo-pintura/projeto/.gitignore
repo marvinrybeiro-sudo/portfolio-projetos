@@ -1,0 +1,31 @@
+# Portfólio: dados fictícios (gerados por dados-ficticios/gerar_dados_ficticios.py) são versionados de propósito.
+# Power BI: cache e configuraÃ§Ãµes locais
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+
+# Dados internos e arquivos pesados (o repositÃ³rio Ã© sempre PRIVADO, mas dados reais nÃ£o entram)
+*.pbix
+dados-locais/
+_backup/
+_arquivo/
+# PDFs e pacotes grandes (regenerÃ¡veis ou de terceiros)
+*.pdf
+*.zip
+*.whl
+# Ambientes e lixo
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+*.log
+.claude/settings.local.json
+# Dados reais usados sÃ³ nos protÃ³tipos e na qualidade (regerar com scripts)
+qualidade/snapshots/
+qualidade/relatorios/
+!prototipos/_modelo/dados.js
+
+# PortfÃ³lio: os dados deste repositÃ³rio sÃ£o FICTÃCIOS (dados-ficticios/gerar_dados_ficticios.py) e podem ser versionados
+!db_local/Consumo Pintura.xlsx
+!prototipos/**/dados.js

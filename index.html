@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio · Dados, BI e automação para manutenção industrial</title>
+<meta name="description" content="Cases reais de Power BI, Power Apps, Power Automate e Python em planejamento de manutenção industrial, com protótipos interativos em dados fictícios.">
+<style>
+  :root{
+    --tinta:#17202A; --texto:#3A4550; --suave:#66727E; --linha:#DDE3E8;
+    --fundo:#F5F7F9; --cartao:#FFFFFF; --azul:#0057A5; --azul-claro:#E6EFF8; --verde:#1E7B4E;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55}
+  a{color:var(--azul)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  header{background:var(--tinta);color:#fff;padding:56px 0 44px}
+  header .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#9FC3EA;margin:0 0 10px}
+  header h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 14px;color:#fff;max-width:820px}
+  header p.lead{font-size:18px;color:#D5DEE6;max-width:760px;margin:0 0 22px}
+  .aviso{display:inline-flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px 16px;font-size:14px;color:#E7EDF2;max-width:760px}
+  .aviso b{color:#fff}
+  .botoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .btn{display:inline-block;padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none}
+  .btn-claro{background:#fff;color:var(--tinta)}
+  .btn-contorno{border:1px solid rgba(255,255,255,.45);color:#fff}
+  nav.filtros{position:sticky;top:0;z-index:5;background:rgba(245,247,249,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--linha)}
+  nav.filtros .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+  nav.filtros button{font:inherit;font-size:14px;border:1px solid var(--linha);background:#fff;color:var(--texto);padding:6px 14px;border-radius:999px;cursor:pointer}
+  nav.filtros button[aria-pressed="true"]{background:var(--azul);border-color:var(--azul);color:#fff}
+  main{padding:32px 0 56px}
+  h2.secao{font-size:22px;color:var(--tinta);margin:8px 0 6px}
+  p.secao-sub{margin:0 0 20px;color:var(--suave)}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+  .card{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .card .thumb{display:block;aspect-ratio:16/10;background:var(--azul-claro);border-bottom:1px solid var(--linha);overflow:hidden}
+  .card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .3s}
+  .card .thumb:hover img{transform:scale(1.03)}
+  .card .corpo{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:12px;background:var(--azul-claro);color:var(--azul);padding:2px 9px;border-radius:999px;font-weight:600}
+  .card h3{margin:0;font-size:19px;color:var(--tinta)}
+  .card p{margin:0;font-size:15px}
+  .resultado{font-size:14px;border-left:3px solid var(--verde);padding:2px 0 2px 10px;color:var(--tinta)}
+  .links{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:6px}
+  .links a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 12px;border-radius:7px;border:1px solid var(--linha);color:var(--tinta)}
+  .links a.demo{background:var(--azul);border-color:var(--azul);color:#fff}
+  .links a:hover{border-color:var(--azul)}
+  .simples{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:8px}
+  .simples a{display:block;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--texto)}
+  .simples a b{display:block;color:var(--tinta);margin-bottom:2px}
+  .simples a span{font-size:14px;color:var(--suave)}
+  .metodo{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:22px 24px;margin:40px 0 0}
+  .metodo ol{margin:8px 0 0;padding-left:20px}
+  footer{border-top:1px solid var(--linha);padding:24px 0 40px;font-size:14px;color:var(--suave)}
+  .oculto{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Portfólio · Planejamento de manutenção industrial</p>
+    <h1>Dados, BI e automação aplicados a problemas reais de manutenção</h1>
+    <p class="lead">Projetos de Power BI, Power Apps, Power Automate e Python feitos num estágio de Planejamento, Custos e Suprimentos de uma planta industrial. Cada case traz o problema, a solução, o código e um protótipo que você pode usar no navegador.</p>
+    <div class="aviso"><span aria-hidden="true">🔒</span><span><b>Os cases são reais e os dados são fictícios.</b> A empresa aparece como <i>EmpresaX</i>, as contratadas como <i>Contratada-A, B, C…</i>, e pessoas, TAGs e valores foram gerados por scripts com semente fixa. Os números ilustram o funcionamento, não a operação real.</span></div>
+    <div class="botoes">
+      <a class="btn btn-claro" href="#cases">Ver os cases</a>
+      <a class="btn btn-contorno" href="https://github.com/marvinrybeiro-sudo/portfolio-projetos">Código no GitHub</a>
+    </div>
+  </div>
+</header>
+
+<nav class="filtros" aria-label="Filtrar cases por tecnologia">
+  <div class="wrap">
+    <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+    <button type="button" data-f="bi" aria-pressed="false">Power BI</button>
+    <button type="button" data-f="automate" aria-pressed="false">Power Automate</button>
+    <button type="button" data-f="apps" aria-pressed="false">Power Apps</button>
+    <button type="button" data-f="python" aria-pressed="false">Python</button>
+    <button type="button" data-f="planej" aria-pressed="false">Planejamento</button>
+  </div>
+</nav>
+
+<main class="wrap" id="cases">
+  <h2 class="secao">Cases com demo interativa</h2>
+  <p class="secao-sub">Clique em <b>Abrir demo</b> para usar o protótipo. Filtros, cartões e gráficos respondem como no painel original.</p>
+
+  <div class="grade">
+
+    <article class="card" data-f="bi python planej">
+      <a class="thumb" href="01-Power-BI-Dashboards/central-balancas/projeto/prototipos/simulacao-dual/index.html"><img src="assets/vitrine/bal-sim.jpg" alt="Demanda de HH comparada à capacidade por semana" loading="lazy"></a>
+      <div class="corpo">
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Deneb</span><span class="tag">Python · MILP</span></div>
+        <h3>Central de Balanças</h3>
+        <p>Controle da calibração de balanças e pesos-padrão: vencimentos, certificados, programação semanal e carga de HH comparada à capacidade da equipe.</p>
+        <p class="resultado">6 páginas, 107 visuais gerados por código, 216 medidas. O estudo de otimização (MILP) chegou a 37 de 52 semanas com exatamente 35 HH, sem nenhuma semana acima disso.</p>
+        <div class="links">
+          <a class="demo" href="01-Power-BI-Dashboards/central-balancas/projeto/prototipos/simulacao-dual/index.html">Demanda × capacidade</a>
+          <a href="01-Power-BI-Dashboards/central-balancas/projeto/prototipos/v3-programacao/index.html">Programação semanal</a>
+          <a href="01-Power-BI-Dashboards/central-balancas/projeto/prototipos/certificados/index.html">Certificados</a>
+          <a href="01-Power-BI-Dashboards/central-balancas/projeto/prototipos/home/index.html">Início</a>
+          <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/01-Power-BI-Dashboards/central-balancas/">Case completo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-f="bi python">
+      <a class="thumb" href="01-Power-BI-Dashboards/central-contratada-a/projeto/Central-Contratada-A/prototipos/visao-geral/index.html"><img src="assets/vitrine/ctr-vg.jpg" alt="Saldo e consumo dos contratos" loading="lazy"></a>
+      <div class="corpo">
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">PBIP/TMDL</span><span class="tag">Python · openpyxl</span></div>
+        <h3>Central de Contratos (Contratada-A)</h3>
+        <p>Acompanhamento de contratos por frente e por TAG: saldo das OCs, consumo comparado à vigência, medição mensal, custo adicional e atraso, com uma planilha de coleta padronizada para a contratada.</p>
+        <p class="resultado">O perfil dos dados mostrou que uma única TAG concentra cerca de 62% do custo adicional do ano. A réplica do modelo bate com a referência de saldo.</p>
+        <div class="links">
+          <a class="demo" href="01-Power-BI-Dashboards/central-contratada-a/projeto/Central-Contratada-A/prototipos/visao-geral/index.html">Abrir demo</a>
+          <a href="01-Power-BI-Dashboards/central-contratada-a/projeto/Central-Contratada-A/prototipos/tanques-vasos/index.html">Tanques e Vasos</a>
+          <a href="01-Power-BI-Dashboards/central-contratada-a/projeto/Central-Contratada-A/prototipos/frentes/index.html">Outras frentes</a>
+          <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/01-Power-BI-Dashboards/central-contratada-a/">Case completo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-f="bi">
+      <a class="thumb" href="01-Power-BI-Dashboards/dashboard-consumo-pintura/projeto/prototipos/visao-geral/index.html"><img src="assets/vitrine/pin-vg.jpg" alt="Consumo do contrato de pintura comparado à média" loading="lazy"></a>
+      <div class="corpo">
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Deneb/Vega</span></div>
+        <h3>Consumo do Contrato de Pintura</h3>
+        <p>Consumo mensal em R$, m² e R$/m² comparado à média contratual, por área e por TAG, com destaque para os meses acima da média.</p>
+        <p class="resultado">O relatório passou de 4 páginas para 1. Os números bateram com o Desktop em 646 fechamentos de OS.</p>
+        <div class="links">
+          <a class="demo" href="01-Power-BI-Dashboards/dashboard-consumo-pintura/projeto/prototipos/visao-geral/index.html">Abrir demo</a>
+          <a href="01-Power-BI-Dashboards/dashboard-consumo-pintura/projeto/prototipos/capa-kpis/index.html">Capa com KPIs</a>
+          <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/01-Power-BI-Dashboards/dashboard-consumo-pintura/">Case completo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-f="bi python">
+      <a class="thumb" href="01-Power-BI-Dashboards/controle-andaimes/projeto/prototipos/visao-mensal/index.html"><img src="assets/vitrine/and-vm.jpg" alt="Visão mensal do faturamento de andaimes" loading="lazy"></a>
+      <div class="corpo">
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">Power Query</span><span class="tag">Python · testes</span></div>
+        <h3>Controle de Andaimes</h3>
+        <p>Faturamento mensal e custo de permanência dos andaimes por área e grupo de cobrança. As regras do modelo foram replicadas em Python e testadas.</p>
+        <p class="resultado">Protótipo conferido ao centavo contra a réplica Python, com autoteste de 42 telas.</p>
+        <div class="links">
+          <a class="demo" href="01-Power-BI-Dashboards/controle-andaimes/projeto/prototipos/visao-mensal/index.html">Abrir demo</a>
+          <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/01-Power-BI-Dashboards/controle-andaimes/">Case completo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-f="automate python">
+      <a class="thumb" href="03-Automacao-Power-Automate/cobranca-andaimes/projeto/projeto-cobranca-andaimes/documentos/fluxograma-melhoria-antes-depois.html"><img src="assets/vitrine/flux.jpg" alt="Fluxograma antes e depois do fluxo de cobrança" loading="lazy"></a>
+      <div class="corpo">
+        <div class="tags"><span class="tag">Power Automate</span><span class="tag">SharePoint</span><span class="tag">Python · linter</span></div>
+        <h3>Cobrança de Andaimes</h3>
+        <p>Fluxo mensal que cobra dos gerentes a decisão de desmontar ou manter cada andaime. Inclui um linter próprio, em Python, que revisa a definição JSON dos fluxos.</p>
+        <p class="resultado">Diagnóstico com 14 avisos mapeados para padrões de correção; fluxos v2 com 0 erro no linter. Linha de base: 26% das linhas sem destinatário.</p>
+        <div class="links">
+          <a class="demo" href="03-Automacao-Power-Automate/cobranca-andaimes/projeto/projeto-cobranca-andaimes/documentos/fluxograma-melhoria-antes-depois.html">Antes × depois</a>
+          <a href="03-Automacao-Power-Automate/cobranca-andaimes/projeto/escopo-kaizen-app-andaimes/mvp-html/index.html">App do Kaizen (MVP)</a>
+          <a href="03-Automacao-Power-Automate/cobranca-andaimes/projeto/diagnostico-fluxo-atual/fluxograma-fluxo-atual.html">Fluxo atual</a>
+          <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/03-Automacao-Power-Automate/cobranca-andaimes/">Case completo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-f="python">
+      <a class="thumb" href="04-Python-e-Ferramentas/sorteador-plantao/projeto/sorteador/Sorteador_Plantao_PCS_2027.html"><img src="assets/vitrine/sort.jpg" alt="Tela inicial do sorteador de plantão" loading="lazy"></a>
+      <div class="corpo">
+        <div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">Regras de negócio</span></div>
+        <h3>Sorteador de Plantão</h3>
+        <p>Página offline, gerada por Python, que monta a escala anual de plantão respeitando férias, feriados e rodízio. O sorteio é reproduzível pela semente.</p>
+        <p class="resultado">8 regras escritas viraram validação automática; a escala sai com um clique, sem instalar nada.</p>
+        <div class="links">
+          <a class="demo" href="04-Python-e-Ferramentas/sorteador-plantao/projeto/sorteador/Sorteador_Plantao_PCS_2027.html">Abrir demo</a>
+          <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/04-Python-e-Ferramentas/sorteador-plantao/">Case completo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-f="planej python">
+      <a class="thumb" href="01-Power-BI-Dashboards/central-balancas/projeto/balanceamento/auditoria_eam/grafico_horizonte_v6.html"><img src="assets/vitrine/hor6.jpg" alt="Carga semanal de calibração ao longo de 52 semanas" loading="lazy"></a>
+      <div class="corpo">
+        <div class="tags"><span class="tag">Excel</span><span class="tag">Python</span><span class="tag">Nivelamento de capacidade</span></div>
+        <h3>Balanceamento da Calibração</h3>
+        <p>Plano anual de calibração de balanças: 7 cenários comparados, com restrições de dia útil, semana ISO e precedência entre rota de pesos e balança.</p>
+        <p class="resultado">0 semanas acima de 35 HH em 52; média de 29,86 HH/semana (85,3% de ocupação) e 0 violações de precedência.</p>
+        <div class="links">
+          <a class="demo" href="01-Power-BI-Dashboards/central-balancas/projeto/balanceamento/auditoria_eam/grafico_horizonte_v6.html">Abrir gráfico</a>
+          <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/05-Planilhas-e-Processos/balanceamento-calibracao-balancas/">Case completo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-f="bi">
+      <a class="thumb" href="01-Power-BI-Dashboards/gerenciamento-da-rotina/projeto/prototipos/rotina-visao-geral/index.html"><img src="assets/vitrine/rot-vg.jpg" alt="Metas por pessoa e aderência por área" loading="lazy"></a>
+      <div class="corpo">
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">Auditoria</span><span class="tag">Power Query</span></div>
+        <h3>Gerenciamento da Rotina</h3>
+        <p>Auditoria do painel legado (51 regras, 20 fontes) e reconstrução v2 alinhada à norma interna de gestão da rotina.</p>
+        <p class="resultado">Achados como inspeções contadas 4 vezes, 262 dias úteis em vez de 249 e 11 botões para páginas inexistentes.</p>
+        <div class="links">
+          <a class="demo" href="01-Power-BI-Dashboards/gerenciamento-da-rotina/projeto/prototipos/rotina-visao-geral/index.html">Abrir demo</a>
+          <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/01-Power-BI-Dashboards/gerenciamento-da-rotina/">Case completo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-f="apps bi">
+      <a class="thumb" href="02-Power-Apps/controle-materiais-central-lub/projeto/dashboard/Arquivos/prototipo-retirada-oleo-graxa.html"><img src="assets/vitrine/lub.jpg" alt="Consumo de óleo e graxa por semana" loading="lazy"></a>
+      <div class="corpo">
+        <div class="tags"><span class="tag">Power Apps</span><span class="tag">Excel Online</span><span class="tag">Power BI</span></div>
+        <h3>Controle de Materiais da Lubrificação</h3>
+        <p>App de retirada de materiais da central de lubrificação e o dashboard que lê a mesma base: consumo de óleo e graxa por área, TAG e lubrificante.</p>
+        <p class="resultado">Com a área como campo controlado, o aproveitamento das respostas passou de 93% para 100%.</p>
+        <div class="links">
+          <a class="demo" href="02-Power-Apps/controle-materiais-central-lub/projeto/dashboard/Arquivos/prototipo-retirada-oleo-graxa.html">Abrir demo</a>
+          <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/02-Power-Apps/controle-materiais-central-lub/">Case completo</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <h2 class="secao" style="margin-top:44px">Outros cases</h2>
+  <p class="secao-sub">Projetos sem protótipo navegável. O README de cada um traz o problema, a solução e o roteiro STAR.</p>
+  <div class="simples">
+    <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/03-Automacao-Power-Automate/aprovacao-hora-extra/" data-f="automate python"><b>Aprovação de Hora Extra</b><span>Diagnóstico do fluxo Forms → SharePoint → 3 aprovações: 964 aprovados gravados como reprovados e 78 de 100 execuções inúteis.</span></a>
+    <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/01-Power-BI-Dashboards/portal-lubrificacao-analise-oleo/" data-f="bi"><b>Portal da Lubrificação</b><span>Análises de óleo e gestão de vazamentos de lubrificante, com cerca de 830 pontos de coleta.</span></a>
+    <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/01-Power-BI-Dashboards/balanco-rotas-lubrificacao/" data-f="bi planej"><b>Balanço de Rotas de Lubrificação</b><span>Carga semanal de H/H de 253 atividades de lubrificação, comparada à referência.</span></a>
+    <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/05-Planilhas-e-Processos/planilhas-cadastro-eam/" data-f="planej"><b>Planilhas de Cadastro eAM</b><span>Formulários padronizados para cadastrar ativos, rotas e PMs no Oracle eAM; usados em cerca de 183 PMs.</span></a>
+    <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/06-Apresentacoes/apresentacoes-estagio/" data-f="planej"><b>Apresentações do estágio</b><span>A3 de lubrificação automática, reestruturação de rotas e manual do eAM.</span></a>
+    <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos/tree/main/07-Frameworks-e-Metodologia/framework-projetos-com-ia/" data-f="python"><b>Framework de projetos com IA</b><span>O método usado em todos os cases: constitution, 6 fases com gates, agentes, skills e memórias.</span></a>
+  </div>
+
+  <section class="metodo">
+    <h2 class="secao" style="margin-top:0">Como os projetos foram feitos</h2>
+    <p>Todos seguiram um framework próprio para projetos com IA (Claude Code), com etapas e aprovação do usuário em cada gate:</p>
+    <ol>
+      <li><b>Discovery:</b> o problema, as perguntas de negócio e os dados disponíveis.</li>
+      <li><b>Protótipo em HTML</b> com os dados, aprovado antes de construir o visual no Power BI. São as demos desta página.</li>
+      <li><b>Modelo e medidas como código</b> (PBIP/TMDL, fluxos em JSON), versionados e validados por scripts.</li>
+      <li><b>Qualidade:</b> regras replicadas em Python, reconciliação com a fonte e testes.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Marvin Ribeiro · <a href="https://github.com/marvinrybeiro-sudo/portfolio-projetos">github.com/marvinrybeiro-sudo/portfolio-projetos</a><br>
+    Os dados desta página e das demos são fictícios e foram gerados pelos scripts <code>dados-ficticios/gerar_dados_ficticios.py</code> de cada projeto.
+  </div>
+</footer>
+
+<script>
+  const botoes = document.querySelectorAll('nav.filtros button');
+  const itens = document.querySelectorAll('[data-f]:not(button)');
+  botoes.forEach(b => b.addEventListener('click', () => {
+    botoes.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    const f = b.dataset.f;
+    itens.forEach(el => el.classList.toggle('oculto', f !== 'todos' && !el.dataset.f.split(' ').includes(f)));
+  }));
+</script>
+</body>
+</html>

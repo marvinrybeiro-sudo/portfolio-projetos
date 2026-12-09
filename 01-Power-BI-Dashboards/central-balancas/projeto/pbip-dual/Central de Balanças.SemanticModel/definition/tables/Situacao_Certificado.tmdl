@@ -1,0 +1,36 @@
+/// Faixas dos cartões clicáveis da página Certificados (tabela desconectada, como Situacao_Prazo): Vencido, Vence em breve (até 30 dias) e Em dia. Rótulos da página; a regra é a da Visão Operacional ([Situação do Prazo]).
+table Situacao_Certificado
+	lineageTag: db0f0a21-2246-40ce-85cf-a50777d4555e
+
+	column Situacao
+		dataType: string
+		lineageTag: 97384583-8b13-43da-9567-6af67e39d9de
+		summarizeBy: none
+		sourceColumn: [Situacao]
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3d678aad-3648-46c3-88b9-35193a98aa74
+		summarizeBy: none
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Situacao_Certificado = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Situacao", STRING,
+				    "Ordem", INTEGER,
+				    {
+				        {"Vencido", 1},
+				        {"Vence em breve", 2},
+				        {"Em dia", 3}
+				    }
+				)
+

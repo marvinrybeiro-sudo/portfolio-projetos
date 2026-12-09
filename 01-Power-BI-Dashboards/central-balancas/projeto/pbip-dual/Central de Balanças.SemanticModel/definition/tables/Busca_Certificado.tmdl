@@ -1,0 +1,61 @@
+/// Busca por TAG da página Certificados: tudo de Busca_Tag (TAG do procedimento, peso, balança -> pesos) mais o Asset Number da balança (o que está no certificado), os pesos dela por Parent Asset, a ROTA (traz todos os pesos) e as TAGs digitadas nos certificados. Tabela própria: a Visão Operacional segue com Busca_Tag.
+/// Limite: pesos compartilhados (OBSERVAÇÕES) só aparecem pela TAG do procedimento da balança, não pelo Asset Number dela.
+table Busca_Certificado
+	lineageTag: c11c150a-f010-4cb2-9348-f5e099b24521
+
+	column Tag
+		dataType: string
+		lineageTag: d9608d93-80f6-46b9-a987-90bba32cc062
+		summarizeBy: none
+		sourceColumn: [Tag]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChaveAtivo
+		dataType: string
+		isHidden
+		lineageTag: 452a3831-76f6-4333-8357-6dd8c635eb4f
+		summarizeBy: none
+		sourceColumn: [ChaveAtivo]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Busca_Certificado = calculated
+		mode: import
+		source =
+				VAR Existentes =
+				    SELECTCOLUMNS(Busca_Tag, "Tag", Busca_Tag[Tag], "ChaveAtivo", Busca_Tag[ChaveAtivo])
+				VAR AssetDaBalanca =
+				    SELECTCOLUMNS(
+				        Fato_Balanca_Calibracao,
+				        "Tag", Fato_Balanca_Calibracao[Tag_eAM],
+				        "ChaveAtivo", Fato_Balanca_Calibracao[ChaveAtivo]
+				    )
+				VAR PesosPeloAsset =
+				    SELECTCOLUMNS(
+				        FILTER(Fato_Peso_Calibracao, NOT ISBLANK(Fato_Peso_Calibracao[ParentAssetKey])),
+				        "Tag", Fato_Peso_Calibracao[ParentAssetKey],
+				        "ChaveAtivo", Fato_Peso_Calibracao[ChaveAtivo]
+				    )
+				VAR Rotas =
+				    SELECTCOLUMNS(
+				        FILTER(
+				            Fato_Peso_Calibracao,
+				            NOT ISBLANK(Fato_Peso_Calibracao[AssetRoute])
+				                && NOT (UPPER(Fato_Peso_Calibracao[AssetRoute]) IN {"SEM ROTA", "NA", "N/A", "-"})
+				        ),
+				        "Tag", Fato_Peso_Calibracao[AssetRoute],
+				        "ChaveAtivo", Fato_Peso_Calibracao[ChaveAtivo]
+				    )
+				VAR TagsDosCertificados =
+				    SELECTCOLUMNS(
+				        FILTER(Certificado_Ativo, NOT ISBLANK(Certificado_Ativo[ChaveAtivo])),
+				        "Tag", Certificado_Ativo[Tag],
+				        "ChaveAtivo", Certificado_Ativo[ChaveAtivo]
+				    )
+				RETURN
+				    FILTER(
+				        DISTINCT(UNION(Existentes, AssetDaBalanca, PesosPeloAsset, Rotas, TagsDosCertificados)),
+				        NOT ISBLANK([Tag]) && TRIM([Tag]) <> ""
+				    )
+

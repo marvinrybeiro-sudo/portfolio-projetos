@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Fluxograma do fluxo atual</title>
+<style>
+  :root {
+    --tinta: #1F2933; --suave: #52606D; --linha: #9AA5B1; --fundo: #F5F7FA; --cartao: #FFFFFF;
+    --gatilho: #6B46C1; --excel: #1E7145; --interno: #627D98; --sp: #03787C; --outlook: #0F6CBD; --laco: #C05621; --fim: #3E4C59;
+    --alerta: #B42318; --alerta-fundo: #FEF3F2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--tinta); font-family: "Segoe UI", Arial, sans-serif; width: 1600px; }
+  .pagina { padding: 40px 48px 48px; }
+  header h1 { margin: 0 0 6px; font-size: 34px; letter-spacing: -0.3px; }
+  header p { margin: 0; color: var(--suave); font-size: 17px; }
+  .grade { display: grid; grid-template-columns: 960px 1fr; gap: 40px; margin-top: 28px; align-items: start; }
+
+  /* Etapas */
+  .passo { position: relative; display: flex; gap: 16px; background: var(--cartao); border: 1px solid #D9E2EC; border-left: 8px solid var(--cor); border-radius: 12px; padding: 16px 20px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .num { flex: 0 0 44px; height: 44px; border-radius: 50%; background: var(--cor); color: #fff; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+  .corpo { flex: 1; }
+  .titulo { font-size: 20px; font-weight: 700; margin: 0 0 2px; }
+  .acao { font-size: 13px; color: var(--cor); font-weight: 600; text-transform: uppercase; letter-spacing: .4px; margin-bottom: 6px; }
+  .texto { font-size: 16px; line-height: 1.45; margin: 0; }
+  .texto code { background: #EEF2F6; border-radius: 4px; padding: 1px 5px; font-family: Consolas, monospace; font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { font-size: 13px; background: #EEF2F6; border-radius: 999px; padding: 2px 10px; color: var(--tinta); }
+  .marcas { position: absolute; top: 12px; right: 14px; display: flex; gap: 6px; }
+  .marca { width: 28px; height: 28px; border-radius: 50%; background: var(--alerta); color: #fff; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .seta { height: 34px; display: flex; justify-content: center; }
+  .seta svg { display: block; }
+  .rotulo-seta { font-size: 13px; color: var(--suave); margin-left: 10px; align-self: center; }
+
+  /* Laços */
+  .laco { border: 3px dashed var(--laco); border-radius: 18px; padding: 52px 22px 22px; position: relative; background: rgba(192,86,33,.04); }
+  .laco > .cab { position: absolute; top: -18px; left: 22px; background: var(--laco); color: #fff; border-radius: 999px; padding: 6px 16px; font-weight: 700; font-size: 16px; }
+  .laco > .explica { position: absolute; top: 18px; left: 24px; right: 24px; font-size: 14px; color: var(--laco); font-weight: 600; }
+  .laco.interno { border-color: #DD6B20; background: rgba(221,107,32,.05); margin-top: 0; }
+  .laco.interno > .cab { background: #DD6B20; }
+  .laco.interno > .explica { color: #9C4221; }
+  .volta { position: absolute; right: -2px; top: 50%; transform: translate(50%, -50%); background: var(--fundo); color: var(--laco); font-size: 30px; line-height: 1; }
+
+  .email { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; font-size: 15px; margin-top: 8px; }
+  .email b { color: var(--suave); font-weight: 600; }
+
+  /* Coluna lateral */
+  .lado h2 { font-size: 21px; margin: 0 0 12px; }
+  .bloco { background: var(--cartao); border: 1px solid #D9E2EC; border-radius: 12px; padding: 18px 20px; margin-bottom: 24px; }
+  .legenda div { display: flex; align-items: center; gap: 10px; font-size: 15px; margin: 7px 0; }
+  .legenda i { width: 22px; height: 14px; border-radius: 4px; display: inline-block; }
+  .legenda i.tracejado { border: 3px dashed var(--laco); height: 16px; background: transparent; }
+  .exemplo table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 8px 0 12px; }
+  .exemplo th, .exemplo td { border: 1px solid #CBD2D9; padding: 6px 8px; text-align: left; }
+  .exemplo th { background: #EEF2F6; }
+  .exemplo td.n { text-align: right; }
+  .exemplo p { font-size: 15px; line-height: 1.45; margin: 6px 0; }
+  .atencao { border-color: #FECDCA; background: var(--alerta-fundo); }
+  .atencao h2 { color: var(--alerta); }
+  .item { display: flex; gap: 12px; margin: 12px 0; font-size: 15px; line-height: 1.45; }
+  .item .marca { flex: 0 0 28px; }
+  .nota { font-size: 13px; color: var(--suave); line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <h1>Como funciona o fluxo “[REFINARIA 02] COBRANÇA DE ANDAIME Contratada-C”</h1>
+    <p>Fluxograma didático da lógica atual, montado a partir da definição exportada (sem alterações). As letras em vermelho (A a E) apontam riscos encontrados na revisão.</p>
+  </header>
+
+  <div class="grade">
+    <main>
+      <!-- 0. Gatilho -->
+      <div class="passo" style="--cor: var(--gatilho)">
+        <div class="num">⏰</div>
+        <div class="corpo">
+          <div class="acao">Gatilho · Recorrência</div>
+          <p class="titulo">Todo mês, no dia 10</p>
+          <p class="texto">Dispara uma vez por mês, às 11:30 UTC, ou seja, por volta das 08:30 em Brasília. O fluxo começa sozinho, sem ninguém clicar.</p>
+        </div>
+      </div>
+      <div class="seta"><svg width="24" height="34"><path d="M12 0v26" stroke="#9AA5B1" stroke-width="3"/><path d="M4 22l8 10 8-10" fill="#9AA5B1"/></svg></div>
+
+      <!-- 1. Ler planilha -->
+      <div class="passo" style="--cor: var(--excel)">
+        <div class="marcas"><span class="marca">E</span></div>
+        <div class="num">1</div>
+        <div class="corpo">
+          <div class="acao">Excel Online · Listar linhas presentes em uma tabela</div>
+          <p class="titulo">Ler a planilha de andaimes</p>
+          <p class="texto">Lê todas as linhas da tabela da <b>PLANILHA FINANCEIRA ANDAIME.xlsx</b>, guardada no SharePoint (até 5.000 linhas). Cada linha é um andaime montado.</p>
+        </div>
+      </div>
+      <div class="seta"><svg width="24" height="34"><path d="M12 0v26" stroke="#9AA5B1" stroke-width="3"/><path d="M4 22l8 10 8-10" fill="#9AA5B1"/></svg></div>
+
+      <!-- 2. Organizar -->
+      <div class="passo" style="--cor: var(--interno)">
+        <div class="marcas"><span class="marca">C</span></div>
+        <div class="num">2</div>
+        <div class="corpo">
+          <div class="acao">Ação interna · Selecionar (dados completos)</div>
+          <p class="titulo">Organizar as colunas para o e-mail</p>
+          <p class="texto">Cria uma versão “limpa” de cada linha, com nomes amigáveis, número da recorrência sem casas decimais e valor em reais (ex.: <code>R$ 456,79</code>).</p>
+          <div class="chips">
+            <span class="chip">Área</span><span class="chip">TAG</span><span class="chip">Tipo</span><span class="chip">Data de Montagem</span><span class="chip">Vigência (dias)</span><span class="chip">Recorrência</span><span class="chip">Solicitante</span><span class="chip">Descrição</span><span class="chip">Status</span><span class="chip">Metragem (ml)</span><span class="chip">Valor</span><span class="chip">Observações (vazia)</span>
+          </div>
+        </div>
+      </div>
+      <div class="seta"><svg width="24" height="34"><path d="M12 0v26" stroke="#9AA5B1" stroke-width="3"/><path d="M4 22l8 10 8-10" fill="#9AA5B1"/></svg></div>
+
+      <!-- 3. Áreas únicas -->
+      <div class="passo" style="--cor: var(--interno)">
+        <div class="num">3</div>
+        <div class="corpo">
+          <div class="acao">Ação interna · Selecionar Áreas + Compose (Áreas Únicas)</div>
+          <p class="titulo">Descobrir quais áreas existem</p>
+          <p class="texto">Pega só a coluna ÁREA de todas as linhas e tira as repetições (função <code>union</code>). Resultado: uma lista como <code>[Área A, Área B, Área C]</code>.</p>
+        </div>
+      </div>
+      <div class="seta"><svg width="24" height="34"><path d="M12 0v26" stroke="#9AA5B1" stroke-width="3"/><path d="M4 22l8 10 8-10" fill="#9AA5B1"/></svg></div>
+
+      <!-- Laço externo -->
+      <div class="laco">
+        <span class="cab">🔁 PARA CADA ÁREA (For each 2)</span>
+        <div class="explica">Os passos 4 a 7 se repetem uma vez para cada área da lista do passo 3.</div>
+        <span class="volta">↺</span>
+
+        <div class="passo" style="--cor: var(--sp)">
+          <div class="marcas"><span class="marca">B</span></div>
+          <div class="num">4</div>
+          <div class="corpo">
+            <div class="acao">SharePoint · Obter itens</div>
+            <p class="titulo">Buscar os responsáveis da área</p>
+            <p class="texto">Consulta a lista de responsáveis no SharePoint com o filtro <code>AREA eq 'área da volta'</code>. Cada item traz os e-mails do GR e do GR JR.</p>
+          </div>
+        </div>
+        <div class="seta"><svg width="24" height="34"><path d="M12 0v26" stroke="#9AA5B1" stroke-width="3"/><path d="M4 22l8 10 8-10" fill="#9AA5B1"/></svg></div>
+
+        <div class="passo" style="--cor: var(--interno)">
+          <div class="num">5</div>
+          <div class="corpo">
+            <div class="acao">Ação interna · Filtrar matriz (Matriz do filtro)</div>
+            <p class="titulo">Separar os andaimes da área</p>
+            <p class="texto">Das linhas organizadas no passo 2, mantém só as que pertencem à área desta volta.</p>
+          </div>
+        </div>
+        <div class="seta"><svg width="24" height="34"><path d="M12 0v26" stroke="#9AA5B1" stroke-width="3"/><path d="M4 22l8 10 8-10" fill="#9AA5B1"/></svg></div>
+
+        <div class="passo" style="--cor: var(--interno)">
+          <div class="num">6</div>
+          <div class="corpo">
+            <div class="acao">Ação interna · Criar tabela HTML + Compor</div>
+            <p class="titulo">Montar a tabela do e-mail</p>
+            <p class="texto">Transforma as linhas da área em tabela HTML e aplica o estilo: bordas pretas e cabeçalho cinza.</p>
+          </div>
+        </div>
+        <div class="seta"><svg width="24" height="34"><path d="M12 0v26" stroke="#9AA5B1" stroke-width="3"/><path d="M4 22l8 10 8-10" fill="#9AA5B1"/></svg></div>
+
+        <!-- Laço interno -->
+        <div class="laco interno">
+          <span class="cab">🔁 PARA CADA RESPONSÁVEL ENCONTRADO (For each)</span>
+          <div class="explica">Um e-mail por item achado no passo 4. Nenhum item = nenhum e-mail para a área.</div>
+
+          <div class="passo" style="--cor: var(--outlook)">
+            <div class="marcas"><span class="marca">A</span><span class="marca">D</span></div>
+            <div class="num">7</div>
+            <div class="corpo">
+              <div class="acao">Outlook · Enviar e-mail de caixa compartilhada (V2)</div>
+              <p class="titulo">Enviar o alerta de desmontagem</p>
+              <div class="email">
+                <b>Para</b><span>E-MAIL GR ; E-MAIL GR JR (vindos da lista do passo 4)</span>
+                <b>Cc</b><span>8 endereços fixos (gestão, contratos e a contratada Contratada-C)</span>
+                <b>Assunto</b><span>ALERTA DESMONTAGEM DE ANDAIMES DA Contratada-C – <i>nome da área</i></span>
+                <b>Corpo</b><span>Andaimes com 20 dias ou mais; vigência contratual de 30 dias; justificar até o <b>dia 16</b> ou o andaime é liberado para desmontagem; tabela da área.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="seta"><svg width="24" height="34"><path d="M12 0v26" stroke="#9AA5B1" stroke-width="3"/><path d="M4 22l8 10 8-10" fill="#9AA5B1"/></svg></div>
+
+      <div class="passo" style="--cor: var(--fim)">
+        <div class="num">✓</div>
+        <div class="corpo">
+          <div class="acao">Fim</div>
+          <p class="titulo">Execução concluída</p>
+          <p class="texto">Depois de percorrer todas as áreas, o fluxo termina com status <b>Sucesso</b>, mesmo que alguma área tenha ficado sem e-mail.</p>
+        </div>
+      </div>
+    </main>
+
+    <aside class="lado">
+      <div class="bloco legenda">
+        <h2>Legenda</h2>
+        <div><i style="background: var(--gatilho)"></i>Gatilho (quando começa)</div>
+        <div><i style="background: var(--excel)"></i>Excel Online (lê a planilha)</div>
+        <div><i style="background: var(--interno)"></i>Ação interna (organiza os dados)</div>
+        <div><i style="background: var(--sp)"></i>SharePoint (lista de responsáveis)</div>
+        <div><i style="background: var(--outlook)"></i>Outlook (envia o e-mail)</div>
+        <div><i class="tracejado"></i>Laço (repete os passos de dentro)</div>
+        <div><span class="marca">A</span>Ponto de atenção (veja abaixo)</div>
+      </div>
+
+      <div class="bloco exemplo">
+        <h2>Exemplo, com dados fictícios</h2>
+        <p>A planilha tem 7 andaimes em 3 áreas:</p>
+        <table>
+          <tr><th>Área</th><th>Andaimes</th><th>Itens na lista</th><th>E-mails</th></tr>
+          <tr><td>Área A</td><td class="n">4</td><td class="n">1</td><td class="n">1</td></tr>
+          <tr><td>Área B</td><td class="n">2</td><td class="n">2</td><td class="n">2</td></tr>
+          <tr><td>Área C</td><td class="n">1</td><td class="n">0</td><td class="n">0</td></tr>
+        </table>
+        <p><b>Passo 3</b> gera 3 áreas, então o laço externo dá 3 voltas.</p>
+        <p><b>Área A:</b> 1 e-mail com uma tabela de 4 andaimes.</p>
+        <p><b>Área B:</b> 2 itens na lista, então 2 e-mails com a mesma tabela.</p>
+        <p><b>Área C:</b> sem item na lista, então ninguém recebe e nada avisa.</p>
+        <p>Cada endereço do Cc recebe uma cópia de cada e-mail: aqui, 3 cópias.</p>
+      </div>
+
+      <div class="bloco atencao">
+        <h2>Pontos de atenção</h2>
+        <div class="item"><span class="marca">A</span><span>O texto fala em andaimes com <b>20 dias ou mais</b>, mas o fluxo <b>não filtra</b> por isso: envia todas as linhas da tabela. Só está certo se a planilha já vier filtrada.</span></div>
+        <div class="item"><span class="marca">B</span><span>Área sem responsável cadastrado (ou com nome escrito diferente, até um espaço a mais) <b>não recebe nada</b>, e o fluxo termina como sucesso.</span></div>
+        <div class="item"><span class="marca">C</span><span>Uma célula vazia ou com texto em <b>RECORRÊNCIA</b> ou <b>VALOR (R$)</b> deve fazer o passo 2 falhar, e então <b>ninguém recebe</b> naquele mês.</span></div>
+        <div class="item"><span class="marca">D</span><span><b>Reenviar</b> a execução manda todos os e-mails de novo, para todas as áreas.</span></div>
+        <div class="item"><span class="marca">E</span><span>Não há tratamento de erro nem nova tentativa: uma instabilidade ao ler o Excel derruba a execução, sem aviso específico.</span></div>
+        <p class="nota">Baseado só na definição do fluxo; os pontos C e E são comportamento esperado, ainda não observados em uma execução. Detalhes em revisao.md.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

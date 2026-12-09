@@ -1,0 +1,36 @@
+table Situacao_Prazo
+	lineageTag: 7b2e4c91-3f5a-4d8e-b6a2-9c1d0e8f7a35
+
+	column Situacao
+		dataType: string
+		lineageTag: 4e8a1d27-6b3c-4f90-a5d2-1c7e9b3f6a48
+		summarizeBy: none
+		sourceColumn: [Situacao]
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9c3f7a12-8d4e-4b61-a2f5-6e0b1d9c8a73
+		summarizeBy: none
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Situacao_Prazo = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Situacao", STRING,
+				    "Ordem", INTEGER,
+				    {
+				        {"Vencida", 1},
+				        {"Até 30 dias", 2},
+				        {"Em dia", 3},
+				        {"Esta semana", 4}
+				    }
+				)
+

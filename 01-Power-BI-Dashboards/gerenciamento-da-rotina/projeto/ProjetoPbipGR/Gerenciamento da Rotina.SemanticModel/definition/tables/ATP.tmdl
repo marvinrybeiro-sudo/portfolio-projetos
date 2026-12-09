@@ -1,0 +1,156 @@
+table ATP
+	lineageTag: ad92526d-a328-4bb0-bf4a-b829adb5fd4b
+
+	column Created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 225598f5-9937-4679-9299-28463259b546
+		summarizeBy: none
+		sourceColumn: Created
+
+		variation Variation
+			isDefault
+			relationship: 9d5bbb51-69a8-40e6-9e8c-4cc8524eeb70
+			defaultHierarchy: LocalDateTable_24c969cd-abe8-42d6-8858-fe737d786925.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ID
+		dataType: string
+		lineageTag: 948585ad-c72c-4192-a926-d0adc497d97d
+		summarizeBy: none
+		sourceColumn: ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contratada
+		dataType: string
+		lineageTag: 198f3638-249d-426e-b19e-8ba947dc2be8
+		summarizeBy: none
+		sourceColumn: Contratada
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contrato
+		dataType: string
+		lineageTag: b07e4b6e-148f-4123-a838-d8a308f98a02
+		summarizeBy: none
+		sourceColumn: Contrato
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIRETORIA
+		dataType: string
+		lineageTag: de933f3b-789a-4ff8-a2ec-32779a046554
+		summarizeBy: none
+		sourceColumn: DIRETORIA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TAG
+		dataType: string
+		lineageTag: 8e133cd3-8f7f-42f9-bd23-ef45c71dabcf
+		summarizeBy: none
+		sourceColumn: TAG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Observação
+		dataType: string
+		lineageTag: b0887f4f-43a0-4567-b758-05b5455c3f10
+		summarizeBy: none
+		sourceColumn: Observação
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Aprovador
+		dataType: string
+		lineageTag: 200cb73a-478f-4db3-a5fb-9f7e8a0c2809
+		summarizeBy: none
+		sourceColumn: Aprovador
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modified
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 835a6877-39b2-49c5-9ff2-c2dc1e313ff9
+		summarizeBy: none
+		sourceColumn: Modified
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'CENTRO OPERACIONAL'
+		dataType: string
+		lineageTag: 76254f55-2500-492f-ab61-3678411df98b
+		summarizeBy: none
+		sourceColumn: CENTRO OPERACIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: dffdc903-469e-4106-877f-bea1d49c515e
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: f26155d5-7938-461e-8cdc-6750c47c9a7a
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ATP = m
+		mode: import
+		queryGroup: 'GerenciamentoRotina [HS]'
+		source =
+				let
+				    Fonte = SharePoint.Tables("https://contoso.sharepoint.com/teams/TIMEPLAN/", [Implementation=null, ApiVersion="Auto"]),
+				    #"1500653d-58b9-5895-8519-25f8ef9923d2" = Fonte{[Id="1500653d-58b9-5895-8519-25f8ef9923d2"]}[Items],
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"1500653d-58b9-5895-8519-25f8ef9923d2",{"TAG", "Observação", "Contrato", "DIRETORIA", "CENTROOPERACIONAL", "Contratada", "Created", "Modified", "ID", "Aprovador", "Author"}),
+				    #"Author Expandido" = Table.ExpandRecordColumn(#"Outras Colunas Removidas", "Author", {"EMail"}, {"EMail"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Author Expandido",{{"EMail", "email"}, {"CENTROOPERACIONAL", "CENTRO OPERACIONAL"}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Renomeadas1",{{"email", type text}}),
+				    #"Data Extraída" = Table.TransformColumns(#"Tipo Alterado1",{{"Created", DateTime.Date, type date}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Data Extraída", {"Aprovador"}, #"CheckAtpNome (2)", {"Aprovador"}, "CheckAtpNome", JoinKind.LeftOuter),
+				    #"CheckAtpNome Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "CheckAtpNome", {"check"}, {"check"}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"CheckAtpNome Expandido", "Nome", each if [check] = null then [Aprovador] else [check]),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Coluna Condicional Adicionada",{"Aprovador", "check"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"Nome", "Aprovador"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Modified", type date}}),
+				    #"Ano Inserido" = Table.AddColumn(#"Tipo Alterado", "Ano", each Date.Year([Created]), Int64.Type),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Ano Inserido", each ([Ano] = AnoAnalise))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

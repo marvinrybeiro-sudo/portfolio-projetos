@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 72.7909490581452,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 622.7909490581452,
+            "y": 155.08245607831429
+          },
+          "nodeIndex": "d_area",
+          "nodeLineageTag": "dfa9183b-f9b3-49bd-becc-3134cd236363",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 303.29916350508438
+          },
+          "nodeIndex": "d_calendario",
+          "nodeLineageTag": "9a61c07e-e852-4350-8dfc-398be5876cf7",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 336.7201584149073,
+            "y": 305.449712457754
+          },
+          "nodeIndex": "f_itens_pintura",
+          "nodeLineageTag": "d41c4f58-a625-44cf-9961-8548dcec50f7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 246.89112302751414,
+            "y": -50
+          },
+          "nodeIndex": "f_os_fechamento",
+          "nodeLineageTag": "055e9203-0531-4e56-9efd-ce44151c736b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

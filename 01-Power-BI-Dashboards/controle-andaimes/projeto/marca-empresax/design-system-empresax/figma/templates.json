@@ -1,0 +1,13 @@
+{"atualizado_em":"2026-10-29","fileKey":"2rBKg8vnF7IH0u2PyX1tsk",
+"link":"https://www.figma.com/design/2rBKg8vnF7IH0u2PyX1tsk",
+"cota_mcp":"Starter: limite atingido em 29/10 na 3ª chamada desta sessão (2 aceitas: 1 use_figma + 1 get_screenshot). Ver CLAUDE.md › Figma.",
+"app_mobile":{"pagina":"2:3",
+ "secoes":{"Fluxo App EMPRESAX":"22:305","Componentes mobile":"22:306"},
+ "componentes_locais":{"Lista/Item":"22:307","Campo de busca":"22:319","Chip de filtro (set)":"22:331","Toast":"22:332","Atalho":"22:340"},
+ "telas_390x844":{"01 Entrar":"22:348","02 Início":"22:396","03 Lista":"22:531","04 Detalhe":"22:695","05 Formulário":"22:783","06 Indicadores":"22:829","07 Estado vazio + toast":"22:938","08 Início — modo escuro":"22:1013"},
+ "nota":"22:1149",
+ "flow":"App EMPRESAX (início em 01 Entrar)",
+ "reacoes":["Entrar→Início","nav inferior Início/Lista/Indicadores nas telas 02, 03, 06, 07, 08","atalhos da Início→Lista/Indicadores/Formulário","6 itens da Lista→Detalhe","Detalhe Voltar→Lista","Detalhe Registrar→Formulário","Formulário Voltar→Detalhe","Salvar→Estado vazio","Voltar ao início→Início"],
+ "pendente":["tela 08: textos e selos dentro de instâncias ainda com cores do tema claro (rodar pendente-corrige-escuro.js)","remover 4 frames vazios 'área de toque — …' (tentativa de link para a própria tela) em 22:396, 22:531, 22:829, 22:1013 — o mesmo script remove","conferir se o flow 'App EMPRESAX' foi gravado (o script devolve flowStartingPoints)"]},
+"dashboard":{"pagina":"2:2","status":"não iniciado (cota)"},
+"slides":{"pagina":"2:2","status":"não iniciado (cota)"}}

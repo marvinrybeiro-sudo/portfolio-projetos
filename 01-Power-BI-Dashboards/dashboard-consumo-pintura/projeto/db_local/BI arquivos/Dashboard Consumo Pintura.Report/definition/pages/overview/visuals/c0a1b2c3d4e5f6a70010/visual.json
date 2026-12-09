@@ -1,0 +1,428 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "c0a1b2c3d4e5f6a70010",
+  "position": {
+    "x": 1036,
+    "y": 274,
+    "z": 11,
+    "height": 232,
+    "width": 540,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "p_area"
+                    }
+                  },
+                  "Property": "AreaRotulo"
+                }
+              },
+              "queryRef": "p_area.AreaRotulo",
+              "nativeQueryRef": "Area",
+              "displayName": "Area"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "Executado Area Mes Ref"
+                }
+              },
+              "queryRef": "f_os_fechamento.Executado Area Mes Ref",
+              "nativeQueryRef": "Val",
+              "displayName": "Val"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "Pct do Mes por Area"
+                }
+              },
+              "queryRef": "f_os_fechamento.Pct do Mes por Area",
+              "nativeQueryRef": "Pct",
+              "displayName": "Pct"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "Rank Area Mes Ref"
+                }
+              },
+              "queryRef": "f_os_fechamento.Rank Area Mes Ref",
+              "nativeQueryRef": "Rank",
+              "displayName": "Rank"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "Flag Area Selecionada"
+                }
+              },
+              "queryRef": "f_os_fechamento.Flag Area Selecionada",
+              "nativeQueryRef": "Flag",
+              "displayName": "Flag"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "Titulo Grafico Area"
+                }
+              },
+              "queryRef": "f_os_fechamento.Titulo Grafico Area",
+              "nativeQueryRef": "Titulo",
+              "displayName": "Titulo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "Rotulo Mes Referencia"
+                }
+              },
+              "queryRef": "f_os_fechamento.Rotulo Mes Referencia",
+              "nativeQueryRef": "Rot",
+              "displayName": "Rot"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "Fechamentos Mes Ref"
+                }
+              },
+              "queryRef": "f_os_fechamento.Fechamentos Mes Ref",
+              "nativeQueryRef": "Fech",
+              "displayName": "Fech"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "Metragem Mes Ref"
+                }
+              },
+              "queryRef": "f_os_fechamento.Metragem Mes Ref",
+              "nativeQueryRef": "M2",
+              "displayName": "M2"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega/v5.json\",\n  \"description\": \"Consumo por área no mês de referência: top 8 por valor + linha ''Demais áreas (n)'' (somada aqui, no Vega, das linhas de fora do top 8). Eixo p_area[AreaRotulo] (tabela desconectada; apelido Area): o segmentador de Área FILTRA este visual (interação padrão) e [Flag Area Selecionada] destaca a área escolhida (1 = azul e negrito, 0 = esmaecida; vazio = sem filtro, todas em azul). A área escolhida fora do top 8 aparece logo depois dele (e sai de ''Demais áreas''); sem fechamento no mês, mostra ''sem fechamento em <mês>''. Barras horizontais em escala comum (começam em zero), valor em R$ e % do consumo do mês (todas as áreas e tags) à direita. SEM clique (enableSelection = false): o único controle de área é o segmentador. Nome de área usado como vem do modelo (p_area[AreaRotulo], já em Title Case com siglas; D-4 resolvida no modelo em 03/11/2026, sem conversão de caixa na spec). Campos: Area (p_area[AreaRotulo]), Val ([Executado Area Mes Ref]), Pct ([Pct do Mes por Area]), Rank ([Rank Area Mes Ref]), Flag ([Flag Area Selecionada]), Titulo ([Titulo Grafico Area]), Rot ([Rotulo Mes Referencia]), Fech ([Fechamentos Mes Ref]), M2 ([Metragem Mes Ref]). Contêiner 540 x 232. Entrada: barras se estendem escalonadas (duracaoEntrada; 0 = estado final).\",\n  \"width\": {\n    \"signal\": \"pbiContainerWidth\"\n  },\n  \"height\": {\n    \"signal\": \"pbiContainerHeight\"\n  },\n  \"autosize\": {\n    \"type\": \"none\"\n  },\n  \"padding\": 0,\n  \"signals\": [\n    {\n      \"name\": \"duracaoEntrada\",\n      \"value\": 700\n    },\n    {\n      \"name\": \"t0\",\n      \"init\": \"now()\"\n    },\n    {\n      \"name\": \"t\",\n      \"init\": \"now()\",\n      \"on\": [\n        {\n          \"events\": {\n            \"type\": \"timer\",\n            \"throttle\": 40\n          },\n          \"update\": \"t - t0 < duracaoEntrada + 600 ? now() : t\"\n        }\n      ]\n    },\n    {\n      \"name\": \"entrada\",\n      \"update\": \"duracaoEntrada > 0 ? t - t0 : 1e9\"\n    },\n    {\n      \"name\": \"algumSel\",\n      \"update\": \"length(data(''filtro'')) > 0\"\n    },\n    {\n      \"name\": \"nL\",\n      \"update\": \"max(1, length(data(''linhas'')))\"\n    },\n    {\n      \"name\": \"rowH\",\n      \"update\": \"min(26, floor(186 / nL))\"\n    },\n    {\n      \"name\": \"xTrilho\",\n      \"value\": 178\n    },\n    {\n      \"name\": \"wTrilho\",\n      \"update\": \"max(10, width - 160 - 178)\"\n    },\n    {\n      \"name\": \"xSub\",\n      \"update\": \"length(data(''tituloCh'')) ? 16 + data(''tituloCh'')[0].soma * 20 / 1000 + 8 : 16 + 330\"\n    },\n    {\n      \"name\": \"maxV\",\n      \"update\": \"length(data(''escala'')) ? max(1, data(''escala'')[0].maxV) : 1\"\n    },\n    {\n      \"name\": \"vazio\",\n      \"update\": \"length(data(''ordenadas'')) == 0\"\n    }\n  ],\n  \"data\": [\n    {\n      \"name\": \"dataset\"\n    },\n    {\n      \"name\": \"larg\",\n      \"values\": [\n        {\n          \"ch\": \" \",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"!\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \"\\\"\",\n          \"w\": 474\n        },\n        {\n          \"ch\": \"#\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"$\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"%\",\n          \"w\": 889\n        },\n        {\n          \"ch\": \"&\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"''\",\n          \"w\": 238\n        },\n        {\n          \"ch\": \"(\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \")\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \"*\",\n          \"w\": 389\n        },\n        {\n          \"ch\": \"+\",\n          \"w\": 584\n        },\n        {\n          \"ch\": \",\",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"-\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \".\",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"/\",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"0\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"1\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"2\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"3\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"4\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"5\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"6\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"7\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"8\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"9\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \":\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \";\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \"<\",\n          \"w\": 584\n        },\n        {\n          \"ch\": \"=\",\n          \"w\": 584\n        },\n        {\n          \"ch\": \">\",\n          \"w\": 584\n        },\n        {\n          \"ch\": \"?\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"@\",\n          \"w\": 975\n        },\n        {\n          \"ch\": \"A\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"B\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"C\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"D\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"E\",\n          \"w\": 667\n        },\n        {\n          \"ch\": \"F\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"G\",\n          \"w\": 778\n        },\n        {\n          \"ch\": \"H\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"I\",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"J\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"K\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"L\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"M\",\n          \"w\": 833\n        },\n        {\n          \"ch\": \"N\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"O\",\n          \"w\": 778\n        },\n        {\n          \"ch\": \"P\",\n          \"w\": 667\n        },\n        {\n          \"ch\": \"Q\",\n          \"w\": 778\n        },\n        {\n          \"ch\": \"R\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"S\",\n          \"w\": 667\n        },\n        {\n          \"ch\": \"T\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"U\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"V\",\n          \"w\": 667\n        },\n        {\n          \"ch\": \"W\",\n          \"w\": 944\n        },\n        {\n          \"ch\": \"X\",\n          \"w\": 667\n        },\n        {\n          \"ch\": \"Y\",\n          \"w\": 667\n        },\n        {\n          \"ch\": \"Z\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"a\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"b\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"c\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"d\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"e\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"f\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \"g\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"h\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"i\",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"j\",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"k\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"l\",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"m\",\n          \"w\": 889\n        },\n        {\n          \"ch\": \"n\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"o\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"p\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"q\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"r\",\n          \"w\": 389\n        },\n        {\n          \"ch\": \"s\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"t\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \"u\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"v\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"w\",\n          \"w\": 778\n        },\n        {\n          \"ch\": \"x\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"y\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"z\",\n          \"w\": 500\n        },\n        {\n          \"ch\": \"²\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \"·\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \"À\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"Á\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"Â\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"Ã\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"Ç\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"É\",\n          \"w\": 667\n        },\n        {\n          \"ch\": \"Ê\",\n          \"w\": 667\n        },\n        {\n          \"ch\": \"Í\",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"Ó\",\n          \"w\": 778\n        },\n        {\n          \"ch\": \"Ô\",\n          \"w\": 778\n        },\n        {\n          \"ch\": \"Õ\",\n          \"w\": 778\n        },\n        {\n          \"ch\": \"Ú\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"à\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"á\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"â\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"ã\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"ç\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"é\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"ê\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"í\",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"ó\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"ô\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"õ\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"÷\",\n          \"w\": 584\n        },\n        {\n          \"ch\": \"ú\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"–\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"—\",\n          \"w\": 1000\n        }\n      ]\n    },\n    {\n      \"name\": \"base\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"isValid(datum.Area)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"FlagN\",\n          \"expr\": \"isValid(datum.Flag) ? datum.Flag : -1\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"temVal\",\n          \"expr\": \"isValid(datum.Val) && isValid(datum.Rank)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"AreaNome\",\n          \"expr\": \"isValid(datum.Area) ? trim(datum.Area) : ''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"val_rs_mi_c\",\n          \"expr\": \"round(abs((datum.Val) / 1e6) * 100)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"val_rs_mi\",\n          \"expr\": \"(((datum.Val) / 1e6) < 0 ? ''-'' : '''') + (floor(datum.val_rs_mi_c / 100) >= 1e6 ? floor(floor(datum.val_rs_mi_c / 100) / 1e6) + ''.'' + pad('''' + (floor(floor(datum.val_rs_mi_c / 100) / 1e3) % 1000), 3, ''0'', ''left'') + ''.'' + pad('''' + (floor(datum.val_rs_mi_c / 100) % 1000), 3, ''0'', ''left'') : floor(datum.val_rs_mi_c / 100) >= 1e3 ? floor(floor(datum.val_rs_mi_c / 100) / 1e3) + ''.'' + pad('''' + (floor(datum.val_rs_mi_c / 100) % 1000), 3, ''0'', ''left'') : '''' + floor(datum.val_rs_mi_c / 100)) + '','' + pad('''' + (datum.val_rs_mi_c % 100), 2, ''0'', ''left'')\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"val_rs_mil_c\",\n          \"expr\": \"round(abs((datum.Val) / 1e3) * 1)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"val_rs_mil\",\n          \"expr\": \"(((datum.Val) / 1e3) < 0 ? ''-'' : '''') + (datum.val_rs_mil_c >= 1e6 ? floor(datum.val_rs_mil_c / 1e6) + ''.'' + pad('''' + (floor(datum.val_rs_mil_c / 1e3) % 1000), 3, ''0'', ''left'') + ''.'' + pad('''' + (datum.val_rs_mil_c % 1000), 3, ''0'', ''left'') : datum.val_rs_mil_c >= 1e3 ? floor(datum.val_rs_mil_c / 1e3) + ''.'' + pad('''' + (datum.val_rs_mil_c % 1000), 3, ''0'', ''left'') : '''' + datum.val_rs_mil_c)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"val_rs_un_c\",\n          \"expr\": \"round(abs(datum.Val) * 1)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"val_rs_un\",\n          \"expr\": \"((datum.Val) < 0 ? ''-'' : '''') + (datum.val_rs_un_c >= 1e6 ? floor(datum.val_rs_un_c / 1e6) + ''.'' + pad('''' + (floor(datum.val_rs_un_c / 1e3) % 1000), 3, ''0'', ''left'') + ''.'' + pad('''' + (datum.val_rs_un_c % 1000), 3, ''0'', ''left'') : datum.val_rs_un_c >= 1e3 ? floor(datum.val_rs_un_c / 1e3) + ''.'' + pad('''' + (datum.val_rs_un_c % 1000), 3, ''0'', ''left'') : '''' + datum.val_rs_un_c)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"val_rs\",\n          \"expr\": \"abs(datum.Val) >= 1e6 ? ''R$ '' + datum.val_rs_mi + '' mi'' : abs(datum.Val) >= 1e3 ? ''R$ '' + datum.val_rs_mil + '' mil'' : ''R$ '' + datum.val_rs_un\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"pctv\",\n          \"expr\": \"isValid(datum.Pct) ? datum.Pct : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"pct_t\",\n          \"expr\": \"datum.pctv > 0 && datum.pctv < 0.005 ? ''<1%'' : round(datum.pctv * 100) + ''%''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"fech_n_c\",\n          \"expr\": \"round(abs(datum.Fech) * 1)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"fech_n\",\n          \"expr\": \"((datum.Fech) < 0 ? ''-'' : '''') + (datum.fech_n_c >= 1e6 ? floor(datum.fech_n_c / 1e6) + ''.'' + pad('''' + (floor(datum.fech_n_c / 1e3) % 1000), 3, ''0'', ''left'') + ''.'' + pad('''' + (datum.fech_n_c % 1000), 3, ''0'', ''left'') : datum.fech_n_c >= 1e3 ? floor(datum.fech_n_c / 1e3) + ''.'' + pad('''' + (datum.fech_n_c % 1000), 3, ''0'', ''left'') : '''' + datum.fech_n_c)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"m2_n_c\",\n          \"expr\": \"round(abs(datum.M2) * 1)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"m2_n\",\n          \"expr\": \"((datum.M2) < 0 ? ''-'' : '''') + (datum.m2_n_c >= 1e6 ? floor(datum.m2_n_c / 1e6) + ''.'' + pad('''' + (floor(datum.m2_n_c / 1e3) % 1000), 3, ''0'', ''left'') + ''.'' + pad('''' + (datum.m2_n_c % 1000), 3, ''0'', ''left'') : datum.m2_n_c >= 1e3 ? floor(datum.m2_n_c / 1e3) + ''.'' + pad('''' + (datum.m2_n_c % 1000), 3, ''0'', ''left'') : '''' + datum.m2_n_c)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"tt\",\n          \"expr\": \"datum.temVal ? {''Área'': datum.AreaNome, ''Mês'': datum.Rot, ''Valor executado'': datum.val_rs, ''% do consumo do mês'': datum.pct_t, ''Fechamentos'': datum.fech_n, ''m²'': datum.m2_n} : {''Área'': datum.AreaNome, ''Mês'': datum.Rot, ''Valor executado'': ''sem fechamento no mês''}\"\n        }\n      ]\n    },\n    {\n      \"name\": \"filtro\",\n      \"source\": \"base\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.FlagN >= 0\"\n        }\n      ]\n    },\n    {\n      \"name\": \"ordenadas\",\n      \"source\": \"base\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.temVal\"\n        },\n        {\n          \"type\": \"collect\",\n          \"sort\": {\n            \"field\": [\n              \"Rank\",\n              \"Area\"\n            ],\n            \"order\": [\n              \"ascending\",\n              \"ascending\"\n            ]\n          }\n        },\n        {\n          \"type\": \"window\",\n          \"ops\": [\n            \"row_number\"\n          ],\n          \"as\": [\n            \"pos\"\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"topo\",\n      \"source\": \"ordenadas\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.pos <= 8\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"k\",\n          \"expr\": \"datum.pos\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"agreg\",\n          \"expr\": \"false\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"semFech\",\n          \"expr\": \"false\"\n        }\n      ]\n    },\n    {\n      \"name\": \"selFora\",\n      \"source\": \"ordenadas\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.pos > 8 && datum.FlagN == 1\"\n        }\n      ]\n    },\n    {\n      \"name\": \"selSemValor\",\n      \"source\": \"base\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"!datum.temVal && datum.FlagN == 1\"\n        }\n      ]\n    },\n    {\n      \"name\": \"extras\",\n      \"source\": [\n        \"selFora\",\n        \"selSemValor\"\n      ],\n      \"transform\": [\n        {\n          \"type\": \"formula\",\n          \"as\": \"ordemExtra\",\n          \"expr\": \"datum.temVal ? 0 : 1\"\n        },\n        {\n          \"type\": \"collect\",\n          \"sort\": {\n            \"field\": [\n              \"ordemExtra\",\n              \"Area\"\n            ],\n            \"order\": [\n              \"ascending\",\n              \"ascending\"\n            ]\n          }\n        },\n        {\n          \"type\": \"window\",\n          \"ops\": [\n            \"row_number\"\n          ],\n          \"as\": [\n            \"j\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"k\",\n          \"expr\": \"length(data(''topo'')) + datum.j\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"agreg\",\n          \"expr\": \"false\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"semFech\",\n          \"expr\": \"!datum.temVal\"\n        }\n      ]\n    },\n    {\n      \"name\": \"demais\",\n      \"source\": \"ordenadas\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.pos > 8 && datum.FlagN != 1\"\n        },\n        {\n          \"type\": \"aggregate\",\n          \"ops\": [\n            \"sum\",\n            \"sum\",\n            \"count\"\n          ],\n          \"fields\": [\n            \"Val\",\n            \"Pct\",\n            null\n          ],\n          \"as\": [\n            \"Val\",\n            \"Pct\",\n            \"n\"\n          ]\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.n > 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"AreaNome\",\n          \"expr\": \"''Demais áreas ('' + datum.n + '')''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"agreg\",\n          \"expr\": \"true\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"semFech\",\n          \"expr\": \"false\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"temVal\",\n          \"expr\": \"true\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"FlagN\",\n          \"expr\": \"-1\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"k\",\n          \"expr\": \"length(data(''topo'')) + length(data(''extras'')) + 1\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"val_rs_mi_c\",\n          \"expr\": \"round(abs((datum.Val) / 1e6) * 100)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"val_rs_mi\",\n          \"expr\": \"(((datum.Val) / 1e6) < 0 ? ''-'' : '''') + (floor(datum.val_rs_mi_c / 100) >= 1e6 ? floor(floor(datum.val_rs_mi_c / 100) / 1e6) + ''.'' + pad('''' + (floor(floor(datum.val_rs_mi_c / 100) / 1e3) % 1000), 3, ''0'', ''left'') + ''.'' + pad('''' + (floor(datum.val_rs_mi_c / 100) % 1000), 3, ''0'', ''left'') : floor(datum.val_rs_mi_c / 100) >= 1e3 ? floor(floor(datum.val_rs_mi_c / 100) / 1e3) + ''.'' + pad('''' + (floor(datum.val_rs_mi_c / 100) % 1000), 3, ''0'', ''left'') : '''' + floor(datum.val_rs_mi_c / 100)) + '','' + pad('''' + (datum.val_rs_mi_c % 100), 2, ''0'', ''left'')\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"val_rs_mil_c\",\n          \"expr\": \"round(abs((datum.Val) / 1e3) * 1)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"val_rs_mil\",\n          \"expr\": \"(((datum.Val) / 1e3) < 0 ? ''-'' : '''') + (datum.val_rs_mil_c >= 1e6 ? floor(datum.val_rs_mil_c / 1e6) + ''.'' + pad('''' + (floor(datum.val_rs_mil_c / 1e3) % 1000), 3, ''0'', ''left'') + ''.'' + pad('''' + (datum.val_rs_mil_c % 1000), 3, ''0'', ''left'') : datum.val_rs_mil_c >= 1e3 ? floor(datum.val_rs_mil_c / 1e3) + ''.'' + pad('''' + (datum.val_rs_mil_c % 1000), 3, ''0'', ''left'') : '''' + datum.val_rs_mil_c)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"val_rs_un_c\",\n          \"expr\": \"round(abs(datum.Val) * 1)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"val_rs_un\",\n          \"expr\": \"((datum.Val) < 0 ? ''-'' : '''') + (datum.val_rs_un_c >= 1e6 ? floor(datum.val_rs_un_c / 1e6) + ''.'' + pad('''' + (floor(datum.val_rs_un_c / 1e3) % 1000), 3, ''0'', ''left'') + ''.'' + pad('''' + (datum.val_rs_un_c % 1000), 3, ''0'', ''left'') : datum.val_rs_un_c >= 1e3 ? floor(datum.val_rs_un_c / 1e3) + ''.'' + pad('''' + (datum.val_rs_un_c % 1000), 3, ''0'', ''left'') : '''' + datum.val_rs_un_c)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"val_rs\",\n          \"expr\": \"abs(datum.Val) >= 1e6 ? ''R$ '' + datum.val_rs_mi + '' mi'' : abs(datum.Val) >= 1e3 ? ''R$ '' + datum.val_rs_mil + '' mil'' : ''R$ '' + datum.val_rs_un\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"pctv\",\n          \"expr\": \"isValid(datum.Pct) ? datum.Pct : 0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"pct_t\",\n          \"expr\": \"datum.pctv > 0 && datum.pctv < 0.005 ? ''<1%'' : round(datum.pctv * 100) + ''%''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"tt\",\n          \"expr\": \"{''Grupo'': datum.AreaNome, ''Valor executado'': datum.val_rs, ''% do consumo do mês'': datum.pct_t}\"\n        }\n      ]\n    },\n    {\n      \"name\": \"linhas\",\n      \"source\": [\n        \"topo\",\n        \"extras\",\n        \"demais\"\n      ],\n      \"transform\": [\n        {\n          \"type\": \"formula\",\n          \"as\": \"sel\",\n          \"expr\": \"datum.FlagN == 1\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"suave\",\n          \"expr\": \"datum.agreg || (algumSel && !datum.sel)\"\n        }\n      ]\n    },\n    {\n      \"name\": \"escala\",\n      \"source\": \"linhas\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.temVal && isValid(datum.Val)\"\n        },\n        {\n          \"type\": \"aggregate\",\n          \"ops\": [\n            \"max\"\n          ],\n          \"fields\": [\n            \"Val\"\n          ],\n          \"as\": [\n            \"maxV\"\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"tituloBase\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"isValid(datum.Titulo)\"\n        },\n        {\n          \"type\": \"aggregate\",\n          \"groupby\": [\n            \"Titulo\",\n            \"Rot\"\n          ],\n          \"ops\": [\n            \"count\"\n          ],\n          \"fields\": [\n            null\n          ],\n          \"as\": [\n            \"n\"\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"tituloCh\",\n      \"source\": \"tituloBase\",\n      \"transform\": [\n        {\n          \"type\": \"formula\",\n          \"as\": \"cs\",\n          \"expr\": \"split(datum.Titulo, '''')\"\n        },\n        {\n          \"type\": \"flatten\",\n          \"fields\": [\n            \"cs\"\n          ],\n          \"as\": [\n            \"c\"\n          ]\n        },\n        {\n          \"type\": \"lookup\",\n          \"from\": \"larg\",\n          \"key\": \"ch\",\n          \"fields\": [\n            \"c\"\n          ],\n          \"values\": [\n            \"w\"\n          ],\n          \"as\": [\n            \"wc\"\n          ],\n          \"default\": 600\n        },\n        {\n          \"type\": \"aggregate\",\n          \"ops\": [\n            \"sum\"\n          ],\n          \"fields\": [\n            \"wc\"\n          ],\n          \"as\": [\n            \"soma\"\n          ]\n        }\n      ]\n    }\n  ],\n  \"marks\": [\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"tituloBase\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 16\n          },\n          \"y\": {\n            \"value\": 30\n          },\n          \"text\": {\n            \"field\": \"Titulo\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 20\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"value\": \"#163247\"\n          },\n          \"align\": {\n            \"value\": \"left\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"limit\": {\n            \"signal\": \"width - 32\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"tituloBase\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"xSub\"\n          },\n          \"y\": {\n            \"value\": 30\n          },\n          \"text\": {\n            \"signal\": \"xSub + 70 < width - 16 ? ''% do mês'' : ''''\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fontWeight\": {\n            \"value\": \"normal\"\n          },\n          \"fill\": {\n            \"value\": \"#566978\"\n          },\n          \"align\": {\n            \"value\": \"left\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"name\": \"linha\",\n      \"from\": {\n        \"data\": \"linhas\"\n      },\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 16\n          },\n          \"width\": {\n            \"signal\": \"width - 32\"\n          },\n          \"y\": {\n            \"signal\": \"(36 + (datum.k - 1) * rowH)\"\n          },\n          \"height\": {\n            \"signal\": \"rowH\"\n          },\n          \"cornerRadius\": {\n            \"value\": 3\n          },\n          \"fill\": {\n            \"signal\": \"datum.sel ? ''#E6EEF6'' : ''#FFFFFF''\"\n          },\n          \"fillOpacity\": {\n            \"signal\": \"datum.sel ? 1 : 0\"\n          },\n          \"cursor\": {\n            \"value\": \"default\"\n          },\n          \"tooltip\": {\n            \"signal\": \"datum.tt\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"linhas\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 20\n          },\n          \"y\": {\n            \"signal\": \"(36 + (datum.k - 1) * rowH) + rowH / 2 + 5\"\n          },\n          \"text\": {\n            \"field\": \"AreaNome\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fontWeight\": {\n            \"signal\": \"datum.sel ? ''bold'' : ''normal''\"\n          },\n          \"fill\": {\n            \"signal\": \"datum.agreg ? ''#566978'' : ''#163247''\"\n          },\n          \"align\": {\n            \"value\": \"left\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"limit\": {\n            \"value\": 150\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"from\": {\n        \"data\": \"linhas\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"xTrilho\"\n          },\n          \"height\": {\n            \"value\": 14\n          },\n          \"y\": {\n            \"signal\": \"(36 + (datum.k - 1) * rowH) + (rowH - 14) / 2\"\n          },\n          \"width\": {\n            \"signal\": \"datum.semFech ? 0 : max(0, datum.Val / maxV * wTrilho * (1 - pow(1 - clamp((entrada - 150 - (datum.k - 1) * 50) / 450, 0, 1), 3)))\"\n          },\n          \"cornerRadius\": {\n            \"value\": 2\n          },\n          \"fill\": {\n            \"signal\": \"datum.suave ? ''#6791C0'' : ''#0057A5''\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"linhas\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"width - 20 - 40 - 8\"\n          },\n          \"y\": {\n            \"signal\": \"(36 + (datum.k - 1) * rowH) + rowH / 2 + 5\"\n          },\n          \"text\": {\n            \"signal\": \"datum.semFech ? '''' : datum.val_rs\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fontWeight\": {\n            \"signal\": \"datum.sel ? ''bold'' : ''normal''\"\n          },\n          \"fill\": {\n            \"signal\": \"datum.agreg ? ''#566978'' : ''#163247''\"\n          },\n          \"align\": {\n            \"value\": \"right\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"opacity\": {\n            \"signal\": \"(1 - pow(1 - clamp((entrada - 150 - (datum.k - 1) * 50) / 450, 0, 1), 3))\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"linhas\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"width - 20\"\n          },\n          \"y\": {\n            \"signal\": \"(36 + (datum.k - 1) * rowH) + rowH / 2 + 5\"\n          },\n          \"text\": {\n            \"signal\": \"datum.semFech ? ''sem fechamento em '' + datum.Rot : datum.pct_t\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fontWeight\": {\n            \"signal\": \"datum.sel && !datum.semFech ? ''bold'' : ''normal''\"\n          },\n          \"fill\": {\n            \"signal\": \"datum.semFech || datum.agreg ? ''#566978'' : ''#163247''\"\n          },\n          \"align\": {\n            \"value\": \"right\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"opacity\": {\n            \"signal\": \"(1 - pow(1 - clamp((entrada - 150 - (datum.k - 1) * 50) / 450, 0, 1), 3))\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"tituloBase\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 20\n          },\n          \"y\": {\n            \"value\": 64\n          },\n          \"text\": {\n            \"signal\": \"vazio && length(data(''extras'')) == 0 ? ''Nenhum fechamento em '' + datum.Rot + '' com estes filtros.'' : ''''\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 16\n          },\n          \"fontWeight\": {\n            \"value\": \"normal\"\n          },\n          \"fill\": {\n            \"value\": \"#566978\"\n          },\n          \"align\": {\n            \"value\": \"left\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"limit\": {\n            \"signal\": \"width - 40\"\n          }\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"autosize\": {\n    \"type\": \"none\"\n  }\n}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'advanced'"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "230D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "538D"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"Area\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Val\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Pct\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Rank\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Flag\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Titulo\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Rot\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"Fech\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"M2\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E3EBF0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Barras do consumo por área no mês de referência, as 8 maiores mais demais áreas, com valor e porcentagem do mês; a área escolhida no filtro de área aparece destacada'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

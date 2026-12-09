@@ -1,0 +1,149 @@
+table Ferias
+	lineageTag: 3213c30f-cad9-43a4-882f-ef336da62e6e
+
+	column Nome
+		dataType: string
+		lineageTag: 82a4232d-5894-4003-9af6-365b6f38e78b
+		summarizeBy: none
+		sourceColumn: Nome
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cargo
+		dataType: string
+		lineageTag: e0d93c29-b9e4-4920-97d9-bd82b2a9e421
+		summarizeBy: none
+		sourceColumn: Cargo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Centro operacional'
+		dataType: string
+		lineageTag: 636df61b-6e7f-4ad0-92c0-766d874a9148
+		summarizeBy: none
+		sourceColumn: Centro operacional
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 6431eef2-6ee4-4118-80c7-283866237672
+		summarizeBy: none
+		sourceColumn: Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cenário
+		dataType: string
+		lineageTag: eca0e606-809f-433d-b57f-71851cedba52
+		summarizeBy: none
+		sourceColumn: Cenário
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Início
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7d50e8e2-5176-4eda-a33d-68bcc8467ba6
+		summarizeBy: none
+		sourceColumn: Início
+
+		variation Variation
+			isDefault
+			relationship: d37b2e1d-0471-4278-8b92-e01d81a33062
+			defaultHierarchy: LocalDateTable_fc45c364-6169-416e-8117-6a7f82d2aa8f.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Dias
+		dataType: int64
+		formatString: 0
+		lineageTag: 419ea97e-6df8-4fc3-ba16-a0a3418ac2cd
+		summarizeBy: sum
+		sourceColumn: Dias
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fim
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ebfa9205-0cc2-4425-945a-08baf303f17f
+		summarizeBy: none
+		sourceColumn: Fim
+
+		variation Variation
+			isDefault
+			relationship: 71889efd-130a-49ba-8976-a97cadab73f0
+			defaultHierarchy: LocalDateTable_f1391616-d697-4c01-9b80-3dce306c82de.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Rotulo = ```
+			
+			 
+			VAR vDataInicio = DAY(Ferias[Início])&"/"&FORMAT(Ferias[Início], "mmm")
+			VAR vDataFim = DAY(Ferias[Fim])&"/"&FORMAT(Ferias[Fim], "mmm")
+			 
+			return vDataInicio & " - " & vDataFim
+			 
+			```
+		lineageTag: c35a779e-024a-4c18-99bb-78aa8cf3ff4c
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status 2' =
+			if(
+			    TODAY()>Ferias[Fim] && Ferias[Status] <> "Marcar", "Concluido", "Pendente"
+			)
+		lineageTag: e172d72d-0cfa-4f11-a7e3-e0ef45f7a755
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ferias = m
+		mode: import
+		queryGroup: 'GerenciamentoRotina [Pessoas]'
+		source =
+				let
+				    Fonte = SharePoint.Contents("https://contoso.sharepoint.com/teams/TIMEPLAN/", [ApiVersion = 15]),
+				    Pasta = List.Accumulate({"Shared Documents", "PC&S REF", "02. Planejamento", "DMS", "Construção - Painel de Gestão", "1º Fase", "Base de Dados", "CONTROLE DE FERIAS"}, Fonte, (t, s) => t{[Name = s]}[Content]),
+				    #"Linhas Filtradas" = Table.SelectRows(Pasta, each Text.Contains([Name], "Controle de férias PC&S " & Text.From(AnoAnalise)) and Value.Is([Content], type binary)),
+				    #"Arquivos Ordenados" = Table.Sort(#"Linhas Filtradas", {{"Date modified", Order.Descending}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Arquivos Ordenados", "Conteudo", each Excel.Workbook([Content])),
+				    #"Conteudo Expandido" = Table.ExpandTableColumn(#"Personalização Adicionada", "Conteudo", {"Data", "Item"}, {"Data", "Item"}),
+				    #"Linhas Filtradas2" = Table.SelectRows(#"Conteudo Expandido", each ([Item] = "Férias")),
+				    Data = #"Linhas Filtradas2"{0}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Nome", type text}, {"Cargo", type text}, {"Centro operacional", type text}, {"Status", type text}, {"Cenário", type text}, {"Início", type date}, {"Dias", Int64.Type}, {"Fim", type date}}),
+				    #"Erros Substituídos" = Table.ReplaceErrorValues(#"Tipo Alterado", {{"Início", null}, {"Dias", null}, {"Fim", null}}),
+				    #"Colocar Cada Palavra Em Maiúscula" = Table.TransformColumns(#"Erros Substituídos",{{"Nome", Text.Proper, type text}})
+				in
+				    #"Colocar Cada Palavra Em Maiúscula"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

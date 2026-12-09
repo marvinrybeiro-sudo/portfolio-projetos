@@ -1,0 +1,7 @@
+/* Frentes sem dados (TT, HJ, SOI): só o específico (tokens em ../_comum/estilo.css) */
+.corpo-fr { flex: 1; display: flex; gap: 12px; min-height: 0; }
+#b-principal { flex: 1; }
+.coluna-dir { width: 560px; display: flex; flex-direction: column; gap: 12px; flex: none; }
+#b-segundo { flex: 1.2; }
+#b-termos { flex: 1; }
+.cartao .vazio-num { font-size: 20px; font-weight: bold; color: var(--text-secondary); margin-top: 10px; }

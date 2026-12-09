@@ -1,0 +1,97 @@
+/// Cadastro mestre de pessoas (config/Pessoas.xlsx, base Organograma — D-6). Grão: 1 pessoa (chave = e-mail em minúsculas). Inclui quem não participa da rotina (ParticipaRotina = Não), que não tem registros nem metas.
+table dPessoa
+	lineageTag: c05dd2f0-2226-4717-82b2-bb88ea734a3f
+
+	/// E-mail em minúsculas e aparado: liga registros, metas, justificativas e fotos.
+	column ChavePessoa
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: b8cb4618-3e81-447c-a1a6-9e8aa3bb85e5
+		summarizeBy: none
+		sourceColumn: ChavePessoa
+
+		annotation SummarizationSetBy = User
+
+	/// Nome como no cadastro.
+	column Nome
+		dataType: string
+		lineageTag: 0b69bfaa-95ab-4ca4-90a9-9a646fff85a0
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = User
+
+	/// Matrícula (liga Notificação/PARE, Treinamento e Férias).
+	column Matricula
+		dataType: string
+		lineageTag: 028574c2-223d-4599-8b33-c36875d3875a
+		summarizeBy: none
+		sourceColumn: Matricula
+
+		annotation SummarizationSetBy = User
+
+	column Area
+		dataType: string
+		lineageTag: ba8c7ef6-460d-43ac-bd81-3c8e85186eaf
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = User
+
+	/// Função que define o público da meta (Coordenador, Planejador, Analista).
+	column Funcao
+		dataType: string
+		lineageTag: fa0043fc-703f-4286-8902-c7083b0e0e20
+		summarizeBy: none
+		sourceColumn: Funcao
+
+		annotation SummarizationSetBy = User
+
+	column Empresa
+		dataType: string
+		lineageTag: 0b29e0d9-e555-4fda-bd63-09a5a229ef24
+		summarizeBy: none
+		sourceColumn: Empresa
+
+		annotation SummarizationSetBy = User
+
+	/// Sim/Não: só quem participa tem metas e registros (D-6).
+	column ParticipaRotina
+		dataType: string
+		lineageTag: dfd85ef4-446b-4ab1-82d4-393abacbb736
+		summarizeBy: none
+		sourceColumn: ParticipaRotina
+
+		annotation SummarizationSetBy = User
+
+	column DataEntrada
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b8a09353-6012-43e8-8b65-433d01c000b0
+		summarizeBy: none
+		sourceColumn: DataEntrada
+
+		annotation SummarizationSetBy = User
+
+	column DataSaida
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ae9b10c8-8367-46cd-847a-9fe7763a40dd
+		summarizeBy: none
+		sourceColumn: DataSaida
+
+		annotation SummarizationSetBy = User
+
+	partition dPessoa = m
+		mode: import
+		queryGroup: Modelo
+		source =
+				let
+				    Fonte = stgPessoas,
+				    Texto = Table.TransformColumns(Fonte, {{"ParticipaRotina", each if _ then "Sim" else "Não", type text}}),
+				    Final = Table.TransformColumnTypes(Table.SelectColumns(Texto, {"ChavePessoa", "Nome", "Matricula", "Area", "Funcao", "Empresa", "ParticipaRotina", "DataEntrada", "DataSaida"}), {{"ChavePessoa", type text}, {"Nome", type text}, {"Matricula", type text}, {"Area", type text}, {"Funcao", type text}, {"Empresa", type text}, {"ParticipaRotina", type text}, {"DataEntrada", type date}, {"DataSaida", type date}})
+				in
+				    Final
+
+	annotation PBI_ResultType = Table

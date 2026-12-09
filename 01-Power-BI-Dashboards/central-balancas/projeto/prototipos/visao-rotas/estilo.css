@@ -1,0 +1,81 @@
+/* Tokens do design system EMPRESAX (templates/design-system-empresax.md). Nenhuma outra cor na página. */
+:root {
+  --azul: #0057A5;
+  --azul-hover: #004A8C;
+  --descritor: #135B93;
+  --surface-page: #F3F7F9;
+  --surface-card: #FFFFFF;
+  --surface-bloco: #E6EFF8;
+  --text-primary: #163247;
+  --text-title: #123E60;
+  --text-secondary: #566978;
+  --border-subtle: #E3EBF0;
+  --border-azul: #C5D8EA;
+  --campo: #C9D5DD;
+  --fonte: Arial, Helvetica, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #DDE5EB; font-family: var(--fonte); color: var(--text-primary); }
+
+/* ---------- barra do protótipo (fora da página do Power BI) ---------- */
+.barra-prototipo { display: flex; flex-direction: column; gap: 6px; padding: 8px 16px; font-size: 14px;
+  background: var(--surface-card); border-bottom: 1px solid var(--border-subtle); }
+.barra-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
+.meta { color: var(--text-secondary); }
+.grupo { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.grupo .rot { color: var(--text-secondary); margin-right: 4px; }
+.grupo button { font: bold 14px var(--fonte); color: var(--azul); background: var(--surface-card); cursor: pointer;
+  border: 1px solid var(--border-azul); border-radius: 4px; padding: 5px 10px; }
+.grupo button:hover { background: var(--surface-bloco); border-color: var(--azul); }
+.grupo button[aria-pressed="true"] { background: var(--azul); border-color: var(--azul); color: #FFFFFF; }
+.ir-rodape { color: var(--azul); font-weight: bold; margin-left: auto; }
+.nota-exemplo { min-height: 18px; color: var(--text-primary); }
+
+/* ---------- palco 1600 x 900, ajustado à janela ---------- */
+.palco-externo { position: relative; overflow: hidden; margin: 8px auto; }
+.palco { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; overflow: hidden;
+  background: var(--surface-page) url("img/fundo-visao.png") 0 0 / 1600px 900px no-repeat; transform-origin: 0 0; box-shadow: 0 2px 10px rgba(22, 50, 71, 0.15); }
+.v { position: absolute; }
+
+.assinatura img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.traco { background: var(--border-azul); }
+.descritor { display: flex; flex-direction: column; justify-content: center; color: var(--descritor);
+  font-weight: bold; font-size: 20px; line-height: 24px; white-space: nowrap; }
+.nome-pagina { display: flex; align-items: center; color: var(--text-title); font-weight: bold; font-size: 20px; white-space: nowrap; }
+
+.seg { padding: 2px 4px; }
+.seg .t { display: block; font-size: 14px; color: var(--text-secondary); line-height: 18px; white-space: nowrap; overflow: hidden; }
+.seg .c { display: block; width: 100%; margin-top: 6px; height: 30px; border: 1px solid var(--campo); border-radius: 0; background: #FFFFFF;
+  padding: 0 8px; font: 16px var(--fonte); color: var(--text-primary); }
+.seg .c.falso { display: flex; align-items: center; justify-content: space-between; }
+.seg .c.falso::after { content: "⌄"; color: var(--text-secondary); font-size: 14px; }
+.seg input.c::placeholder { color: var(--text-secondary); font-size: 14px; opacity: 1; }
+
+.botao-contorno { font: bold 16px var(--fonte); background: var(--surface-card); color: var(--azul);
+  border: 1px solid var(--azul); border-radius: 4px; cursor: pointer; }
+.botao-contorno:hover { background: var(--surface-bloco); }
+
+.cartao-branco { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 6px; overflow: hidden; }
+.bloco-azul { background: var(--surface-bloco); border: 1px solid var(--border-azul); border-radius: 10px; }
+.bloco-azul .b1 { margin: 10px 12px 0; font-weight: bold; font-size: 16px; color: var(--azul); }
+.bloco-azul .b2 { margin: 4px 12px 0; font-size: 14px; color: var(--text-secondary); }
+
+/* ---------- dica (no Power BI, a dica do próprio relatório) ---------- */
+.dica { position: fixed; z-index: 20; max-width: 460px; padding: 8px 10px; background: var(--text-primary); color: #FFFFFF;
+  font-size: 14px; line-height: 1.35; border-radius: 4px; pointer-events: none; box-shadow: 0 2px 8px rgba(22, 50, 71, 0.3); }
+.dica table { border-collapse: collapse; }
+.dica td { padding: 1px 0; vertical-align: top; }
+.dica td:first-child { padding-right: 12px; white-space: nowrap; font-weight: bold; }
+
+/* ---------- rodapé do protótipo ---------- */
+.rodape { max-width: 1400px; margin: 0 auto 32px; padding: 0 16px; font-size: 14px; line-height: 1.5; }
+.rodape section { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 12px 20px; margin-top: 12px; }
+.rodape h2 { font-size: 20px; color: var(--text-title); margin: 8px 0; }
+.rodape table { border-collapse: collapse; width: 100%; }
+.rodape th, .rodape td { text-align: left; vertical-align: top; padding: 6px 10px; border: 1px solid var(--border-subtle); }
+.rodape th { background: var(--surface-bloco); color: var(--text-title); }
+.rodape code { font-size: 14px; }
+
+/* Só no protótipo: marca as linhas novas da dica (no Power BI a dica não tem destaque). */
+.dica tr.novo td:first-child { box-shadow: inset 3px 0 #C5D8EA; padding-left: 8px; }

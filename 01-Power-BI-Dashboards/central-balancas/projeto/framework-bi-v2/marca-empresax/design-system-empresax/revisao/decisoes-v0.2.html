@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decisões do design system EMPRESAX v0.2 — registro (decidido em 23/10/2026)</title>
+<meta name="description" content="Revisão visual das divergências entre o manual EMPRESAX e o design system v0.2 e das propostas novas: variações lado a lado para escolher.">
+<style>
+/* Página de revisão — segue o design system EMPRESAX v0.2 (Arial, azul EMPRESAX, neutros K). Sem recurso externo. */
+:root{
+  --azul:#0057A5; --azul-hover:#004A8C; --azul10:#E6EEF6; --descritor:#135B93;
+  --preto:#221F1F; --k90:#403F41; --k80:#57585A; --k60:#808284; --k30:#BBBDBF; --k10:#E6E7E8; --k05:#F1F2F2;
+  --aviso-txt:#8A5A00; --aviso-fundo:#F5EBD9; --erro-txt:#B83740; --ok-txt:#17694F;
+  --fonte:Helvetica,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+  --raio:2px; --nav:248px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:15px;-webkit-text-size-adjust:100%;scroll-padding-top:16px;scroll-padding-bottom:96px}
+body{margin:0;font-family:var(--fonte);line-height:1.45;color:var(--preto);background:#fff;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+a{color:var(--azul)}
+img{display:block;max-width:100%}
+code{font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:.92em}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rotulo{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--azul)}
+.nota{font-size:13px;color:var(--k80)}
+:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+.pular{position:absolute;left:8px;top:-60px;background:var(--azul);color:#fff;padding:8px 12px;z-index:50;font-weight:700}
+.pular:focus{top:8px}
+
+/* ---------- topo ---------- */
+.topo{border-bottom:2px solid var(--azul);padding:24px 0 16px;margin-bottom:24px}
+.topo .marca{width:113px;margin-bottom:16px}
+.topo h1{font-size:28px;line-height:1.15;margin:6px 0 8px}
+.topo .lead{max-width:72ch;color:var(--k80);margin-bottom:16px}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;padding:0;margin:0 0 16px;list-style:none;counter-reset:p}
+.passos li{counter-increment:p;border:1px solid var(--k10);border-radius:var(--raio);padding:10px 12px 10px 44px;position:relative;font-size:14px}
+.passos li::before{content:counter(p);position:absolute;left:12px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--azul);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.progresso{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:700}
+progress{appearance:none;-webkit-appearance:none;width:min(320px,100%);height:10px;border:1px solid var(--k60);border-radius:var(--raio);background:var(--k05);overflow:hidden}
+progress::-webkit-progress-bar{background:var(--k05)}
+progress::-webkit-progress-value{background:var(--azul)}
+progress::-moz-progress-bar{background:var(--azul)}
+.legenda-topo{margin-top:12px}
+
+/* ---------- estrutura ---------- */
+.layout{max-width:1440px;margin:0 auto;padding:0 24px 120px}
+.indice{font-size:14px}
+.indice details{border:1px solid var(--k10);border-radius:var(--raio);padding:8px 12px;margin-bottom:24px}
+.indice summary{font-weight:700;cursor:pointer;min-height:24px}
+.indice h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--k80);margin:12px 0 4px}
+.indice ol{list-style:none;padding:0;margin:0}
+.indice a{display:flex;gap:8px;align-items:baseline;padding:4px 6px;margin-left:-6px;color:var(--preto);text-decoration:none;border-left:2px solid transparent;min-height:24px}
+.indice a:hover{color:var(--azul)}
+.indice a[aria-current="true"]{border-left-color:var(--azul);color:var(--azul);font-weight:700}
+.indice .n{color:var(--k80);min-width:1.6em;text-align:right}
+.indice .ok{margin-left:auto;font-size:12px;color:var(--ok-txt);font-weight:700;visibility:hidden}
+.indice a.feita .ok{visibility:visible}
+@media (min-width:1100px){
+  .layout{display:grid;grid-template-columns:var(--nav) minmax(0,1fr);gap:40px}
+  .indice{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:24px 0 120px}
+  .indice details{border:0;padding:0}
+  .indice summary{list-style:none;pointer-events:none}
+  .indice summary::-webkit-details-marker{display:none}
+}
+main{min-width:0}
+
+/* ---------- blocos ---------- */
+.parte{margin:40px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--k10)}
+.parte h2{font-size:22px}
+.parte p{color:var(--k80);max-width:75ch;margin-top:4px}
+.decisao{padding:32px 0;border-bottom:1px solid var(--k10);scroll-margin-top:12px}
+.dec-cab h2{font-size:22px;line-height:1.2;margin:4px 0 6px}
+.dec-cab .jogo{max-width:80ch}
+.dec-cab .origem-tag{display:inline-block;font-size:12px;font-weight:400;color:var(--k90);background:var(--k05);border:1px solid var(--k10);padding:0 6px;border-radius:var(--raio);margin-left:6px;vertical-align:3px;letter-spacing:0;text-transform:none}
+fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
+legend{padding:0}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,232px),1fr));gap:16px}
+.grade.largas{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.var{border:1px solid var(--k30);border-radius:var(--raio);padding:12px;display:flex;flex-direction:column;gap:10px;cursor:pointer;background:#fff;position:relative;min-width:0}
+.var:hover{border-color:var(--azul)}
+.var:has(input:checked){border:2px solid var(--azul);padding:11px;background:linear-gradient(var(--azul10),var(--azul10)) top/100% 44px no-repeat}
+.var:has(input:focus-visible){outline:2px solid var(--azul);outline-offset:3px}
+.var-cab{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.var-cab input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--azul);flex:none;cursor:pointer}
+.var-cab label{font-weight:700;cursor:pointer;flex:1 1 140px;min-height:24px}
+.var-cab label b{color:var(--azul);margin-right:4px}
+.selo-rec{font-size:12px;font-weight:700;color:#fff;background:var(--azul);padding:2px 8px;border-radius:var(--raio);white-space:nowrap}
+.var-info{font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:3px 8px}
+.var-info dt{color:var(--k80)}
+.var-info dd{min-width:0}
+.var-info .pro::before{content:"+ ";font-weight:700;color:var(--ok-txt)}
+.var-info .contra::before{content:"− ";font-weight:700;color:var(--erro-txt)}
+.cr{display:block}
+.cr b{font-weight:700}
+.cr .falha{color:var(--erro-txt);font-weight:700}
+.rec{margin-top:14px;padding:8px 12px;border-left:3px solid var(--azul);background:var(--k05);font-size:14px;max-width:90ch}
+.outra{margin-top:12px;display:flex;gap:8px 16px;flex-wrap:wrap;align-items:flex-start}
+.outra .r{display:flex;align-items:center;gap:6px;min-height:24px;font-weight:700}
+.outra input[type=radio]{width:20px;height:20px;margin:0;accent-color:var(--azul)}
+.outra .c{flex:1 1 280px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--k80)}
+textarea{font:14px/1.4 var(--fonte);color:var(--preto);border:1px solid var(--k60);border-radius:var(--raio);padding:6px 8px;width:100%;resize:vertical;min-height:38px}
+.compar{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch;margin-top:14px;font-size:13px}
+.compar figure{border:1px solid var(--k10);padding:8px;border-radius:var(--raio);flex:1 1 220px;min-width:0}
+.compar figcaption{margin-top:6px;color:var(--k80)}
+
+/* ---------- cenas (mini-cenas renderizadas) ---------- */
+.cena{border:1px solid var(--k10);border-radius:var(--raio);overflow:hidden;background:#fff;font-size:13px;position:relative;cursor:default}
+.cena-rot{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--k80);font-weight:700;margin-bottom:2px}
+
+/* 1 cor do texto */
+.kpi-mini{padding:12px;border-top:3px solid var(--azul)}
+.kpi-mini .k-rot{font-weight:700;font-size:14px;color:var(--t1)}
+.kpi-mini .k-val{font-size:36px;font-weight:700;line-height:1.05;color:var(--t1)}
+.kpi-mini .k-val small{font-size:14px;font-weight:400;color:var(--t2)}
+.kpi-mini .k-sec{font-size:13px;color:var(--t2);margin-top:2px}
+.kpi-mini .k-corpo{font-size:14px;color:var(--t1);margin-top:8px}
+.dupla{display:grid;grid-template-columns:1fr 1fr}
+.dupla > div + div{border-left:1px dashed var(--k30)}
+.dupla .kpi-mini .k-val{font-size:28px}
+
+/* 2 fundo */
+.c-pag{background:var(--pag);padding:10px;display:flex;flex-direction:column;gap:8px}
+.p-cab{display:flex;align-items:center;gap:8px;font-size:11px}
+.p-cab img{width:44px}
+.p-cab .tr{width:1.5px;height:38px;background:var(--k30)}
+.p-cab .nm{color:var(--descritor);font-weight:700;line-height:1.15}
+.p-cab .meta{margin-left:auto;color:var(--k80);text-align:right}
+.p-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.p-card{background:#fff;border:1px solid var(--k10);border-radius:4px;padding:6px 8px;color:var(--preto)}
+.p-card b{display:block;font-size:20px;line-height:1}
+.p-card span{font-size:11px;color:var(--k80)}
+.p-barras{display:grid;grid-template-columns:auto 1fr;gap:3px 6px;align-items:center;font-size:11px;margin-top:4px}
+.p-barras i{display:block;height:9px;background:var(--azul)}
+
+/* 3 azul */
+.colado{display:flex;height:72px;border:1px solid var(--k10);max-width:520px}
+.colado div{flex:1;display:flex;align-items:flex-end;padding:6px 8px;color:#fff;font-weight:700;font-size:13px}
+.c-azul{padding:12px;display:flex;flex-direction:column;gap:10px}
+.c-azul .btn{align-self:flex-start;background:var(--az);color:#fff;font-weight:700;padding:7px 14px;border-radius:4px;font-size:13px}
+.c-azul .lnk{color:var(--az);text-decoration:underline;font-size:14px}
+.c-azul .fil{border-bottom:2px solid var(--az);font-weight:700;font-size:15px;padding-bottom:4px}
+.c-azul .bars{display:flex;align-items:flex-end;gap:6px;height:44px}
+.c-azul .bars i{flex:1;background:var(--az)}
+
+/* 4 fonte */
+.c-fonte{padding:12px}
+.c-fonte .f-t{font-weight:700;font-size:20px;line-height:1.15}
+.c-fonte .f-n{font-weight:700;font-size:30px;line-height:1.1;margin:4px 0}
+.c-fonte .f-p{font-size:14px}
+.c-fonte .meios{margin-top:8px;font-size:12px;display:grid;grid-template-columns:auto 1fr;gap:2px 8px}
+.c-fonte .meios dt{color:var(--k80)}
+
+/* 5 arquivo */
+.zoom{height:210px;overflow:hidden;position:relative;background:#fff}
+.zoom img,.zoom canvas{position:absolute;width:1600px;max-width:none;height:auto;left:calc(50% - 318px);top:-720px}
+.zoom-rot{position:absolute;right:6px;bottom:6px;background:#fff;border:1px solid var(--k10);font-size:11px;padding:1px 6px;color:var(--k80)}
+
+/* 6-8 cabeçalho com assinatura */
+.comp{display:flex;align-items:center;padding:14px 12px;min-height:150px}
+.comp img{width:var(--lw,113px);flex:none}
+.comp .tr{flex:none;width:var(--tw,2px);height:calc(var(--lw,113px) / 1.482 * var(--th,1.3));background:var(--tc,#BBBDBF);margin:0 calc(var(--lw,113px) * .0834)}
+.comp .nm{color:var(--descritor);font-weight:700;font-size:20px;line-height:1.2}
+.comp .nm-b1{display:block;color:#0058A6;font-weight:700;font-size:16px;letter-spacing:.02em}
+.comp .nm-b2{display:block;color:#123E60;font-weight:700;font-size:20px;line-height:1.2}
+.sub-fora{padding:0 12px 12px;color:var(--k80);font-size:14px}
+.regua{margin:0 12px 12px;font-size:11px;color:var(--k80)}
+.regua i{display:block;width:113px;height:6px;border:1px solid var(--k60);border-top:0;margin-bottom:2px}
+
+/* 9 parceiras */
+.amostras{display:flex;flex-wrap:wrap;gap:6px;padding:12px}
+.amostras div{width:62px;font-size:10px;line-height:1.2;color:var(--k80)}
+.amostras span{display:block;height:30px;border:1px solid var(--k10);margin-bottom:3px}
+.amostras .so-logo span{background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.55) 6px 9px)}
+.par-cores{display:grid;grid-template-columns:auto 34px 34px 1fr;gap:4px 8px;align-items:center;font-size:13px}
+.par-cores span.s{height:22px;border:1px solid var(--k10)}
+
+/* 10 vedações */
+.c-doc{padding:12px;font-size:13px}
+.c-doc h4{margin:0 0 6px;font-size:14px}
+.c-doc ul{margin:0;padding-left:16px}
+.c-doc li+li{margin-top:3px}
+.c-doc .pg{font-size:11px;font-weight:700;color:var(--azul);border:1px solid currentColor;padding:0 4px;border-radius:2px;white-space:nowrap}
+.c-doc .pg.inf{color:var(--k90);border-color:var(--k30);font-weight:400}
+
+/* 11 paleta */
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}
+.leg span{display:inline-flex;align-items:center;gap:4px}
+.leg i{width:12px;height:12px;display:inline-block}
+.cvd{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cvd figure{border:1px solid var(--k10);padding:6px;border-radius:var(--raio)}
+.cvd figcaption{font-size:12px;line-height:1.3;margin-top:2px}
+.cvd svg{width:100%;height:auto;display:block}
+.de-ruim{color:var(--erro-txt);font-weight:700}
+.de-aten{color:var(--aviso-txt);font-weight:700}
+.de-bom{color:var(--ok-txt);font-weight:700}
+
+/* 12 campo */
+.c-form{padding:12px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.c-form .lb{font-weight:700;font-size:13px;margin-bottom:3px}
+.c-form .in{border:1px solid var(--inp);border-radius:4px;height:34px;display:flex;align-items:center;padding:0 10px;font-size:14px;background:#fff}
+.c-form .in.ph{color:var(--k80)}
+.c-form .aj{color:var(--k80);font-size:12px;margin-top:3px}
+.c-form .ck{display:flex;align-items:center;gap:8px}
+.c-form .ck i{width:18px;height:18px;border:1px solid var(--inp);border-radius:3px;display:inline-block;background:#fff}
+
+/* 13 capa de slide (unidades do slide: 13,333 pol = 100cqw; 1 pt = 0,10417cqw) */
+.slide{container-type:inline-size;aspect-ratio:16/9;position:relative;overflow:hidden;border:1px solid var(--k10);background:#fff}
+.slide > *{position:absolute;margin:0}
+.slide .lg{width:19.5cqw;aspect-ratio:1.482;left:3.75cqw;top:3.75cqw}
+.slide .lg.centro{left:40.25cqw;top:8.25cqw}
+.slide .lg img{position:absolute;width:100%;max-width:none;height:auto;left:0;top:0}
+.slide .lg.neg{overflow:hidden}
+.slide .lg.neg img{width:147.772%;left:-23.886%;top:-26.948%}
+.slide .lg.neg.transp img{filter:url(#alfa-negativa)}
+.slide .lg.neg.bruta{overflow:visible}
+.slide.mostrar-x .lg{outline:.3cqw dashed #D84A52;outline-offset:3.25cqw}
+.slide .sobre{left:3.75cqw;top:26.25cqw;font-size:1.25cqw;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.slide .tit{left:3.75cqw;top:29.6cqw;width:80cqw;font-size:4.17cqw;font-weight:700;line-height:1.05}
+.slide .stt{left:3.75cqw;top:40.9cqw;font-size:2.08cqw}
+.slide .aut{left:3.75cqw;top:47.25cqw;font-size:1.46cqw}
+.slide .rod{left:3.75cqw;bottom:2.2cqw;font-size:1.15cqw}
+.slide .obr{left:0;right:0;top:35cqw;text-align:center;font-size:4.17cqw;font-weight:700}
+.slide .faixa{left:0;right:0;top:22.5cqw;bottom:0;background:#0057A5}
+.slide .faixa-b{left:0;right:0;top:31cqw;bottom:0;background:#0057A5}
+.par-slides{display:grid;grid-template-columns:1fr .5fr;gap:6px;align-items:end;font-size:11px;color:var(--k80)}
+.hoje-kit{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.hoje-kit figure{width:min(100%,260px)}
+.hoje-kit img{border:1px solid var(--k10)}
+.hoje-kit figcaption{font-size:12px;color:var(--k80);margin-top:4px}
+.chave{display:inline-flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;min-height:24px}
+.chave input{width:18px;height:18px;accent-color:var(--azul)}
+
+/* 14 escala */
+.slide .s-t{left:3.75cqw;top:3.75cqw;width:72cqw;font-weight:700;line-height:1.1;color:var(--preto)}
+.slide .s-c{left:3.75cqw;top:15cqw;width:60cqw;color:var(--preto);padding-left:2.2cqw}
+.slide .s-c li{margin-top:.6em}
+.slide .s-tab{right:3.75cqw;top:15cqw;width:28cqw;border-top:.2cqw solid var(--preto);color:var(--preto)}
+.slide .s-tab div{display:flex;justify-content:space-between;border-bottom:.1cqw solid var(--k10);padding:.4em 0}
+.slide .s-n{left:3.75cqw;bottom:2.5cqw;color:var(--k80)}
+.slide .s-lg{right:3.75cqw;top:3cqw;width:9cqw}
+.a4{height:230px;overflow:hidden;padding:14px 16px;border-top:1px solid var(--k10);color:var(--preto)}
+.a4 .t1{font-weight:700;line-height:1.15;border-bottom:2pt solid var(--azul);padding-bottom:4px;margin-bottom:8px}
+.a4 .t2{font-weight:700;margin:6px 0 4px}
+.a4 p{line-height:1.45}
+.a4 .nt{color:var(--k80);margin-top:6px}
+.tam{font-size:12px;color:var(--k80);padding:6px 12px 0}
+
+/* 15 raio */
+.c-raio{padding:12px;background:#fff}
+.c-raio .card{border:1px solid var(--k10);border-radius:var(--r-lg);padding:12px}
+.c-raio .card-t{font-weight:700;font-size:14px}
+.c-raio .card-d{font-size:12px;color:var(--k80)}
+.c-raio .num{font-size:28px;font-weight:700;line-height:1.1;margin-top:6px}
+.c-raio .bdg{display:inline-block;font-size:12px;font-weight:700;color:#B83740;background:#F9E2E3;padding:1px 6px;border-radius:var(--r-sm)}
+.c-raio .in{margin-top:10px;border:1px solid var(--k60);border-radius:var(--r-md);height:32px;display:flex;align-items:center;padding:0 10px;color:var(--k80);font-size:13px}
+.c-raio .bts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.c-raio .bt{font-size:13px;font-weight:700;padding:7px 12px;border-radius:var(--r-md);border:1.5px solid var(--azul)}
+.c-raio .bt.p{background:var(--azul);color:#fff}
+.c-raio .bt.s{background:#fff;color:var(--azul)}
+
+/* 16 modo escuro */
+.c-modo{background:var(--bg);padding:10px}
+.c-modo .card{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:12px;color:var(--fg)}
+.c-modo .card-t{font-weight:700;font-size:14px}
+.c-modo .card-d{font-size:12px;color:var(--mfg)}
+.c-modo .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.c-modo .kpis b{display:block;font-size:22px;line-height:1.1}
+.c-modo .bdg{display:inline-block;font-size:11px;font-weight:700;padding:1px 5px;border-radius:2px;margin-top:3px}
+.c-modo .barra{display:flex;height:12px;margin-top:10px}
+.c-modo .bts{display:flex;gap:8px;margin-top:10px}
+.c-modo .bt{font-size:12px;font-weight:700;padding:6px 10px;border-radius:4px}
+.escopo{display:flex;flex-wrap:wrap;gap:4px;font-size:12px}
+.escopo span{border:1px solid var(--k30);border-radius:var(--raio);padding:1px 6px}
+.escopo .sim{border-color:var(--ok-txt);color:var(--ok-txt);font-weight:700}
+.escopo .nao{color:var(--k80);text-decoration:line-through}
+
+/* Comunicação */
+.perguntas{counter-reset:q;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.perguntas li{counter-increment:q;border:1px solid var(--k10);border-left:3px solid var(--azul);padding:10px 12px 10px 44px;position:relative;max-width:90ch}
+.perguntas li::before{content:counter(q);position:absolute;left:14px;top:10px;font-weight:700;color:var(--azul)}
+.perguntas .liga{font-size:13px;color:var(--k80);margin-top:2px}
+
+/* saída */
+.saida{padding:32px 0}
+.saida h2{font-size:22px;margin-bottom:8px}
+#saida{min-height:260px;font:13px/1.45 Consolas,"Cascadia Mono","Courier New",monospace}
+.botoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:var(--raio);font:700 14px/1 var(--fonte);cursor:pointer;border:1.5px solid var(--azul)}
+.btn-p{background:var(--azul);color:#fff}
+.btn-p:hover{background:var(--azul-hover);border-color:var(--azul-hover)}
+.btn-s{background:#fff;color:var(--azul)}
+.btn-s:hover{background:var(--azul10)}
+.btn-g{background:#fff;color:var(--k80);border-color:var(--k60)}
+.rodape{position:sticky;bottom:0;z-index:20;background:#fff;border-top:2px solid var(--azul);padding:8px 24px;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;box-shadow:0 -2px 6px rgba(34,31,31,.08)}
+.rodape .cont{font-weight:700;font-size:14px;margin-right:auto}
+.rodape .btn{min-height:32px;font-size:13px;padding:0 10px}
+#msg{font-size:13px;color:var(--ok-txt);font-weight:700;min-height:1em}
+@media (max-width:600px){
+  .layout{padding:0 14px 140px}
+  .topo h1{font-size:23px}
+  .rodape{padding:8px 12px}
+  .rodape .cont{width:100%}
+}
+@media print{.rodape,.indice,.pular{display:none}.layout{display:block}}
+
+/* registro: decidido em 23/10/2026, escolhas travadas */
+.decidido{border:2px solid var(--ok-txt);border-left-width:6px;background:#DCEFE9;color:var(--preto);padding:12px 16px;margin:0 0 24px;max-width:90ch;font-size:15px}
+.decidido strong{color:var(--ok-txt)}
+.travado .var{cursor:default}
+.travado .var:hover{border-color:var(--k30)}
+.travado .var:has(input:checked):hover{border-color:var(--azul)}
+.travado .var:not(:has(input:checked)){opacity:.72}
+.travado input[type=radio],.travado .var-cab label{cursor:default}
+.selo-esc{font-size:12px;font-weight:700;color:#fff;background:var(--ok-txt);padding:2px 8px;border-radius:var(--raio);white-space:nowrap}
+.travado textarea[readonly]{background:var(--k05);color:var(--preto)}
+[hidden]{display:none!important}
+.travado .passos{display:none}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para as decisões</a>
+
+<!-- Filtro que deixa transparente o campo preto da assinatura negativa: alfa = luminância acima da do fundo,
+     a mesma regra de negativa_transparente() em kit/gerar_kit.py (fundo L = 32/255). O desenho não muda. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="alfa-negativa" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.34191 0.67123 0.13036 0 -0.14350"/>
+  </filter>
+</svg>
+
+<div class="layout">
+<nav class="indice" aria-label="Índice das decisões">
+  <details id="indice-det" open>
+    <summary>Índice</summary>
+    <h2>A · Manual × v0.2</h2>
+    <ol id="ind-a"></ol>
+    <h2>B · Propostas novas</h2>
+    <ol id="ind-b"></ol>
+    <h2>C · Fora do nosso alcance</h2>
+    <ol><li><a href="#comunicacao"><span class="n">C</span><span>Depende da Comunicação</span></a></li>
+        <li><a href="#suas-escolhas"><span class="n">→</span><span>Suas escolhas</span></a></li></ol>
+  </details>
+</nav>
+
+<main id="conteudo" class="travado">
+<div class="decidido" role="note"><strong>Decidido em 23/10/2026 — aplicado na v0.3.</strong> Esta página fica como registro histórico das variações comparadas. As escolhas do usuário estão marcadas com o selo “Escolhida” e travadas (só leitura). O resultado está no <a href="../index.html#dashboards">design system, seção 11</a>.</div>
+<header class="topo">
+  <img class="marca" src="../img/empresax-assinatura-cor.svg" alt="Assinatura EMPRESAX (EmpresaX, Parceira-A, Parceira-B)">
+  <p class="rotulo">Design system EMPRESAX · versão 0.2 · revisão de 23/10/2026 · registro</p>
+  <h1>Decisões para fechar a v0.2</h1>
+  <p class="lead">Cada bloco mostra a mesma cena pequena com cada opção aplicada. Os números de contraste (WCAG 2.2) e de distância de cor (ΔE2000, inclusive com daltonismo) são calculados nesta página a partir dos HEX. As escolhas feitas em 23/10/2026 estão marcadas; as cenas mostram os valores da v0.2 que foram comparados.</p>
+  <ol class="passos">
+    <li><strong>Compare</strong> as variações de cada bloco. Só a opção muda; o resto da cena é igual.</li>
+    <li><strong>Marque uma</strong> (clique no cartão ou use as setas). Se nenhuma servir, marque “Outra” e escreva.</li>
+    <li><strong>Copie</strong> as escolhas no fim da página (ou na barra de baixo) e cole no chat. Depois aplicamos.</li>
+  </ol>
+  <div class="progresso" aria-live="polite"><span id="prog-txt">0 de 16 decididas</span><progress id="prog" max="16" value="0" aria-label="Decisões tomadas"></progress></div>
+  <p class="nota legenda-topo">Dados das cenas: Central de Balanças, referência 22/10/2026 (60 balanças: 12 vencidas, 4 até 30 dias, 44 em dia; por diretoria 27 · 21 · 8 · 4). Onde estiver escrito <em>ilustrativo</em>, os números são fictícios.</p>
+</header>
+
+<!-- ======================================================= PARTE A -->
+<div class="parte" id="parte-a">
+  <h2>A · Divergências entre o manual e a v0.2</h2>
+  <p>Os itens da seção 11 do <code>index.html</code>, em ordem de impacto (quanto muda e em quantos arquivos). A aprovação do nome da área (divergência 7) não é escolha nossa: está em “Depende da Comunicação”.</p>
+</div>
+
+<!-- 1 COR DO TEXTO -->
+<section class="decisao" id="d1" data-titulo="Cor do texto" data-rec="A" aria-labelledby="d1-t">
+  <header class="dec-cab">
+    <p class="rotulo">Decisão 1 <span class="origem-tag">divergência 3 · manual pp. 1, 3, 16</span></p>
+    <h2 id="d1-t">Cor do texto</h2>
+    <p class="jogo">Todo texto de todo arquivo usa essa cor. O manual usa preto e cinzas K; o dashboard usa um azul-escuro. Ter dois “pretos” faz o kit e o dashboard parecerem de famílias diferentes.</p>
+  </header>
+  <fieldset><legend class="sr">Escolha para a decisão 1</legend>
+  <div class="grade">
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d1" id="d1-A" value="A" data-rot="preto #221F1F + cinza K80 #57585A em todos os meios"><label for="d1-A"><b>A</b>Preto + cinza K80</label><span class="selo-rec">Recomendada</span></div>
+      <div class="cena" aria-hidden="true"><div class="kpi-mini" style="--t1:#221F1F;--t2:#57585A"><p class="k-rot">Vencidas</p><p class="k-val">12 <small>de 60 balanças</small></p><p class="k-sec">20% · referência 22/10/2026</p><p class="k-corpo">Fonte: planilha de controle.</p></div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Manual pp. 1, 3, 16 · tokens v0.2</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#221F1F" data-bg="#FFFFFF" data-min="4.5" data-rot="texto"></span><span class="cr" data-fg="#57585A" data-bg="#FFFFFF" data-min="4.5" data-rot="secundário"></span></dd>
+        <dt>Prós</dt><dd class="pro">Fiel ao manual; um só texto em Office, PDF, web e Power BI.</dd>
+        <dt>Contras</dt><dd class="contra">Muda o dashboard (troca de 2 tokens e regerar).</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d1" id="d1-B" value="B" data-rot="azul-escuro #163247 + #566978 em todos os meios"><label for="d1-B"><b>B</b>Azul-escuro do dashboard</label></div>
+      <div class="cena" aria-hidden="true"><div class="kpi-mini" style="--t1:#163247;--t2:#566978"><p class="k-rot">Vencidas</p><p class="k-val">12 <small>de 60 balanças</small></p><p class="k-sec">20% · referência 22/10/2026</p><p class="k-corpo">Fonte: planilha de controle.</p></div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Dashboard atual (<code>text-primary</code>)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#163247" data-bg="#FFFFFF" data-min="4.5" data-rot="texto"></span><span class="cr" data-fg="#566978" data-bg="#FFFFFF" data-min="4.5" data-rot="secundário"></span></dd>
+        <dt>Prós</dt><dd class="pro">Dashboard não muda; tom combina com o azul.</dd>
+        <dt>Contras</dt><dd class="contra">Cor que o manual não usa; refazer kit, Word e PowerPoint.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d1" id="d1-C" value="C" data-rot="preto/K80 no impresso e Office; azul-escuro só no dashboard"><label for="d1-C"><b>C</b>Dividido por meio</label></div>
+      <div class="cena dupla" aria-hidden="true">
+        <div><div class="kpi-mini" style="--t1:#163247;--t2:#566978"><p class="cena-rot">Dashboard</p><p class="k-val">12</p><p class="k-sec">de 60 · 22/10</p></div></div>
+        <div><div class="kpi-mini" style="--t1:#221F1F;--t2:#57585A"><p class="cena-rot">Impresso</p><p class="k-val">12</p><p class="k-sec">de 60 · 22/10</p></div></div>
+      </div>
+      <dl class="var-info"><dt>Origem</dt><dd>Sugestão da seção 11</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#163247" data-bg="#FFFFFF" data-min="4.5" data-rot="tela"></span><span class="cr" data-fg="#221F1F" data-bg="#FFFFFF" data-min="4.5" data-rot="papel"></span></dd>
+        <dt>Prós</dt><dd class="pro">Ninguém precisa mexer em nada agora.</dd>
+        <dt>Contras</dt><dd class="contra">Dois padrões para manter; o PDF do dashboard sai diferente do Word.</dd></dl>
+    </div>
+  </div>
+  <p class="rec"><strong>Recomendada: A.</strong> Segue o manual e dá um só texto em todos os meios; no dashboard a troca é de dois tokens.</p>
+  <div class="outra"><span class="r"><input type="radio" name="d1" id="d1-O" value="Outra"><label for="d1-O">Outra</label></span><span class="c"><label for="d1-c">Comentário (opcional, vale para qualquer escolha)</label><textarea id="d1-c" rows="2"></textarea></span></div>
+  </fieldset>
+</section>
+
+<!-- 2 FUNDO -->
+<section class="decisao" id="d2" data-titulo="Fundo da página" data-rec="C" aria-labelledby="d2-t">
+  <header class="dec-cab">
+    <p class="rotulo">Decisão 2 <span class="origem-tag">divergência 4 · manual: branco</span></p>
+    <h2 id="d2-t">Fundo da página</h2>
+    <p class="jogo">Um fundo levemente cinza faz os cartões brancos “saltarem” (figura e fundo) sem borda pesada. O manual só usa branco; o dashboard usa um cinza-azulado. Impresso fica branco em qualquer opção.</p>
+  </header>
+  <fieldset><legend class="sr">Escolha para a decisão 2</legend>
+  <div class="grade">
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d2" id="d2-A" value="A" data-rot="branco em tudo, cartões separados só pela borda K10"><label for="d2-A"><b>A</b>Branco em tudo</label></div>
+      <div class="cena c-pag" style="--pag:#FFFFFF" aria-hidden="true">
+        <div class="p-cab"><img src="../img/empresax-assinatura-cor.svg" alt=""><span class="tr"></span><span class="nm">Central de<br>Balanças</span><span class="meta">Ref. 22/10/2026</span></div>
+        <div class="p-kpis"><div class="p-card"><b>12</b><span>vencidas</span></div><div class="p-card"><b>4</b><span>até 30 dias</span></div><div class="p-card"><b>44</b><span>em dia</span></div></div>
+        <div class="p-card"><span>Balanças por diretoria</span><div class="p-barras"><span>REDUÇÃO</span><i style="width:100%"></i><span>REFINARIA</span><i style="width:77.8%"></i><span>PORTO</span><i style="width:29.6%"></i><span>PAE</span><i style="width:14.8%"></i></div></div>
+      </div>
+      <dl class="var-info"><dt>Origem</dt><dd>Manual (pp. 2, 5, 11) · regra do tema Power BI v0.2</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#57585A" data-bg="#FFFFFF" data-min="4.5" data-rot="secundário na página"></span><span class="cr" data-fg="#E6E7E8" data-bg="#FFFFFF" data-min="0" data-rot="borda do cartão"></span></dd>
+        <dt>Prós</dt><dd class="pro">Fiel ao manual; tela = papel.</dd>
+        <dt>Contras</dt><dd class="contra">Cartões só se separam por uma borda de 1,24:1.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d2" id="d2-B" value="B" data-rot="#F3F7F9 na página do dashboard; cartões e impresso brancos"><label for="d2-B"><b>B</b>Cinza-azulado #F3F7F9</label></div>
+      <div class="cena c-pag" style="--pag:#F3F7F9" aria-hidden="true">
+        <div class="p-cab"><img src="../img/empresax-assinatura-cor.svg" alt=""><span class="tr"></span><span class="nm">Central de<br>Balanças</span><span class="meta">Ref. 22/10/2026</span></div>
+        <div class="p-kpis"><div class="p-card"><b>12</b><span>vencidas</span></div><div class="p-card"><b>4</b><span>até 30 dias</span></div><div class="p-card"><b>44</b><span>em dia</span></div></div>
+        <div class="p-card"><span>Balanças por diretoria</span><div class="p-barras"><span>REDUÇÃO</span><i style="width:100%"></i><span>REFINARIA</span><i style="width:77.8%"></i><span>PORTO</span><i style="width:29.6%"></i><span>PAE</span><i style="width:14.8%"></i></div></div>
+      </div>
+      <dl class="var-info"><dt>Origem</dt><dd>Dashboard atual (<code>surface-page</code>)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#57585A" data-bg="#F3F7F9" data-min="4.5" data-rot="secundário na página"></span><span class="cr" data-fg="#FFFFFF" data-bg="#F3F7F9" data-min="0" data-rot="cartão × página"></span></dd>
+        <dt>Prós</dt><dd class="pro">Dashboard não muda; cartões destacados.</dd>
+        <dt>Contras</dt><dd class="contra">Tom azulado fora da família de cinzas do manual.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d2" id="d2-C" value="C" data-rot="cinza K5 #F1F2F2 só na página de dashboard em tela; cartões e impresso brancos"><label for="d2-C"><b>C</b>Cinza K5 só em tela</label><span class="selo-rec">Recomendada</span></div>
+      <div class="cena c-pag" style="--pag:#F1F2F2" aria-hidden="true">
+        <div class="p-cab"><img src="../img/empresax-assinatura-cor.svg" alt=""><span class="tr"></span><span class="nm">Central de<br>Balanças</span><span class="meta">Ref. 22/10/2026</span></div>
+        <div class="p-kpis"><div class="p-card"><b>12</b><span>vencidas</span></div><div class="p-card"><b>4</b><span>até 30 dias</span></div><div class="p-card"><b>44</b><span>em dia</span></div></div>
+        <div class="p-card"><span>Balanças por diretoria</span><div class="p-barras"><span>REDUÇÃO</span><i style="width:100%"></i><span>REFINARIA</span><i style="width:77.8%"></i><span>PORTO</span><i style="width:29.6%"></i><span>PAE</span><i style="width:14.8%"></i></div></div>
+      </div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta (K5 já é token v0.2)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#57585A" data-bg="#F1F2F2" data-min="4.5" data-rot="secundário na página"></span><span class="cr" data-fg="#FFFFFF" data-bg="#F1F2F2" data-min="0" data-rot="cartão × página"></span></dd>
+        <dt>Prós</dt><dd class="pro">Mesmo efeito de B, na família K do manual.</dd>
+        <dt>Contras</dt><dd class="contra">Troca de 1 cor no dashboard; ainda não é branco puro.</dd></dl>
+    </div>
+  </div>
+  <p class="nota" style="margin-top:12px">Entre B e C a diferença é mínima (calculada: <span class="de" data-a="#F3F7F9" data-b="#F1F2F2"></span>). A escolha é de família de cor, não de aparência.</p>
+  <p class="rec"><strong>Recomendada: C.</strong> Mantém o agrupamento dos cartões na tela e fica nos cinzas K do manual; o papel continua branco.</p>
+  <div class="outra"><span class="r"><input type="radio" name="d2" id="d2-O" value="Outra"><label for="d2-O">Outra</label></span><span class="c"><label for="d2-c">Comentário (opcional)</label><textarea id="d2-c" rows="2"></textarea></span></div>
+  </fieldset>
+</section>
+
+<!-- 3 AZUL -->
+<section class="decisao" id="d3" data-titulo="Azul EMPRESAX (HEX)" data-rec="B" aria-labelledby="d3-t">
+  <header class="dec-cab">
+    <p class="rotulo">Decisão 3 <span class="origem-tag">divergência 1 · manual p. 9: só CMYK 100 70 0 3</span></p>
+    <h2 id="d3-t">Azul EMPRESAX: qual HEX vale</h2>
+    <p class="jogo">O manual só dá o CMYK. Duas conversões dão dois HEX que diferem em 1 unidade. <strong>Ninguém vê a diferença</strong> (veja abaixo); a escolha é de padronização: um valor só em todos os arquivos.</p>
+  </header>
+  <div class="compar">
+    <figure><div class="colado"><div style="background:#0057A5">#0057A5</div><div style="background:#0058A6">#0058A6</div></div>
+      <figcaption>Amostras coladas. Contraste entre elas: <span class="cr" style="display:inline" data-fg="#0057A5" data-bg="#0058A6" data-min="0" data-rot=""></span> Distância: <span class="de" data-a="#0057A5" data-b="#0058A6"></span> (abaixo de ~1 é imperceptível).</figcaption></figure>
+  </div>
+  <fieldset><legend class="sr">Escolha para a decisão 3</legend>
+  <div class="grade">
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d3" id="d3-A" value="A" data-rot="#0057A5 em tudo (conversão ICC; kit v0.2)"><label for="d3-A"><b>A</b>#0057A5 em tudo</label></div>
+      <div class="cena c-azul" style="--az:#0057A5" aria-hidden="true"><span class="fil">Situação das calibrações</span><span class="btn">Ver lista</span><span class="lnk">Abrir a planilha de controle</span><div class="bars"><i style="height:100%"></i><i style="height:78%"></i><i style="height:30%"></i><i style="height:15%"></i></div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>CMYK p. 9 → ICC (MuPDF); tokens e kit v0.2; PNG da assinatura</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#0057A5" data-bg="#FFFFFF" data-min="4.5" data-rot="sobre branco"></span></dd>
+        <dt>Prós</dt><dd class="pro">Kit já está assim; conversão documentada.</dd>
+        <dt>Contras</dt><dd class="contra">Dashboard e SVG da assinatura gravam #0058A6.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d3" id="d3-B" value="B" data-rot="#0058A6 em tudo (dashboard e SVG da assinatura)"><label for="d3-B"><b>B</b>#0058A6 em tudo</label><span class="selo-rec">Recomendada</span></div>
+      <div class="cena c-azul" style="--az:#0058A6" aria-hidden="true"><span class="fil">Situação das calibrações</span><span class="btn">Ver lista</span><span class="lnk">Abrir a planilha de controle</span><div class="bars"><i style="height:100%"></i><i style="height:78%"></i><i style="height:30%"></i><i style="height:15%"></i></div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Dashboard atual; é o <code>fill</code> do <code>empresax-assinatura-cor.svg</code> extraído do manual</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#0058A6" data-bg="#FFFFFF" data-min="4.5" data-rot="sobre branco"></span></dd>
+        <dt>Prós</dt><dd class="pro">Igual ao vetor da assinatura e ao dashboard publicado.</dd>
+        <dt>Contras</dt><dd class="contra">Regerar o kit (1 comando: <code>gerar.py</code> + <code>gerar_kit.py</code>).</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d3" id="d3-C" value="C" data-rot="manter os dois (kit #0057A5, dashboard #0058A6)"><label for="d3-C"><b>C</b>Manter os dois</label></div>
+      <div class="cena dupla" aria-hidden="true">
+        <div class="c-azul" style="--az:#0057A5"><p class="cena-rot">Kit</p><span class="btn">Ver lista</span><div class="bars"><i style="height:100%"></i><i style="height:60%"></i></div></div>
+        <div class="c-azul" style="--az:#0058A6"><p class="cena-rot">Dashboard</p><span class="btn">Ver lista</span><div class="bars"><i style="height:100%"></i><i style="height:60%"></i></div></div>
+      </div>
+      <dl class="var-info"><dt>Origem</dt><dd>Situação de hoje</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#0057A5" data-bg="#FFFFFF" data-min="4.5" data-rot="kit"></span><span class="cr" data-fg="#0058A6" data-bg="#FFFFFF" data-min="4.5" data-rot="dashboard"></span></dd>
+        <dt>Prós</dt><dd class="pro">Nenhum trabalho agora.</dd>
+        <dt>Contras</dt><dd class="contra">Dois “azuis oficiais” na documentação geram dúvida eterna.</dd></dl>
+    </div>
+  </div>
+  <p class="rec"><strong>Recomendada: B.</strong> Coincide com o arquivo vetorial da assinatura e com o dashboard em uso; o kit se refaz com um comando. Vale até a Comunicação mandar o RGB oficial.</p>
+  <div class="outra"><span class="r"><input type="radio" name="d3" id="d3-O" value="Outra"><label for="d3-O">Outra</label></span><span class="c"><label for="d3-c">Comentário (opcional)</label><textarea id="d3-c" rows="2"></textarea></span></div>
+  </fieldset>
+</section>
+
+<!-- 4 FONTE -->
+<section class="decisao" id="d4" data-titulo="Fonte" data-rec="B" aria-labelledby="d4-t">
+  <header class="dec-cab">
+    <p class="rotulo">Decisão 4 <span class="origem-tag">divergência 2 · manual p. 3: Helvetica</span></p>
+    <h2 id="d4-t">Fonte: Helvetica, Arial ou as duas</h2>
+    <p class="jogo">A Helvetica é a fonte da marca, mas não vem no Windows nem no Power BI. A Arial tem as mesmas larguras; muda o desenho de algumas letras (R, G, a, t, 1). <strong>Num Windows padrão as três amostras saem em Arial</strong>, porque a Helvetica não vem instalada: a escolha é de regra, não de aparência na tela.</p>
+  </header>
+  <fieldset><legend class="sr">Escolha para a decisão 4</legend>
+  <div class="grade">
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d4" id="d4-A" value="A" data-rot="Arial em todos os meios"><label for="d4-A"><b>A</b>Arial em tudo</label></div>
+      <div class="cena c-fonte" style="font-family:Arial,sans-serif" aria-hidden="true"><p class="f-t">Central de Balanças</p><p class="f-n">1.254,5 HH</p><p class="f-p">Rg Ga at 1 — 12 vencidas de 60.</p>
+        <dl class="meios"><dt>Peças gráficas</dt><dd>Arial</dd><dt>Web</dt><dd>Arial</dd><dt>Office, Power BI</dt><dd>Arial</dd></dl></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#221F1F" data-bg="#FFFFFF" data-min="4.5" data-rot="texto da cena"></span></dd>
+        <dt>Prós</dt><dd class="pro">Igual em qualquer máquina; uma regra só.</dd>
+        <dt>Contras</dt><dd class="contra">Abandona a fonte da marca até onde ela existe.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d4" id="d4-B" value="B" data-rot="Helvetica onde existir; Arial como substituta declarada (Office, Power BI)"><label for="d4-B"><b>B</b>Helvetica, Arial como substituta</label><span class="selo-rec">Recomendada</span></div>
+      <div class="cena c-fonte" style="font-family:Helvetica,'Helvetica Neue',Arial,sans-serif" aria-hidden="true"><p class="f-t">Central de Balanças</p><p class="f-n">1.254,5 HH</p><p class="f-p">Rg Ga at 1 — 12 vencidas de 60.</p>
+        <dl class="meios"><dt>Peças gráficas</dt><dd>Helvetica</dd><dt>Web</dt><dd>Helvetica → Arial</dd><dt>Office, Power BI</dt><dd>Arial</dd></dl></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Atual v0.2 e dashboard</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#221F1F" data-bg="#FFFFFF" data-min="4.5" data-rot="texto da cena"></span></dd>
+        <dt>Prós</dt><dd class="pro">Respeita o manual onde dá; nada a instalar.</dd>
+        <dt>Contras</dt><dd class="contra">Mac e Windows mostram fontes um pouco diferentes.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d4" id="d4-C" value="C" data-rot="Helvetica também no Office e Power BI (licença e instalação)"><label for="d4-C"><b>C</b>Helvetica em todos os meios</label></div>
+      <div class="cena c-fonte" style="font-family:Helvetica,sans-serif" aria-hidden="true"><p class="f-t">Central de Balanças</p><p class="f-n">1.254,5 HH</p><p class="f-p">Rg Ga at 1 — 12 vencidas de 60.</p>
+        <dl class="meios"><dt>Peças gráficas</dt><dd>Helvetica</dd><dt>Web</dt><dd>Helvetica</dd><dt>Office, Power BI</dt><dd>Helvetica (instalar)</dd></dl></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Manual p. 3, levado ao pé da letra</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#221F1F" data-bg="#FFFFFF" data-min="4.5" data-rot="texto da cena"></span></dd>
+        <dt>Prós</dt><dd class="pro">100% fiel ao manual.</dd>
+        <dt>Contras</dt><dd class="contra">Licença paga; quem não tem a fonte vê outra; o serviço do Power BI não carrega fonte própria.</dd></dl>
+    </div>
+  </div>
+  <p class="rec"><strong>Recomendada: B.</strong> Usa a fonte da marca onde ela existe e a Arial (mesmas larguras) onde não existe, sem custo nem instalação.</p>
+  <div class="outra"><span class="r"><input type="radio" name="d4" id="d4-O" value="Outra"><label for="d4-O">Outra</label></span><span class="c"><label for="d4-c">Comentário (opcional)</label><textarea id="d4-c" rows="2"></textarea></span></div>
+  </fieldset>
+</section>
+
+<!-- 5 ARQUIVO DA MARCA -->
+<section class="decisao" id="d5" data-titulo="Arquivo da assinatura" data-rec="A" aria-labelledby="d5-t">
+  <header class="dec-cab">
+    <p class="rotulo">Decisão 5 <span class="origem-tag">divergência 9 · manual p. 2</span></p>
+    <h2 id="d5-t">Arquivo da assinatura usado nos produtos</h2>
+    <p class="jogo">O dashboard usa um recorte em bitmap (825 × 564 px) tirado da página do manual. Em tamanho pequeno não se nota; ampliado (projetor, impressão, tela 4K) o bitmap borra. Cena: o símbolo da EmpresaX ampliado como numa assinatura de ~42 cm.</p>
+  </header>
+  <fieldset><legend class="sr">Escolha para a decisão 5</legend>
+  <div class="grade">
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d5" id="d5-A" value="A" data-rot="img/empresax-assinatura-cor.svg/.png (extração vetorial) até chegar o master"><label for="d5-A"><b>A</b>Extração vetorial (SVG)</label><span class="selo-rec">Recomendada</span></div>
+      <div class="cena zoom" aria-hidden="true"><img src="../img/empresax-assinatura-cor.svg" alt=""><span class="zoom-rot">SVG</span></div>
+      <dl class="var-info"><dt>Origem</dt><dd><code>img/empresax-assinatura-cor.svg</code> (vetor do PDF, p. 2)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#0058A6" data-bg="#FFFFFF" data-min="3" data-rot="azul da assinatura"></span></dd>
+        <dt>Prós</dt><dd class="pro">Nítido em qualquer tamanho; já está no kit.</dd>
+        <dt>Contras</dt><dd class="contra">Ainda não é o master oficial da Comunicação.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d5" id="d5-B" value="B" data-rot="manter o recorte raster empresax-consortium-logo.png (825 × 564)"><label for="d5-B"><b>B</b>Recorte raster atual</label></div>
+      <div class="cena zoom" aria-hidden="true"><canvas id="raster-sim" width="825" height="557"></canvas><span class="zoom-rot">bitmap 825 px (simulado)</span></div>
+      <dl class="var-info"><dt>Origem</dt><dd><code>empresax-consortium-logo.png</code> do dashboard (simulado aqui na mesma resolução)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#0057A5" data-bg="#FFFFFF" data-min="3" data-rot="azul da assinatura"></span></dd>
+        <dt>Prós</dt><dd class="pro">Nada muda no Power BI.</dd>
+        <dt>Contras</dt><dd class="contra">Borra ampliado; inclui respiro no arquivo, o que confunde a medida do tamanho mínimo.</dd></dl>
+    </div>
+  </div>
+  <p class="rec"><strong>Recomendada: A.</strong> O vetor não perde nitidez e o PNG irmão (600 dpi, fundo transparente) serve onde SVG não entra.</p>
+  <div class="outra"><span class="r"><input type="radio" name="d5" id="d5-O" value="Outra"><label for="d5-O">Outra</label></span><span class="c"><label for="d5-c">Comentário (opcional)</label><textarea id="d5-c" rows="2"></textarea></span></div>
+  </fieldset>
+</section>
+
+<!-- 6 TAMANHO MÍNIMO -->
+<section class="decisao" id="d6" data-titulo="Tamanho mínimo da assinatura em tela" data-rec="A" aria-labelledby="d6-t">
+  <header class="dec-cab">
+    <p class="rotulo">Decisão 6 <span class="origem-tag">divergência 8 · manual p. 10: 30 mm</span></p>
+    <h2 id="d6-t">Tamanho mínimo da assinatura em tela</h2>
+    <p class="jogo">O manual proíbe menos de 30 mm. Em tela, 30 mm ≈ 113 px (96 ppi, zoom 100%). As cenas estão em <strong>tamanho real</strong>; a régua mostra 113 px.</p>
+  </header>
+  <fieldset><legend class="sr">Escolha para a decisão 6</legend>
+  <div class="grade">
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d6" id="d6-A" value="A" data-rot="assinatura ≥ 113 px de largura na página 1600 × 900 (30 mm a 96 ppi)"><label for="d6-A"><b>A</b>≥ 113 px (30 mm)</label><span class="selo-rec">Recomendada</span></div>
+      <div class="cena" aria-hidden="true"><div class="comp" style="--lw:113px"><img src="../img/empresax-assinatura-cor.svg" alt=""><span class="tr"></span><span class="nm">Central de<br>Balanças</span></div><div class="regua"><i></i>113 px = 30 mm</div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Manual p. 10, convertido</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#135B93" data-bg="#FFFFFF" data-min="4.5" data-rot="nome da área"></span></dd>
+        <dt>Prós</dt><dd class="pro">Cumpre o manual; cabe no topo de 1600 × 900.</dd>
+        <dt>Contras</dt><dd class="contra">Topo do dashboard cresce de ~56 para ~76 px.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d6" id="d6-B" value="B" data-rot="manter 82 px e registrar exceção de tela"><label for="d6-B"><b>B</b>82 px (atual) + exceção</label></div>
+      <div class="cena" aria-hidden="true"><div class="comp" style="--lw:82px"><img src="../img/empresax-assinatura-cor.svg" alt=""><span class="tr"></span><span class="nm">Central de<br>Balanças</span></div><div class="regua"><i></i>113 px = 30 mm</div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Dashboard atual (imagem 82 × 56 com respiro; a assinatura em si é menor que 82)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#135B93" data-bg="#FFFFFF" data-min="4.5" data-rot="nome da área"></span></dd>
+        <dt>Prós</dt><dd class="pro">Mais área para dados.</dd>
+        <dt>Contras</dt><dd class="contra">≈ 22 mm: abaixo do mínimo; depende de a Comunicação aceitar.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d6" id="d6-C" value="C" data-rot="≥ 133 px (30 mm mesmo com a página encolhida para notebook 1366 px)"><label for="d6-C"><b>C</b>≥ 133 px (folga)</label></div>
+      <div class="cena" aria-hidden="true"><div class="comp" style="--lw:133px"><img src="../img/empresax-assinatura-cor.svg" alt=""><span class="tr"></span><span class="nm">Central de<br>Balanças</span></div><div class="regua"><i></i>113 px = 30 mm</div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta: 113 × 1600 ÷ 1366</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#135B93" data-bg="#FFFFFF" data-min="4.5" data-rot="nome da área"></span></dd>
+        <dt>Prós</dt><dd class="pro">Continua ≥ 30 mm quando o Power BI encolhe a página.</dd>
+        <dt>Contras</dt><dd class="contra">Marca grande demais para um painel de monitoramento.</dd></dl>
+    </div>
+  </div>
+  <p class="rec"><strong>Recomendada: A.</strong> É a regra do manual medida na página de 1600 × 900 a 100%, sem tirar área útil relevante.</p>
+  <div class="outra"><span class="r"><input type="radio" name="d6" id="d6-O" value="Outra"><label for="d6-O">Outra</label></span><span class="c"><label for="d6-c">Comentário (opcional)</label><textarea id="d6-c" rows="2"></textarea></span></div>
+  </fieldset>
+</section>
+
+<!-- 7 NOME DA ÁREA -->
+<section class="decisao" id="d7" data-titulo="Nome da área ao lado da marca" data-rec="A" aria-labelledby="d7-t">
+  <header class="dec-cab">
+    <p class="rotulo">Decisão 7 <span class="origem-tag">divergência 6 · manual p. 16</span></p>
+    <h2 id="d7-t">Nome da área ao lado da marca</h2>
+    <p class="jogo">A p. 16 define o modelo único para setores: nome em azul #135B93, negrito, caixa alta e baixa, até duas linhas, centrado na altura da assinatura. O dashboard usa caixa alta e põe o nome da página junto. Nas três cenas o traço é o mesmo (K30), para comparar só o nome.</p>
+  </header>
+  <fieldset><legend class="sr">Escolha para a decisão 7</legend>
+  <div class="grade largas">
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d7" id="d7-A" value="A" data-rot="modelo da p. 16: 'Central de / Balanças' #135B93 negrito, 2 linhas; nome da página fora da composição"><label for="d7-A"><b>A</b>Modelo da p. 16</label><span class="selo-rec">Recomendada</span></div>
+      <div class="cena" aria-hidden="true"><div class="comp"><img src="../img/empresax-assinatura-cor.svg" alt=""><span class="tr"></span><span class="nm">Central de<br>Balanças</span></div><p class="sub-fora">Calibrações e estrutura de ativos</p></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Manual p. 16 (medido)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#135B93" data-bg="#FFFFFF" data-min="4.5" data-rot="nome"></span></dd>
+        <dt>Prós</dt><dd class="pro">É o que a Comunicação espera receber para aprovar.</dd>
+        <dt>Contras</dt><dd class="contra">Nome da página vira um título separado.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d7" id="d7-B" value="B" data-rot="atual: 'CENTRAL DE BALANÇAS' caixa alta #0058A6 + subtítulo #123E60"><label for="d7-B"><b>B</b>Atual do dashboard</label></div>
+      <div class="cena" aria-hidden="true"><div class="comp"><img src="../img/empresax-assinatura-cor.svg" alt=""><span class="tr"></span><span><span class="nm-b1">CENTRAL DE BALANÇAS</span><span class="nm-b2">Calibrações e estrutura de ativos</span></span></div></div>
+      <dl class="var-info"><dt>Origem</dt><dd><code>gerar_pagina.py</code> (12 pt + 15 pt)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#0058A6" data-bg="#FFFFFF" data-min="4.5" data-rot="nome"></span><span class="cr" data-fg="#123E60" data-bg="#FFFFFF" data-min="4.5" data-rot="subtítulo"></span></dd>
+        <dt>Prós</dt><dd class="pro">Nome da página bem visível.</dd>
+        <dt>Contras</dt><dd class="contra">Caixa alta, outra cor e dois níveis: foge do modelo único.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d7" id="d7-C" value="C" data-rot="'Central de Balanças' #135B93 negrito em uma linha"><label for="d7-C"><b>C</b>Modelo em uma linha</label></div>
+      <div class="cena" aria-hidden="true"><div class="comp"><img src="../img/empresax-assinatura-cor.svg" alt=""><span class="tr"></span><span class="nm" style="font-size:18px;white-space:nowrap">Central de Balanças</span></div><p class="sub-fora">Calibrações e estrutura de ativos</p></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta (variação da p. 16)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#135B93" data-bg="#FFFFFF" data-min="4.5" data-rot="nome"></span></dd>
+        <dt>Prós</dt><dd class="pro">Cabe em cabeçalho baixo.</dd>
+        <dt>Contras</dt><dd class="contra">O manual mostra duas linhas; precisa do aval da Comunicação.</dd></dl>
+    </div>
+  </div>
+  <p class="rec"><strong>Recomendada: A.</strong> Repete o modelo único da p. 16, o caminho mais curto para a aprovação da Comunicação.</p>
+  <div class="outra"><span class="r"><input type="radio" name="d7" id="d7-O" value="Outra"><label for="d7-O">Outra</label></span><span class="c"><label for="d7-c">Comentário (opcional)</label><textarea id="d7-c" rows="2"></textarea></span></div>
+  </fieldset>
+</section>
+
+<!-- 8 TRAÇO VERTICAL -->
+<section class="decisao" id="d8" data-titulo="Traço vertical" data-rec="A" aria-labelledby="d8-t">
+  <header class="dec-cab">
+    <p class="rotulo">Decisão 8 <span class="origem-tag">divergência 5 · manual p. 16</span></p>
+    <h2 id="d8-t">Traço vertical entre a marca e o nome</h2>
+    <p class="jogo">No manual o traço é cinza K30, ~1,5 pt e mais alto que a assinatura (~1,3 ×). No dashboard é azul-claro, 1 px e mais baixo. Traço é decorativo: não precisa de 3:1.</p>
+  </header>
+  <fieldset><legend class="sr">Escolha para a decisão 8</legend>
+  <div class="grade">
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d8" id="d8-A" value="A" data-rot="cinza K30 #BBBDBF, 1,5 pt, 1,3 × a altura da assinatura"><label for="d8-A"><b>A</b>K30, 1,5 pt, 1,3 ×</label><span class="selo-rec">Recomendada</span></div>
+      <div class="cena" aria-hidden="true"><div class="comp" style="--tc:#BBBDBF;--tw:2px;--th:1.3"><img src="../img/empresax-assinatura-cor.svg" alt=""><span class="tr"></span><span class="nm">Central de<br>Balanças</span></div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Manual p. 16 (medido)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#BBBDBF" data-bg="#FFFFFF" data-min="0" data-rot="traço (decorativo)"></span></dd>
+        <dt>Prós</dt><dd class="pro">Fiel; o cinza não compete com o azul.</dd>
+        <dt>Contras</dt><dd class="contra">Pede cabeçalho com ~100 px de altura.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d8" id="d8-B" value="B" data-rot="atual: azul-claro #C5D8EA, 1 px, menor que a assinatura"><label for="d8-B"><b>B</b>Atual: #C5D8EA, 1 px</label></div>
+      <div class="cena" aria-hidden="true"><div class="comp" style="--tc:#C5D8EA;--tw:1px;--th:.86"><img src="../img/empresax-assinatura-cor.svg" alt=""><span class="tr"></span><span class="nm">Central de<br>Balanças</span></div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Dashboard atual (1 × 48 px com logo de 56)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#C5D8EA" data-bg="#FFFFFF" data-min="0" data-rot="traço (decorativo)"></span></dd>
+        <dt>Prós</dt><dd class="pro">Discreto; topo baixo.</dd>
+        <dt>Contras</dt><dd class="contra">Quase some; cor e proporção fora do modelo.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d8" id="d8-C" value="C" data-rot="cinza K30, 1,5 pt, mesma altura da assinatura"><label for="d8-C"><b>C</b>K30 na altura da assinatura</label></div>
+      <div class="cena" aria-hidden="true"><div class="comp" style="--tc:#BBBDBF;--tw:2px;--th:1"><img src="../img/empresax-assinatura-cor.svg" alt=""><span class="tr"></span><span class="nm">Central de<br>Balanças</span></div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta (meio-termo)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#BBBDBF" data-bg="#FFFFFF" data-min="0" data-rot="traço (decorativo)"></span></dd>
+        <dt>Prós</dt><dd class="pro">Cor certa e cabeçalho mais baixo.</dd>
+        <dt>Contras</dt><dd class="contra">Proporção diferente da p. 16.</dd></dl>
+    </div>
+  </div>
+  <p class="rec"><strong>Recomendada: A.</strong> É a medida do manual; com a assinatura de 113 px o traço fica com ~99 px, o que cabe no topo de 900 px.</p>
+  <div class="outra"><span class="r"><input type="radio" name="d8" id="d8-O" value="Outra"><label for="d8-O">Outra</label></span><span class="c"><label for="d8-c">Comentário (opcional)</label><textarea id="d8-c" rows="2"></textarea></span></div>
+  </fieldset>
+</section>
+
+<!-- 9 CORES DAS PARCEIRAS -->
+<section class="decisao" id="d9" data-titulo="Cores das marcas parceiras nos tokens" data-rec="A" aria-labelledby="d9-t">
+  <header class="dec-cab">
+    <p class="rotulo">Decisão 9 <span class="origem-tag">divergência 11 · manual p. 9</span></p>
+    <h2 id="d9-t">Cores das marcas parceiras nos tokens</h2>
+    <p class="jogo">A p. 9 dá CMYK para EmpresaX, Parceira-A e Parceira-B; na arte da assinatura, EmpresaX e Parceira-A saem um pouco diferentes (Parceira-B coincide). Essas cores só existem dentro do logo; tê-las numa paleta convida a usá-las em gráfico ou botão.</p>
+  </header>
+  <div class="compar">
+    <figure><div class="par-cores" id="parceiras"></div><figcaption>CMYK da p. 9 convertido × cor gravada no SVG da assinatura (arte), com a distância calculada.</figcaption></figure>
+  </div>
+  <fieldset><legend class="sr">Escolha para a decisão 9</legend>
+  <div class="grade">
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d9" id="d9-A" value="A" data-rot="sem tokens das parceiras: só o arquivo da assinatura"><label for="d9-A"><b>A</b>Nenhum token: só o arquivo</label><span class="selo-rec">Recomendada</span></div>
+      <div class="cena" aria-hidden="true"><p class="cena-rot" style="padding:8px 12px 0">Paleta do Office / Adobe</p><div class="amostras">
+        <div><span style="background:#0058A6"></span>Azul</div><div><span style="background:#221F1F"></span>Preto</div><div><span style="background:#57585A"></span>K80</div><div><span style="background:#BBBDBF"></span>K30</div><div><span style="background:#E6E7E8"></span>K10</div></div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#F7EC1E" data-bg="#FFFFFF" data-min="3" data-rot="amarelo Parceira-B (fica fora)"></span></dd>
+        <dt>Prós</dt><dd class="pro">Impossível usar por engano; parceiras seguem os próprios manuais (p. 9).</dd>
+        <dt>Contras</dt><dd class="contra">Quem precisar do valor consulta o manual.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d9" id="d9-B" value="B" data-rot="manter tokens 'só no logo' com o CMYK da p. 9 convertido"><label for="d9-B"><b>B</b>Tokens da p. 9, “só no logo”</label></div>
+      <div class="cena" aria-hidden="true"><p class="cena-rot" style="padding:8px 12px 0">Paleta do Office / Adobe</p><div class="amostras">
+        <div><span style="background:#0058A6"></span>Azul</div><div><span style="background:#221F1F"></span>Preto</div><div><span style="background:#57585A"></span>K80</div><div class="so-logo"><span style="background:#C13024"></span>Parceira-A · só logo</div><div class="so-logo"><span style="background:#53595B"></span>Parceira-B · só logo</div><div class="so-logo"><span style="background:#F7EC1E"></span>Parceira-B · só logo</div></div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Atual v0.2 (<code>consorcio-so-no-logo</code>)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#F7EC1E" data-bg="#FFFFFF" data-min="3" data-rot="amarelo"></span></dd>
+        <dt>Prós</dt><dd class="pro">Valor documentado à mão.</dd>
+        <dt>Contras</dt><dd class="contra">Não bate com a arte e pode ir parar num gráfico.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d9" id="d9-C" value="C" data-rot="tokens com as cores medidas na arte da assinatura"><label for="d9-C"><b>C</b>Tokens medidos na arte</label></div>
+      <div class="cena" aria-hidden="true"><p class="cena-rot" style="padding:8px 12px 0">Paleta do Office / Adobe</p><div class="amostras">
+        <div><span style="background:#0058A6"></span>Azul</div><div><span style="background:#221F1F"></span>Preto</div><div><span style="background:#57585A"></span>K80</div><div class="so-logo"><span style="background:#005990"></span>EmpresaX · arte</div><div class="so-logo"><span style="background:#D13739"></span>Parceira-A · arte</div><div class="so-logo"><span style="background:#54595B"></span>Parceira-B · arte</div><div class="so-logo"><span style="background:#F8ED1E"></span>Parceira-B · arte</div></div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Medido no SVG extraído</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#F8ED1E" data-bg="#FFFFFF" data-min="3" data-rot="amarelo"></span></dd>
+        <dt>Prós</dt><dd class="pro">Igual ao que se vê no logo.</dd>
+        <dt>Contras</dt><dd class="contra">Contradiz a p. 9; mesmo risco de uso indevido.</dd></dl>
+    </div>
+  </div>
+  <p class="rec"><strong>Recomendada: A.</strong> Essas cores só aparecem dentro da assinatura, e o arquivo já as traz; sem token não há uso por engano.</p>
+  <div class="outra"><span class="r"><input type="radio" name="d9" id="d9-O" value="Outra"><label for="d9-O">Outra</label></span><span class="c"><label for="d9-c">Comentário (opcional)</label><textarea id="d9-c" rows="2"></textarea></span></div>
+  </fieldset>
+</section>
+
+<!-- 10 VEDAÇÕES -->
+<section class="decisao" id="d10" data-titulo="Referências das vedações da marca" data-rec="A" aria-labelledby="d10-t">
+  <header class="dec-cab">
+    <p class="rotulo">Decisão 10 <span class="origem-tag">divergência 10 · manual pp. 6, 7, 15</span></p>
+    <h2 id="d10-t">Página citada em cada “não faça” da marca</h2>
+    <p class="jogo">O template atribui à p. 7 regras que não estão nela. Se a Comunicação conferir e não achar, o documento perde credibilidade. É correção de texto, não de visual.</p>
+  </header>
+  <fieldset><legend class="sr">Escolha para a decisão 10</legend>
+  <div class="grade">
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d10" id="d10-A" value="A" data-rot="corrigir: p. 7 só distorção, retângulo/linha e exclusão das marcas; cores pp. 6 e 15; inclinar/sombra como boa prática"><label for="d10-A"><b>A</b>Corrigir as referências</label><span class="selo-rec">Recomendada</span></div>
+      <div class="cena c-doc" aria-hidden="true"><h4>Não faça</h4><ul>
+        <li>Distorcer na vertical ou horizontal <span class="pg">p. 7</span></li>
+        <li>Tirar o retângulo ou a linha <span class="pg">p. 7</span></li>
+        <li>Excluir EmpresaX, Parceira-A ou Parceira-B <span class="pg">p. 7</span></li>
+        <li>Alterar cores ou proporções <span class="pg">pp. 6, 15</span></li>
+        <li>Inclinar, sombra, contorno <span class="pg inf">boa prática</span></li></ul></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Manual relido página a página</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#0057A5" data-bg="#FFFFFF" data-min="4.5" data-rot="selo da página"></span></dd>
+        <dt>Prós</dt><dd class="pro">Cada regra rastreável; o inferido aparece como inferido.</dd>
+        <dt>Contras</dt><dd class="contra">Editar o template do projeto.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d10" id="d10-B" value="B" data-rot="manter como está (tudo atribuído à p. 7)"><label for="d10-B"><b>B</b>Manter como está</label></div>
+      <div class="cena c-doc" aria-hidden="true"><h4>Não faça</h4><ul>
+        <li>Distorcer na vertical ou horizontal <span class="pg">p. 7</span></li>
+        <li>Tirar o retângulo ou a linha <span class="pg">p. 7</span></li>
+        <li>Excluir EmpresaX, Parceira-A ou Parceira-B <span class="pg">p. 7</span></li>
+        <li>Alterar cores ou proporções <span class="pg">p. 7</span></li>
+        <li>Inclinar, sombra, contorno <span class="pg">p. 7</span></li></ul></div>
+      <dl class="var-info"><dt>Origem</dt><dd><code>templates/design-system-empresax.md</code></dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#0057A5" data-bg="#FFFFFF" data-min="4.5" data-rot="selo da página"></span></dd>
+        <dt>Prós</dt><dd class="pro">Nenhuma edição.</dd>
+        <dt>Contras</dt><dd class="contra">Duas linhas citam a página errada.</dd></dl>
+    </div>
+  </div>
+  <p class="rec"><strong>Recomendada: A.</strong> Referência errada é o primeiro detalhe que a Comunicação vai conferir.</p>
+  <div class="outra"><span class="r"><input type="radio" name="d10" id="d10-O" value="Outra"><label for="d10-O">Outra</label></span><span class="c"><label for="d10-c">Comentário (opcional)</label><textarea id="d10-c" rows="2"></textarea></span></div>
+  </fieldset>
+</section>
+
+<!-- ======================================================= PARTE B -->
+<div class="parte" id="parte-b">
+  <h2>B · Propostas novas da v0.2 (ainda não aprovadas)</h2>
+  <p>O manual não trata destes pontos; são propostas do design system, em ordem de impacto.</p>
+</div>
+
+<!-- 11 PALETA -->
+<section class="decisao" id="d11" data-titulo="Paleta de séries (chart-1…6)" data-rec="D" aria-labelledby="d11-t">
+  <header class="dec-cab">
+    <p class="rotulo">Decisão 11 <span class="origem-tag">proposta · tokens <code>primitivo.cor.serie</code></span></p>
+    <h2 id="d11-t">Paleta de séries dos gráficos</h2>
+    <p class="jogo">Vai para o tema do Power BI, do PowerPoint, do Word e do Excel. Precisa separar as séries também para quem tem daltonismo (~8% dos homens) e não brigar com vermelho, âmbar e verde, que são de status. Cada cartão mostra o mesmo gráfico em visão normal e nas três simulações (Machado et al. 2009, as matrizes do <code>paleta.py</code>), com o menor ΔE2000 entre pares. Barras: dados ilustrativos.</p>
+  </header>
+  <fieldset><legend class="sr">Escolha para a decisão 11</legend>
+  <div class="grade largas">
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d11" id="d11-A" value="A" data-rot="6 cores: azul, céu, areia, malva, petróleo, café"><label for="d11-A"><b>A</b>6 cores (proposta, com café)</label></div>
+      <div class="cena pal" style="padding:10px" data-cores="#0057A5,#3795BE,#A98C70,#B36A8F,#1F3A4D,#4A3B2A" data-nomes="azul,céu,areia,malva,petróleo,café" aria-hidden="true"></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta v0.2 (céu, areia, malva, petróleo vêm das diretorias da Simulação)</dd>
+        <dt>Contraste</dt><dd class="pal-cr" data-cores="#0057A5,#3795BE,#A98C70,#B36A8F,#1F3A4D,#4A3B2A" data-nomes="azul,céu,areia,malva,petróleo,café"></dd>
+        <dt>Prós</dt><dd class="pro">Fecha as 6 cores de ênfase que o Office exige; café não piora nenhum par.</dd>
+        <dt>Contras</dt><dd class="contra">Areia × malva e céu × malva ficam em “atenção” no daltonismo: pedem rótulo direto.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d11" id="d11-B" value="B" data-rot="5 cores, sem a café (accent6 do Office = cinza K60)"><label for="d11-B"><b>B</b>5 cores, sem café</label></div>
+      <div class="cena pal" style="padding:10px" data-cores="#0057A5,#3795BE,#A98C70,#B36A8F,#1F3A4D" data-nomes="azul,céu,areia,malva,petróleo" aria-hidden="true"></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta v0.2 sem a 6ª</dd>
+        <dt>Contraste</dt><dd class="pal-cr" data-cores="#0057A5,#3795BE,#A98C70,#B36A8F,#1F3A4D" data-nomes="azul,céu,areia,malva,petróleo"></dd>
+        <dt>Prós</dt><dd class="pro">Reforça a regra “até 5 séries”.</dd>
+        <dt>Contras</dt><dd class="contra">O Office precisa de uma 6ª cor de qualquer jeito (ficaria um cinza).</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d11" id="d11-C" value="C" data-rot="só monocromática em tons do azul EMPRESAX (#092340, #0057A5, #5590CC, #A9C6E8)"><label for="d11-C"><b>C</b>Só tons do azul EMPRESAX</label></div>
+      <div class="cena pal" style="padding:10px" data-cores="#092340,#0057A5,#5590CC,#A9C6E8" data-nomes="2023,2024,2025,2026" data-ordem="1" aria-hidden="true"></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta nova (validada com <code>paleta.py</code>)</dd>
+        <dt>Contraste</dt><dd class="pal-cr" data-cores="#092340,#0057A5,#5590CC,#A9C6E8" data-nomes="azul 900,azul EMPRESAX,azul 500,azul 300"></dd>
+        <dt>Prós</dt><dd class="pro">Muito sóbria; ótima quando a série tem ordem (anos, faixas).</dd>
+        <dt>Contras</dt><dd class="contra">Não serve para categorias sem ordem; o tom mais claro precisa de contorno ou rótulo.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d11" id="d11-D" value="D" data-rot="6 cores para categorias + tons do azul para séries com ordem"><label for="d11-D"><b>D</b>6 cores + tons do azul para séries com ordem</label><span class="selo-rec">Recomendada</span></div>
+      <div class="cena pal" style="padding:10px" data-cores="#0057A5,#3795BE,#A98C70,#B36A8F,#1F3A4D,#4A3B2A" data-nomes="azul,céu,areia,malva,petróleo,café" data-mono="#092340,#0057A5,#5590CC,#A9C6E8" aria-hidden="true"></div>
+      <dl class="var-info"><dt>Origem</dt><dd>A + C (o tema do Power BI já tem gradiente azul em <code>maximum/minimum</code>)</dd>
+        <dt>Contraste</dt><dd class="pal-cr" data-cores="#0057A5,#3795BE,#A98C70,#B36A8F,#1F3A4D,#4A3B2A,#092340,#5590CC,#A9C6E8" data-nomes="azul,céu,areia,malva,petróleo,café,azul 900,azul 500,azul 300"></dd>
+        <dt>Prós</dt><dd class="pro">Categoria com matiz, ordem com claro/escuro (regra de Brewer).</dd>
+        <dt>Contras</dt><dd class="contra">Mais 3 tokens para documentar.</dd></dl>
+    </div>
+  </div>
+  <p class="rec"><strong>Recomendada: D.</strong> As 6 cores cobrem categorias e o Office; os tons de azul resolvem séries com ordem sem inventar matiz.</p>
+  <div class="outra"><span class="r"><input type="radio" name="d11" id="d11-O" value="Outra"><label for="d11-O">Outra</label></span><span class="c"><label for="d11-c">Comentário (opcional)</label><textarea id="d11-c" rows="2"></textarea></span></div>
+  </fieldset>
+</section>
+
+<!-- 12 BORDA DO CAMPO -->
+<section class="decisao" id="d12" data-titulo="Borda dos campos (--input)" data-rec="A" aria-labelledby="d12-t">
+  <header class="dec-cab">
+    <p class="rotulo">Decisão 12 <span class="origem-tag">proposta · WCAG 1.4.11</span></p>
+    <h2 id="d12-t">Borda dos campos de formulário</h2>
+    <p class="jogo">Borda de campo é o que diz “aqui se digita”. A WCAG pede 3:1 contra o fundo. O shadcn/ui usa uma borda bem clara por padrão; a v0.2 escureceu para K60.</p>
+  </header>
+  <fieldset><legend class="sr">Escolha para a decisão 12</legend>
+  <div class="grade">
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d12" id="d12-A" value="A" data-rot="K60 #808284 (3,86:1)"><label for="d12-A"><b>A</b>K60 #808284</label><span class="selo-rec">Recomendada</span></div>
+      <div class="cena c-form" style="--inp:#808284" aria-hidden="true"><div><div class="lb">TAG do ativo</div><div class="in">Z17-BL-011</div><div class="aj">TAG de balança traz a balança e os pesos.</div></div><div><div class="lb">Diretoria</div><div class="in ph">Todas ▾</div></div><div class="ck"><i></i>Só vencidas</div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta v0.2</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#808284" data-bg="#FFFFFF" data-min="3" data-rot="borda"></span></dd>
+        <dt>Prós</dt><dd class="pro">Passa 3:1; campo vazio continua visível.</dd>
+        <dt>Contras</dt><dd class="contra">Mais pesado que o visual padrão do shadcn.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d12" id="d12-B" value="B" data-rot="K10 #E6E7E8 (igual à borda decorativa)"><label for="d12-B"><b>B</b>K10 #E6E7E8</label></div>
+      <div class="cena c-form" style="--inp:#E6E7E8" aria-hidden="true"><div><div class="lb">TAG do ativo</div><div class="in">Z17-BL-011</div><div class="aj">TAG de balança traz a balança e os pesos.</div></div><div><div class="lb">Diretoria</div><div class="in ph">Todas ▾</div></div><div class="ck"><i></i>Só vencidas</div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Padrão do shadcn/ui (borda = <code>--border</code>)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#E6E7E8" data-bg="#FFFFFF" data-min="3" data-rot="borda"></span></dd>
+        <dt>Prós</dt><dd class="pro">Mais leve.</dd>
+        <dt>Contras</dt><dd class="contra">Falha na WCAG; caixa de seleção quase invisível.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d12" id="d12-C" value="C" data-rot="K30 #BBBDBF"><label for="d12-C"><b>C</b>K30 #BBBDBF</label></div>
+      <div class="cena c-form" style="--inp:#BBBDBF" aria-hidden="true"><div><div class="lb">TAG do ativo</div><div class="in">Z17-BL-011</div><div class="aj">TAG de balança traz a balança e os pesos.</div></div><div><div class="lb">Diretoria</div><div class="in ph">Todas ▾</div></div><div class="ck"><i></i>Só vencidas</div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta intermediária</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#BBBDBF" data-bg="#FFFFFF" data-min="3" data-rot="borda"></span></dd>
+        <dt>Prós</dt><dd class="pro">Meio-termo visual.</dd>
+        <dt>Contras</dt><dd class="contra">Também falha em 3:1.</dd></dl>
+    </div>
+  </div>
+  <p class="rec"><strong>Recomendada: A.</strong> É a única das três que passa no critério de contraste para controles.</p>
+  <div class="outra"><span class="r"><input type="radio" name="d12" id="d12-O" value="Outra"><label for="d12-O">Outra</label></span><span class="c"><label for="d12-c">Comentário (opcional)</label><textarea id="d12-c" rows="2"></textarea></span></div>
+  </fieldset>
+</section>
+
+<!-- 13 CAPA -->
+<section class="decisao" id="d13" data-titulo="Capa e encerramento dos slides" data-rec="C" aria-labelledby="d13-t">
+  <header class="dec-cab">
+    <p class="rotulo">Decisão 13 <span class="origem-tag">proposta · manual pp. 5, 8, 10</span></p>
+    <h2 id="d13-t">Capa e encerramento dos slides</h2>
+    <p class="jogo">A negativa oficial vem com um campo preto em volta. Para pô-la sobre o azul, o gerador do kit torna esse campo transparente (alfa pela luminância; o desenho não muda). A dúvida é se isso é aceitável ou se é melhor usar a assinatura colorida sem nenhum tratamento. Assinatura com 66 mm, área X livre; capa grande e encerramento pequeno.</p>
+  </header>
+  <label class="chave"><input type="checkbox" id="mostrar-x"> Mostrar a área de proteção X (tracejado)</label>
+  <fieldset><legend class="sr">Escolha para a decisão 13</legend>
+  <div class="grade largas">
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d13" id="d13-A" value="A" data-rot="fundo azul + negativa com fundo tornado transparente (kit atual)"><label for="d13-A"><b>A</b>Azul + negativa transparente</label></div>
+      <div class="par-slides" aria-hidden="true">
+        <div class="slide" style="background:#0057A5;color:#fff"><div class="lg neg transp"><img src="../img/empresax-assinatura-negativa.png" alt=""></div><p class="sobre">Nome da área · exemplo</p><p class="tit">Situação das calibrações em outubro</p><p class="stt">O que decidir sobre as 12 vencidas</p><p class="aut">Nome de quem apresenta · 10/2026</p><p class="rod">Uso interno</p></div>
+        <div class="slide" style="background:#0057A5;color:#fff"><div class="lg neg transp centro"><img src="../img/empresax-assinatura-negativa.png" alt=""></div><p class="obr">Obrigado</p></div>
+      </div>
+      <dl class="var-info"><dt>Origem</dt><dd>Kit v0.2 (<code>gerar_kit.py</code>, <code>negativa_transparente()</code>)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#FFFFFF" data-bg="#0057A5" data-min="4.5" data-rot="título"></span></dd>
+        <dt>Prós</dt><dd class="pro">Capa forte; manual permite negativa em “cores escuras” (p. 5).</dd>
+        <dt>Contras</dt><dd class="contra">Usa um arquivo derivado do oficial; precisa do aval da Comunicação.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d13" id="d13-B" value="B" data-rot="capa clara (branco) com a assinatura colorida"><label for="d13-B"><b>B</b>Capa clara + assinatura colorida</label></div>
+      <div class="par-slides" aria-hidden="true">
+        <div class="slide"><div class="lg"><img src="../img/empresax-assinatura-cor.svg" alt=""></div><p class="sobre" style="color:#0057A5">Nome da área · exemplo</p><p class="tit" style="color:#221F1F">Situação das calibrações em outubro</p><p class="stt" style="color:#57585A">O que decidir sobre as 12 vencidas</p><p class="aut" style="color:#57585A">Nome de quem apresenta · 10/2026</p><p class="rod" style="color:#57585A">Uso interno</p></div>
+        <div class="slide"><div class="lg centro"><img src="../img/empresax-assinatura-cor.svg" alt=""></div><p class="obr" style="color:#221F1F">Obrigado</p></div>
+      </div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta (versão colorida, p. 2)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#221F1F" data-bg="#FFFFFF" data-min="4.5" data-rot="título"></span></dd>
+        <dt>Prós</dt><dd class="pro">Arquivo oficial sem tratamento; imprime bem.</dd>
+        <dt>Contras</dt><dd class="contra">Capa discreta, parecida com um slide comum.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d13" id="d13-C" value="C" data-rot="faixa azul com o título + assinatura colorida no branco"><label for="d13-C"><b>C</b>Faixa azul + assinatura colorida no branco</label><span class="selo-rec">Recomendada</span></div>
+      <div class="par-slides" aria-hidden="true">
+        <div class="slide"><div class="faixa"></div><div class="lg"><img src="../img/empresax-assinatura-cor.svg" alt=""></div><p class="sobre" style="color:#fff">Nome da área · exemplo</p><p class="tit" style="color:#fff">Situação das calibrações em outubro</p><p class="stt" style="color:#fff">O que decidir sobre as 12 vencidas</p><p class="aut" style="color:#fff">Nome de quem apresenta · 10/2026</p><p class="rod" style="color:#fff">Uso interno</p></div>
+        <div class="slide"><div class="faixa-b"></div><div class="lg centro"><img src="../img/empresax-assinatura-cor.svg" alt=""></div><p class="obr" style="color:#fff;top:40cqw">Obrigado</p></div>
+      </div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta (mesmo layout das páginas do manual: bloco azul + marca no branco)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#FFFFFF" data-bg="#0057A5" data-min="4.5" data-rot="título"></span></dd>
+        <dt>Prós</dt><dd class="pro">Capa forte com o arquivo oficial intacto.</dd>
+        <dt>Contras</dt><dd class="contra">Refazer 2 layouts do .potx.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d13" id="d13-D" value="D" data-rot="fundo azul + negativa sem tratamento (campo preto)"><label for="d13-D"><b>D</b>Azul + negativa sem tratar</label></div>
+      <div class="par-slides" aria-hidden="true">
+        <div class="slide" style="background:#0057A5;color:#fff"><div class="lg neg bruta"><img src="../img/empresax-assinatura-negativa.png" alt=""></div><p class="sobre">Nome da área · exemplo</p><p class="tit">Situação das calibrações em outubro</p><p class="stt">O que decidir sobre as 12 vencidas</p><p class="aut">Nome de quem apresenta · 10/2026</p><p class="rod">Uso interno</p></div>
+        <div class="slide" style="background:#0057A5;color:#fff"><div class="lg neg bruta centro"><img src="../img/empresax-assinatura-negativa.png" alt=""></div><p class="obr">Obrigado</p></div>
+      </div>
+      <dl class="var-info"><dt>Origem</dt><dd>Arquivo de <code>img/</code> como veio (para comparação)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#FFFFFF" data-bg="#221F1F" data-min="4.5" data-rot="assinatura no campo"></span></dd>
+        <dt>Prós</dt><dd class="pro">Nenhum tratamento.</dd>
+        <dt>Contras</dt><dd class="contra">Retângulo preto sobre o azul: parece erro de montagem.</dd></dl>
+    </div>
+  </div>
+  <div class="hoje-kit">
+    <figure><img src="../kit/miniaturas/slide-01.png" alt="Capa do modelo de slides da v0.3: faixa azul com o título e assinatura colorida no branco"><figcaption>v0.3 no <code>.potx</code>: capa (= variação C, escolhida)</figcaption></figure>
+    <figure><img src="../kit/miniaturas/slide-12.png" alt="Encerramento do modelo de slides da v0.3: assinatura colorida centrada no branco e faixa azul com Obrigado"><figcaption>v0.3 no <code>.potx</code>: encerramento</figcaption></figure>
+  </div>
+  <p class="rec"><strong>Recomendada: C.</strong> Repete o layout do próprio manual e usa a assinatura colorida sem tratamento; A volta a valer se a Comunicação mandar uma negativa oficial sem fundo.</p>
+  <div class="outra"><span class="r"><input type="radio" name="d13" id="d13-O" value="Outra"><label for="d13-O">Outra</label></span><span class="c"><label for="d13-c">Comentário (opcional)</label><textarea id="d13-c" rows="2"></textarea></span></div>
+  </fieldset>
+</section>
+
+<!-- 14 ESCALA -->
+<section class="decisao" id="d14" data-titulo="Escala de texto: slides e impressão" data-rec="A" aria-labelledby="d14-t">
+  <header class="dec-cab">
+    <p class="rotulo">Decisão 14 <span class="origem-tag">proposta · tokens <code>slides-pt</code>, <code>impressao-pt</code></span></p>
+    <h2 id="d14-t">Escala de texto: slides e impressão</h2>
+    <p class="jogo">Define quanto cabe num slide e se dá para ler do fundo da sala ou no papel. Em cima, um slide em miniatura (proporção real); embaixo, um trecho de A4 em <strong>tamanho real</strong> (zoom 100%).</p>
+  </header>
+  <fieldset><legend class="sr">Escolha para a decisão 14</legend>
+  <div class="grade largas">
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d14" id="d14-A" value="A" data-rot="proposta: slides 28/18/mín. 14/nota 11 pt; impressão 22/14/10/nota 8 pt"><label for="d14-A"><b>A</b>Proposta v0.2</label><span class="selo-rec">Recomendada</span></div>
+      <div class="cena" aria-hidden="true">
+        <div class="slide" style="border:0"><img class="s-lg" src="../img/empresax-assinatura-cor.svg" alt=""><p class="s-t" style="font-size:2.92cqw">12 das 60 balanças estão vencidas</p><ul class="s-c" style="font-size:1.875cqw"><li>4 vencem em até 30 dias</li><li>44 estão em dia</li></ul><div class="s-tab" style="font-size:1.46cqw"><div><span>Vencidas</span><b>12</b></div><div><span>Em dia</span><b>44</b></div></div><p class="s-n" style="font-size:1.15cqw">Fonte: planilha de controle · ref. 22/10/2026</p></div>
+        <p class="tam">Slide: título 28 · texto 18 · tabela 14 · nota 11 pt</p>
+        <div class="a4"><p class="t1" style="font-size:22pt">Calibrações</p><p class="t2" style="font-size:14pt">Situação por diretoria</p><p style="font-size:10pt">Das 60 balanças manuteníveis, 12 estão vencidas e 4 vencem em até 30 dias.</p><p class="nt" style="font-size:8pt">Fonte: planilha de controle · referência 22/10/2026</p></div>
+      </div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta v0.2</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#57585A" data-bg="#FFFFFF" data-min="4.5" data-rot="nota"></span></dd>
+        <dt>Prós</dt><dd class="pro">Cabe gráfico + conclusão; papel com densidade de relatório.</dd>
+        <dt>Contras</dt><dd class="contra">14 pt projetado é o limite em sala grande.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d14" id="d14-B" value="B" data-rot="slides maiores: 32/20/mín. 16/nota 12 pt; impressão igual à proposta"><label for="d14-B"><b>B</b>Slides maiores</label></div>
+      <div class="cena" aria-hidden="true">
+        <div class="slide" style="border:0"><img class="s-lg" src="../img/empresax-assinatura-cor.svg" alt=""><p class="s-t" style="font-size:3.33cqw">12 das 60 balanças estão vencidas</p><ul class="s-c" style="font-size:2.08cqw"><li>4 vencem em até 30 dias</li><li>44 estão em dia</li></ul><div class="s-tab" style="font-size:1.67cqw"><div><span>Vencidas</span><b>12</b></div><div><span>Em dia</span><b>44</b></div></div><p class="s-n" style="font-size:1.25cqw">Fonte: planilha de controle · ref. 22/10/2026</p></div>
+        <p class="tam">Slide: título 32 · texto 20 · tabela 16 · nota 12 pt</p>
+        <div class="a4"><p class="t1" style="font-size:22pt">Calibrações</p><p class="t2" style="font-size:14pt">Situação por diretoria</p><p style="font-size:10pt">Das 60 balanças manuteníveis, 12 estão vencidas e 4 vencem em até 30 dias.</p><p class="nt" style="font-size:8pt">Fonte: planilha de controle · referência 22/10/2026</p></div>
+      </div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta para salas grandes</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#57585A" data-bg="#FFFFFF" data-min="4.5" data-rot="nota"></span></dd>
+        <dt>Prós</dt><dd class="pro">Lê-se do fundo da sala.</dd>
+        <dt>Contras</dt><dd class="contra">Menos conteúdo por slide; tabelas quebram.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d14" id="d14-C" value="C" data-rot="impressão maior: 24/16/11/nota 9 pt; slides iguais à proposta"><label for="d14-C"><b>C</b>Impressão maior</label></div>
+      <div class="cena" aria-hidden="true">
+        <div class="slide" style="border:0"><img class="s-lg" src="../img/empresax-assinatura-cor.svg" alt=""><p class="s-t" style="font-size:2.92cqw">12 das 60 balanças estão vencidas</p><ul class="s-c" style="font-size:1.875cqw"><li>4 vencem em até 30 dias</li><li>44 estão em dia</li></ul><div class="s-tab" style="font-size:1.46cqw"><div><span>Vencidas</span><b>12</b></div><div><span>Em dia</span><b>44</b></div></div><p class="s-n" style="font-size:1.15cqw">Fonte: planilha de controle · ref. 22/10/2026</p></div>
+        <p class="tam">Papel: título 24 · seção 16 · corpo 11 · nota 9 pt</p>
+        <div class="a4"><p class="t1" style="font-size:24pt">Calibrações</p><p class="t2" style="font-size:16pt">Situação por diretoria</p><p style="font-size:11pt">Das 60 balanças manuteníveis, 12 estão vencidas e 4 vencem em até 30 dias.</p><p class="nt" style="font-size:9pt">Fonte: planilha de controle · referência 22/10/2026</p></div>
+      </div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta para leitura confortável</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#57585A" data-bg="#FFFFFF" data-min="4.5" data-rot="nota"></span></dd>
+        <dt>Prós</dt><dd class="pro">Mais fácil de ler impresso.</dd>
+        <dt>Contras</dt><dd class="contra">~17% menos texto por página (área cresce com o quadrado do corpo).</dd></dl>
+    </div>
+  </div>
+  <p class="rec"><strong>Recomendada: A.</strong> Os mínimos (14 pt projetado, 8 pt impresso) já passam nas regras de leitura e deixam espaço para gráfico e conclusão.</p>
+  <div class="outra"><span class="r"><input type="radio" name="d14" id="d14-O" value="Outra"><label for="d14-O">Outra</label></span><span class="c"><label for="d14-c">Comentário (opcional)</label><textarea id="d14-c" rows="2"></textarea></span></div>
+  </fieldset>
+</section>
+
+<!-- 15 RAIO -->
+<section class="decisao" id="d15" data-titulo="Raio dos cantos" data-rec="A" aria-labelledby="d15-t">
+  <header class="dec-cab">
+    <p class="rotulo">Decisão 15 <span class="origem-tag">proposta · token <code>raio.base</code></span></p>
+    <h2 id="d15-t">Raio dos cantos</h2>
+    <p class="jogo">Detalhe que muda o “tom” de tudo: reto parece técnico, muito redondo parece app de consumo. Hoje há três valores em uso (site 2 px, tokens 6 px, dashboard 8–10 px).</p>
+  </header>
+  <fieldset><legend class="sr">Escolha para a decisão 15</legend>
+  <div class="grade">
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d15" id="d15-A" value="A" data-rot="base 6 px (selo 2, botão/campo 4, cartão 6, painel 10)"><label for="d15-A"><b>A</b>6 px (moderado)</label><span class="selo-rec">Recomendada</span></div>
+      <div class="cena c-raio" style="--r-sm:2px;--r-md:4px;--r-lg:6px" aria-hidden="true"><div class="card"><p class="card-t">Situação das calibrações</p><p class="card-d">60 balanças · ref. 22/10/2026</p><p class="num">12 <span class="bdg">▲ Vencida</span></p><div class="in">Buscar TAG…</div><div class="bts"><span class="bt p">Ver lista</span><span class="bt s">Exportar</span></div></div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta v0.2 (tokens)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#FFFFFF" data-bg="#0057A5" data-min="4.5" data-rot="botão"></span></dd>
+        <dt>Prós</dt><dd class="pro">Conversa com o retângulo arredondado da assinatura sem imitá-lo.</dd>
+        <dt>Contras</dt><dd class="contra">Site do design system (2 px) muda.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d15" id="d15-B" value="B" data-rot="2 px em tudo (reto)"><label for="d15-B"><b>B</b>2 px (quase reto)</label></div>
+      <div class="cena c-raio" style="--r-sm:2px;--r-md:2px;--r-lg:2px" aria-hidden="true"><div class="card"><p class="card-t">Situação das calibrações</p><p class="card-d">60 balanças · ref. 22/10/2026</p><p class="num">12 <span class="bdg">▲ Vencida</span></p><div class="in">Buscar TAG…</div><div class="bts"><span class="bt p">Ver lista</span><span class="bt s">Exportar</span></div></div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Site do design system (<code>--raio</code>)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#FFFFFF" data-bg="#0057A5" data-min="4.5" data-rot="botão"></span></dd>
+        <dt>Prós</dt><dd class="pro">Sóbrio, como os blocos do manual.</dd>
+        <dt>Contras</dt><dd class="contra">Dashboard e shadcn ficam diferentes do site.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d15" id="d15-C" value="C" data-rot="8 px (selo 4, botão/campo 6, cartão 8, painel 10), como o dashboard"><label for="d15-C"><b>C</b>8 px (como o dashboard)</label></div>
+      <div class="cena c-raio" style="--r-sm:4px;--r-md:6px;--r-lg:8px" aria-hidden="true"><div class="card"><p class="card-t">Situação das calibrações</p><p class="card-d">60 balanças · ref. 22/10/2026</p><p class="num">12 <span class="bdg">▲ Vencida</span></p><div class="in">Buscar TAG…</div><div class="bts"><span class="bt p">Ver lista</span><span class="bt s">Exportar</span></div></div></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Dashboard atual (cartões 8, blocos 10)</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#FFFFFF" data-bg="#0057A5" data-min="4.5" data-rot="botão"></span></dd>
+        <dt>Prós</dt><dd class="pro">Dashboard não muda.</dd>
+        <dt>Contras</dt><dd class="contra">Mais “app”; destoa de Word e PowerPoint.</dd></dl>
+    </div>
+  </div>
+  <p class="rec"><strong>Recomendada: A.</strong> Meio-termo que serve a web, Office e Power BI; a mudança no dashboard (8 → 6) é quase invisível.</p>
+  <div class="outra"><span class="r"><input type="radio" name="d15" id="d15-O" value="Outra"><label for="d15-O">Outra</label></span><span class="c"><label for="d15-c">Comentário (opcional)</label><textarea id="d15-c" rows="2"></textarea></span></div>
+  </fieldset>
+</section>
+
+<!-- 16 MODO ESCURO -->
+<section class="decisao" id="d16" data-titulo="Modo escuro" data-rec="B" aria-labelledby="d16-t">
+  <header class="dec-cab">
+    <p class="rotulo">Decisão 16 <span class="origem-tag">proposta · tokens <code>tema.escuro</code>, <code>status.escuro</code></span></p>
+    <h2 id="d16-t">Modo escuro</h2>
+    <p class="jogo">A v0.2 traz um modo escuro completo (interface, status e séries), já validado nos contrastes. Mas nenhum produto atual usa fundo escuro, e projetor e papel perdem contraste nele. A questão é o alcance.</p>
+  </header>
+  <fieldset><legend class="sr">Escolha para a decisão 16</legend>
+  <div class="grade">
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d16" id="d16-A" value="A" data-rot="aprovar como está (oficial para telas; Office, Power BI e impressão só claro)"><label for="d16-A"><b>A</b>Aprovar como está</label></div>
+      <div class="cena c-modo modo-escuro" aria-hidden="true"></div>
+      <div class="escopo" aria-label="Onde o modo escuro vale"><span style="border:0;padding-left:0">Escuro vale em:</span><span class="sim">Sites e apps</span><span class="sim">Site do DS e PDF</span><span class="nao">Power BI</span><span class="nao">Office</span><span class="nao">Papel</span></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta v0.2</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#F1F2F2" data-bg="#2C2929" data-min="4.5" data-rot="texto"></span><span class="cr" data-fg="#BBBDBF" data-bg="#2C2929" data-min="4.5" data-rot="secundário"></span><span class="cr" data-fg="#F29CA0" data-bg="#4A2B2D" data-min="4.5" data-rot="selo vencida"></span></dd>
+        <dt>Prós</dt><dd class="pro">Pronto para quem fizer app; já validado.</dd>
+        <dt>Contras</dt><dd class="contra">Documentação e manutenção em dobro sem uso real hoje.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d16" id="d16-B" value="B" data-rot="só no código shadcn/CSS (.dark), marcado experimental; Office e Power BI só claro"><label for="d16-B"><b>B</b>Só no código (shadcn)</label><span class="selo-rec">Recomendada</span></div>
+      <div class="cena c-modo modo-escuro" aria-hidden="true"></div>
+      <div class="escopo" aria-label="Onde o modo escuro vale"><span style="border:0;padding-left:0">Escuro vale em:</span><span class="sim">Sites e apps (experimental)</span><span class="nao">Site do DS e PDF</span><span class="nao">Power BI</span><span class="nao">Office</span><span class="nao">Papel</span></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta nova</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#7FB0EA" data-bg="#221F1F" data-min="4.5" data-rot="ação"></span><span class="cr" data-fg="#C35557" data-bg="#2C2929" data-min="3" data-rot="barra vencida"></span></dd>
+        <dt>Prós</dt><dd class="pro">Não joga fora o trabalho e não vira promessa oficial.</dd>
+        <dt>Contras</dt><dd class="contra">Quem usar precisa saber que é experimental.</dd></dl>
+    </div>
+    <div class="var">
+      <div class="var-cab"><input type="radio" name="d16" id="d16-C" value="C" data-rot="retirar o modo escuro por enquanto"><label for="d16-C"><b>C</b>Retirar por enquanto</label></div>
+      <div class="cena c-modo modo-claro" aria-hidden="true"></div>
+      <div class="escopo" aria-label="Onde o modo escuro vale"><span style="border:0;padding-left:0">Escuro vale em:</span><span class="nao">Sites e apps</span><span class="nao">Site do DS e PDF</span><span class="nao">Power BI</span><span class="nao">Office</span><span class="nao">Papel</span></div>
+      <dl class="var-info"><dt>Origem</dt><dd>Proposta</dd>
+        <dt>Contraste</dt><dd><span class="cr" data-fg="#221F1F" data-bg="#FFFFFF" data-min="4.5" data-rot="texto (só claro)"></span></dd>
+        <dt>Prós</dt><dd class="pro">Design system menor e mais fácil de aprovar.</dd>
+        <dt>Contras</dt><dd class="contra">Refazer as cores escuras quando aparecer um uso.</dd></dl>
+    </div>
+  </div>
+  <p class="rec"><strong>Recomendada: B.</strong> Nenhum produto hoje usa fundo escuro; manter só no CSS evita documentação em dobro sem perder o que já foi validado.</p>
+  <div class="outra"><span class="r"><input type="radio" name="d16" id="d16-O" value="Outra"><label for="d16-O">Outra</label></span><span class="c"><label for="d16-c">Comentário (opcional)</label><textarea id="d16-c" rows="2"></textarea></span></div>
+  </fieldset>
+</section>
+
+<!-- ======================================================= COMUNICAÇÃO -->
+<section class="decisao" id="comunicacao" aria-labelledby="com-t">
+  <header class="dec-cab">
+    <p class="rotulo">C · Fora do nosso alcance</p>
+    <h2 id="com-t">Depende da Comunicação</h2>
+    <p class="jogo">Sem variações: só a Comunicação EMPRESAX responde. O que mandar perguntar (contato no manual, p. 17: <a href="mailto:usuario@exemplo.com">usuario@exemplo.com</a>):</p>
+  </header>
+  <ol class="perguntas" id="perguntas">
+    <li>Qual o RGB/HEX e o Pantone oficiais do azul EMPRESAX (CMYK 100 70 0 3)?<p class="liga">Fecha a decisão 3 (divergência 1).</p></li>
+    <li>Podemos usar Arial como substituta oficial da Helvetica no Office, no Power BI e na web? Na p. 3, as linhas “normal” e “itálica” aparecem em outra família: qual é a correta?<p class="liga">Registra a decisão 4 (divergência 2).</p></li>
+    <li>Aprovam a composição “assinatura + traço + Central de Balanças” no formato escolhido (decisões 7 e 8)? A p. 16 pede que todo nome de área passe por vocês.<p class="liga">Divergência 7: nada sai publicado antes da resposta.</p></li>
+    <li>Podem enviar o master vetorial oficial da assinatura (cor, negativa e P&amp;B) em SVG, EPS ou PDF?<p class="liga">Substitui a extração da decisão 5 (divergência 9).</p></li>
+    <li>Existe negativa oficial com fundo transparente? Ela pode ir sobre o azul EMPRESAX (a p. 5 fala em “preto e cores escuras”)?<p class="liga">Decide se a variação A da decisão 13 volta a valer.</p></li>
+    <li>Em tela, 30 mm vale como 113 px a 100%? Aceitam exceção para painéis (decisão 6)?<p class="liga">Divergência 8.</p></li>
+    <li>A arte da assinatura não usa exatamente os CMYK da p. 9 para EmpresaX e Parceira-A. Qual vale?<p class="liga">Só informativo; com a decisão 9 = A, nada nosso depende disso.</p></li>
+  </ol>
+  <div class="botoes"><button type="button" class="btn btn-s" id="copiar-perguntas">Copiar perguntas</button></div>
+</section>
+
+<!-- ======================================================= SAÍDA -->
+<section class="saida" id="suas-escolhas" aria-labelledby="saida-t">
+  <h2 id="saida-t">Suas escolhas</h2>
+  <p class="nota">Texto pronto para colar no chat. Atualiza sozinho a cada escolha.</p>
+  <label class="sr" for="saida">Texto das escolhas</label>
+  <textarea id="saida" readonly rows="22"></textarea>
+  <div class="botoes">
+    <button type="button" class="btn btn-p" data-acao="copiar">Copiar minhas escolhas</button>
+    <button type="button" class="btn btn-s" data-acao="baixar">Baixar .txt</button>
+    <button type="button" class="btn btn-g" id="limpar">Limpar escolhas</button>
+  </div>
+</section>
+</main>
+</div>
+
+<div class="rodape" role="region" aria-label="Ações">
+  <span class="cont" id="rod-txt" aria-live="polite">0 de 16 decididas</span>
+  <span id="msg" role="status"></span>
+  <button type="button" class="btn btn-s" id="proxima">Próxima pendente</button>
+  <button type="button" class="btn btn-p" data-acao="copiar">Copiar minhas escolhas</button>
+  <button type="button" class="btn btn-s" data-acao="baixar">Baixar .txt</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var CHAVE = "empresax-ds-v0.2-decisoes";
+  var teste = false;   /* registro travado: o modo ?teste=1 não se aplica mais */
+  /* Escolhas do usuário em 23/10/2026 (texto colado por ele), aplicadas na v0.3 */
+  var DECIDIDO = { d1: "C", d2: "B", d3: "A", d4: "B", d5: "A", d6: "A", d7: "A", d8: "B", d9: "A", d10: "A",
+    d11: "D", d12: "A", d13: "C", d14: "A", d15: "A", d16: "Outra" };
+  var COMENTARIO = { d16: "modo escuro com um cinza azulado escuro de fundo" };
+
+  /* ---------- cor: mesmas fórmulas e matrizes de .claude/skills/design-auditoria/scripts/paleta.py ---------- */
+  var CVD = {
+    protanopia:   [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+    deuteranopia: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]],
+    tritanopia:   [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.303900]]
+  };
+  function hexRgb(h) { h = h.trim().replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; }); }
+  function linear(c) { return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function lin(h) { return hexRgb(h).map(linear); }
+  function lum(l) { return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; }
+  function contraste(a, b) { var l1 = lum(lin(a)), l2 = lum(lin(b)); var hi = Math.max(l1, l2), lo = Math.min(l1, l2); return (hi + 0.05) / (lo + 0.05); }
+  function simular(l, m) { return m.map(function (row) { var s = row[0] * l[0] + row[1] * l[1] + row[2] * l[2]; return Math.min(1, Math.max(0, s)); }); }
+  function lab(l) {
+    var x = (0.4124564 * l[0] + 0.3575761 * l[1] + 0.1804375 * l[2]) / 0.95047;
+    var y = 0.2126729 * l[0] + 0.7151522 * l[1] + 0.0721750 * l[2];
+    var z = (0.0193339 * l[0] + 0.1191920 * l[1] + 0.9503041 * l[2]) / 1.08883;
+    function f(t) { return t > Math.pow(6 / 29, 3) ? Math.cbrt(t) : t / (3 * Math.pow(6 / 29, 2)) + 4 / 29; }
+    var fx = f(x), fy = f(y), fz = f(z);
+    return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+  }
+  function rad(d) { return d * Math.PI / 180; }
+  function de2000(p, q) {
+    var L1 = p[0], a1 = p[1], b1 = p[2], L2 = q[0], a2 = q[1], b2 = q[2];
+    var cm = (Math.hypot(a1, b1) + Math.hypot(a2, b2)) / 2;
+    var g = 0.5 * (1 - Math.sqrt(Math.pow(cm, 7) / (Math.pow(cm, 7) + Math.pow(25, 7))));
+    var a1p = (1 + g) * a1, a2p = (1 + g) * a2;
+    var c1p = Math.hypot(a1p, b1), c2p = Math.hypot(a2p, b2);
+    var h1p = c1p ? ((Math.atan2(b1, a1p) * 180 / Math.PI) % 360 + 360) % 360 : 0;
+    var h2p = c2p ? ((Math.atan2(b2, a2p) * 180 / Math.PI) % 360 + 360) % 360 : 0;
+    var dl = L2 - L1, dc = c2p - c1p, dh;
+    if (c1p * c2p === 0) dh = 0; else { dh = h2p - h1p; if (dh > 180) dh -= 360; else if (dh < -180) dh += 360; }
+    var dH = 2 * Math.sqrt(c1p * c2p) * Math.sin(rad(dh / 2));
+    var lm = (L1 + L2) / 2, cpm = (c1p + c2p) / 2, hm;
+    if (c1p * c2p === 0) hm = h1p + h2p;
+    else if (Math.abs(h1p - h2p) <= 180) hm = (h1p + h2p) / 2;
+    else if (h1p + h2p < 360) hm = (h1p + h2p + 360) / 2;
+    else hm = (h1p + h2p - 360) / 2;
+    var t = 1 - 0.17 * Math.cos(rad(hm - 30)) + 0.24 * Math.cos(rad(2 * hm)) + 0.32 * Math.cos(rad(3 * hm + 6)) - 0.20 * Math.cos(rad(4 * hm - 63));
+    var dth = 30 * Math.exp(-Math.pow((hm - 275) / 25, 2));
+    var rc = 2 * Math.sqrt(Math.pow(cpm, 7) / (Math.pow(cpm, 7) + Math.pow(25, 7)));
+    var sl = 1 + 0.015 * Math.pow(lm - 50, 2) / Math.sqrt(20 + Math.pow(lm - 50, 2));
+    var sc = 1 + 0.045 * cpm, sh = 1 + 0.015 * cpm * t;
+    var rt = -Math.sin(rad(2 * dth)) * rc;
+    return Math.sqrt(Math.pow(dl / sl, 2) + Math.pow(dc / sc, 2) + Math.pow(dH / sh, 2) + rt * (dc / sc) * (dH / sh));
+  }
+  function deEntre(a, b, visao) { var la = lin(a), lb = lin(b); if (visao && visao !== "normal") { la = simular(la, CVD[visao]); lb = simular(lb, CVD[visao]); } return de2000(lab(la), lab(lb)); }
+  function enc(c) { c = c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055; return Math.round(Math.min(1, Math.max(0, c)) * 255); }
+  function simHex(h, visao) { if (visao === "normal") return h; var s = simular(lin(h), CVD[visao]); return "#" + s.map(function (c) { return ("0" + enc(c).toString(16)).slice(-2); }).join("").toUpperCase(); }
+  function fmt(n, d) { return n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function classeDE(d) { return d < 10 ? ["de-ruim", "difícil"] : d < 20 ? ["de-aten", "atenção"] : ["de-bom", "bom"]; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /* ---------- contrastes e ΔE escritos nas cenas ---------- */
+  document.querySelectorAll(".cr").forEach(function (el) {
+    var fg = el.dataset.fg, bg = el.dataset.bg, min = parseFloat(el.dataset.min || "0"), rot = el.dataset.rot || "";
+    var r = contraste(fg, bg), txt = (rot ? rot + " " : "") + "<b>" + fmt(r, 2) + ":1</b>";
+    if (min > 0) txt += r >= min ? " · passa (≥ " + fmt(min, 1).replace(",0", "") + ")" : ' · <span class="falha">não passa (≥ ' + fmt(min, 1).replace(",0", "") + ")</span>";
+    else if (rot) txt += " · decorativo, sem mínimo";
+    el.innerHTML = txt;
+  });
+  document.querySelectorAll(".de").forEach(function (el) {
+    var a = el.dataset.a, b = el.dataset.b, n = deEntre(a, b, "normal");
+    var mx = Math.max(deEntre(a, b, "protanopia"), deEntre(a, b, "deuteranopia"), deEntre(a, b, "tritanopia"));
+    el.innerHTML = "ΔE2000 <b>" + fmt(n, 1) + "</b> (até " + fmt(mx, 1) + " nas simulações de daltonismo)";
+  });
+
+  /* ---------- decisão 9: p. 9 × arte ---------- */
+  var parc = [["EmpresaX", "#0057A5", "#005990"], ["Parceira-A", "#C13024", "#D13739"], ["Parceira-B cinza", "#53595B", "#54595B"], ["Parceira-B amarelo", "#F7EC1E", "#F8ED1E"]];
+  var pc = document.getElementById("parceiras");
+  if (pc) {
+    var h = '<span class="nota">Marca</span><span class="nota">p. 9</span><span class="nota">arte</span><span class="nota">distância</span>';
+    parc.forEach(function (p) { h += "<span>" + p[0] + '</span><span class="s" style="background:' + p[1] + '" title="' + p[1] + '"></span><span class="s" style="background:' + p[2] + '" title="' + p[2] + '"></span><span>' + p[1] + " × " + p[2] + " · ΔE " + fmt(deEntre(p[1], p[2], "normal"), 1) + "</span>"; });
+    pc.innerHTML = h;
+  }
+
+  /* ---------- decisão 11: gráficos e daltonismo ---------- */
+  var VISOES = [["normal", "Visão normal"], ["protanopia", "Protanopia"], ["deuteranopia", "Deuteranopia"], ["tritanopia", "Tritanopia"]];
+  function barrasSVG(cores, mono, ordem) {
+    var n = cores.length, W = 240, H = mono ? 112 : 92, base = 74, grupos = 3, gw = 70, x0 = 14;
+    var dados = ordem ? [[30, 38, 47, 56], [26, 33, 44, 58], [34, 41, 50, 62]] : [[62, 48, 35, 28, 20, 14], [55, 52, 38, 30, 24, 12], [70, 45, 40, 26, 22, 16]];
+    var bw = (gw - 6) / n, s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-hidden="true">';
+    for (var g = 0; g < grupos; g++) {
+      for (var i = 0; i < n; i++) {
+        var v = dados[g][i % dados[g].length], hgt = v * 0.95, x = x0 + g * (gw + 10) + i * bw;
+        s += '<rect x="' + x.toFixed(1) + '" y="' + (base - hgt).toFixed(1) + '" width="' + (bw - 1).toFixed(1) + '" height="' + hgt.toFixed(1) + '" fill="' + cores[i] + '"' + (ordem && i === n - 1 ? ' stroke="#57585A" stroke-width=".6"' : "") + "/>";
+      }
+      s += '<text x="' + (x0 + g * (gw + 10) + gw / 2 - 3) + '" y="' + (base + 12) + '" font-size="9" text-anchor="middle" fill="#57585A">' + ["T1", "T2", "T3"][g] + "</text>";
+    }
+    s += '<line x1="10" x2="236" y1="' + base + '" y2="' + base + '" stroke="#808284" stroke-width="1"/>';
+    if (mono) {
+      var parts = [18, 32, 30, 20], acc = 10;
+      parts.forEach(function (p, i) { var w = p * 2.26; s += '<rect x="' + acc.toFixed(1) + '" y="96" width="' + w.toFixed(1) + '" height="12" fill="' + mono[i] + '"' + (i === 3 ? ' stroke="#57585A" stroke-width=".6"' : "") + "/>"; acc += w; });
+    }
+    return s + "</svg>";
+  }
+  function minPar(cores, nomes, visao) {
+    var best = { d: 1e9, a: "", b: "" };
+    for (var i = 0; i < cores.length; i++) for (var j = i + 1; j < cores.length; j++) { var d = deEntre(cores[i], cores[j], visao); if (d < best.d) best = { d: d, a: nomes[i], b: nomes[j] }; }
+    return best;
+  }
+  document.querySelectorAll(".cena.pal").forEach(function (el) {
+    var cores = el.dataset.cores.split(","), nomes = el.dataset.nomes.split(","), ordem = el.dataset.ordem === "1";
+    var mono = el.dataset.mono ? el.dataset.mono.split(",") : null;
+    var leg = '<div class="leg">' + cores.map(function (c, i) { return '<span><i style="background:' + c + (ordem && i === cores.length - 1 ? ";outline:1px solid #57585A" : "") + '"></i>' + esc(nomes[i]) + "</span>"; }).join("") + "</div>";
+    if (mono) leg += '<div class="leg" style="margin-top:4px"><span class="nota">Com ordem:</span>' + mono.map(function (c, i) { return '<span><i style="background:' + c + (i === 3 ? ";outline:1px solid #57585A" : "") + '"></i>' + ["mais", "", "", "menos"][i] + "</span>"; }).join("") + "</div>";
+    var grade = '<div class="cvd" style="margin-top:8px">';
+    VISOES.forEach(function (v) {
+      var cs = cores.map(function (c) { return simHex(c, v[0]); });
+      var ms = mono ? mono.map(function (c) { return simHex(c, v[0]); }) : null;
+      var m = minPar(cores, nomes, v[0]), k = classeDE(m.d);
+      var cap = "<strong>" + v[1] + "</strong><br>menor ΔE <span class=\"" + k[0] + "\">" + fmt(m.d, 1) + " " + k[1] + "</span> · " + esc(m.a) + " × " + esc(m.b);
+      if (mono) { var mm = minPar(mono, ["900", "EMPRESAX", "500", "300"], v[0]), km = classeDE(mm.d); cap += "<br>tons: <span class=\"" + km[0] + "\">" + fmt(mm.d, 1) + " " + km[1] + "</span>"; }
+      grade += "<figure>" + barrasSVG(cs, ms, ordem) + "<figcaption>" + cap + "</figcaption></figure>";
+    });
+    el.innerHTML = leg + grade + "</div>";
+  });
+  document.querySelectorAll(".pal-cr").forEach(function (el) {
+    var cores = el.dataset.cores.split(","), nomes = el.dataset.nomes.split(",");
+    var r = cores.map(function (c, i) { return { c: c, n: nomes[i], r: contraste(c, "#FFFFFF") }; });
+    var abaixo = r.filter(function (x) { return x.r < 3; });
+    var min = r.reduce(function (a, b) { return a.r <= b.r ? a : b; });
+    var h = "sobre branco, menor: <b>" + fmt(min.r, 2) + ":1</b> (" + esc(min.n) + ")";
+    h += abaixo.length ? ' · <span class="falha">' + abaixo.map(function (x) { return esc(x.n); }).join(", ") + " abaixo de 3:1: só com contorno ou rótulo</span>" : " · todas passam (≥ 3)";
+    el.innerHTML = h;
+  });
+
+  /* ---------- decisão 16: cenas claro/escuro (tokens v0.2) ---------- */
+  var MODOS = {
+    escuro: { bg: "#221F1F", card: "#2C2929", fg: "#F1F2F2", mfg: "#BBBDBF", bd: "#403F41", pri: "#7FB0EA", prifg: "#221F1F", inp: "#808284",
+      st: [["▲ Vencida", "#F29CA0", "#4A2B2D", "#C35557", 12], ["□ Até 30 dias", "#EBC26E", "#45391F", "#D4932C", 4], ["● Em dia", "#74D3B0", "#1E3A31", "#64B496", 44]] },
+    claro: { bg: "#FFFFFF", card: "#FFFFFF", fg: "#221F1F", mfg: "#57585A", bd: "#E6E7E8", pri: "#0057A5", prifg: "#FFFFFF", inp: "#808284",
+      st: [["▲ Vencida", "#B83740", "#F9E2E3", "#D84A52", 12], ["□ Até 30 dias", "#8A5A00", "#F5EBD9", "#C2820F", 4], ["● Em dia", "#17694F", "#DCEFE9", "#239874", 44]] }
+  };
+  document.querySelectorAll(".c-modo").forEach(function (el) {
+    var m = MODOS[el.classList.contains("modo-escuro") ? "escuro" : "claro"];
+    el.style.cssText = "--bg:" + m.bg + ";--card:" + m.card + ";--fg:" + m.fg + ";--mfg:" + m.mfg + ";--bd:" + m.bd;
+    var k = m.st.map(function (s) { return "<div><b>" + s[4] + '</b><span class="bdg" style="color:' + s[1] + ";background:" + s[2] + '">' + s[0] + "</span></div>"; }).join("");
+    var b = m.st.map(function (s) { return '<i style="flex:' + s[4] + ";background:" + s[3] + '"></i>'; }).join('<i style="width:1px;background:' + m.card + '"></i>');
+    el.innerHTML = '<div class="card"><p class="card-t">Situação das calibrações</p><p class="card-d">60 balanças · referência 22/10/2026</p><div class="kpis">' + k + '</div><div class="barra">' + b + '</div><div class="bts"><span class="bt" style="background:' + m.pri + ";color:" + m.prifg + '">Ver lista</span><span class="bt" style="border:1px solid ' + m.inp + ";color:" + m.pri + '">Exportar</span></div></div>';
+  });
+
+  /* ---------- decisão 5: bitmap simulado ---------- */
+  var cv = document.getElementById("raster-sim");
+  if (cv && cv.getContext) {
+    var im = new Image();
+    im.onload = function () { var cx = cv.getContext("2d"); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high"; cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(im, 0, 0, cv.width, cv.height); };
+    im.src = "../img/empresax-assinatura-cor.png";
+  }
+
+  /* ---------- decisão 13: área X ---------- */
+  var mx = document.getElementById("mostrar-x");
+  if (mx) mx.addEventListener("change", function () { document.querySelectorAll("#d13 .slide").forEach(function (s) { s.classList.toggle("mostrar-x", mx.checked); }); });
+
+  /* ---------- decisões: índice, progresso, saída ---------- */
+  var secoes = Array.prototype.slice.call(document.querySelectorAll("section.decisao[data-titulo]"));
+  var TOTAL = secoes.length;
+  var indA = document.getElementById("ind-a"), indB = document.getElementById("ind-b");
+  secoes.forEach(function (s, i) {
+    var n = i + 1;
+    s.dataset.n = n;
+    var li = document.createElement("li");
+    li.innerHTML = '<a href="#' + s.id + '"><span class="n">' + n + "</span><span>" + esc(s.dataset.titulo) + '</span><span class="ok" aria-hidden="true">✓</span><span class="sr est"> (pendente)</span></a>';
+    (n <= 10 ? indA : indB).appendChild(li);
+  });
+  document.getElementById("prog").max = TOTAL;
+
+  function escolha(s) {
+    var r = s.querySelector('input[type=radio]:checked');
+    var c = s.querySelector("textarea");
+    return { r: r, letra: r ? r.value : "", rot: r ? (r.dataset.rot || "") : "", com: c ? c.value.trim() : "" };
+  }
+  function texto() {
+    var feitas = secoes.filter(function (s) { return escolha(s).r; }).length;
+    var linhas = ["Decisões — Design system EMPRESAX v0.2 (decididas em 23/10/2026, aplicadas na v0.3)", feitas + " de " + TOTAL + " decididas", "", "A · Manual × v0.2"];
+    secoes.forEach(function (s, i) {
+      if (i === 10) { linhas.push("", "B · Propostas novas"); }
+      var e = escolha(s), t = (i + 1) + ". " + s.dataset.titulo + ": ";
+      if (!e.r) t += "— sem escolha";
+      else if (e.letra === "Outra") t += "Outra";
+      else t += e.letra + " — " + e.rot + (e.letra === s.dataset.rec ? " [recomendada]" : "");
+      if (e.com) t += " (comentário: " + e.com.replace(/\s+/g, " ") + ")";
+      linhas.push(t);
+    });
+    return linhas.join("\n");
+  }
+  function atualizar(salvarTambem) {
+    var feitas = 0;
+    secoes.forEach(function (s) {
+      var ok = !!escolha(s).r; if (ok) feitas++;
+      var a = document.querySelector('.indice a[href="#' + s.id + '"]');
+      if (a) { a.classList.toggle("feita", ok); a.querySelector(".est").textContent = ok ? " (decidida)" : " (pendente)"; }
+    });
+    var t = feitas + " de " + TOTAL + " decididas";
+    document.getElementById("prog-txt").textContent = t;
+    document.getElementById("rod-txt").textContent = t;
+    document.getElementById("prog").value = feitas;
+    var out = document.getElementById("saida"), txt = texto();
+    out.value = txt; out.textContent = txt;
+    if (salvarTambem) salvar();
+  }
+  function salvar() {
+    return;   /* registro travado: nada é gravado no navegador */
+    try {
+      var d = {};
+      secoes.forEach(function (s) { var e = escolha(s); d[s.id] = { r: e.letra, c: e.com }; });
+      localStorage.setItem(CHAVE, JSON.stringify(d));
+    } catch (err) { /* sem armazenamento: a página funciona igual */ }
+  }
+  function carregar() {
+    try {
+      var d = JSON.parse(localStorage.getItem(CHAVE) || "{}");
+      secoes.forEach(function (s) {
+        var e = d[s.id]; if (!e) return;
+        if (e.r) { var r = s.querySelector('input[type=radio][value="' + e.r + '"]'); if (r) r.checked = true; }
+        if (e.c) s.querySelector("textarea").value = e.c;
+      });
+    } catch (err) { /* ignora */ }
+  }
+
+  document.addEventListener("change", function (ev) { if (ev.target.matches('section.decisao input[type=radio]')) atualizar(true); });
+  document.addEventListener("input", function (ev) { if (ev.target.matches("section.decisao textarea")) atualizar(true); });
+  document.addEventListener("click", function (ev) {
+    return;   /* registro travado */
+    var v = ev.target.closest(".var");
+    if (!v || ev.target.closest("input,label,a,textarea,button")) return;
+    var r = v.querySelector("input[type=radio]");
+    if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+  });
+
+  function aviso(m) { var el = document.getElementById("msg"); el.textContent = m; clearTimeout(aviso.t); aviso.t = setTimeout(function () { el.textContent = ""; }, 4000); }
+  function copiar(txt, ok) {
+    function reserva() {
+      var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var r = false; try { r = document.execCommand("copy"); } catch (e) { r = false; }
+      document.body.removeChild(ta);
+      aviso(r ? ok : "Não consegui copiar: selecione o texto em “Suas escolhas” e use Ctrl+C.");
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(function () { aviso(ok); }, reserva); else reserva();
+  }
+  document.querySelectorAll('[data-acao="copiar"]').forEach(function (b) { b.addEventListener("click", function () { atualizar(false); copiar(texto(), "Copiado. Cole no chat."); }); });
+  document.querySelectorAll('[data-acao="baixar"]').forEach(function (b) {
+    b.addEventListener("click", function () {
+      var blob = new Blob(["﻿" + texto().replace(/\n/g, "\r\n")], { type: "text/plain;charset=utf-8" });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "decisoes-design-system-empresax-v0.2.txt";
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      aviso("Arquivo .txt gerado.");
+    });
+  });
+  document.getElementById("copiar-perguntas").addEventListener("click", function () {
+    var itens = Array.prototype.map.call(document.querySelectorAll("#perguntas li"), function (li, i) { return (i + 1) + ". " + li.firstChild.textContent.trim(); });
+    copiar("Perguntas para a Comunicação EMPRESAX — design system v0.2\n" + itens.join("\n"), "Perguntas copiadas.");
+  });
+  document.getElementById("limpar").addEventListener("click", function () {
+    if (!window.confirm("Apagar todas as escolhas e comentários?")) return;
+    document.querySelectorAll("section.decisao input[type=radio]").forEach(function (r) { r.checked = false; });
+    document.querySelectorAll("section.decisao textarea").forEach(function (t) { t.value = ""; });
+    atualizar(true);
+  });
+  document.getElementById("proxima").addEventListener("click", function () {
+    var s = secoes.filter(function (x) { return !escolha(x).r; })[0];
+    if (!s) { document.getElementById("suas-escolhas").scrollIntoView(); aviso("Tudo decidido. Copie as escolhas."); return; }
+    s.scrollIntoView(); var r = s.querySelector("input[type=radio]"); if (r) r.focus({ preventScroll: true });
+  });
+
+  /* índice: item atual ao rolar */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        document.querySelectorAll(".indice a").forEach(function (a) { a.removeAttribute("aria-current"); });
+        var a = document.querySelector('.indice a[href="#' + en.target.id + '"]'); if (a) a.setAttribute("aria-current", "true");
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    secoes.concat([document.getElementById("comunicacao")]).forEach(function (s) { io.observe(s); });
+  }
+  /* índice recolhido em tela estreita */
+  var det = document.getElementById("indice-det");
+  if (det && window.matchMedia("(max-width: 1099px)").matches) det.open = false;
+
+  /* registro de 23/10/2026: marca as escolhas do usuário e trava a página */
+  function travar() {
+    secoes.forEach(function (s) {
+      var letra = DECIDIDO[s.id];
+      var r = s.querySelector('input[type=radio][value="' + letra + '"]');
+      if (r) {
+        r.checked = true;
+        var cab = r.closest(".var-cab") || r.closest(".outra .r");
+        if (cab) { var selo = document.createElement("span"); selo.className = "selo-esc"; selo.textContent = "Escolhida"; cab.appendChild(selo); }
+      }
+      var c = s.querySelector("textarea");
+      if (c) { c.value = COMENTARIO[s.id] || ""; c.readOnly = true; }
+      s.querySelectorAll("input[type=radio]").forEach(function (x) { x.disabled = true; });
+    });
+    ["limpar", "proxima"].forEach(function (id) { var b = document.getElementById(id); if (b) b.hidden = true; });
+    var t = document.querySelector(".saida .nota"); if (t) t.textContent = "Texto das escolhas de 23/10/2026 (registro).";
+  }
+  travar();
+  atualizar(false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "_leia": "Em OData, um apóstrofo dentro do texto é escrito como dois. replace troca ' por '' antes de montar o filtro. Troque <SITE>, <LISTA>, COLUNA e a origem do valor (aqui, um Compose chamado Valor_procurado).",
+  "actions": {
+    "Valor_procurado": {
+      "type": "Compose",
+      "runAfter": {},
+      "inputs": "<VALOR>"
+    },
+    "Buscar_com_filtro_seguro": {
+      "type": "OpenApiConnection",
+      "runAfter": {
+        "Valor_procurado": ["Succeeded"]
+      },
+      "inputs": {
+        "host": {
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+          "connectionName": "shared_sharepointonline",
+          "operationId": "GetItems"
+        },
+        "parameters": {
+          "dataset": "<SITE>",
+          "table": "<LISTA>",
+          "$filter": "@concat('COLUNA eq ''', replace(string(outputs('Valor_procurado')), '''', ''''''), '''')"
+        }
+      }
+    }
+  }
+}

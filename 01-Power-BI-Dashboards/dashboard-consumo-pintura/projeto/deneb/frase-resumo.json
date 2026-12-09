@@ -1,0 +1,679 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Frase-resumo do topo (16 px): prefixo em negrito azul (até os dois-pontos) e resto em texto normal. Campo: Frase ([Frase Resumo]). O nome de área já vem do modelo em Title Case (d_area[AreaRotulo] / p_area[AreaRotulo]; sem conversão de caixa na spec desde 03/11/2026); a largura do prefixo em negrito vem da tabela de larguras Arial Bold (dataset larg). Sem interação. Altura do visual: 26.",
+  "width": {
+    "signal": "pbiContainerWidth"
+  },
+  "height": {
+    "signal": "pbiContainerHeight"
+  },
+  "autosize": {
+    "type": "none"
+  },
+  "padding": 0,
+  "signals": [
+    {
+      "name": "duracaoEntrada",
+      "value": 600
+    },
+    {
+      "name": "t0",
+      "init": "now()"
+    },
+    {
+      "name": "t",
+      "init": "now()",
+      "on": [
+        {
+          "events": {
+            "type": "timer",
+            "throttle": 40
+          },
+          "update": "t - t0 < duracaoEntrada + 600 ? now() : t"
+        }
+      ]
+    },
+    {
+      "name": "entrada",
+      "update": "duracaoEntrada > 0 ? t - t0 : 1e9"
+    },
+    {
+      "name": "xResto",
+      "update": "length(data('larguraPre')) ? data('larguraPre')[0].soma * 16 / 1000 : 0"
+    },
+    {
+      "name": "opac",
+      "update": "(1 - pow(1 - clamp((entrada - 200) / 350, 0, 1), 3))"
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "larg",
+      "values": [
+        {
+          "ch": " ",
+          "w": 278
+        },
+        {
+          "ch": "!",
+          "w": 333
+        },
+        {
+          "ch": "\"",
+          "w": 474
+        },
+        {
+          "ch": "#",
+          "w": 556
+        },
+        {
+          "ch": "$",
+          "w": 556
+        },
+        {
+          "ch": "%",
+          "w": 889
+        },
+        {
+          "ch": "&",
+          "w": 722
+        },
+        {
+          "ch": "'",
+          "w": 238
+        },
+        {
+          "ch": "(",
+          "w": 333
+        },
+        {
+          "ch": ")",
+          "w": 333
+        },
+        {
+          "ch": "*",
+          "w": 389
+        },
+        {
+          "ch": "+",
+          "w": 584
+        },
+        {
+          "ch": ",",
+          "w": 278
+        },
+        {
+          "ch": "-",
+          "w": 333
+        },
+        {
+          "ch": ".",
+          "w": 278
+        },
+        {
+          "ch": "/",
+          "w": 278
+        },
+        {
+          "ch": "0",
+          "w": 556
+        },
+        {
+          "ch": "1",
+          "w": 556
+        },
+        {
+          "ch": "2",
+          "w": 556
+        },
+        {
+          "ch": "3",
+          "w": 556
+        },
+        {
+          "ch": "4",
+          "w": 556
+        },
+        {
+          "ch": "5",
+          "w": 556
+        },
+        {
+          "ch": "6",
+          "w": 556
+        },
+        {
+          "ch": "7",
+          "w": 556
+        },
+        {
+          "ch": "8",
+          "w": 556
+        },
+        {
+          "ch": "9",
+          "w": 556
+        },
+        {
+          "ch": ":",
+          "w": 333
+        },
+        {
+          "ch": ";",
+          "w": 333
+        },
+        {
+          "ch": "<",
+          "w": 584
+        },
+        {
+          "ch": "=",
+          "w": 584
+        },
+        {
+          "ch": ">",
+          "w": 584
+        },
+        {
+          "ch": "?",
+          "w": 611
+        },
+        {
+          "ch": "@",
+          "w": 975
+        },
+        {
+          "ch": "A",
+          "w": 722
+        },
+        {
+          "ch": "B",
+          "w": 722
+        },
+        {
+          "ch": "C",
+          "w": 722
+        },
+        {
+          "ch": "D",
+          "w": 722
+        },
+        {
+          "ch": "E",
+          "w": 667
+        },
+        {
+          "ch": "F",
+          "w": 611
+        },
+        {
+          "ch": "G",
+          "w": 778
+        },
+        {
+          "ch": "H",
+          "w": 722
+        },
+        {
+          "ch": "I",
+          "w": 278
+        },
+        {
+          "ch": "J",
+          "w": 556
+        },
+        {
+          "ch": "K",
+          "w": 722
+        },
+        {
+          "ch": "L",
+          "w": 611
+        },
+        {
+          "ch": "M",
+          "w": 833
+        },
+        {
+          "ch": "N",
+          "w": 722
+        },
+        {
+          "ch": "O",
+          "w": 778
+        },
+        {
+          "ch": "P",
+          "w": 667
+        },
+        {
+          "ch": "Q",
+          "w": 778
+        },
+        {
+          "ch": "R",
+          "w": 722
+        },
+        {
+          "ch": "S",
+          "w": 667
+        },
+        {
+          "ch": "T",
+          "w": 611
+        },
+        {
+          "ch": "U",
+          "w": 722
+        },
+        {
+          "ch": "V",
+          "w": 667
+        },
+        {
+          "ch": "W",
+          "w": 944
+        },
+        {
+          "ch": "X",
+          "w": 667
+        },
+        {
+          "ch": "Y",
+          "w": 667
+        },
+        {
+          "ch": "Z",
+          "w": 611
+        },
+        {
+          "ch": "a",
+          "w": 556
+        },
+        {
+          "ch": "b",
+          "w": 611
+        },
+        {
+          "ch": "c",
+          "w": 556
+        },
+        {
+          "ch": "d",
+          "w": 611
+        },
+        {
+          "ch": "e",
+          "w": 556
+        },
+        {
+          "ch": "f",
+          "w": 333
+        },
+        {
+          "ch": "g",
+          "w": 611
+        },
+        {
+          "ch": "h",
+          "w": 611
+        },
+        {
+          "ch": "i",
+          "w": 278
+        },
+        {
+          "ch": "j",
+          "w": 278
+        },
+        {
+          "ch": "k",
+          "w": 556
+        },
+        {
+          "ch": "l",
+          "w": 278
+        },
+        {
+          "ch": "m",
+          "w": 889
+        },
+        {
+          "ch": "n",
+          "w": 611
+        },
+        {
+          "ch": "o",
+          "w": 611
+        },
+        {
+          "ch": "p",
+          "w": 611
+        },
+        {
+          "ch": "q",
+          "w": 611
+        },
+        {
+          "ch": "r",
+          "w": 389
+        },
+        {
+          "ch": "s",
+          "w": 556
+        },
+        {
+          "ch": "t",
+          "w": 333
+        },
+        {
+          "ch": "u",
+          "w": 611
+        },
+        {
+          "ch": "v",
+          "w": 556
+        },
+        {
+          "ch": "w",
+          "w": 778
+        },
+        {
+          "ch": "x",
+          "w": 556
+        },
+        {
+          "ch": "y",
+          "w": 556
+        },
+        {
+          "ch": "z",
+          "w": 500
+        },
+        {
+          "ch": "²",
+          "w": 333
+        },
+        {
+          "ch": "·",
+          "w": 333
+        },
+        {
+          "ch": "À",
+          "w": 722
+        },
+        {
+          "ch": "Á",
+          "w": 722
+        },
+        {
+          "ch": "Â",
+          "w": 722
+        },
+        {
+          "ch": "Ã",
+          "w": 722
+        },
+        {
+          "ch": "Ç",
+          "w": 722
+        },
+        {
+          "ch": "É",
+          "w": 667
+        },
+        {
+          "ch": "Ê",
+          "w": 667
+        },
+        {
+          "ch": "Í",
+          "w": 278
+        },
+        {
+          "ch": "Ó",
+          "w": 778
+        },
+        {
+          "ch": "Ô",
+          "w": 778
+        },
+        {
+          "ch": "Õ",
+          "w": 778
+        },
+        {
+          "ch": "Ú",
+          "w": 722
+        },
+        {
+          "ch": "à",
+          "w": 556
+        },
+        {
+          "ch": "á",
+          "w": 556
+        },
+        {
+          "ch": "â",
+          "w": 556
+        },
+        {
+          "ch": "ã",
+          "w": 556
+        },
+        {
+          "ch": "ç",
+          "w": 556
+        },
+        {
+          "ch": "é",
+          "w": 556
+        },
+        {
+          "ch": "ê",
+          "w": 556
+        },
+        {
+          "ch": "í",
+          "w": 278
+        },
+        {
+          "ch": "ó",
+          "w": 611
+        },
+        {
+          "ch": "ô",
+          "w": 611
+        },
+        {
+          "ch": "õ",
+          "w": 611
+        },
+        {
+          "ch": "÷",
+          "w": 584
+        },
+        {
+          "ch": "ú",
+          "w": 611
+        },
+        {
+          "ch": "–",
+          "w": 556
+        },
+        {
+          "ch": "—",
+          "w": 1000
+        }
+      ]
+    },
+    {
+      "name": "fraseBase",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "isValid(datum.Frase)"
+        },
+        {
+          "type": "formula",
+          "as": "F",
+          "expr": "isValid(datum.Frase) ? trim(datum.Frase) : ''"
+        },
+        {
+          "type": "formula",
+          "as": "i",
+          "expr": "indexof(datum.F, ': ')"
+        },
+        {
+          "type": "formula",
+          "as": "pre",
+          "expr": "datum.i >= 0 ? slice(datum.F, 0, datum.i + 1) : ''"
+        },
+        {
+          "type": "formula",
+          "as": "resto",
+          "expr": "datum.i >= 0 ? slice(datum.F, datum.i + 2) : datum.F"
+        }
+      ]
+    },
+    {
+      "name": "larguraPre",
+      "source": "fraseBase",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "cs",
+          "expr": "split(datum.pre, '')"
+        },
+        {
+          "type": "flatten",
+          "fields": [
+            "cs"
+          ],
+          "as": [
+            "c"
+          ]
+        },
+        {
+          "type": "lookup",
+          "from": "larg",
+          "key": "ch",
+          "fields": [
+            "c"
+          ],
+          "values": [
+            "w"
+          ],
+          "as": [
+            "wc"
+          ],
+          "default": 600
+        },
+        {
+          "type": "aggregate",
+          "ops": [
+            "sum"
+          ],
+          "fields": [
+            "wc"
+          ],
+          "as": [
+            "soma"
+          ]
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "text",
+      "from": {
+        "data": "fraseBase"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 19
+          },
+          "text": {
+            "field": "pre"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#0057A5"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "opac"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "fraseBase"
+      },
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "xResto + 5"
+          },
+          "y": {
+            "value": 19
+          },
+          "text": {
+            "field": "resto"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "signal": "max(40, width - xResto - 5)"
+          },
+          "opacity": {
+            "signal": "opac"
+          }
+        }
+      }
+    }
+  ]
+}

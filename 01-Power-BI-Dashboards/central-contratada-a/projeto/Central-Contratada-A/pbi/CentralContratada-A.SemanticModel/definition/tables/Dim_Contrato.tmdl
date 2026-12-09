@@ -1,0 +1,180 @@
+/// Dimensão de contratos (grão: 1 linha = 1 contrato frente × fornecedor; 6 no painel v2: as frentes de Frentes_Fora, hoje o SOI, são filtradas na consulta e continuam na planilha). Fonte: tabela Contratos. Contratada-A = pessoas; CONTRATADA-B = equipamentos. Frente e Fornecedor ficam aqui como atributos (sem tabela própria: evita floco de neve).
+table Dim_Contrato
+	lineageTag: 0e3cc68e-1564-45e9-aa98-7aeb045de79d
+
+	/// Chave do contrato (ex.: TV-MON), em maiúsculas.
+	column ID_Contrato
+		dataType: string
+		lineageTag: b8d1ac53-6d2b-4ae3-8507-c42a89c1b518
+		summarizeBy: none
+		sourceColumn: ID_Contrato
+
+		annotation SummarizationSetBy = User
+
+	/// Rótulo do contrato (Rotulo da planilha; vazio = Frente · Fornecedor).
+	column Contrato
+		dataType: string
+		lineageTag: 72027721-7ef2-421c-ba88-14fc1baaa2fa
+		summarizeBy: none
+		sourceColumn: Contrato
+		sortByColumn: Contrato_Ordem
+
+		annotation SummarizationSetBy = User
+
+	/// Frente do contrato (Tanques e Vasos, Troca de tubos, Hidrojato). Frentes de Frentes_Fora não entram.
+	column Frente
+		dataType: string
+		lineageTag: 71b9ef77-ab70-4edc-9174-86e3e605511e
+		summarizeBy: none
+		sourceColumn: Frente
+		sortByColumn: Frente_Ordem
+
+		annotation SummarizationSetBy = User
+
+	/// Fornecedor (Contratada-A ou CONTRATADA-B).
+	column Fornecedor
+		dataType: string
+		lineageTag: 7d0d50a1-8148-42f0-b07b-8a07e73d1680
+		summarizeBy: none
+		sourceColumn: Fornecedor
+
+		annotation SummarizationSetBy = User
+
+	/// Pessoas (Contratada-A) ou Equipamentos (CONTRATADA-B).
+	column Recurso
+		dataType: string
+		lineageTag: f22e2096-063f-4869-980d-0350dd73c067
+		summarizeBy: none
+		sourceColumn: Recurso
+
+		annotation SummarizationSetBy = User
+
+	/// Unidade do recurso (HH ou hora-máquina).
+	column Unidade_Recurso
+		dataType: string
+		lineageTag: 5e924585-6fe0-4037-af9b-bb4452c31793
+		summarizeBy: none
+		sourceColumn: Unidade_Recurso
+
+		annotation SummarizationSetBy = User
+
+	/// Unidade de execução do contrato (ex.: tubos trocados, HH, horas-máquina). Vazio quando o usuário não definiu (A6).
+	column Unidade_Execucao
+		dataType: string
+		lineageTag: 78bb349d-34ff-4681-ae4c-080ca4782b29
+		summarizeBy: none
+		sourceColumn: Unidade_Execucao
+
+		annotation SummarizationSetBy = User
+
+	/// Valor da OC em R$. Use a medida [Valor da OC].
+	column Valor_OC
+		dataType: double
+		isHidden
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		lineageTag: df6c1b48-83fd-4fb1-a9ce-ea1f912da06f
+		summarizeBy: none
+		sourceColumn: Valor_OC
+
+		annotation SummarizationSetBy = User
+
+	/// Início da vigência do contrato.
+	column Inicio_Vigencia
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: c9b1c3d8-944f-4ca6-8db4-2906e62ba2e2
+		summarizeBy: none
+		sourceColumn: Inicio_Vigencia
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Fim da vigência do contrato.
+	column Fim_Vigencia
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: d432b71b-26f0-4004-9507-0ed989006033
+		summarizeBy: none
+		sourceColumn: Fim_Vigencia
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Ordem do contrato na planilha (classifica Contrato).
+	column Contrato_Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 90cd56f3-1aff-4d98-b888-eadcf627e3a4
+		summarizeBy: none
+		sourceColumn: Contrato_Ordem
+
+		annotation SummarizationSetBy = User
+
+	/// Ordem da frente pela primeira aparição na planilha (classifica Frente).
+	column Frente_Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ca9d2f6c-69c5-421f-8b64-374e2cfd0366
+		summarizeBy: none
+		sourceColumn: Frente_Ordem
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Frente e Contrato'
+		lineageTag: 40d96330-8622-4a25-9490-7ce5652df4bf
+
+		level Frente
+			lineageTag: 481fcf62-afae-44ab-bb07-8d693a4c20b1
+			column: Frente
+
+		level Contrato
+			lineageTag: f4aad6bd-7b4c-4090-bb11-0bc2b7f3a7ed
+			column: Contrato
+
+	partition Dim_Contrato = m
+		mode: import
+		source =
+				let
+				    Tabela = fnTabela(
+				        "Contratos",
+				        {"ID_Contrato", "Frente", "Fornecedor", "Recurso", "Valor_OC_R$", "Inicio_Vigencia", "Fim_Vigencia"},
+				        {"Rotulo", "Unidade_Recurso", "Unidade_Execucao"}
+				    ),
+				    FrentesFora = List.Buffer(List.Transform(Frentes_Fora, fnChave)),
+				    NoPainel = Table.SelectRows(Tabela, each not List.Contains(FrentesFora, fnChave([Frente]))),
+				    Tratada = Table.TransformColumns(NoPainel, {
+				        {"ID_Contrato", fnChave, type nullable text},
+				        {"Frente", fnTexto, type nullable text},
+				        {"Fornecedor", fnTexto, type nullable text},
+				        {"Recurso", fnTexto, type nullable text},
+				        {"Valor_OC_R$", fnNumero, type nullable number},
+				        {"Inicio_Vigencia", each Date.From(fnDataHora(_)), type nullable date},
+				        {"Fim_Vigencia", each Date.From(fnDataHora(_)), type nullable date},
+				        {"Rotulo", fnTexto, type nullable text},
+				        {"Unidade_Recurso", fnTexto, type nullable text},
+				        {"Unidade_Execucao", fnTexto, type nullable text}
+				    }),
+				    ComChave = Table.SelectRows(Tratada, each [ID_Contrato] <> null),
+				    Checada = fnUnica(ComChave, "ID_Contrato", "Contratos"),
+				    ComRotulo = Table.AddColumn(
+				        Checada, "Contrato",
+				        each if [Rotulo] <> null then [Rotulo] else Text.Combine(List.RemoveNulls({[Frente], [Fornecedor]}), " · "),
+				        type text
+				    ),
+				    ComOrdem = Table.AddIndexColumn(ComRotulo, "Contrato_Ordem", 1, 1, Int64.Type),
+				    Frentes = List.Buffer(List.Distinct(ComOrdem[Frente])),
+				    ComFrenteOrdem = Table.AddColumn(ComOrdem, "Frente_Ordem", each List.PositionOf(Frentes, [Frente]) + 1, Int64.Type),
+				    Renomeada = Table.RenameColumns(ComFrenteOrdem, {{"Valor_OC_R$", "Valor_OC"}}),
+				    Saida = Table.SelectColumns(Renomeada, {
+				        "ID_Contrato", "Contrato", "Frente", "Fornecedor", "Recurso", "Unidade_Recurso", "Unidade_Execucao",
+				        "Valor_OC", "Inicio_Vigencia", "Fim_Vigencia", "Contrato_Ordem", "Frente_Ordem"
+				    })
+				in
+				    Saida
+
+	annotation PBI_ResultType = Table
+

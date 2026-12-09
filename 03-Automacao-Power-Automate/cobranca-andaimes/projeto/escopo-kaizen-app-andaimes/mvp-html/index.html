@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cobrança de Andaimes · protótipo</title>
+<meta name="description" content="Protótipo navegável (MVP em HTML) do app de cobrança e liberação de andaimes, para validação no Kaizen. Dados fictícios.">
+<!-- Tokens copiados de design-system-empresax/tokens/tokens.css (não editar aqui) -->
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="app-cab">
+  <div class="marca">
+    <img src="img/empresax-assinatura-cor.svg" alt="EMPRESAX" width="113" height="76">
+    <span class="traco" aria-hidden="true"></span>
+    <span class="nome-app">Cobrança de<br>Andaimes</span>
+  </div>
+  <div class="usuario" id="usuario"></div>
+</header>
+
+<div class="faixa-simulacao" role="note">
+  <strong>Protótipo para o Kaizen</strong> · dados fictícios · login simulado · nada é gravado fora deste navegador
+  <a href="#tela=sobre" id="link-sobre-faixa">Saiba o que é simulado</a>
+</div>
+
+<div class="layout" id="layout">
+  <nav class="nav-app" id="nav" aria-label="Navegação do app"></nav>
+  <main id="conteudo" tabindex="-1"></main>
+</div>
+
+<div class="aviso-flutuante" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="dlg-manter" aria-labelledby="dlg-manter-titulo">
+  <form method="dialog" id="form-lote-manter" novalidate>
+    <h2 id="dlg-manter-titulo">Manter andaimes selecionados</h2>
+    <p class="nota" id="dlg-manter-desc"></p>
+    <div class="campo">
+      <label class="rotulo-campo" for="lote-just">Justificativa (obrigatória)</label>
+      <textarea id="lote-just" class="entrada" rows="3" aria-describedby="lote-just-erro"></textarea>
+      <p class="erro" id="lote-just-erro" hidden></p>
+    </div>
+    <div class="campo">
+      <label class="rotulo-campo" for="lote-data">Nova data prevista de desmontagem (obrigatória)</label>
+      <input id="lote-data" class="entrada" type="date" aria-describedby="lote-data-erro">
+      <p class="erro" id="lote-data-erro" hidden></p>
+    </div>
+    <div class="acoes">
+      <button type="button" class="btn btn--contorno" id="lote-cancelar">Cancelar</button>
+      <button type="button" class="btn" id="lote-salvar">Salvar decisão</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

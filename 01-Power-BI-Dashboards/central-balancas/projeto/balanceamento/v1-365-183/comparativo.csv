@@ -1,0 +1,18 @@
+﻿Medida;Situação atual (cadência da planilha);A - mínimo movimento;B - máximo dia ideal;C - dia ideal + dias menos cheios (recomendado)
+Semanas acima de 39 HH (52 sem.);19;0;0;0
+Pico semanal (HH);126 (2027-S36);39.0;39.0;39.0
+HH em 52 semanas;1.624 + 304,5 atrasadas = 1.928,5;1704.5;1704.0;1704.0
+Atividades futuras movidas (de 53);0;6;17;24
+Só trocam o dia, na mesma semana;0;0;5;7
+Deslocamento médio (sem.);0;3.57;2.04;2.87
+Deslocamento máximo (sem.);0;5.0;5.43;8.0
+Dia ideal atendido (fixos + par/ímpar);16/33;20/33;33/33;33/33
+Violações de validade;17 de 62;0;0;0
+Passam da Próx. Serviço atual;0 (42 já atrasadas);0;0;0
+Passam de PRÓX. CALIBRAÇÃO (balança);;0;0;0
+Semana em que as atrasadas zeram;sem data;2027-S04;2027-S04;2027-S04
+Última balança vencida atendida;sem data;2026-11-30;2026-11-26;2026-11-27
+Dias com mais de 7 HH (14 HH = 7+7);;24;45;13
+Maior dia (HH);;35.0;21.0;14.0
+HH em sábado;;182.0;112.0;182.0
+Semanas com 38 HH ou mais;;23;20;21

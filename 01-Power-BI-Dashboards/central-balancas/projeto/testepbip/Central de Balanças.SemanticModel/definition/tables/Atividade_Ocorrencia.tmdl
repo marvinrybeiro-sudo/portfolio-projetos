@@ -1,0 +1,407 @@
+/// Ocorrências da simulação (fato: uma linha por data de serviço de cada atividade), geradas no Power Query a partir da Quasar e das WOs do eAM. Sem passado.
+/// Grade da Quasar = último serviço + k × Intervalo (k ≥ 1; último serviço estimado = Próxima Execução − Intervalo) até o fim dinâmico (maior entre hoje e o fim do calendário + 52 semanas + 7 dias).
+/// Visao: "Ideal" = grade pura; "Planejado" = WO do eAM (Origem WO, data e HH da WO); "Ambas" = grade depois da cobertura da atividade = maior entre a Sched e a data esperada do ciclo de cada WO ("a lançar", Origem Simulada). Sem casamento WO × grade: a WO nunca desloca a grade.
+table Atividade_Ocorrencia
+	lineageTag: febd14d3-01e6-4580-b979-c7abc090b2fc
+
+	/// Código da atividade (liga à Dim_Atividade_eAM).
+	column Atividade
+		dataType: string
+		isHidden
+		lineageTag: a2e63843-7cc0-45be-91ca-2e84f9eb3509
+		summarizeBy: none
+		sourceColumn: Atividade
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Asset Number da atividade (balança, rota AR-... ou prédio do semanal).
+	column AssetNumber
+		dataType: string
+		lineageTag: 09692b9b-9ec7-4b66-8d85-b08cafd78adf
+		summarizeBy: none
+		sourceColumn: AssetNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Balança, Rota ou Apoio.
+	column TipoAtivo
+		dataType: string
+		lineageTag: 03fe5dcd-b848-4e7f-9cf4-559412436179
+		summarizeBy: none
+		sourceColumn: TipoAtivo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// TAG da balança (BALANÇAS - GERAL); nas rotas e no semanal, o Asset Number.
+	column TagAtivo
+		dataType: string
+		lineageTag: 6a4c5dff-d64c-4fec-8659-4f2bd99bbe9d
+		summarizeBy: none
+		sourceColumn: TagAtivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recurso
+		dataType: string
+		lineageTag: 4ebbd11d-689b-462f-bbc0-a37de870f4a4
+		summarizeBy: none
+		sourceColumn: Recurso
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pessoas
+		dataType: int64
+		formatString: 0
+		lineageTag: c7c502ac-9e7f-4f62-80bc-e3c33540ef82
+		summarizeBy: none
+		sourceColumn: Pessoas
+
+		annotation SummarizationSetBy = Automatic
+
+	column DuracaoHoras
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 87ac432e-8682-4079-b0ab-137b083f972a
+		summarizeBy: none
+		sourceColumn: DuracaoHoras
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Intervalo em Dias da atividade (7, 84, 168, 336): cor das barras por periodicidade.
+	column PeriodicidadeDias
+		dataType: int64
+		formatString: 0
+		lineageTag: 190fa461-8286-4d64-a497-a38f01894bf3
+		summarizeBy: none
+		sourceColumn: PeriodicidadeDias
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Intervalo em texto (ex.: 84 d), para legenda.
+	column Periodicidade
+		dataType: string
+		lineageTag: 736f3515-d72b-4e0c-b243-b59be4a2cc0c
+		summarizeBy: none
+		sourceColumn: Periodicidade
+
+		annotation SummarizationSetBy = Automatic
+
+	/// "WO" = ocorrência lançada no eAM; "Simulada" = grade da Quasar (nunca desloca com a WO).
+	column Origem
+		dataType: string
+		lineageTag: d18da5e4-2ec7-489d-b6d4-f7e96deb1b12
+		summarizeBy: none
+		sourceColumn: Origem
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Em que visão a linha entra: Ideal (só a grade), Planejado (WO) ou Ambas (grade depois da cobertura por WO = max(Sched, data esperada do ciclo) da atividade = a lançar). As medidas filtram com Param_Visao.
+	column Visao
+		dataType: string
+		lineageTag: d7658ca2-d97d-41b1-960a-8284560f4ea8
+		summarizeBy: none
+		sourceColumn: Visao
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Posição na série: grade = 0 na 1ª data (Próxima Execução enquanto o último serviço é estimado); WO = ordem das WOs da atividade por data.
+	column Ordem
+		dataType: int64
+		formatString: 0
+		lineageTag: 62cac201-fb21-464e-8d59-a3896daf7721
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Data do serviço: da grade (último serviço + k × Intervalo) ou Sched Start Date da WO.
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 71091506-4d2c-4332-a0de-df37575ff7a0
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// HH da ocorrência: da Quasar (grade) ou Total Estimated Hours da WO.
+	column HH
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 406f9380-5524-43ea-ba0d-7c585ea75fce
+		summarizeBy: sum
+		sourceColumn: HH
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Work Order No (só Origem WO).
+	column WorkOrder
+		dataType: string
+		lineageTag: 279b2c13-ab45-499d-8ebe-6e6597ef7839
+		summarizeBy: none
+		sourceColumn: WorkOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Status da WO no eAM (só Origem WO).
+	column StatusWO
+		dataType: string
+		lineageTag: 2b20687c-c14b-4a35-a3d2-a4c9176231f8
+		summarizeBy: none
+		sourceColumn: StatusWO
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 = ocorrência ainda por fazer (grade, WO aberta); 0 = WO concluída. Base da regra de atrasada (medida, pela data de referência).
+	column Pendente
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 3475c702-a385-4d3a-b359-3b6fb15cd096
+		summarizeBy: none
+		sourceColumn: Pendente
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 = pendente e (WO ou 1ª data da grade): pode ser atrasada se a data for anterior à referência (decisão na medida).
+	column Atrasavel
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: fa2ce5af-aa9d-4cd6-b8b1-b87604a51a4e
+		summarizeBy: none
+		sourceColumn: Atrasavel
+
+		annotation SummarizationSetBy = Automatic
+
+	column SemanaISO
+		dataType: string
+		lineageTag: 40b7b14a-9e91-4488-938d-e63c08027b4d
+		summarizeBy: none
+		sourceColumn: SemanaISO
+		sortByColumn: SemanaISOOrdem
+
+		annotation SummarizationSetBy = Automatic
+
+	column SemanaISOOrdem
+		dataType: int64
+		formatString: 0
+		lineageTag: 62d9538e-6ed0-4009-af68-beb8dd0e3555
+		summarizeBy: none
+		sourceColumn: SemanaISOOrdem
+
+		annotation SummarizationSetBy = Automatic
+
+	column InicioSemana
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 0da8d949-4d97-411f-9b2b-087cb5668a05
+		summarizeBy: none
+		sourceColumn: InicioSemana
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Mes
+		dataType: string
+		lineageTag: c7657332-c0e2-4351-ab7c-3c895c3e6ef0
+		summarizeBy: none
+		sourceColumn: Mes
+		sortByColumn: MesOrdem
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesOrdem
+		dataType: int64
+		formatString: 0
+		lineageTag: 7bae5896-0d05-49bf-9e4f-72bfdcdf4e0d
+		summarizeBy: none
+		sourceColumn: MesOrdem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Atividade_Ocorrencia = m
+		mode: import
+		source =
+				let
+				    // Fim da geração dinâmico: maior entre hoje e o fim do calendário + o maior horizonte do segmentador (52 semanas) + 1 semana de folga.
+				    SemanasMaximas = 52,
+				    FolgaDias = 7,
+				    Hoje = Date.From(DateTime.LocalNow()),
+				    FimCalendario = List.Max(Dim_Calendario[Data]),
+				    FimGeracao = Date.AddDays(List.Max({Hoje, FimCalendario}), 7 * SemanasMaximas + FolgaDias),
+				
+				    // Saída das duas consultas: mesma lista de colunas na grade e nas WOs.
+				    ColunasSaida = {
+				        "Atividade", "AssetNumber", "TipoAtivo", "TagAtivo", "Recurso", "Pessoas", "DuracaoHoras", "PeriodicidadeDias",
+				        "Origem", "Visao", "Ordem", "Data", "HH", "WorkOrder", "StatusWO", "Pendente"
+				    },
+				    Atividades = Table.SelectColumns(
+				        Dim_Atividade_eAM,
+				        {"Atividade", "AssetNumber", "TipoAtivo", "TagAtivo", "Recurso", "Pessoas", "DuracaoHoras", "PeriodicidadeDias", "HH", "UltimoServico", "ProximoServico"}
+				    ),
+				    // WOs não canceladas (a WO nunca desloca nem recalcula a grade da Quasar).
+				    WOsValidas = Table.Buffer(
+				        Table.SelectRows(
+				            Table.SelectColumns(Fato_WO, {"WorkOrder", "Atividade", "Status", "StatusGrupo", "SchedInicio", "HHEstimado", "Ciclo"}),
+				            each [StatusGrupo] <> "Cancelada" and [SchedInicio] <> null
+				        )
+				    ),
+				    // Cobertura por WO = maior entre a Sched e a data esperada do ciclo (Próxima Execução + (Ciclo - 1) x Intervalo); sem Ciclo, só a Sched.
+				    // Assim uma WO atrasada (Sched antiga) que é a única da atividade cobre o serviço e ele não reaparece como "a lançar".
+				    CicloDatas = Table.RenameColumns(
+				        Table.SelectColumns(Atividades, {"Atividade", "ProximoServico", "PeriodicidadeDias"}),
+				        {{"Atividade", "JoinCiclo"}}
+				    ),
+				    WOsComCiclo = Table.Join(WOsValidas, {"Atividade"}, CicloDatas, {"JoinCiclo"}, JoinKind.LeftOuter),
+				    WOsCobertura = Table.AddColumn(
+				        WOsComCiclo,
+				        "CobertoAte",
+				        each
+				            let
+				                N = try Number.From([Ciclo]) otherwise null,
+				                Esperada = if N = null or [ProximoServico] = null or [PeriodicidadeDias] = null then null else Date.AddDays([ProximoServico], (N - 1) * [PeriodicidadeDias])
+				            in
+				                if Esperada = null or Esperada < [SchedInicio] then [SchedInicio] else Esperada,
+				        type date
+				    ),
+				    UltimaSched = Table.RenameColumns(
+				        Table.Group(WOsCobertura, {"Atividade"}, {{"UltimaSched", each List.Max([CobertoAte]), type nullable date}}),
+				        {{"Atividade", "JoinAtividade"}}
+				    ),
+				
+				    // Grade da Quasar: último serviço + k x Intervalo, k >= 1, até o fim da geração.
+				    Grade = (Ultimo as nullable date, Passo as nullable number) as list =>
+				        if Ultimo = null or Passo = null or Passo <= 0 then
+				            {}
+				        else
+				            let
+				                Primeira = Date.AddDays(Ultimo, Passo),
+				                Quantidade = Number.RoundDown(Duration.Days(FimGeracao - Primeira) / Passo) + 1
+				            in
+				                if Quantidade <= 0 then {}
+				                else List.Transform(List.Numbers(0, Quantidade), each Date.AddDays(Primeira, _ * Passo)),
+				
+				    ComUltimaSched = Table.Join(Atividades, {"Atividade"}, UltimaSched, {"JoinAtividade"}, JoinKind.LeftOuter),
+				    ComDatas = Table.AddColumn(ComUltimaSched, "Data", each Grade([UltimoServico], [PeriodicidadeDias]), type list),
+				    Expandida = Table.SelectRows(Table.ExpandListColumn(ComDatas, "Data"), each [Data] <> null),
+				    // Ordem = posição na grade (0 = 1ª data, a Próxima Execução enquanto o último serviço é estimado).
+				    ComOrdem = Table.AddColumn(
+				        Expandida,
+				        "Ordem",
+				        each Number.Round(Duration.Days([Data] - [UltimoServico]) / [PeriodicidadeDias]) - 1,
+				        Int64.Type
+				    ),
+				    // Visão da linha: "Ideal" = só a grade pura; "Ambas" = grade depois da última Sched da atividade ("a lançar", entra também no Planejado).
+				    ComVisao = Table.AddColumn(
+				        ComOrdem,
+				        "Visao",
+				        each if [UltimaSched] <> null and [Data] <= [UltimaSched] then "Ideal" else "Ambas",
+				        type text
+				    ),
+				    GradeCompleta = Table.AddColumn(
+				        Table.AddColumn(
+				            Table.AddColumn(
+				                Table.AddColumn(ComVisao, "Origem", each "Simulada", type text),
+				                "WorkOrder",
+				                each null,
+				                type nullable text
+				            ),
+				            "StatusWO",
+				            each null,
+				            type nullable text
+				        ),
+				        "Pendente",
+				        each 1,
+				        Int64.Type
+				    ),
+				    GradeLinhas = Table.SelectColumns(GradeCompleta, ColunasSaida),
+				
+				    // Planejado = as próprias WOs (data Sched e HH da WO). Ordem = posição da WO entre as WOs da atividade.
+				    WOsOrdenadas = Table.Combine(
+				        Table.Group(
+				            WOsValidas,
+				            {"Atividade"},
+				            {
+				                {
+				                    "Itens",
+				                    each Table.AddIndexColumn(Table.Sort(_, {{"SchedInicio", Order.Ascending}}), "Ordem", 0, 1, Int64.Type),
+				                    type table
+				                }
+				            }
+				        )[Itens]
+				    ),
+				    AtributosAtividade = Table.RenameColumns(
+				        Table.SelectColumns(
+				            Atividades,
+				            {"Atividade", "AssetNumber", "TipoAtivo", "TagAtivo", "Recurso", "Pessoas", "DuracaoHoras", "PeriodicidadeDias", "HH"}
+				        ),
+				        {{"Atividade", "JoinAtividade"}, {"HH", "HHAtividade"}}
+				    ),
+				    WOsComAtividade = Table.Join(WOsOrdenadas, {"Atividade"}, AtributosAtividade, {"JoinAtividade"}, JoinKind.Inner),
+				    WOsComData = Table.AddColumn(WOsComAtividade, "Data", each [SchedInicio], type date),
+				    WOsComHH = Table.AddColumn(
+				        WOsComData,
+				        "HH",
+				        each if [HHEstimado] <> null then [HHEstimado] else [HHAtividade],
+				        type number
+				    ),
+				    WOsComVisao = Table.AddColumn(WOsComHH, "Visao", each "Planejado", type text),
+				    WOsComOrigem = Table.AddColumn(WOsComVisao, "Origem", each "WO", type text),
+				    WOsComStatus = Table.AddColumn(WOsComOrigem, "StatusWO", each [Status], type nullable text),
+				    WOsComPendente = Table.AddColumn(
+				        WOsComStatus,
+				        "Pendente",
+				        each if [StatusGrupo] = "Concluída" then 0 else 1,
+				        Int64.Type
+				    ),
+				    WOsLinhas = Table.SelectColumns(WOsComPendente, ColunasSaida),
+				    Combinadas = Table.Combine({GradeLinhas, WOsLinhas}),
+				
+				    // Semana ISO (mesma regra de Dim_Calendario), mês e periodicidade em texto.
+				    AnoISO = (D as date) as number => Date.Year(Date.AddDays(Date.StartOfWeek(D, Day.Monday), 3)),
+				    NumeroSemana = (D as date) as number =>
+				        Number.IntegerDivide(
+				            Duration.Days(Date.StartOfWeek(D, Day.Monday) - Date.StartOfWeek(#date(AnoISO(D), 1, 4), Day.Monday)),
+				            7
+				        ) + 1,
+				    // Atrasável: pendente e (WO, ou 1ª data da grade). Só vira "atrasada" na medida, comparando com a data de referência.
+				    ComAtrasavel = Table.AddColumn(
+				        Combinadas,
+				        "Atrasavel",
+				        each if [Pendente] = 1 and ([Origem] = "WO" or [Ordem] = 0) then 1 else 0,
+				        Int64.Type
+				    ),
+				    ComSemanaOrdem = Table.AddColumn(ComAtrasavel, "SemanaISOOrdem", each AnoISO([Data]) * 100 + NumeroSemana([Data]), Int64.Type),
+				    ComSemana = Table.AddColumn(
+				        ComSemanaOrdem,
+				        "SemanaISO",
+				        each Text.From(AnoISO([Data])) & "-S" & Text.PadStart(Text.From(NumeroSemana([Data])), 2, "0"),
+				        type text
+				    ),
+				    ComInicioSemana = Table.AddColumn(ComSemana, "InicioSemana", each Date.StartOfWeek([Data], Day.Monday), type date),
+				    ComMesOrdem = Table.AddColumn(ComInicioSemana, "MesOrdem", each Date.Year([Data]) * 100 + Date.Month([Data]), Int64.Type),
+				    ComMes = Table.AddColumn(ComMesOrdem, "Mes", each Date.ToText([Data], "MMM/yyyy", "pt-BR"), type text),
+				    ComPeriodicidade = Table.AddColumn(
+				        ComMes,
+				        "Periodicidade",
+				        each if [PeriodicidadeDias] = null then null else Text.From([PeriodicidadeDias]) & " d",
+				        type text
+				    ),
+				    Tipos = Table.TransformColumnTypes(
+				        ComPeriodicidade,
+				        {
+				            {"Pessoas", Int64.Type}, {"PeriodicidadeDias", Int64.Type}, {"Ordem", Int64.Type}, {"Pendente", Int64.Type}, {"Atrasavel", Int64.Type},
+				            {"DuracaoHoras", type number}, {"HH", type number}, {"Data", type date}
+				        }
+				    )
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,112 @@
+table JustificativaGerenciamento
+	lineageTag: 824ea321-330e-4c1e-b25b-1b12c1d96c12
+
+	measure 'Data Inicio' =
+			
+			CALCULATE(
+			    MIN(JustificativaGerenciamento[Data])
+			)
+		formatString: Short Date
+		lineageTag: 3bbbea48-8f03-407d-ac95-5a7d04cde21f
+
+	measure 'Data Fim' =
+			
+			CALCULATE(
+			    MAX(JustificativaGerenciamento[Data])
+			)
+		formatString: Short Date
+		lineageTag: 198862c6-dce9-4651-bf54-717dee063648
+
+	measure 'Justificativas Texto' =
+			
+			CALCULATE(
+			    CONCATENATEX(
+			        ALL(JustificativaGerenciamento),
+			        JustificativaGerenciamento[Valor],
+			        " | "
+			    ),
+			    ALLEXCEPT(JustificativaGerenciamento, JustificativaGerenciamento[Email])
+			)
+		lineageTag: d3fce26c-2195-4615-8bca-43711634b48a
+
+	measure Comments =
+			"✅ OK → Realizou no período
+			⚠️ Justificado → Possui justificativa cadastrada
+			🔴 Pendente → Sem realização e sem justificativa"
+		lineageTag: a9e94af8-b495-4f90-b5f1-251f7a70d64b
+
+	column Área
+		dataType: string
+		lineageTag: c79789c5-1824-416b-8c13-594bf653f500
+		summarizeBy: none
+		sourceColumn: Área
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Função
+		dataType: string
+		lineageTag: 711185cb-070d-4c21-9dc2-765d9f7ef93f
+		summarizeBy: none
+		sourceColumn: Função
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: 1295a7ac-7d3e-4358-a8e4-466a0b09a64b
+		summarizeBy: none
+		sourceColumn: Email
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1d4d1201-ddfd-4c2b-b3b1-d18e0d6b14ef
+		summarizeBy: none
+		sourceColumn: Data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Valor
+		dataType: string
+		lineageTag: 5c6e47bc-2c5d-47fb-ac11-cbedbd19d7b9
+		summarizeBy: none
+		sourceColumn: Valor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition JustificativaGerenciamento = m
+		mode: import
+		queryGroup: 'GerenciamentoRotina [Pessoas]'
+		source =
+				let
+				    Fonte = Arquivos_TIMEPLAN,
+				    #"Linhas Filtradas2" = Table.SelectRows(Fonte, each ([Name] = "Gerenciamento da Rotina.xlsx")),
+				    #"Arquivo Mais Recente" = Table.FirstN(Table.Sort(#"Linhas Filtradas2", {{"Date modified", Order.Descending}}), 1),
+				    Livro = Excel.Workbook(#"Arquivo Mais Recente"{0}[Content]),
+				    Data = Livro{0}[Data],
+				    #"Colunas Removidas" = Table.RemoveColumns(Data,{"Column1"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Removidas", List.Transform(Table.ColumnNames(#"Colunas Removidas"), each {_, type text})),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Tipo Alterado", [PromoteAllScalars=true]),
+				    #"Outras Colunas Não Dinâmicas" = Table.UnpivotOtherColumns(#"Cabeçalhos Promovidos", {"Área", "Função", "Email"}, "Data", "Valor"),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Outras Colunas Não Dinâmicas",{{"Área", type text}, {"Função", type text}, {"Email", type text}, {"Data", type date}, {"Valor", type text}})
+				in
+				    #"Tipo Alterado2"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

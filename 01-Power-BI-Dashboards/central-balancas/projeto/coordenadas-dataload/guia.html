@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapeamento de cliques para o Dataload</title>
+<style>
+  /* Tokens do design system EMPRESAX v0.3 (impresso: texto preto/K80, azul #0057A5, Arial como substituta da Helvetica) */
+  :root{
+    --azul:#0057A5; --azul-desc:#135B93; --azul-10:#E6EEF6; --traco:#C5D8EA;
+    --preto:#221F1F; --k80:#57585A; --k60:#808284; --k10:#E6E7E8; --k05:#F1F2F2;
+    --venc-txt:#B83740; --ok-txt:#17694F;
+  }
+  @page{ size:A4; margin:0 }
+  *{ box-sizing:border-box; margin:0; padding:0 }
+  html{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
+  body{ font-family:Arial,Helvetica,sans-serif; color:var(--preto); font-size:11pt; line-height:1.45; background:#fff }
+
+  .page{ width:210mm; height:297mm; padding:14mm 16mm 12mm; position:relative; overflow:hidden; page-break-after:always; display:flex; flex-direction:column }
+  .page:last-child{ page-break-after:auto }
+  .page > *{ flex:none }
+  .page > .rodape{ margin-top:auto }
+
+  /* cabeçalho: assinatura (>= 30 mm) · traço · nome da área em 2 linhas */
+  .topo{ display:flex; align-items:center; gap:3.2mm; height:21mm; margin-bottom:7mm }
+  .topo img{ width:30mm; height:auto; display:block }
+  .topo .traco{ width:0.3mm; height:17mm; background:var(--traco) }
+  .topo .area{ color:var(--azul-desc); font-weight:700; font-size:13pt; line-height:1.15 }
+  .topo .doc{ margin-left:auto; text-align:right; font-size:9pt; color:var(--k80) }
+
+  h1{ font-size:27pt; line-height:1.1; color:var(--azul); font-weight:700; letter-spacing:-.2pt }
+  h2{ font-size:16pt; color:var(--azul); font-weight:700; margin-bottom:3mm }
+  h3{ font-size:11.5pt; font-weight:700; color:var(--preto); margin-bottom:1mm }
+  p{ color:var(--preto) }
+  .sec{ color:var(--k80) }
+  .rotulo{ font-size:9pt; font-weight:700; letter-spacing:.8pt; text-transform:uppercase; color:var(--k80) }
+  .lead{ font-size:13pt; color:var(--k80); margin-top:4mm; max-width:160mm; line-height:1.4 }
+
+  .bloco{ background:var(--azul-10); border-radius:10px; padding:5mm 6mm }
+  .cartao{ border:1px solid var(--k10); border-radius:6px; padding:4mm 4.5mm; background:#fff }
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:4mm }
+  .grid2{ display:grid; grid-template-columns:repeat(2,1fr); gap:5mm }
+  .cartao .num{ font-size:20pt; font-weight:700; color:var(--azul); line-height:1; margin-bottom:2mm }
+  .cartao p{ font-size:10pt; color:var(--k80) }
+  .cartao h3{ font-size:11pt }
+
+  .print{ border:1px solid var(--k10); border-radius:6px; overflow:hidden; background:#fff }
+  .print img{ width:100%; display:block }
+  .legenda{ font-size:9pt; color:var(--k80); margin-top:1.6mm }
+
+  kbd{ font-family:Consolas,"Courier New",monospace; font-weight:700; font-size:10pt; border:1px solid var(--k60); border-bottom-width:2px; border-radius:4px; padding:0 2mm; background:#fff; color:var(--preto); white-space:nowrap }
+  code{ font-family:Consolas,"Courier New",monospace; font-size:10pt; background:var(--k05); border-radius:2px; padding:0 1.2mm; color:var(--preto) }
+
+  .passo{ display:flex; gap:4mm; align-items:flex-start }
+  .passo .bola{ flex:none; width:8mm; height:8mm; border-radius:50%; background:var(--azul); color:#fff; font-weight:700; font-size:12pt; display:flex; align-items:center; justify-content:center; margin-top:.5mm }
+  .passo p{ font-size:10.5pt }
+  .passos{ display:flex; flex-direction:column; gap:5mm }
+
+  table{ width:100%; border-collapse:collapse; font-size:10pt }
+  th{ text-align:left; font-size:9pt; letter-spacing:.6pt; text-transform:uppercase; color:var(--k80); border-bottom:2px solid var(--azul); padding:2mm 2.5mm }
+  td{ padding:2.2mm 2.5mm; border-bottom:1px solid var(--k10); vertical-align:top }
+
+  .aviso{ border-left:3px solid var(--azul); background:var(--k05); border-radius:0 6px 6px 0; padding:3.5mm 4.5mm; font-size:10pt }
+  .aviso b{ color:var(--azul) }
+  .atencao{ border-left:3px solid var(--venc-txt); background:#fff; border:1px solid var(--k10); border-left:3px solid var(--venc-txt); border-radius:0 6px 6px 0; padding:3.5mm 4.5mm; font-size:10pt }
+  .atencao b{ color:var(--venc-txt) }
+
+  ul{ padding-left:5mm } li{ margin-bottom:1mm; font-size:10pt }
+
+  .rodape{ margin-top:auto; padding-top:3mm; border-top:1px solid var(--k10); display:flex; justify-content:space-between; font-size:8.5pt; color:var(--k80) }
+  .espaco{ flex:1 }
+</style>
+</head>
+<body>
+
+<!-- ===================== PÁGINA 1 ===================== -->
+<section class="page">
+  <div class="topo">
+    <img src="img/empresax-assinatura.png" alt="EMPRESAX">
+    <div class="traco"></div>
+    <div class="area">Central de<br>Balanças</div>
+    <div class="doc">Guia rápido<br>Nov/2026</div>
+  </div>
+
+  <p class="rotulo">Ferramenta de apoio · cargas em massa no eAM</p>
+  <h1 style="margin-top:2mm">Mapeamento de cliques<br>para o Dataload</h1>
+  <p class="lead">Uma caixa que acompanha o mouse mostrando X e Y, e uma tecla que copia o clique já no formato <code>*ML(x,y)</code>, pronto para colar na sequência de carga.</p>
+
+  <div class="print" style="margin:7mm auto 0;width:128mm">
+    <img src="img/print-3-copiado.png" alt="Caixa de coordenadas ao lado do cursor e texto *ML copiado no campo ao lado">
+  </div>
+  <p class="legenda" style="width:128mm;margin-left:auto;margin-right:auto">Janela de exemplo (não é o Dataload). A caixa escura segue o cursor; ao apertar <b>F9</b>, o texto <code>*ML(400,482)</code> vai para a área de transferência e pode ser colado com Ctrl+V.</p>
+
+  <div class="grid3" style="margin-top:6mm">
+    <div class="cartao"><div class="num">1</div><h3>Ver</h3><p>A caixa mostra as coordenadas do cursor o tempo todo, com atalho para ligar e desligar.</p></div>
+    <div class="cartao"><div class="num">2</div><h3>Copiar</h3><p>Uma tecla copia o ponto no formato <code>*ML(x,y)</code>, sem digitar nem converter.</p></div>
+    <div class="cartao"><div class="num">3</div><h3>Colar</h3><p>Cole na sequência do Dataload, na ordem em que os cliques devem acontecer.</p></div>
+  </div>
+
+  <div class="bloco" style="margin-top:6mm">
+    <h3 style="color:var(--azul)">Por que isso ajuda</h3>
+    <p style="font-size:10.5pt">O Dataload repete cliques e digitação por posição na tela. Descobrir cada posição medindo no olho, ou por tentativa e erro, é lento e dá erro de poucos pixels que só aparece na carga. Com o script, cada ponto é lido uma vez, copiado e colado.</p>
+  </div>
+
+  <div class="rodape"><span>Central de Balanças · EMPRESAX · uso interno</span><span>1</span></div>
+</section>
+
+<!-- ===================== PÁGINA 2 ===================== -->
+<section class="page">
+  <div class="topo">
+    <img src="img/empresax-assinatura.png" alt="EMPRESAX">
+    <div class="traco"></div>
+    <div class="area">Central de<br>Balanças</div>
+    <div class="doc">Mapeamento de cliques<br>para o Dataload</div>
+  </div>
+
+  <h2>Passo a passo</h2>
+  <p class="sec" style="margin-bottom:6mm;font-size:10.5pt">Não precisa instalar nada: o script usa o PowerShell que já vem no Windows. Os prints usam uma janela de exemplo.</p>
+
+  <div class="passos">
+    <div class="passo"><div class="bola">1</div><div>
+      <h3>Abrir o script</h3>
+      <p>Dê dois cliques em <code>coordenadas-mouse.bat</code>. Nada aparece na tela: ele fica rodando escondido, esperando as teclas.</p>
+    </div></div>
+
+    <div class="passo"><div class="bola">2</div><div>
+      <h3>Ligar a caixa com <kbd>F8</kbd></h3>
+      <p>Uma caixa escura passa a acompanhar o cursor, 20 px à direita e 25 px abaixo. Perto da borda da tela ela vai para o outro lado. Aperte <kbd>F8</kbd> de novo para esconder.</p>
+    </div></div>
+  </div>
+
+  <div class="print" style="margin-top:5mm">
+    <img src="img/print-2-caixa.png" alt="Cursor sobre o botão Salvar com a caixa X: 400 Y: 482">
+  </div>
+  <p class="legenda">Cursor sobre o botão Salvar: a caixa mostra <b>X: 400 &nbsp;Y: 482</b>. A origem (0,0) é o canto superior esquerdo do monitor principal.</p>
+
+  <div class="passos" style="margin-top:6mm">
+    <div class="passo"><div class="bola">3</div><div>
+      <h3>Posicionar o cursor e copiar com <kbd>F9</kbd></h3>
+      <p>Leve o cursor ao ponto exato do clique, no centro do botão ou do campo, e aperte <kbd>F9</kbd>. O texto <code>*ML(400,482)</code> vai para a área de transferência. A caixa pode ficar ligada ou desligada: o <kbd>F9</kbd> funciona nos dois casos.</p>
+    </div></div>
+  </div>
+
+  <div class="rodape"><span>Central de Balanças · EMPRESAX · uso interno</span><span>2</span></div>
+</section>
+
+<!-- ===================== PÁGINA 3 ===================== -->
+<section class="page">
+  <div class="topo">
+    <img src="img/empresax-assinatura.png" alt="EMPRESAX">
+    <div class="traco"></div>
+    <div class="area">Central de<br>Balanças</div>
+    <div class="doc">Mapeamento de cliques<br>para o Dataload</div>
+  </div>
+
+  <div class="passos">
+    <div class="passo"><div class="bola">4</div><div>
+      <h3>Colar na sequência do Dataload</h3>
+      <p>Cole com <kbd>Ctrl</kbd>+<kbd>V</kbd> no ponto da sequência de carga onde o clique deve acontecer. O formato <code>*ML(x,y)</code> é o do comando de clique do Dataload; confirme na documentação da sua versão se o clique usa coordenadas de tela.</p>
+    </div></div>
+  </div>
+
+  <div class="grid2" style="margin-top:5mm">
+    <div>
+      <div class="print"><img src="img/print-3-copiado.png" alt="Texto *ML(400,482) colado em um campo"></div>
+      <p class="legenda">Depois do <kbd>F9</kbd>, o texto colado é exatamente o clique do botão Salvar.</p>
+    </div>
+    <div>
+      <div class="print"><img src="img/print-4-cancelar.png" alt="Cursor sobre o botão Cancelar com a caixa X: 560 Y: 482"></div>
+      <p class="legenda">Segundo ponto da sequência: Cancelar, <code>*ML(560,482)</code>.</p>
+    </div>
+  </div>
+
+  <div class="passos" style="margin-top:6mm">
+    <div class="passo"><div class="bola">5</div><div>
+      <h3>Repetir para cada clique</h3>
+      <p>Vá ao próximo ponto, aperte <kbd>F9</kbd> e cole na linha seguinte. Uma janela de bloco de notas ao lado ajuda: uma linha por clique, na ordem, com uma anotação do que cada um faz.</p>
+    </div></div>
+  </div>
+
+  <table style="margin-top:6mm">
+    <tr><th>Ordem</th><th>Onde clicar</th><th>Linha para a sequência</th></tr>
+    <tr><td>1</td><td>Botão Salvar</td><td><code>*ML(400,482)</code></td></tr>
+    <tr><td>2</td><td>Botão Cancelar</td><td><code>*ML(560,482)</code></td></tr>
+  </table>
+  <p class="legenda">Exemplo com valores da janela de demonstração.</p>
+
+  <div class="passos" style="margin-top:5mm">
+    <div class="passo"><div class="bola">6</div><div>
+      <h3>Encerrar com <kbd>F10</kbd></h3>
+      <p>Fecha o script. Se esquecer, encerre o processo <code>powershell.exe</code> no Gerenciador de Tarefas.</p>
+    </div></div>
+  </div>
+
+    <h2 style="margin-top:7mm">O que vem no pacote</h2>
+  <table>
+    <tr><td style="width:62mm"><code>coordenadas-mouse.bat</code></td><td>Abre o script escondido (use este).</td></tr>
+    <tr><td><code>coordenadas-mouse.ps1</code></td><td>O script em PowerShell, sem instalação.</td></tr>
+    <tr><td><code>coordenadas-mouse.ahk</code></td><td>Alternativa para quem tem o AutoHotkey v2.</td></tr>
+    <tr><td><code>img/</code></td><td>Os prints deste guia.</td></tr>
+  </table>
+
+  <div class="rodape"><span>Central de Balanças · EMPRESAX · uso interno</span><span>3</span></div>
+</section>
+
+<!-- ===================== PÁGINA 4 ===================== -->
+<section class="page">
+  <div class="topo">
+    <img src="img/empresax-assinatura.png" alt="EMPRESAX">
+    <div class="traco"></div>
+    <div class="area">Central de<br>Balanças</div>
+    <div class="doc">Mapeamento de cliques<br>para o Dataload</div>
+  </div>
+
+  <h2>Atalhos</h2>
+  <table>
+    <tr><th style="width:24mm">Tecla</th><th>O que faz</th></tr>
+    <tr><td><kbd>F8</kbd></td><td>Mostra ou oculta a caixa com X e Y ao lado do cursor.</td></tr>
+    <tr><td><kbd>F9</kbd></td><td>Copia o ponto atual como <code>*ML(x,y)</code>.</td></tr>
+    <tr><td><kbd>F10</kbd></td><td>Fecha o script.</td></tr>
+  </table>
+
+  <h2 style="margin-top:6mm">Cuidados para as coordenadas valerem na carga</h2>
+  <ul>
+    <li><b>Mesma tela e mesma escala.</b> As coordenadas seguem a escala do Windows, a mesma que o Dataload enxerga (com escala de 125%, uma tela de 1920×1200 vale 1536×960). Mapeie e rode a carga com a mesma resolução e a mesma escala.</li>
+    <li><b>Mesma posição da janela.</b> Se a janela do eAM mudar de lugar ou de tamanho entre o mapeamento e a carga, os cliques erram. Maximize a janela, ou deixe-a sempre no mesmo lugar.</li>
+    <li><b>Monitor principal.</b> Em um segundo monitor à esquerda ou acima do principal, os valores saem negativos. Prefira mapear no monitor principal.</li>
+    <li><b>Teste curto primeiro.</b> Rode a sequência com poucos registros e confira cada clique antes de subir a carga grande.</li>
+  </ul>
+
+  <div class="atencao" style="margin-top:5mm">
+    <b>Atenção com as teclas.</b> Enquanto o script está rodando, o Windows entrega <kbd>F8</kbd>, <kbd>F9</kbd> e <kbd>F10</kbd> só a ele, e essas teclas não chegam ao eAM. No Oracle Forms, o <kbd>F10</kbd> costuma ser “Salvar”. Feche o script (<kbd>F10</kbd>) antes de voltar ao trabalho normal, ou troque as teclas no arquivo <code>.ps1</code>.
+  </div>
+
+  <h2 style="margin-top:6mm">Se algo não funcionar</h2>
+  <table>
+    <tr><th style="width:62mm">Sintoma</th><th>O que fazer</th></tr>
+    <tr><td>O <code>.bat</code> não abre ou é bloqueado</td><td>No PowerShell: <code>powershell -STA -ExecutionPolicy Bypass -File .\coordenadas-mouse.ps1</code></td></tr>
+    <tr><td><kbd>F8</kbd> não responde</td><td>Outro programa usa a tecla. No <code>.ps1</code>, troque <code>0x77</code> por outro código (por exemplo <code>0x7B</code> = F12).</td></tr>
+    <tr><td>A caixa não aparece</td><td>Espere uns segundos após abrir (o script compila na primeira vez) e aperte <kbd>F8</kbd> de novo.</td></tr>
+    <tr><td>O clique cai deslocado</td><td>Confira resolução, escala do Windows e posição da janela, como nos cuidados acima.</td></tr>
+  </table>
+
+  
+
+  <div class="rodape"><span>Central de Balanças · EMPRESAX · uso interno</span><span>4</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+/// Data e hora da última atualização do modelo (UTC−3). Grão: 1 linha.
+table Atualizacao
+	lineageTag: 4b1277fa-3599-4966-9889-70ccbe609091
+
+	column DataHoraAtualizacao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 10418dcc-5111-4641-85d4-fa6443b15140
+		summarizeBy: none
+		sourceColumn: DataHoraAtualizacao
+
+		annotation SummarizationSetBy = User
+
+	partition Atualizacao = m
+		mode: import
+		queryGroup: Modelo
+		source =
+				let
+				    Agora = DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.UtcNow(), -3)),
+				    Tabela = #table(type table [DataHoraAtualizacao = datetime], {{Agora}})
+				in
+				    Tabela
+
+	annotation PBI_ResultType = Table

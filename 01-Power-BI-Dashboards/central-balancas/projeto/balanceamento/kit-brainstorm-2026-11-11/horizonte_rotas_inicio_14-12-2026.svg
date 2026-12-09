@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1370" viewBox="0 0 2000 1370">
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#163247}.muted{fill:#566978}.small{font-size:12px}.grid{stroke:#D8E3EB;stroke-width:1}.panel{fill:#FFFFFF;stroke:#D8E3EB;stroke-width:1}.title{font-size:30px;font-weight:700}.subtitle{font-size:16px}.section{font-size:18px;font-weight:700}.axis{font-size:11px;fill:#566978}.rowlabel{font-size:10px}.stat-value{font-size:21px;font-weight:700}.stat-label{font-size:11px;fill:#566978}</style>
+<rect width="100%" height="100%" fill="#F3F7F9"/>
+<text x="64.0" y="68.0" class="title" text-anchor="start">Horizonte das rotas de pesos</text>
+<text x="64.0" y="104.0" class="subtitle" text-anchor="start">Primeiro ciclo a partir de 14/12/2026 · calendário semanal · horizonte de 52 semanas</text>
+<text x="64.0" y="130.0" class="muted small" text-anchor="start">Balanças e rotas foram balanceadas em conjunto; a visualização destaca as 35 rotas.</text>
+<rect x="64.0" y="151.0" width="360.0" height="78.0" fill="#FFFFFF" stroke="#D8E3EB" rx="6"/>
+<text x="80.0" y="185.0" class="stat-value" text-anchor="start">35</text>
+<text x="80.0" y="209.0" class="stat-label" text-anchor="start">ROTAS DE PESOS</text>
+<rect x="444.0" y="151.0" width="360.0" height="78.0" fill="#FFFFFF" stroke="#D8E3EB" rx="6"/>
+<text x="460.0" y="185.0" class="stat-value" text-anchor="start">241,5</text>
+<text x="460.0" y="209.0" class="stat-label" text-anchor="start">HH DAS ROTAS · 52 SEM.</text>
+<rect x="824.0" y="151.0" width="360.0" height="78.0" fill="#FFFFFF" stroke="#D8E3EB" rx="6"/>
+<text x="840.0" y="185.0" class="stat-value" text-anchor="start">1.655,5</text>
+<text x="840.0" y="209.0" class="stat-label" text-anchor="start">HH TOTAIS · 52 SEM.</text>
+<rect x="1204.0" y="151.0" width="360.0" height="78.0" fill="#FFFFFF" stroke="#D8E3EB" rx="6"/>
+<text x="1220.0" y="185.0" class="stat-value" text-anchor="start">36/52</text>
+<text x="1220.0" y="209.0" class="stat-label" text-anchor="start">SEMANAS EM 35 HH · ÓTIMO</text>
+<rect x="1584.0" y="151.0" width="360.0" height="78.0" fill="#FFFFFF" stroke="#D8E3EB" rx="6"/>
+<text x="1600.0" y="185.0" class="stat-value" text-anchor="start">0</text>
+<text x="1600.0" y="209.0" class="stat-label" text-anchor="start">SEMANAS &gt;35 HH · DIAS &gt;7 HH</text>
+<rect x="64.0" y="253.0" width="1872.0" height="535.0" fill="#FFFFFF" stroke="#D8E3EB" rx="8"/>
+<text x="88.0" y="284.0" class="section" text-anchor="start">Agenda das rotas</text>
+<text x="88.0" y="306.0" class="muted small" text-anchor="start">Losango = 1ª execução · círculo = recorrência dentro do ano</text>
+<line x1="550.6" y1="333.0" x2="550.6" y2="744.0" stroke="#E5EBF0" stroke-width="1"/>
+<text x="550.6" y="764.0" class="axis" text-anchor="middle">01/27</text>
+<line x1="672.2" y1="333.0" x2="672.2" y2="744.0" stroke="#E5EBF0" stroke-width="1"/>
+<text x="672.2" y="764.0" class="axis" text-anchor="middle">02/27</text>
+<line x1="782.1" y1="333.0" x2="782.1" y2="744.0" stroke="#E5EBF0" stroke-width="1"/>
+<text x="782.1" y="764.0" class="axis" text-anchor="middle">03/27</text>
+<line x1="903.7" y1="333.0" x2="903.7" y2="744.0" stroke="#E5EBF0" stroke-width="1"/>
+<text x="903.7" y="764.0" class="axis" text-anchor="middle">04/27</text>
+<line x1="1021.4" y1="333.0" x2="1021.4" y2="744.0" stroke="#E5EBF0" stroke-width="1"/>
+<text x="1021.4" y="764.0" class="axis" text-anchor="middle">05/27</text>
+<line x1="1143.0" y1="333.0" x2="1143.0" y2="744.0" stroke="#E5EBF0" stroke-width="1"/>
+<text x="1143.0" y="764.0" class="axis" text-anchor="middle">06/27</text>
+<line x1="1260.7" y1="333.0" x2="1260.7" y2="744.0" stroke="#E5EBF0" stroke-width="1"/>
+<text x="1260.7" y="764.0" class="axis" text-anchor="middle">07/27</text>
+<line x1="1382.3" y1="333.0" x2="1382.3" y2="744.0" stroke="#E5EBF0" stroke-width="1"/>
+<text x="1382.3" y="764.0" class="axis" text-anchor="middle">08/27</text>
+<line x1="1503.9" y1="333.0" x2="1503.9" y2="744.0" stroke="#E5EBF0" stroke-width="1"/>
+<text x="1503.9" y="764.0" class="axis" text-anchor="middle">09/27</text>
+<line x1="1621.6" y1="333.0" x2="1621.6" y2="744.0" stroke="#E5EBF0" stroke-width="1"/>
+<text x="1621.6" y="764.0" class="axis" text-anchor="middle">10/27</text>
+<line x1="1743.2" y1="333.0" x2="1743.2" y2="744.0" stroke="#E5EBF0" stroke-width="1"/>
+<text x="1743.2" y="764.0" class="axis" text-anchor="middle">11/27</text>
+<line x1="1860.9" y1="333.0" x2="1860.9" y2="744.0" stroke="#E5EBF0" stroke-width="1"/>
+<text x="1860.9" y="764.0" class="axis" text-anchor="middle">12/27</text>
+<text x="88.0" y="326.0" class="axis" text-anchor="start">ROTA</text>
+<text x="413.0" y="326.0" class="axis" text-anchor="middle">1ª DATA</text>
+<text x="480.0" y="326.0" class="axis" text-anchor="start">SEMANA DO ANO →</text>
+<rect x="84.0" y="327.4" width="1828.0" height="11.6" fill="#F8FAFC" stroke="none" rx="0"/>
+<text x="88.0" y="341.0" class="rowlabel" text-anchor="start">AR-LC09-INST-Z03-002</text>
+<text x="413.0" y="341.0" class="rowlabel" text-anchor="middle">14/12/26</text>
+<path d="M480.0 338.0 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<circle cx="1802.1" cy="341.6" r="2.3" fill="#0057A5" opacity="0.78"/>
+<text x="88.0" y="352.6" class="rowlabel" text-anchor="start">AR-LC19-INST-Z19-001</text>
+<text x="413.0" y="352.6" class="rowlabel" text-anchor="middle">28/12/26</text>
+<path d="M534.9 349.6 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<circle cx="1853.1" cy="353.2" r="2.3" fill="#0057A5" opacity="0.78"/>
+<rect x="84.0" y="350.6" width="1828.0" height="11.6" fill="#F8FAFC" stroke="none" rx="0"/>
+<text x="88.0" y="364.2" class="rowlabel" text-anchor="start">AR-LC05-INST-Z21-003</text>
+<text x="413.0" y="364.2" class="rowlabel" text-anchor="middle">19/01/27</text>
+<path d="M621.2 361.2 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<text x="88.0" y="375.8" class="rowlabel" text-anchor="start">AR-LC05-INST-Z21-004</text>
+<text x="413.0" y="375.8" class="rowlabel" text-anchor="middle">19/01/27</text>
+<path d="M621.2 372.8 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<rect x="84.0" y="373.8" width="1828.0" height="11.6" fill="#F8FAFC" stroke="none" rx="0"/>
+<text x="88.0" y="387.4" class="rowlabel" text-anchor="start">AR-LC05-INST-Z21-013</text>
+<text x="413.0" y="387.4" class="rowlabel" text-anchor="middle">28/01/27</text>
+<path d="M656.5 384.4 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<circle cx="1315.6" cy="388.0" r="2.3" fill="#0057A5" opacity="0.78"/>
+<text x="88.0" y="399.0" class="rowlabel" text-anchor="start">AR-LC16-INST-Z06-004</text>
+<text x="413.0" y="399.0" class="rowlabel" text-anchor="middle">01/02/27</text>
+<path d="M672.2 396.0 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<rect x="84.0" y="397.0" width="1828.0" height="11.6" fill="#F8FAFC" stroke="none" rx="0"/>
+<text x="88.0" y="410.6" class="rowlabel" text-anchor="start">AR-LC05-INST-Z21-010</text>
+<text x="413.0" y="410.6" class="rowlabel" text-anchor="middle">12/02/27</text>
+<path d="M715.4 407.6 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<circle cx="1374.5" cy="411.2" r="2.3" fill="#0057A5" opacity="0.78"/>
+<text x="88.0" y="422.2" class="rowlabel" text-anchor="start">AR-LC11-INST-Z05-001</text>
+<text x="413.0" y="422.2" class="rowlabel" text-anchor="middle">26/02/27</text>
+<path d="M770.3 419.2 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<circle cx="1429.4" cy="422.8" r="2.3" fill="#0057A5" opacity="0.78"/>
+<rect x="84.0" y="420.2" width="1828.0" height="11.6" fill="#F8FAFC" stroke="none" rx="0"/>
+<text x="88.0" y="433.8" class="rowlabel" text-anchor="start">AR-LC05-INST-Z21-011</text>
+<text x="413.0" y="433.8" class="rowlabel" text-anchor="middle">02/03/27</text>
+<path d="M786.0 430.8 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<circle cx="1445.1" cy="434.4" r="2.3" fill="#0057A5" opacity="0.78"/>
+<text x="88.0" y="445.4" class="rowlabel" text-anchor="start">AR-LC05-INST-Z21-009</text>
+<text x="413.0" y="445.4" class="rowlabel" text-anchor="middle">03/03/27</text>
+<path d="M789.9 442.4 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<circle cx="1449.0" cy="446.0" r="2.3" fill="#0057A5" opacity="0.78"/>
+<rect x="84.0" y="443.4" width="1828.0" height="11.6" fill="#F8FAFC" stroke="none" rx="0"/>
+<text x="88.0" y="457.0" class="rowlabel" text-anchor="start">AR-LC19-INST-Z19-002</text>
+<text x="413.0" y="457.0" class="rowlabel" text-anchor="middle">22/03/27</text>
+<path d="M864.5 454.0 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<text x="88.0" y="468.6" class="rowlabel" text-anchor="start">AR-LC20-INST-Z16-003</text>
+<text x="413.0" y="468.6" class="rowlabel" text-anchor="middle">23/03/27</text>
+<path d="M868.4 465.6 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<rect x="84.0" y="466.6" width="1828.0" height="11.6" fill="#F8FAFC" stroke="none" rx="0"/>
+<text x="88.0" y="480.2" class="rowlabel" text-anchor="start">AR-LC05-INST-Z21-008</text>
+<text x="413.0" y="480.2" class="rowlabel" text-anchor="middle">05/04/27</text>
+<path d="M919.4 477.2 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<circle cx="1578.5" cy="480.8" r="2.3" fill="#0057A5" opacity="0.78"/>
+<text x="88.0" y="491.8" class="rowlabel" text-anchor="start">AR-LC11-INST-Z05-002</text>
+<text x="413.0" y="491.8" class="rowlabel" text-anchor="middle">09/04/27</text>
+<path d="M935.1 488.8 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<circle cx="1594.2" cy="492.4" r="2.3" fill="#0057A5" opacity="0.78"/>
+<rect x="84.0" y="489.8" width="1828.0" height="11.6" fill="#F8FAFC" stroke="none" rx="0"/>
+<text x="88.0" y="503.4" class="rowlabel" text-anchor="start">AR-LC09-INST-Z03-001</text>
+<text x="413.0" y="503.4" class="rowlabel" text-anchor="middle">29/04/27</text>
+<path d="M1013.5 500.4 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<text x="88.0" y="515.0" class="rowlabel" text-anchor="start">AR-LC09-INST-Z03-004</text>
+<text x="413.0" y="515.0" class="rowlabel" text-anchor="middle">19/05/27</text>
+<path d="M1092.0 512.0 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<rect x="84.0" y="513.0" width="1828.0" height="11.6" fill="#F8FAFC" stroke="none" rx="0"/>
+<text x="88.0" y="526.6" class="rowlabel" text-anchor="start">AR-LC05-INST-Z21-012</text>
+<text x="413.0" y="526.6" class="rowlabel" text-anchor="middle">25/05/27</text>
+<path d="M1115.5 523.6 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<circle cx="1774.6" cy="527.2" r="2.3" fill="#0057A5" opacity="0.78"/>
+<text x="88.0" y="538.2" class="rowlabel" text-anchor="start">AR-LC05-INST-Z21-002</text>
+<text x="413.0" y="538.2" class="rowlabel" text-anchor="middle">26/05/27</text>
+<path d="M1119.5 535.2 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<rect x="84.0" y="536.2" width="1828.0" height="11.6" fill="#F8FAFC" stroke="none" rx="0"/>
+<text x="88.0" y="549.8" class="rowlabel" text-anchor="start">AR-LC20-INST-Z16-002</text>
+<text x="413.0" y="549.8" class="rowlabel" text-anchor="middle">01/06/27</text>
+<path d="M1143.0 546.8 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<text x="88.0" y="561.4" class="rowlabel" text-anchor="start">AR-LC04-INST-Z10-001</text>
+<text x="413.0" y="561.4" class="rowlabel" text-anchor="middle">02/06/27</text>
+<path d="M1146.9 558.4 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<rect x="84.0" y="559.4" width="1828.0" height="11.6" fill="#F8FAFC" stroke="none" rx="0"/>
+<text x="88.0" y="573.0" class="rowlabel" text-anchor="start">AR-LC04-INST-Z30-001</text>
+<text x="413.0" y="573.0" class="rowlabel" text-anchor="middle">02/06/27</text>
+<path d="M1146.9 570.0 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<text x="88.0" y="584.6" class="rowlabel" text-anchor="start">AR-LC20-INST-Z35-001</text>
+<text x="413.0" y="584.6" class="rowlabel" text-anchor="middle">03/06/27</text>
+<path d="M1150.8 581.6 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<rect x="84.0" y="582.6" width="1828.0" height="11.6" fill="#F8FAFC" stroke="none" rx="0"/>
+<text x="88.0" y="596.2" class="rowlabel" text-anchor="start">AR-LC15-INST-Z17-001</text>
+<text x="413.0" y="596.2" class="rowlabel" text-anchor="middle">04/06/27</text>
+<path d="M1154.8 593.2 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<text x="88.0" y="607.8" class="rowlabel" text-anchor="start">AR-LC16-INST-Z06-002</text>
+<text x="413.0" y="607.8" class="rowlabel" text-anchor="middle">14/06/27</text>
+<path d="M1194.0 604.8 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<rect x="84.0" y="605.8" width="1828.0" height="11.6" fill="#F8FAFC" stroke="none" rx="0"/>
+<text x="88.0" y="619.4" class="rowlabel" text-anchor="start">AR-LC16-INST-Z06-003</text>
+<text x="413.0" y="619.4" class="rowlabel" text-anchor="middle">21/06/27</text>
+<path d="M1221.5 616.4 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<text x="88.0" y="631.0" class="rowlabel" text-anchor="start">AR-LC05-INST-Z21-007</text>
+<text x="413.0" y="631.0" class="rowlabel" text-anchor="middle">28/06/27</text>
+<path d="M1248.9 628.0 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<rect x="84.0" y="629.0" width="1828.0" height="11.6" fill="#F8FAFC" stroke="none" rx="0"/>
+<text x="88.0" y="642.6" class="rowlabel" text-anchor="start">AR-LC09-INST-Z03-003</text>
+<text x="413.0" y="642.6" class="rowlabel" text-anchor="middle">02/07/27</text>
+<path d="M1264.6 639.6 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<text x="88.0" y="654.2" class="rowlabel" text-anchor="start">AR-LC05-INST-Z21-005</text>
+<text x="413.0" y="654.2" class="rowlabel" text-anchor="middle">16/07/27</text>
+<path d="M1319.5 651.2 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<rect x="84.0" y="652.2" width="1828.0" height="11.6" fill="#F8FAFC" stroke="none" rx="0"/>
+<text x="88.0" y="665.8" class="rowlabel" text-anchor="start">AR-LC05-INST-Z21-006</text>
+<text x="413.0" y="665.8" class="rowlabel" text-anchor="middle">16/07/27</text>
+<path d="M1319.5 662.8 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<text x="88.0" y="677.4" class="rowlabel" text-anchor="start">AR-LC01-INST-Z01-001</text>
+<text x="413.0" y="677.4" class="rowlabel" text-anchor="middle">19/07/27</text>
+<path d="M1331.3 674.4 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<rect x="84.0" y="675.4" width="1828.0" height="11.6" fill="#F8FAFC" stroke="none" rx="0"/>
+<text x="88.0" y="689.0" class="rowlabel" text-anchor="start">AR-LC16-INST-Z06-001</text>
+<text x="413.0" y="689.0" class="rowlabel" text-anchor="middle">09/08/27</text>
+<path d="M1413.7 686.0 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<text x="88.0" y="700.6" class="rowlabel" text-anchor="start">AR-LC01-INST-Z01-002</text>
+<text x="413.0" y="700.6" class="rowlabel" text-anchor="middle">23/08/27</text>
+<path d="M1468.6 697.6 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<rect x="84.0" y="698.6" width="1828.0" height="11.6" fill="#F8FAFC" stroke="none" rx="0"/>
+<text x="88.0" y="712.2" class="rowlabel" text-anchor="start">AR-LC16-INST-Z06-005</text>
+<text x="413.0" y="712.2" class="rowlabel" text-anchor="middle">13/09/27</text>
+<path d="M1551.0 709.2 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<text x="88.0" y="723.8" class="rowlabel" text-anchor="start">AR-LC20-INST-Z16-001</text>
+<text x="413.0" y="723.8" class="rowlabel" text-anchor="middle">06/10/27</text>
+<path d="M1641.2 720.8 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<rect x="84.0" y="721.8" width="1828.0" height="11.6" fill="#F8FAFC" stroke="none" rx="0"/>
+<text x="88.0" y="735.4" class="rowlabel" text-anchor="start">AR-LC05-INST-Z21-001</text>
+<text x="413.0" y="735.4" class="rowlabel" text-anchor="middle">10/11/27</text>
+<path d="M1778.5 732.4 l3.6 3.6 l-3.6 3.6 l-3.6 -3.6 z" fill="#7A4FB5"/>
+<line x1="550.6" y1="739.0" x2="550.6" y2="744.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="550.6" y="762.0" class="axis" text-anchor="middle">jan 27</text>
+<line x1="672.2" y1="739.0" x2="672.2" y2="744.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="672.2" y="762.0" class="axis" text-anchor="middle">fev 27</text>
+<line x1="782.1" y1="739.0" x2="782.1" y2="744.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="782.1" y="762.0" class="axis" text-anchor="middle">mar 27</text>
+<line x1="903.7" y1="739.0" x2="903.7" y2="744.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="903.7" y="762.0" class="axis" text-anchor="middle">abr 27</text>
+<line x1="1021.4" y1="739.0" x2="1021.4" y2="744.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="1021.4" y="762.0" class="axis" text-anchor="middle">mai 27</text>
+<line x1="1143.0" y1="739.0" x2="1143.0" y2="744.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="1143.0" y="762.0" class="axis" text-anchor="middle">jun 27</text>
+<line x1="1260.7" y1="739.0" x2="1260.7" y2="744.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="1260.7" y="762.0" class="axis" text-anchor="middle">jul 27</text>
+<line x1="1382.3" y1="739.0" x2="1382.3" y2="744.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="1382.3" y="762.0" class="axis" text-anchor="middle">ago 27</text>
+<line x1="1503.9" y1="739.0" x2="1503.9" y2="744.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="1503.9" y="762.0" class="axis" text-anchor="middle">set 27</text>
+<line x1="1621.6" y1="739.0" x2="1621.6" y2="744.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="1621.6" y="762.0" class="axis" text-anchor="middle">out 27</text>
+<line x1="1743.2" y1="739.0" x2="1743.2" y2="744.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="1743.2" y="762.0" class="axis" text-anchor="middle">nov 27</text>
+<line x1="1860.9" y1="739.0" x2="1860.9" y2="744.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="1860.9" y="762.0" class="axis" text-anchor="middle">dez 27</text>
+<rect x="64.0" y="819.0" width="1872.0" height="430.0" fill="#FFFFFF" stroke="#D8E3EB" rx="8"/>
+<text x="88.0" y="852.0" class="section" text-anchor="start">Carga semanal — gráfico de horizonte</text>
+<text x="88.0" y="873.0" class="muted small" text-anchor="start">Faixas de 5 HH: rotas (área roxa) · linha azul: balanças + rotas · o teto semanal é 35 HH</text>
+<line x1="138.0" y1="1190.0" x2="1908.0" y2="1190.0" stroke="#E1E8ED" stroke-width="1"/>
+<text x="126.0" y="1194.0" class="axis" text-anchor="end">0</text>
+<line x1="138.0" y1="1127.6" x2="1908.0" y2="1127.6" stroke="#E1E8ED" stroke-width="1"/>
+<text x="126.0" y="1131.6" class="axis" text-anchor="end">7</text>
+<line x1="138.0" y1="1065.2" x2="1908.0" y2="1065.2" stroke="#E1E8ED" stroke-width="1"/>
+<text x="126.0" y="1069.2" class="axis" text-anchor="end">14</text>
+<line x1="138.0" y1="1002.8" x2="1908.0" y2="1002.8" stroke="#E1E8ED" stroke-width="1"/>
+<text x="126.0" y="1006.8" class="axis" text-anchor="end">21</text>
+<line x1="138.0" y1="940.4" x2="1908.0" y2="940.4" stroke="#E1E8ED" stroke-width="1"/>
+<text x="126.0" y="944.4" class="axis" text-anchor="end">28</text>
+<line x1="138.0" y1="878.0" x2="1908.0" y2="878.0" stroke="#E1E8ED" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="126.0" y="882.0" class="axis" text-anchor="end">35</text>
+<path d="M155.02,1145.43 L189.06,1190.00 L223.10,1145.43 L257.13,1190.00 L291.17,1190.00 L325.21,1145.43 L359.25,1158.80 L393.29,1145.43 L427.33,1158.80 L461.37,1190.00 L495.40,1145.43 L529.44,1145.43 L563.48,1190.00 L597.52,1190.00 L631.56,1145.43 L665.60,1190.00 L699.63,1145.43 L733.67,1190.00 L767.71,1190.00 L801.75,1145.43 L835.79,1190.00 L869.83,1190.00 L903.87,1145.43 L937.90,1145.43 L971.94,1145.43 L1005.98,1190.00 L1040.02,1145.43 L1074.06,1145.43 L1108.10,1145.43 L1142.13,1190.00 L1176.17,1145.43 L1210.21,1145.43 L1244.25,1158.80 L1278.29,1190.00 L1312.33,1145.43 L1346.37,1145.43 L1380.40,1145.43 L1414.44,1190.00 L1448.48,1190.00 L1482.52,1145.43 L1516.56,1145.43 L1550.60,1190.00 L1584.63,1145.43 L1618.67,1190.00 L1652.71,1190.00 L1686.75,1190.00 L1720.79,1190.00 L1754.83,1145.43 L1788.87,1145.43 L1822.90,1190.00 L1856.94,1145.43 L1856.94,1190.00 L1822.90,1190.00 L1788.87,1190.00 L1754.83,1190.00 L1720.79,1190.00 L1686.75,1190.00 L1652.71,1190.00 L1618.67,1190.00 L1584.63,1190.00 L1550.60,1190.00 L1516.56,1190.00 L1482.52,1190.00 L1448.48,1190.00 L1414.44,1190.00 L1380.40,1190.00 L1346.37,1190.00 L1312.33,1190.00 L1278.29,1190.00 L1244.25,1190.00 L1210.21,1190.00 L1176.17,1190.00 L1142.13,1190.00 L1108.10,1190.00 L1074.06,1190.00 L1040.02,1190.00 L1005.98,1190.00 L971.94,1190.00 L937.90,1190.00 L903.87,1190.00 L869.83,1190.00 L835.79,1190.00 L801.75,1190.00 L767.71,1190.00 L733.67,1190.00 L699.63,1190.00 L665.60,1190.00 L631.56,1190.00 L597.52,1190.00 L563.48,1190.00 L529.44,1190.00 L495.40,1190.00 L461.37,1190.00 L427.33,1190.00 L393.29,1190.00 L359.25,1190.00 L325.21,1190.00 L291.17,1190.00 L257.13,1190.00 L223.10,1190.00 L189.06,1190.00 L155.02,1190.00 Z" fill="#EFE8F6" stroke="none"/>
+<path d="M155.02,1127.60 L189.06,1145.43 L223.10,1127.60 L257.13,1145.43 L291.17,1145.43 L325.21,1127.60 L359.25,1145.43 L393.29,1127.60 L427.33,1145.43 L461.37,1145.43 L495.40,1127.60 L529.44,1127.60 L563.48,1145.43 L597.52,1145.43 L631.56,1100.86 L665.60,1145.43 L699.63,1100.86 L733.67,1145.43 L767.71,1145.43 L801.75,1127.60 L835.79,1145.43 L869.83,1145.43 L903.87,1127.60 L937.90,1127.60 L971.94,1100.86 L1005.98,1145.43 L1040.02,1127.60 L1074.06,1127.60 L1108.10,1100.86 L1142.13,1145.43 L1176.17,1100.86 L1210.21,1127.60 L1244.25,1145.43 L1278.29,1145.43 L1312.33,1100.86 L1346.37,1127.60 L1380.40,1127.60 L1414.44,1145.43 L1448.48,1145.43 L1482.52,1127.60 L1516.56,1100.86 L1550.60,1145.43 L1584.63,1127.60 L1618.67,1145.43 L1652.71,1145.43 L1686.75,1145.43 L1720.79,1145.43 L1754.83,1127.60 L1788.87,1127.60 L1822.90,1145.43 L1856.94,1127.60 L1856.94,1145.43 L1822.90,1145.43 L1788.87,1145.43 L1754.83,1145.43 L1720.79,1145.43 L1686.75,1145.43 L1652.71,1145.43 L1618.67,1145.43 L1584.63,1145.43 L1550.60,1145.43 L1516.56,1145.43 L1482.52,1145.43 L1448.48,1145.43 L1414.44,1145.43 L1380.40,1145.43 L1346.37,1145.43 L1312.33,1145.43 L1278.29,1145.43 L1244.25,1145.43 L1210.21,1145.43 L1176.17,1145.43 L1142.13,1145.43 L1108.10,1145.43 L1074.06,1145.43 L1040.02,1145.43 L1005.98,1145.43 L971.94,1145.43 L937.90,1145.43 L903.87,1145.43 L869.83,1145.43 L835.79,1145.43 L801.75,1145.43 L767.71,1145.43 L733.67,1145.43 L699.63,1145.43 L665.60,1145.43 L631.56,1145.43 L597.52,1145.43 L563.48,1145.43 L529.44,1145.43 L495.40,1145.43 L461.37,1145.43 L427.33,1145.43 L393.29,1145.43 L359.25,1145.43 L325.21,1145.43 L291.17,1145.43 L257.13,1145.43 L223.10,1145.43 L189.06,1145.43 L155.02,1145.43 Z" fill="#D9CBEA" stroke="none"/>
+<path d="M631.56,1065.20 L665.60,1100.86 L699.63,1096.40 L733.67,1100.86 L767.71,1100.86 L801.75,1100.86 L835.79,1100.86 L869.83,1100.86 L903.87,1100.86 L937.90,1100.86 L971.94,1056.29 L1005.98,1100.86 L1040.02,1100.86 L1074.06,1100.86 L1108.10,1096.40 L1142.13,1100.86 L1176.17,1096.40 L1210.21,1100.86 L1244.25,1100.86 L1278.29,1100.86 L1312.33,1065.20 L1346.37,1100.86 L1380.40,1100.86 L1414.44,1100.86 L1448.48,1100.86 L1482.52,1100.86 L1516.56,1096.40 L1516.56,1100.86 L1482.52,1100.86 L1448.48,1100.86 L1414.44,1100.86 L1380.40,1100.86 L1346.37,1100.86 L1312.33,1100.86 L1278.29,1100.86 L1244.25,1100.86 L1210.21,1100.86 L1176.17,1100.86 L1142.13,1100.86 L1108.10,1100.86 L1074.06,1100.86 L1040.02,1100.86 L1005.98,1100.86 L971.94,1100.86 L937.90,1100.86 L903.87,1100.86 L869.83,1100.86 L835.79,1100.86 L801.75,1100.86 L767.71,1100.86 L733.67,1100.86 L699.63,1100.86 L665.60,1100.86 L631.56,1100.86 Z" fill="#C2AEDD" stroke="none"/>
+<path d="M971.94,1011.71 L971.94,1056.29 Z" fill="#9A7CC9" stroke="none"/>
+<path d="M971.94,967.14 L971.94,1011.71 Z" fill="#7A4FB5" stroke="none"/>
+<path d="M971.94,940.40 L971.94,967.14 Z" fill="#5C3C92" stroke="none"/>
+<path d="M155.02,878.00 L189.06,1127.60 L223.10,940.40 L257.13,878.00 L291.17,971.60 L325.21,878.00 L359.25,940.40 L393.29,878.00 L427.33,878.00 L461.37,878.00 L495.40,940.40 L529.44,878.00 L563.48,940.40 L597.52,878.00 L631.56,940.40 L665.60,878.00 L699.63,878.00 L733.67,878.00 L767.71,940.40 L801.75,878.00 L835.79,878.00 L869.83,878.00 L903.87,940.40 L937.90,878.00 L971.94,940.40 L1005.98,878.00 L1040.02,878.00 L1074.06,878.00 L1108.10,878.00 L1142.13,940.40 L1176.17,878.00 L1210.21,878.00 L1244.25,878.00 L1278.29,878.00 L1312.33,878.00 L1346.37,878.00 L1380.40,878.00 L1414.44,878.00 L1448.48,940.40 L1482.52,878.00 L1516.56,878.00 L1550.60,878.00 L1584.63,878.00 L1618.67,940.40 L1652.71,878.00 L1686.75,878.00 L1720.79,1002.80 L1754.83,878.00 L1788.87,1127.60 L1822.90,878.00 L1856.94,878.00 L1890.98,940.40" fill="none" stroke="#0057A5" stroke-width="2.5"/>
+<circle cx="155.02" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="189.06" cy="1127.60" r="2.7" fill="#0057A5"/>
+<circle cx="223.10" cy="940.40" r="2.7" fill="#0057A5"/>
+<circle cx="257.13" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="291.17" cy="971.60" r="2.7" fill="#0057A5"/>
+<circle cx="325.21" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="359.25" cy="940.40" r="2.7" fill="#0057A5"/>
+<circle cx="393.29" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="427.33" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="461.37" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="495.40" cy="940.40" r="2.7" fill="#0057A5"/>
+<circle cx="529.44" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="563.48" cy="940.40" r="2.7" fill="#0057A5"/>
+<circle cx="597.52" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="631.56" cy="940.40" r="2.7" fill="#0057A5"/>
+<circle cx="665.60" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="699.63" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="733.67" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="767.71" cy="940.40" r="2.7" fill="#0057A5"/>
+<circle cx="801.75" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="835.79" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="869.83" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="903.87" cy="940.40" r="2.7" fill="#0057A5"/>
+<circle cx="937.90" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="971.94" cy="940.40" r="2.7" fill="#0057A5"/>
+<circle cx="1005.98" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1040.02" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1074.06" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1108.10" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1142.13" cy="940.40" r="2.7" fill="#0057A5"/>
+<circle cx="1176.17" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1210.21" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1244.25" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1278.29" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1312.33" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1346.37" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1380.40" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1414.44" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1448.48" cy="940.40" r="2.7" fill="#0057A5"/>
+<circle cx="1482.52" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1516.56" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1550.60" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1584.63" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1618.67" cy="940.40" r="2.7" fill="#0057A5"/>
+<circle cx="1652.71" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1686.75" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1720.79" cy="1002.80" r="2.7" fill="#0057A5"/>
+<circle cx="1754.83" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1788.87" cy="1127.60" r="2.7" fill="#0057A5"/>
+<circle cx="1822.90" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1856.94" cy="878.00" r="2.7" fill="#0057A5"/>
+<circle cx="1890.98" cy="940.40" r="2.7" fill="#0057A5"/>
+<line x1="225.5" y1="1185.0" x2="225.5" y2="1190.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="225.5" y="1208.0" class="axis" text-anchor="middle">jan 27</text>
+<line x1="376.3" y1="1185.0" x2="376.3" y2="1190.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="376.3" y="1208.0" class="axis" text-anchor="middle">fev 27</text>
+<line x1="512.4" y1="1185.0" x2="512.4" y2="1190.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="512.4" y="1208.0" class="axis" text-anchor="middle">mar 27</text>
+<line x1="663.2" y1="1185.0" x2="663.2" y2="1190.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="663.2" y="1208.0" class="axis" text-anchor="middle">abr 27</text>
+<line x1="809.0" y1="1185.0" x2="809.0" y2="1190.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="809.0" y="1208.0" class="axis" text-anchor="middle">mai 27</text>
+<line x1="959.8" y1="1185.0" x2="959.8" y2="1190.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="959.8" y="1208.0" class="axis" text-anchor="middle">jun 27</text>
+<line x1="1105.7" y1="1185.0" x2="1105.7" y2="1190.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="1105.7" y="1208.0" class="axis" text-anchor="middle">jul 27</text>
+<line x1="1256.4" y1="1185.0" x2="1256.4" y2="1190.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="1256.4" y="1208.0" class="axis" text-anchor="middle">ago 27</text>
+<line x1="1407.1" y1="1185.0" x2="1407.1" y2="1190.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="1407.1" y="1208.0" class="axis" text-anchor="middle">set 27</text>
+<line x1="1553.0" y1="1185.0" x2="1553.0" y2="1190.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="1553.0" y="1208.0" class="axis" text-anchor="middle">out 27</text>
+<line x1="1703.8" y1="1185.0" x2="1703.8" y2="1190.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="1703.8" y="1208.0" class="axis" text-anchor="middle">nov 27</text>
+<line x1="1849.6" y1="1185.0" x2="1849.6" y2="1190.0" stroke="#A9BBC8" stroke-width="1"/>
+<text x="1849.6" y="1208.0" class="axis" text-anchor="middle">dez 27</text>
+<rect x="765.0" y="1211.0" width="15.0" height="10.0" fill="#7A4FB5" stroke="none" rx="0"/>
+<text x="788.0" y="1221.0" class="axis" text-anchor="start">HH de rotas (faixas de 5)</text>
+<line x1="1052.0" y1="1216.0" x2="1076.0" y2="1216.0" stroke="#0057A5" stroke-width="2.5"/>
+<text x="1083.0" y="1221.0" class="axis" text-anchor="start">HH total</text>
+<line x1="1192.0" y1="1216.0" x2="1216.0" y2="1216.0" stroke="#566978" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="1223.0" y="1221.0" class="axis" text-anchor="start">teto 35 HH</text>
+<text x="64.0" y="1297.0" class="muted small" text-anchor="start">Cada rota mantém sua própria periodicidade. Regras modeladas: parada/paridade ISO, dias úteis, certificado e relatório no próximo dia útil.</text>
+<text x="64.0" y="1320.0" class="muted small" text-anchor="start">36 semanas cheias é o máximo provado pelo MILP para este início; o número da projeção longa não foi otimizado. Validar o calendário de feriados antes de usar.</text>
+</svg>

@@ -1,0 +1,89 @@
+/// Hidrojato (grão: 1 linha = 1 equipamento ou equipe num fechamento de um contrato; chave Periodo_Fech + ID_Contrato + Equipamento, vale a última linha). Fonte: Hist_HJ + Fech_HJ (RDO). HJ-MON em HH; HJ-FER em horas-máquina.
+table Fato_HJ
+	lineageTag: 18257e35-1be0-444b-bd5a-a504cec53123
+
+	/// Fechamento AAAA-MM.
+	column Periodo_Fech
+		dataType: string
+		isHidden
+		lineageTag: 7fd81b07-325d-4739-ae7c-d19dfecc8661
+		summarizeBy: none
+		sourceColumn: Periodo_Fech
+
+		annotation SummarizationSetBy = User
+
+	/// Contrato (HJ-MON = HH; HJ-FER = horas-máquina).
+	column ID_Contrato
+		dataType: string
+		isHidden
+		lineageTag: 273d8dbd-b295-4ccb-bdf6-4198debcfb29
+		summarizeBy: none
+		sourceColumn: ID_Contrato
+
+		annotation SummarizationSetBy = User
+
+	/// Equipamento/equipe (chave para Dim_Equipamento).
+	column Equipamento_Chave
+		dataType: string
+		isHidden
+		lineageTag: d7345669-87d0-4755-94f9-a219416b2253
+		summarizeBy: none
+		sourceColumn: Equipamento_Chave
+
+		annotation SummarizationSetBy = User
+
+	/// Horas trabalhadas (HH ou h-máquina, conforme o contrato).
+	column Horas_Trabalhadas
+		dataType: double
+		isHidden
+		formatString: #,##0.0
+		lineageTag: b8645284-c7cf-42e7-a4f5-d8373b4c0a36
+		summarizeBy: none
+		sourceColumn: Horas_Trabalhadas
+
+		annotation SummarizationSetBy = User
+
+	/// Horas disponíveis.
+	column Horas_Disponiveis
+		dataType: double
+		isHidden
+		formatString: #,##0.0
+		lineageTag: 703d01b9-5d70-4b6f-a4ff-7ad00475d24e
+		summarizeBy: none
+		sourceColumn: Horas_Disponiveis
+
+		annotation SummarizationSetBy = User
+
+	/// Justificativa em texto livre.
+	column Justificativa
+		dataType: string
+		lineageTag: 59944dd9-c02d-4a21-9fd3-97a097bc0865
+		summarizeBy: none
+		sourceColumn: Justificativa
+
+		annotation SummarizationSetBy = User
+
+	partition Fato_HJ = m
+		mode: import
+		source =
+				let
+				    Lancamentos = fnLancamentos(
+				        "Hist_HJ", "Fech_HJ", {"ID_Contrato", "Equipamento / equipe"},
+				        {"Fechamento", "Equipamento / equipe", "ID_Contrato", "Horas trabalhadas", "Horas disponíveis", "Origem"},
+				        {"Justificativa"}
+				    ),
+				    Tipadas = Table.TransformColumns(Lancamentos, {
+				        {"Horas trabalhadas", fnNumero, type nullable number},
+				        {"Horas disponíveis", fnNumero, type nullable number},
+				        {"Justificativa", fnTexto, type nullable text}
+				    }),
+				    Renomeadas = Table.RenameColumns(Tipadas, {
+				        {"Equipamento / equipe", "Equipamento_Chave"}, {"Horas trabalhadas", "Horas_Trabalhadas"},
+				        {"Horas disponíveis", "Horas_Disponiveis"}
+				    }),
+				    Saida = Table.SelectColumns(Renomeadas, {"Periodo_Fech", "ID_Contrato", "Equipamento_Chave", "Horas_Trabalhadas", "Horas_Disponiveis", "Justificativa"})
+				in
+				    Saida
+
+	annotation PBI_ResultType = Table
+

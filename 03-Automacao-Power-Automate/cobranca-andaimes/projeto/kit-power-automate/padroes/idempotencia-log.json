@@ -1,0 +1,82 @@
+{
+  "_leia": "Registra cada envio em uma lista do SharePoint e confere antes de enviar, para que reexecutar não duplique. Chave = processo + período + grupo, sem dado sensível. Crie a lista com as colunas Title e Chave, e indexe Chave. Troque os <...>. Fica um risco: se o envio funcionar e o registro falhar, o reenvio duplica aquele item.",
+  "actions": {
+    "Para_cada_grupo": {
+      "type": "Foreach",
+      "runAfter": {},
+      "foreach": "@<LISTA_DE_GRUPOS>",
+      "actions": {
+        "Montar_chave": {
+          "type": "Compose",
+          "runAfter": {},
+          "inputs": "@concat('<PROCESSO>|', formatDateTime(convertFromUtc(utcNow(), 'E. South America Standard Time'), 'yyyy-MM'), '|', replace(string(items('Para_cada_grupo')), '''', ''''''))"
+        },
+        "Buscar_envio_registrado": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "Montar_chave": ["Succeeded"]
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetItems"
+            },
+            "parameters": {
+              "dataset": "<SITE>",
+              "table": "<LISTA_LOG>",
+              "$filter": "@concat('Chave eq ''', outputs('Montar_chave'), '''')",
+              "$top": 1
+            }
+          }
+        },
+        "Ainda_nao_enviado": {
+          "type": "If",
+          "runAfter": {
+            "Buscar_envio_registrado": ["Succeeded"]
+          },
+          "expression": {
+            "equals": ["@length(outputs('Buscar_envio_registrado')?['body/value'])", 0]
+          },
+          "actions": {
+            "Enviar_mensagem_do_grupo": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2"
+                },
+                "parameters": {
+                  "emailMessage/To": "<DESTINATARIO>",
+                  "emailMessage/Subject": "<ASSUNTO>",
+                  "emailMessage/Body": "<CORPO>"
+                }
+              }
+            },
+            "Registrar_envio": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "Enviar_mensagem_do_grupo": ["Succeeded"]
+              },
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "PostItem"
+                },
+                "parameters": {
+                  "dataset": "<SITE>",
+                  "table": "<LISTA_LOG>",
+                  "item/Title": "@outputs('Montar_chave')",
+                  "item/Chave": "@outputs('Montar_chave')"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

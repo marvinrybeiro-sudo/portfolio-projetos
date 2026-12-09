@@ -1,0 +1,16 @@
+relationship 1a62470e-9623-4569-987a-fab3fb2e86f6
+	fromColumn: f_os_fechamento.DataFechamento
+	toColumn: d_calendario.Data
+
+relationship cdf3ca09-c952-4428-a517-597e1fc44f39
+	fromColumn: f_os_fechamento.Area
+	toColumn: d_area.Area
+
+relationship 103f4a57-4ff7-41f7-9b1f-7a89ab2c044e
+	fromColumn: f_itens_pintura.DataFechamento
+	toColumn: d_calendario.Data
+
+relationship e4a8b507-9d92-421e-ba8f-996f5358e4b5
+	fromColumn: f_itens_pintura.Area
+	toColumn: d_area.Area
+

@@ -1,0 +1,97 @@
+table InspeçãodeAtividades
+	lineageTag: e7660d08-7281-4122-8ace-7d46b9b359fe
+
+	column email
+		dataType: string
+		lineageTag: 78ed5f21-4e46-4e2d-8327-28289d72532e
+		summarizeBy: none
+		sourceColumn: email
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONTRATADA
+		dataType: string
+		lineageTag: 614b79b4-af8d-41c4-885b-bdd737e31e11
+		summarizeBy: none
+		sourceColumn: CONTRATADA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OPORTUNIDADE CPT'
+		dataType: string
+		lineageTag: 3bad2073-364a-4d9d-b0cf-88035ac72c20
+		summarizeBy: none
+		sourceColumn: OPORTUNIDADE CPT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OPORTUNIDADE ATP'
+		dataType: string
+		lineageTag: c36234ea-a95d-42a4-a5ec-b75e0f813178
+		summarizeBy: none
+		sourceColumn: OPORTUNIDADE ATP
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RISCO CRÍTICO IDENTIFICADO'
+		dataType: string
+		lineageTag: 2ae8f75b-6a5c-4006-b006-446a0a3bed5d
+		summarizeBy: none
+		sourceColumn: RISCO CRÍTICO IDENTIFICADO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 03facc82-5cd3-47ee-9611-8ecd5e626664
+		summarizeBy: none
+		sourceColumn: Created
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e29da77-c8bc-4982-ad5f-d4e252626a1e
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	partition InspeçãodeAtividades = m
+		mode: import
+		queryGroup: 'GerenciamentoRotina [HS]'
+		source =
+				let
+				    Fonte = SharePoint.Tables("https://contoso.sharepoint.com/teams/TIMEPLAN/", [Implementation="2.0", ViewMode="All"]),
+				    #"56d0a625-97ab-5df5-b770-4eef5ca5e617" = Fonte{[Id="56d0a625-97ab-5df5-b770-4eef5ca5e617"]}[Items],
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"56d0a625-97ab-5df5-b770-4eef5ca5e617",{"Created By", "CONTRATADA", "DATA DA INSPECAO", "OPORTUNIDADE CPT", "OPORTUNIDADE ATP", "RISCO CRÍTICO IDENTIFICADO"}),
+				    #"Created By Expandido" = Table.ExpandListColumn(#"Outras Colunas Removidas", "Created By"),
+				    #"Created By Expandido1" = Table.ExpandRecordColumn(#"Created By Expandido", "Created By", {"email"}, {"email"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Created By Expandido1",{{"email", type text}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"DATA DA INSPECAO", "Created"}}),
+				    #"Data Extraída" = Table.TransformColumns(#"Colunas Renomeadas",{{"Created", DateTime.Date, type date}}),
+				    #"Ano Inserido" = Table.AddColumn(#"Data Extraída", "Ano", each Date.Year([Created]), Int64.Type),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Ano Inserido", each ([Ano] = AnoAnalise))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,1598 @@
+{
+ "$schema": "https://vega.github.io/schema/vega/v5.json",
+ "description": "Lista de certificados por balança ou rota de pesos, idêntica ao protótipo prototipos/certificados/ (05/12/2026): cartão branco com resumo, cabeçalho clicável que ordena, linhas de 36 px, selo de Situação pelo prazo da planilha (Vencido, Vence em breve, Em dia), Prazo (planilha) e Próx. WO (Released futura; vazio = sem WO), selo Pendente de arquivar, ícone do PDF que abre o link em nova aba, rolagem e entrada animada (duracaoEntrada; 0 = estado final). Campos: Ativo, TipoUnidade, Descricao, Ativos, Ultima, Prazo, ProxWO, NumWO, Dias, Situacao, Numero, Tipo, Calibrado, Arquivamento, PDF. Sem filtro cruzado: só recebe os filtros da página (cartões de situação, Diretoria/Área, busca, conferência).",
+ "width": {
+  "signal": "pbiContainerWidth"
+ },
+ "height": {
+  "signal": "pbiContainerHeight"
+ },
+ "autosize": {
+  "type": "none"
+ },
+ "padding": 0,
+ "background": "#FFFFFF",
+ "signals": [
+  {
+   "name": "duracaoEntrada",
+   "value": 600
+  },
+  {
+   "name": "passoEntrada",
+   "value": 25
+  },
+  {
+   "name": "t0",
+   "init": "now()"
+  },
+  {
+   "name": "t",
+   "init": "now()",
+   "on": [
+    {
+     "events": {
+      "type": "timer",
+      "throttle": 40
+     },
+     "update": "t - t0 < duracaoEntrada + 80 ? now() : t"
+    }
+   ]
+  },
+  {
+   "name": "entrada",
+   "update": "duracaoEntrada > 0 ? t - t0 : 1e9"
+  },
+  {
+   "name": "duracaoLinha",
+   "update": "max(1, duracaoEntrada - 12 * passoEntrada)"
+  },
+  {
+   "name": "topo",
+   "value": 76
+  },
+  {
+   "name": "alturaLinha",
+   "value": 36
+  },
+  {
+   "name": "larguraDesc",
+   "update": "max(60, width - 1216)"
+  },
+  {
+   "name": "ordemCampo",
+   "value": "Dias",
+   "on": [
+    {
+     "events": "@cabecalho:click",
+     "update": "datum.k == 'PDF' ? ordemCampo : datum.k"
+    }
+   ]
+  },
+  {
+   "name": "ordemDir",
+   "value": "ascending",
+   "on": [
+    {
+     "events": "@cabecalho:click",
+     "update": "datum.k == 'PDF' ? ordemDir : (ordemCampo == datum.k ? (ordemDir == 'ascending' ? 'descending' : 'ascending') : 'ascending')"
+    }
+   ]
+  },
+  {
+   "name": "totalLinhas",
+   "update": "length(data('lista'))"
+  },
+  {
+   "name": "rolagemMax",
+   "update": "max(0, totalLinhas * alturaLinha - (height - topo) + 2)"
+  },
+  {
+   "name": "alturaBarra",
+   "update": "max(24, (height - topo - 8) * (height - topo) / max(1, totalLinhas * alturaLinha + 2))"
+  },
+  {
+   "name": "rolagem",
+   "value": 0,
+   "on": [
+    {
+     "events": "wheel!",
+     "force": true,
+     "update": "clamp(rolagem + event.deltaY, 0, rolagemMax)"
+    },
+    {
+     "events": {
+      "signal": "rolagemMax"
+     },
+     "update": "clamp(rolagem, 0, rolagemMax)"
+    }
+   ]
+  },
+  {
+   "name": "x0",
+   "update": "8"
+  },
+  {
+   "name": "w0",
+   "update": "176"
+  },
+  {
+   "name": "x1",
+   "update": "184"
+  },
+  {
+   "name": "w1",
+   "update": "larguraDesc"
+  },
+  {
+   "name": "x2",
+   "update": "184 + larguraDesc"
+  },
+  {
+   "name": "w2",
+   "update": "56"
+  },
+  {
+   "name": "x3",
+   "update": "240 + larguraDesc"
+  },
+  {
+   "name": "w3",
+   "update": "112"
+  },
+  {
+   "name": "x4",
+   "update": "352 + larguraDesc"
+  },
+  {
+   "name": "w4",
+   "update": "124"
+  },
+  {
+   "name": "x5",
+   "update": "476 + larguraDesc"
+  },
+  {
+   "name": "w5",
+   "update": "100"
+  },
+  {
+   "name": "x6",
+   "update": "576 + larguraDesc"
+  },
+  {
+   "name": "w6",
+   "update": "50"
+  },
+  {
+   "name": "x7",
+   "update": "626 + larguraDesc"
+  },
+  {
+   "name": "w7",
+   "update": "120"
+  },
+  {
+   "name": "x8",
+   "update": "746 + larguraDesc"
+  },
+  {
+   "name": "w8",
+   "update": "108"
+  },
+  {
+   "name": "x9",
+   "update": "854 + larguraDesc"
+  },
+  {
+   "name": "w9",
+   "update": "100"
+  },
+  {
+   "name": "x10",
+   "update": "954 + larguraDesc"
+  },
+  {
+   "name": "w10",
+   "update": "102"
+  },
+  {
+   "name": "x11",
+   "update": "1056 + larguraDesc"
+  },
+  {
+   "name": "w11",
+   "update": "108"
+  },
+  {
+   "name": "x12",
+   "update": "1164 + larguraDesc"
+  },
+  {
+   "name": "w12",
+   "update": "44"
+  }
+ ],
+ "data": [
+  {
+   "name": "dataset"
+  },
+  {
+   "name": "lista",
+   "source": "dataset",
+   "transform": [
+    {
+     "type": "filter",
+     "expr": "isValid(datum.Ativo)"
+    },
+    {
+     "type": "formula",
+     "as": "Ativos",
+     "expr": "isValid(datum.Ativos) ? datum.Ativos : 0"
+    },
+    {
+     "type": "formula",
+     "as": "Descricao",
+     "expr": "datum.Descricao || ''"
+    },
+    {
+     "type": "formula",
+     "as": "Numero",
+     "expr": "datum.Numero || ''"
+    },
+    {
+     "type": "formula",
+     "as": "Tipo",
+     "expr": "datum.Tipo || ''"
+    },
+    {
+     "type": "formula",
+     "as": "Arquivamento",
+     "expr": "datum.Arquivamento || ''"
+    },
+    {
+     "type": "formula",
+     "as": "pend",
+     "expr": "datum.Arquivamento == 'Pendente'"
+    },
+    {
+     "type": "formula",
+     "as": "pdfOk",
+     "expr": "isValid(datum.PDF) && datum.PDF != ''"
+    },
+    {
+     "type": "formula",
+     "as": "tUltima",
+     "expr": "isValid(datum.Ultima) ? time(toDate(datum.Ultima)) : null"
+    },
+    {
+     "type": "formula",
+     "as": "tPrazo",
+     "expr": "isValid(datum.Prazo) ? time(toDate(datum.Prazo)) : null"
+    },
+    {
+     "type": "formula",
+     "as": "tProxWO",
+     "expr": "isValid(datum.ProxWO) ? time(toDate(datum.ProxWO)) : null"
+    },
+    {
+     "type": "formula",
+     "as": "tCalibrado",
+     "expr": "isValid(datum.Calibrado) ? time(toDate(datum.Calibrado)) : null"
+    },
+    {
+     "type": "formula",
+     "as": "oSit",
+     "expr": "datum.Situacao == 'Vencido' ? 0 : datum.Situacao == 'Vence em breve' ? 1 : datum.Situacao == 'Em dia' ? 2 : 3"
+    },
+    {
+     "type": "formula",
+     "as": "kN",
+     "expr": "isValid(ordemCampo == 'Ativos' ? datum.Ativos : ordemCampo == 'Dias' ? datum.Dias : ordemCampo == 'Ultima' ? datum.tUltima : ordemCampo == 'Prazo' ? datum.tPrazo : ordemCampo == 'ProxWO' ? datum.tProxWO : ordemCampo == 'Calibrado' ? datum.tCalibrado : ordemCampo == 'Situacao' ? datum.oSit : 0) ? ordemCampo == 'Ativos' ? datum.Ativos : ordemCampo == 'Dias' ? datum.Dias : ordemCampo == 'Ultima' ? datum.tUltima : ordemCampo == 'Prazo' ? datum.tPrazo : ordemCampo == 'ProxWO' ? datum.tProxWO : ordemCampo == 'Calibrado' ? datum.tCalibrado : ordemCampo == 'Situacao' ? datum.oSit : 0 : (ordemDir == 'ascending' ? 1e15 : -1e15)"
+    },
+    {
+     "type": "formula",
+     "as": "kS",
+     "expr": "indexof(['Ativo','Descricao','Numero','Tipo','Arquivamento'], ordemCampo) < 0 ? '' : (datum[ordemCampo] == '' ? (ordemDir == 'ascending' ? '￿' : '') : lower(datum[ordemCampo]))"
+    },
+    {
+     "type": "formula",
+     "as": "kD",
+     "expr": "isValid(datum.Dias) ? datum.Dias : 1e9"
+    },
+    {
+     "type": "collect",
+     "sort": {
+      "field": [
+       "kS",
+       "kN",
+       "kD"
+      ],
+      "order": [
+       {
+        "signal": "ordemDir"
+       },
+       {
+        "signal": "ordemDir"
+       },
+       "ascending"
+      ]
+     }
+    },
+    {
+     "type": "window",
+     "ops": [
+      "row_number"
+     ],
+     "as": [
+      "linhaN"
+     ]
+    },
+    {
+     "type": "formula",
+     "as": "y0",
+     "expr": "(datum.linhaN - 1) * alturaLinha"
+    }
+   ]
+  },
+  {
+   "name": "comPdf",
+   "source": "lista",
+   "transform": [
+    {
+     "type": "filter",
+     "expr": "datum.pdfOk"
+    }
+   ]
+  },
+  {
+   "name": "resumo",
+   "source": "lista",
+   "transform": [
+    {
+     "type": "formula",
+     "as": "eB",
+     "expr": "datum.TipoUnidade == 'Balança' ? 1 : 0"
+    },
+    {
+     "type": "formula",
+     "as": "eR",
+     "expr": "datum.TipoUnidade == 'Rota de pesos' ? 1 : 0"
+    },
+    {
+     "type": "formula",
+     "as": "eP",
+     "expr": "datum.TipoUnidade == 'Rota de pesos' ? datum.Ativos : 0"
+    },
+    {
+     "type": "aggregate",
+     "fields": [
+      "eB",
+      "eR",
+      "eP"
+     ],
+     "ops": [
+      "sum",
+      "sum",
+      "sum"
+     ],
+     "as": [
+      "nB",
+      "nR",
+      "nP"
+     ]
+    },
+    {
+     "type": "formula",
+     "as": "texto",
+     "expr": "datum.nB + (datum.nB == 1 ? ' balança' : ' balanças') + ' · ' + datum.nR + (datum.nR == 1 ? ' rota' : ' rotas') + ' (' + format(datum.nP, ',d') + (datum.nP == 1 ? ' peso)' : ' pesos)')"
+    }
+   ]
+  },
+  {
+   "name": "colunas",
+   "values": [
+    {
+     "k": "Ativo",
+     "rotulo": "Ativo",
+     "i": 0,
+     "dir": false,
+     "x0": null
+    },
+    {
+     "k": "Descricao",
+     "rotulo": "Descrição",
+     "i": 1,
+     "dir": false,
+     "x0": null
+    },
+    {
+     "k": "Ativos",
+     "rotulo": "Ativos",
+     "i": 2,
+     "dir": true,
+     "x0": null
+    },
+    {
+     "k": "Ultima",
+     "rotulo": "Últ. calibração",
+     "i": 3,
+     "dir": false,
+     "x0": null
+    },
+    {
+     "k": "Prazo",
+     "rotulo": "Prazo (planilha)",
+     "i": 4,
+     "dir": false,
+     "x0": null
+    },
+    {
+     "k": "ProxWO",
+     "rotulo": "Próx. WO",
+     "i": 5,
+     "dir": false,
+     "x0": null
+    },
+    {
+     "k": "Dias",
+     "rotulo": "Dias",
+     "i": 6,
+     "dir": true,
+     "x0": null
+    },
+    {
+     "k": "Situacao",
+     "rotulo": "Situação",
+     "i": 7,
+     "dir": false,
+     "x0": null
+    },
+    {
+     "k": "Numero",
+     "rotulo": "Nº certificado",
+     "i": 8,
+     "dir": false,
+     "x0": null
+    },
+    {
+     "k": "Tipo",
+     "rotulo": "Tipo",
+     "i": 9,
+     "dir": false,
+     "x0": null
+    },
+    {
+     "k": "Calibrado",
+     "rotulo": "Calibrado em",
+     "i": 10,
+     "dir": false,
+     "x0": null
+    },
+    {
+     "k": "Arquivamento",
+     "rotulo": "Arquivamento",
+     "i": 11,
+     "dir": false,
+     "x0": null
+    },
+    {
+     "k": "PDF",
+     "rotulo": "PDF",
+     "i": 12,
+     "dir": true,
+     "x0": null
+    }
+   ],
+   "transform": [
+    {
+     "type": "formula",
+     "as": "x",
+     "expr": "[x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12][datum.i]"
+    },
+    {
+     "type": "formula",
+     "as": "w",
+     "expr": "[w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11,w12][datum.i]"
+    }
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "type": "rect",
+   "name": "fundo",
+   "encode": {
+    "update": {
+     "x": {
+      "value": 0
+     },
+     "y": {
+      "value": 0
+     },
+     "width": {
+      "signal": "width"
+     },
+     "height": {
+      "signal": "height"
+     },
+     "fill": {
+      "value": "#FFFFFF"
+     }
+    }
+   }
+  },
+  {
+   "type": "text",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "value": 12
+     },
+     "y": {
+      "value": 20.0
+     },
+     "baseline": {
+      "value": "middle"
+     },
+     "align": {
+      "value": "left"
+     },
+     "font": {
+      "value": "Arial"
+     },
+     "fontSize": {
+      "value": 16
+     },
+     "fontWeight": {
+      "value": "bold"
+     },
+     "fill": {
+      "value": "#163247"
+     },
+     "text": {
+      "signal": "totalLinhas + (totalLinhas == 1 ? ' item' : ' itens')"
+     }
+    }
+   }
+  },
+  {
+   "type": "text",
+   "from": {
+    "data": "resumo"
+   },
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "12 + length('' + totalLinhas) * 8.9 + 50 + 14"
+     },
+     "y": {
+      "value": 20.0
+     },
+     "baseline": {
+      "value": "middle"
+     },
+     "font": {
+      "value": "Arial"
+     },
+     "fontSize": {
+      "value": 14
+     },
+     "fill": {
+      "value": "#566978"
+     },
+     "text": {
+      "signal": "datum.texto"
+     }
+    }
+   }
+  },
+  {
+   "type": "text",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "width - 12"
+     },
+     "y": {
+      "value": 20.0
+     },
+     "baseline": {
+      "value": "middle"
+     },
+     "align": {
+      "value": "right"
+     },
+     "font": {
+      "value": "Arial"
+     },
+     "fontSize": {
+      "value": 14
+     },
+     "fontWeight": {
+      "value": "normal"
+     },
+     "fill": {
+      "value": "#566978"
+     },
+     "text": {
+      "value": "Pesos de uma rota são calibrados juntos · clique no cabeçalho para ordenar"
+     }
+    }
+   }
+  },
+  {
+   "type": "rule",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "value": 0
+     },
+     "x2": {
+      "signal": "width"
+     },
+     "y": {
+      "value": 39.5
+     },
+     "stroke": {
+      "value": "#E3EBF0"
+     }
+    }
+   }
+  },
+  {
+   "type": "rect",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "value": 0
+     },
+     "y": {
+      "value": 40
+     },
+     "width": {
+      "signal": "width"
+     },
+     "height": {
+      "value": 36
+     },
+     "fill": {
+      "value": "#E6EFF8"
+     }
+    }
+   }
+  },
+  {
+   "type": "rect",
+   "name": "cabecalho",
+   "from": {
+    "data": "colunas"
+   },
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "datum.x - 2"
+     },
+     "y": {
+      "value": 40
+     },
+     "width": {
+      "signal": "datum.w + 4"
+     },
+     "height": {
+      "value": 36
+     },
+     "fill": {
+      "value": "transparent"
+     },
+     "cursor": {
+      "signal": "datum.k == 'PDF' ? 'default' : 'pointer'"
+     }
+    },
+    "hover": {
+     "fill": {
+      "signal": "datum.k == 'PDF' ? 'transparent' : '#D6E4F2'"
+     }
+    }
+   }
+  },
+  {
+   "type": "text",
+   "from": {
+    "data": "colunas"
+   },
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "datum.dir ? datum.x + datum.w - 6 : datum.x + 6"
+     },
+     "y": {
+      "value": 58.0
+     },
+     "baseline": {
+      "value": "middle"
+     },
+     "align": {
+      "signal": "datum.dir ? 'right' : 'left'"
+     },
+     "font": {
+      "value": "Arial"
+     },
+     "fontSize": {
+      "value": 14
+     },
+     "fontWeight": {
+      "value": "bold"
+     },
+     "fill": {
+      "value": "#123E60"
+     },
+     "text": {
+      "signal": "datum.rotulo + (ordemCampo == datum.k ? (ordemDir == 'ascending' ? ' ▲' : ' ▼') : '')"
+     }
+    }
+   }
+  },
+  {
+   "type": "group",
+   "encode": {
+    "update": {
+     "x": {
+      "value": 0
+     },
+     "y": {
+      "signal": "topo"
+     },
+     "width": {
+      "signal": "width"
+     },
+     "height": {
+      "signal": "height - topo"
+     },
+     "clip": {
+      "value": true
+     }
+    }
+   },
+   "marks": [
+    {
+     "type": "rect",
+     "name": "linha",
+     "from": {
+      "data": "lista"
+     },
+     "encode": {
+      "update": {
+       "x": {
+        "value": 0
+       },
+       "width": {
+        "signal": "width"
+       },
+       "y": {
+        "signal": "(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8"
+       },
+       "height": {
+        "signal": "alturaLinha"
+       },
+       "fill": {
+        "value": "#FFFFFF"
+       },
+       "tooltip": {
+        "signal": "{'Ativo': datum.Ativo + (datum.TipoUnidade == 'Rota de pesos' ? ' · ' + datum.Ativos + (datum.Ativos == 1 ? ' peso' : ' pesos') : ''), 'Descrição': datum.Descricao || '—', 'Calibração (planilha)': 'última em ' + (isValid(datum.Ultima) ? timeFormat(time(toDate(datum.Ultima)) + 43200000, '%d/%m/%Y') : '—') + ' · próxima em ' + (isValid(datum.Prazo) ? timeFormat(time(toDate(datum.Prazo)) + 43200000, '%d/%m/%Y') : '—') + ' (regra da Visão Operacional)', 'Próxima WO': isValid(datum.ProxWO) ? (isValid(datum.ProxWO) ? timeFormat(time(toDate(datum.ProxWO)) + 43200000, '%d/%m/%Y') : '—') + ' · WO ' + datum.NumWO : 'sem WO Released futura', 'Último certificado': datum.Numero ? datum.Tipo + ' ' + datum.Numero + ' · calibrado em ' + (isValid(datum.Calibrado) ? timeFormat(time(toDate(datum.Calibrado)) + 43200000, '%d/%m/%Y') : '—') : 'nenhum arquivado', 'Arquivamento': datum.pend ? 'Pendente: a planilha registra calibração em ' + (isValid(datum.Ultima) ? timeFormat(time(toDate(datum.Ultima)) + 43200000, '%d/%m/%Y') : '—') + ', mais nova que o último certificado' : 'Arquivado'}"
+       },
+       "opacity": {
+        "signal": "(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+       }
+      },
+      "hover": {
+       "fill": {
+        "value": "#F3F8FC"
+       }
+      }
+     }
+    },
+    {
+     "type": "rule",
+     "from": {
+      "data": "lista"
+     },
+     "interactive": false,
+     "encode": {
+      "update": {
+       "x": {
+        "value": 0
+       },
+       "x2": {
+        "signal": "width"
+       },
+       "y": {
+        "signal": "(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + alturaLinha - 0.5"
+       },
+       "stroke": {
+        "value": "#E3EBF0"
+       },
+       "opacity": {
+        "signal": "(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+       }
+      }
+     }
+    },
+    {
+     "type": "rect",
+     "from": {
+      "data": "lista"
+     },
+     "interactive": false,
+     "encode": {
+      "update": {
+       "x": {
+        "signal": "x7"
+       },
+       "width": {
+        "signal": "w7"
+       },
+       "y": {
+        "signal": "(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8"
+       },
+       "height": {
+        "signal": "alturaLinha - 1"
+       },
+       "fill": {
+        "signal": "datum.Situacao == 'Vencido' ? '#FBEAEB' : datum.Situacao == 'Vence em breve' ? '#FDF3DC' : datum.Situacao == 'Em dia' ? '#E4F4EE' : '#EEF2F5'"
+       },
+       "opacity": {
+        "signal": "(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+       }
+      }
+     }
+    },
+    {
+     "type": "text",
+     "from": {
+      "data": "lista"
+     },
+     "interactive": false,
+     "encode": {
+      "update": {
+       "x": {
+        "signal": "x0 + 6"
+       },
+       "y": {
+        "signal": "(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0"
+       },
+       "baseline": {
+        "value": "middle"
+       },
+       "align": {
+        "value": "left"
+       },
+       "text": {
+        "signal": "datum.Ativo"
+       },
+       "font": {
+        "value": "Arial"
+       },
+       "fontSize": {
+        "value": 14
+       },
+       "fontWeight": {
+        "value": "bold"
+       },
+       "fill": {
+        "signal": "'#163247'"
+       },
+       "opacity": {
+        "signal": "(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+       },
+       "limit": {
+        "signal": "w0 - 12"
+       },
+       "ellipsis": {
+        "value": "…"
+       }
+      }
+     }
+    },
+    {
+     "type": "text",
+     "from": {
+      "data": "lista"
+     },
+     "interactive": false,
+     "encode": {
+      "update": {
+       "x": {
+        "signal": "x1 + 6"
+       },
+       "y": {
+        "signal": "(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0"
+       },
+       "baseline": {
+        "value": "middle"
+       },
+       "align": {
+        "value": "left"
+       },
+       "text": {
+        "signal": "datum.Descricao"
+       },
+       "font": {
+        "value": "Arial"
+       },
+       "fontSize": {
+        "value": 14
+       },
+       "fontWeight": {
+        "value": "normal"
+       },
+       "fill": {
+        "signal": "'#566978'"
+       },
+       "opacity": {
+        "signal": "(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+       },
+       "limit": {
+        "signal": "w1 - 12"
+       },
+       "ellipsis": {
+        "value": "…"
+       }
+      }
+     }
+    },
+    {
+     "type": "text",
+     "from": {
+      "data": "lista"
+     },
+     "interactive": false,
+     "encode": {
+      "update": {
+       "x": {
+        "signal": "x2 + w2 - 6"
+       },
+       "y": {
+        "signal": "(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0"
+       },
+       "baseline": {
+        "value": "middle"
+       },
+       "align": {
+        "value": "right"
+       },
+       "text": {
+        "signal": "datum.Ativos"
+       },
+       "font": {
+        "value": "Arial"
+       },
+       "fontSize": {
+        "value": 14
+       },
+       "fontWeight": {
+        "value": "normal"
+       },
+       "fill": {
+        "signal": "'#163247'"
+       },
+       "opacity": {
+        "signal": "(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+       }
+      }
+     }
+    },
+    {
+     "type": "text",
+     "from": {
+      "data": "lista"
+     },
+     "interactive": false,
+     "encode": {
+      "update": {
+       "x": {
+        "signal": "x3 + 6"
+       },
+       "y": {
+        "signal": "(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0"
+       },
+       "baseline": {
+        "value": "middle"
+       },
+       "align": {
+        "value": "left"
+       },
+       "text": {
+        "signal": "(isValid(datum.Ultima) ? timeFormat(time(toDate(datum.Ultima)) + 43200000, '%d/%m/%Y') : '—')"
+       },
+       "font": {
+        "value": "Arial"
+       },
+       "fontSize": {
+        "value": 14
+       },
+       "fontWeight": {
+        "value": "normal"
+       },
+       "fill": {
+        "signal": "'#163247'"
+       },
+       "opacity": {
+        "signal": "(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+       }
+      }
+     }
+    },
+    {
+     "type": "text",
+     "from": {
+      "data": "lista"
+     },
+     "interactive": false,
+     "encode": {
+      "update": {
+       "x": {
+        "signal": "x4 + 6"
+       },
+       "y": {
+        "signal": "(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0"
+       },
+       "baseline": {
+        "value": "middle"
+       },
+       "align": {
+        "value": "left"
+       },
+       "text": {
+        "signal": "(isValid(datum.Prazo) ? timeFormat(time(toDate(datum.Prazo)) + 43200000, '%d/%m/%Y') : '—')"
+       },
+       "font": {
+        "value": "Arial"
+       },
+       "fontSize": {
+        "value": 14
+       },
+       "fontWeight": {
+        "value": "normal"
+       },
+       "fill": {
+        "signal": "'#163247'"
+       },
+       "opacity": {
+        "signal": "(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+       }
+      }
+     }
+    },
+    {
+     "type": "text",
+     "from": {
+      "data": "lista"
+     },
+     "interactive": false,
+     "encode": {
+      "update": {
+       "x": {
+        "signal": "x5 + 6"
+       },
+       "y": {
+        "signal": "(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0"
+       },
+       "baseline": {
+        "value": "middle"
+       },
+       "align": {
+        "value": "left"
+       },
+       "text": {
+        "signal": "isValid(datum.ProxWO) ? (isValid(datum.ProxWO) ? timeFormat(time(toDate(datum.ProxWO)) + 43200000, '%d/%m/%Y') : '—') : 'sem WO'"
+       },
+       "font": {
+        "value": "Arial"
+       },
+       "fontSize": {
+        "value": 14
+       },
+       "fontWeight": {
+        "value": "normal"
+       },
+       "fill": {
+        "signal": "isValid(datum.ProxWO) ? '#163247' : '#566978'"
+       },
+       "opacity": {
+        "signal": "(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+       }
+      }
+     }
+    },
+    {
+     "type": "text",
+     "from": {
+      "data": "lista"
+     },
+     "interactive": false,
+     "encode": {
+      "update": {
+       "x": {
+        "signal": "x6 + w6 - 6"
+       },
+       "y": {
+        "signal": "(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0"
+       },
+       "baseline": {
+        "value": "middle"
+       },
+       "align": {
+        "value": "right"
+       },
+       "text": {
+        "signal": "isValid(datum.Dias) ? (datum.Dias < 0 ? '−' + format(-datum.Dias, ',d') : format(datum.Dias, ',d')) : '—'"
+       },
+       "font": {
+        "value": "Arial"
+       },
+       "fontSize": {
+        "value": 14
+       },
+       "fontWeight": {
+        "signal": "datum.Situacao == 'Vencido' || datum.Situacao == 'Vence em breve' ? 'bold' : 'normal'"
+       },
+       "fill": {
+        "signal": "datum.Situacao == 'Vencido' ? '#B83740' : datum.Situacao == 'Vence em breve' ? '#8A5A00' : '#163247'"
+       },
+       "opacity": {
+        "signal": "(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+       }
+      }
+     }
+    },
+    {
+     "type": "text",
+     "from": {
+      "data": "lista"
+     },
+     "interactive": false,
+     "encode": {
+      "update": {
+       "x": {
+        "signal": "x7 + 6"
+       },
+       "y": {
+        "signal": "(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0"
+       },
+       "baseline": {
+        "value": "middle"
+       },
+       "align": {
+        "value": "left"
+       },
+       "text": {
+        "signal": "datum.Situacao || '—'"
+       },
+       "font": {
+        "value": "Arial"
+       },
+       "fontSize": {
+        "value": 14
+       },
+       "fontWeight": {
+        "value": "bold"
+       },
+       "fill": {
+        "signal": "datum.Situacao == 'Vencido' ? '#B83740' : datum.Situacao == 'Vence em breve' ? '#8A5A00' : datum.Situacao == 'Em dia' ? '#17694F' : '#566978'"
+       },
+       "opacity": {
+        "signal": "(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+       },
+       "limit": {
+        "signal": "w7 - 12"
+       },
+       "ellipsis": {
+        "value": "…"
+       }
+      }
+     }
+    },
+    {
+     "type": "text",
+     "from": {
+      "data": "lista"
+     },
+     "interactive": false,
+     "encode": {
+      "update": {
+       "x": {
+        "signal": "x8 + 6"
+       },
+       "y": {
+        "signal": "(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0"
+       },
+       "baseline": {
+        "value": "middle"
+       },
+       "align": {
+        "value": "left"
+       },
+       "text": {
+        "signal": "datum.Numero || '—'"
+       },
+       "font": {
+        "value": "Arial"
+       },
+       "fontSize": {
+        "value": 14
+       },
+       "fontWeight": {
+        "value": "normal"
+       },
+       "fill": {
+        "signal": "'#163247'"
+       },
+       "opacity": {
+        "signal": "(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+       },
+       "limit": {
+        "signal": "w8 - 12"
+       },
+       "ellipsis": {
+        "value": "…"
+       }
+      }
+     }
+    },
+    {
+     "type": "text",
+     "from": {
+      "data": "lista"
+     },
+     "interactive": false,
+     "encode": {
+      "update": {
+       "x": {
+        "signal": "x9 + 6"
+       },
+       "y": {
+        "signal": "(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0"
+       },
+       "baseline": {
+        "value": "middle"
+       },
+       "align": {
+        "value": "left"
+       },
+       "text": {
+        "signal": "datum.Tipo || '—'"
+       },
+       "font": {
+        "value": "Arial"
+       },
+       "fontSize": {
+        "value": 14
+       },
+       "fontWeight": {
+        "value": "normal"
+       },
+       "fill": {
+        "signal": "'#163247'"
+       },
+       "opacity": {
+        "signal": "(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+       },
+       "limit": {
+        "signal": "w9 - 12"
+       },
+       "ellipsis": {
+        "value": "…"
+       }
+      }
+     }
+    },
+    {
+     "type": "text",
+     "from": {
+      "data": "lista"
+     },
+     "interactive": false,
+     "encode": {
+      "update": {
+       "x": {
+        "signal": "x10 + 6"
+       },
+       "y": {
+        "signal": "(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0"
+       },
+       "baseline": {
+        "value": "middle"
+       },
+       "align": {
+        "value": "left"
+       },
+       "text": {
+        "signal": "(isValid(datum.Calibrado) ? timeFormat(time(toDate(datum.Calibrado)) + 43200000, '%d/%m/%Y') : '—')"
+       },
+       "font": {
+        "value": "Arial"
+       },
+       "fontSize": {
+        "value": 14
+       },
+       "fontWeight": {
+        "value": "normal"
+       },
+       "fill": {
+        "signal": "datum.pend ? '#566978' : '#163247'"
+       },
+       "opacity": {
+        "signal": "(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+       }
+      }
+     }
+    },
+    {
+     "type": "rect",
+     "from": {
+      "data": "lista"
+     },
+     "interactive": false,
+     "encode": {
+      "update": {
+       "x": {
+        "signal": "x11 + 6"
+       },
+       "y": {
+        "signal": "(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 5"
+       },
+       "width": {
+        "signal": "w11 - 12"
+       },
+       "height": {
+        "value": 26
+       },
+       "cornerRadius": {
+        "value": 4
+       },
+       "fill": {
+        "signal": "datum.pend ? '#E6EFF8' : 'transparent'"
+       },
+       "stroke": {
+        "signal": "datum.pend ? '#C5D8EA' : 'transparent'"
+       },
+       "opacity": {
+        "signal": "(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+       }
+      }
+     }
+    },
+    {
+     "type": "text",
+     "from": {
+      "data": "lista"
+     },
+     "interactive": false,
+     "encode": {
+      "update": {
+       "x": {
+        "signal": "x11 + 6 + 8"
+       },
+       "y": {
+        "signal": "(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 18.0"
+       },
+       "baseline": {
+        "value": "middle"
+       },
+       "font": {
+        "value": "Arial"
+       },
+       "fontSize": {
+        "value": 14
+       },
+       "fontWeight": {
+        "signal": "datum.pend ? 'bold' : 'normal'"
+       },
+       "fill": {
+        "signal": "datum.pend ? '#0057A5' : '#566978'"
+       },
+       "text": {
+        "signal": "datum.pend ? 'Pendente' : (datum.Arquivamento || '—')"
+       },
+       "opacity": {
+        "signal": "(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+       }
+      }
+     }
+    },
+    {
+     "type": "path",
+     "from": {
+      "data": "comPdf"
+     },
+     "interactive": false,
+     "encode": {
+      "update": {
+       "path": {
+        "value": "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z M14 3v5h5 M9 14h6 M9 17h4"
+       },
+       "x": {
+        "signal": "x12 + w12 - 6 - 22"
+       },
+       "y": {
+        "signal": "(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 7"
+       },
+       "scaleX": {
+        "value": 0.9166666666666666
+       },
+       "scaleY": {
+        "value": 0.9166666666666666
+       },
+       "fill": {
+        "value": null
+       },
+       "stroke": {
+        "value": "#0057A5"
+       },
+       "strokeWidth": {
+        "value": 2
+       },
+       "strokeCap": {
+        "value": "round"
+       },
+       "strokeJoin": {
+        "value": "round"
+       },
+       "opacity": {
+        "signal": "(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+       }
+      }
+     }
+    },
+    {
+     "type": "rect",
+     "name": "pdf",
+     "from": {
+      "data": "comPdf"
+     },
+     "encode": {
+      "update": {
+       "x": {
+        "signal": "x12 + w12 - 6 - 27"
+       },
+       "y": {
+        "signal": "(datum.y0 - rolagem) + (1 - (1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 3"
+       },
+       "width": {
+        "value": 32
+       },
+       "height": {
+        "value": 30
+       },
+       "cornerRadius": {
+        "value": 4
+       },
+       "fill": {
+        "value": "transparent"
+       },
+       "cursor": {
+        "value": "pointer"
+       },
+       "href": {
+        "field": "PDF"
+       },
+       "tooltip": {
+        "signal": "'Abrir o PDF de ' + datum.Ativo + ' (nova aba)'"
+       },
+       "opacity": {
+        "signal": "(1 - pow(1 - clamp((entrada - min(datum.linhaN - 1, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+       }
+      },
+      "hover": {
+       "fill": {
+        "value": "#E6EFF8"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "width / 2"
+     },
+     "y": {
+      "signal": "topo + 60"
+     },
+     "baseline": {
+      "value": "middle"
+     },
+     "align": {
+      "value": "center"
+     },
+     "font": {
+      "value": "Arial"
+     },
+     "fontSize": {
+      "value": 20
+     },
+     "fontWeight": {
+      "value": "bold"
+     },
+     "fill": {
+      "value": "#163247"
+     },
+     "text": {
+      "signal": "totalLinhas == 0 ? 'Nenhum certificado com estes filtros' : ''"
+     }
+    }
+   }
+  },
+  {
+   "type": "text",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "width / 2"
+     },
+     "y": {
+      "signal": "topo + 90"
+     },
+     "baseline": {
+      "value": "middle"
+     },
+     "align": {
+      "value": "center"
+     },
+     "font": {
+      "value": "Arial"
+     },
+     "fontSize": {
+      "value": 16
+     },
+     "fontWeight": {
+      "value": "normal"
+     },
+     "fill": {
+      "value": "#566978"
+     },
+     "text": {
+      "signal": "totalLinhas == 0 ? 'Limpe os filtros ou escolha outra situação.' : ''"
+     }
+    }
+   }
+  },
+  {
+   "type": "rect",
+   "interactive": false,
+   "encode": {
+    "update": {
+     "x": {
+      "signal": "width - 6"
+     },
+     "width": {
+      "value": 4
+     },
+     "cornerRadius": {
+      "value": 2
+     },
+     "y": {
+      "signal": "topo + 4 + (rolagemMax > 0 ? rolagem / rolagemMax * (height - topo - 8 - alturaBarra) : 0)"
+     },
+     "height": {
+      "signal": "rolagemMax > 0 ? alturaBarra : 0"
+     },
+     "fill": {
+      "value": "#C5D8EA"
+     }
+    }
+   }
+  }
+ ]
+}

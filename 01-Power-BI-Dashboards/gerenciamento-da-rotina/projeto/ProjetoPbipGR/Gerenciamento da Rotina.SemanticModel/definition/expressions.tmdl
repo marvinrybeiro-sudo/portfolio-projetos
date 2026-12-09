@@ -1,0 +1,45 @@
+expression AnoAnalise = 2026 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: 80abe9a1-6ee5-4e45-9b95-76d1b2a21bfb
+	queryGroup: _Auxiliar
+
+	annotation PBI_ResultType = Number
+
+expression Arquivos_TIMEPLAN =
+		let
+		    Fonte = SharePoint.Files("https://contoso.sharepoint.com/teams/TIMEPLAN/", [ApiVersion = 15]),
+		    #"Colunas Selecionadas" = Table.SelectColumns(Fonte, {"Content", "Name", "Extension", "Date created", "Date modified", "Folder Path"})
+		in
+		    #"Colunas Selecionadas"
+	lineageTag: 9aff2dea-74b8-4500-a694-554f1350f6ef
+	queryGroup: _Auxiliar
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression Arquivos_PCI =
+		let
+		    Fonte = SharePoint.Files("https://contoso.sharepoint.com/teams/SITEPLANEJAMENTO", [ApiVersion = 15]),
+		    #"Colunas Selecionadas" = Table.SelectColumns(Fonte, {"Content", "Name", "Extension", "Date created", "Date modified", "Folder Path"})
+		in
+		    #"Colunas Selecionadas"
+	lineageTag: c5be5fbf-193b-4667-98b8-6409717fe8ee
+	queryGroup: _Auxiliar
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'CheckAtpNome (2)' =
+		let
+		    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("bVJBasMwEPzK4rPwHxKXpIWkdeOQHtIctlh1BYqWKnYO+U3pofQd/ljXu3LSQMDg8cyw2hl5u82q/jc2jmCST3PYoMcaoz1kJjtjA/892c5ss3vrWoqwtKGm0P8g28/YQFJLsa6oJv9OsLIndlh2voaEDYyiWpdddJ6gyGHGD4VW9hDpBZtgI8zRH/tvYjYhA0m5E9u8O7R4JHjurIt0Yl9CBpIkthI7j7C2Xg6QtwElF7rJJcwaW4fBwuw644Ue/BsJXLnP4bShjREaUEnXe2gYFrjH2AwZEjIg/FQsldvTMHZMr4CvQHixLDoMCJNQR5Q+EzKgQqG1dw7KiDpEAdfNZH2Wlxg5ih8rLpBv+DG/NThJYntq+68jf04pNjJcgYFRWGkj6Fu+loreogsfpP/TFSNr2MbdzpIU3nb3Bw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Aprovador = _t, check = _t]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Aprovador", type text}, {"check", type text}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: fc610cc1-3f19-405a-83f6-d6b46b9914e8
+	queryGroup: 'GerenciamentoRotina [HS]'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,43 @@
+createOrReplace
+
+    relationship 144d4dd6-00b1-4a59-b3a1-bcd918a6d987
+        fromColumn: Fato_Balanca_Calibracao.Tag_eAM
+        toColumn: Dim_Asset_eAM.'Asset Number'
+        crossFilteringBehavior: oneDirection
+
+    relationship 4c470773-1a91-4119-b612-1b32aa5d7c1a
+        fromColumn: Fato_Balanca_Calibracao.Area
+        toColumn: Dim_Area_Diretoria.Area
+        crossFilteringBehavior: oneDirection
+
+    relationship 91203102-78f0-4337-bef5-aea97353500e
+        fromColumn: Fato_Balanca_Calibracao.ProximaCalibracao
+        toColumn: Dim_Calendario.Data
+        crossFilteringBehavior: oneDirection
+
+    relationship a17c1e6b-6a07-4e3c-9311-3b5421beef89
+        isActive: false
+        fromColumn: Fato_Balanca_Calibracao.UltimaCalibracao
+        toColumn: Dim_Calendario.Data
+        crossFilteringBehavior: oneDirection
+
+    relationship 77396eef-fbcb-4f7c-9c3d-68be03a208b3
+        fromColumn: Fato_Peso_Calibracao.ParentAssetKey
+        toColumn: Dim_Asset_eAM.'Asset Number'
+        crossFilteringBehavior: oneDirection
+
+    relationship 9b7869b5-4eaf-439a-8f27-a6c38e02113b
+        fromColumn: Fato_Peso_Calibracao.Area
+        toColumn: Dim_Area_Diretoria.Area
+        crossFilteringBehavior: oneDirection
+
+    relationship 9f31c48b-0392-437b-aa96-a18911ec2a55
+        fromColumn: Fato_Peso_Calibracao.ProximaCalibracao
+        toColumn: Dim_Calendario.Data
+        crossFilteringBehavior: oneDirection
+
+    relationship 31aab8b0-a735-44c7-9c3d-68be03a208b3
+        isActive: false
+        fromColumn: Fato_Peso_Calibracao.UltimaCalibracao
+        toColumn: Dim_Calendario.Data
+        crossFilteringBehavior: oneDirection

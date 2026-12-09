@@ -1,0 +1,23 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["stg_pintura","f_itens_pintura","f_os_fechamento","d_calendario","d_area","SiteSharePointPintura","PastaSharePointPintura","NomeArquivoPintura"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table f_os_fechamento
+ref table f_itens_pintura
+ref table d_calendario
+ref table d_area
+ref table p_area
+
+ref cultureInfo pt-BR
+

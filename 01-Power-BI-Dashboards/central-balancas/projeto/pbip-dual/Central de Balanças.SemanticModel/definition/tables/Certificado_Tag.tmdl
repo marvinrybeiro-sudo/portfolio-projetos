@@ -1,0 +1,89 @@
+/// Apoio da ponte (oculta): uma linha por TAG da coluna TAGs de cada arquivo da pasta Certificados, sem resolver o ativo. Certificado_Ativo (DAX) parte dela.
+table Certificado_Tag
+	isHidden
+	lineageTag: e3fa8453-abd9-4504-9b23-28e24a248e2a
+
+	/// Arquivo do certificado (Fato_Certificado[IdCertificado]).
+	column IdCertificado
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2e2fa212-768a-4490-bdc0-b2c3e2435f5e
+		summarizeBy: none
+		sourceColumn: IdCertificado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// TAG como digitada (aparada): Asset Number da balança, TAG da rota de pesos (AR-...) ou, na reserva, Asset Number do peso.
+	column Tag
+		dataType: string
+		isHidden
+		lineageTag: 4c3ec9f4-8765-48a5-b183-b41e1bc53a3a
+		summarizeBy: none
+		sourceColumn: Tag
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Data da calibração do arquivo.
+	column DataCalibracao
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 33ab4efc-1496-4776-88bd-4038fb7d1cba
+		summarizeBy: none
+		sourceColumn: DataCalibracao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Modificado do arquivo.
+	column Modificado
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: ecd9e25a-bdad-4fe2-a30f-2af5aed3dea3
+		summarizeBy: none
+		sourceColumn: Modificado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Link do PDF.
+	column Url
+		dataType: string
+		isHidden
+		lineageTag: def76f2a-1448-41a1-a5c6-8cab33f35316
+		summarizeBy: none
+		sourceColumn: Url
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nº do documento.
+	column NumeroCertificado
+		dataType: string
+		isHidden
+		lineageTag: 2403a9bc-6290-467e-9472-922b695ee0c2
+		summarizeBy: none
+		sourceColumn: NumeroCertificado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Certificado_Tag = m
+		mode: import
+		source =
+				let
+				    Base = Table.SelectColumns(
+				        Certificados_Base,
+				        {"IdCertificado", "ListaTags", "DataCalibracao", "Modificado", "Url", "NumeroCertificado"}
+				    ),
+				    // Uma linha por TAG (a lista já vem aparada e sem repetição em Certificados_Base). A resolução da TAG
+				    // (balança, rota de pesos, peso) é feita na tabela calculada Certificado_Ativo, que tem o cadastro.
+				    PorTag = Table.RenameColumns(Table.ExpandListColumn(Base, "ListaTags"), {{"ListaTags", "Tag"}}),
+				    ComTag = Table.TransformColumnTypes(Table.SelectRows(PorTag, each [Tag] <> null), {{"Tag", type text}})
+				in
+				    ComTag
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

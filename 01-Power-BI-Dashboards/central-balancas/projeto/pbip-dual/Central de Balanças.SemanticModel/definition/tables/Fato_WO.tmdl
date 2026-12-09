@@ -1,0 +1,247 @@
+/// Ordens de serviço (WOs) do eAM das atividades da Quasar (Asset Activity ∈ Dim_Atividade_eAM): uma linha por WO. Inclui as canceladas (StatusGrupo = Cancelada), que a Simulação ignora e o aviso conta.
+/// Tabela isolada, sem relacionamentos (a união com a grade da Quasar acontece em Atividade_Ocorrencia). Fonte: WOs_contratada_c_cs_calib.xlsx no SharePoint do Orbit, lido uma vez pela consulta de apoio WOs_Base (sem filtro entrariam ~80 mil linhas).
+table Fato_WO
+	lineageTag: 65ae61f6-deae-46cd-b5b1-1b85c556749b
+
+	/// Work Order No.
+	column WorkOrder
+		dataType: string
+		lineageTag: 72205bfe-3662-4989-967e-5af4438dd0cf
+		summarizeBy: none
+		sourceColumn: WorkOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Asset Activity da WO (código da atividade; liga à Dim_Atividade_eAM).
+	column Atividade
+		dataType: string
+		lineageTag: f4cf3103-6f56-41b8-a36d-286776844398
+		summarizeBy: none
+		sourceColumn: Atividade
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Asset Number da WO.
+	column AssetNumber
+		dataType: string
+		lineageTag: 0f37da6c-027a-4098-a4f5-a1a804a789bd
+		summarizeBy: none
+		sourceColumn: AssetNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Status da WO no eAM (Released, Unreleased, Draft, Complete, Closed, Cancelled...).
+	column Status
+		dataType: string
+		lineageTag: df4733a6-3654-46ab-a445-2ca69b2caf3d
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Aberta, Concluída (Complete, Complete - No Charges, Closed) ou Cancelada (Cancelled, Cancelled By PM).
+	column StatusGrupo
+		dataType: string
+		lineageTag: 9a6d0ab5-a8e8-4c9f-ac3c-050dd0ca320b
+		summarizeBy: none
+		sourceColumn: StatusGrupo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sched Start Date: a data que o eAM usa para atualizar a série.
+	column SchedInicio
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ff1e77be-2ea2-4f14-9a02-7643672e6c0c
+		summarizeBy: none
+		sourceColumn: SchedInicio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Sched Completion Date.
+	column SchedFim
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: bebfe1c3-7ed9-486b-9a90-5521c46b1b4c
+		summarizeBy: none
+		sourceColumn: SchedFim
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Completion Date (vazia enquanto a WO não foi concluída).
+	column Conclusao
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 417765b8-f4e4-4f79-82b1-3524d2a8ccce
+		summarizeBy: none
+		sourceColumn: Conclusao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Total Estimated Hours (= HH da atividade na Quasar).
+	column HHEstimado
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: b5831e1d-a0b4-46c6-9431-7f2c65da5337
+		summarizeBy: sum
+		sourceColumn: HHEstimado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Total Actual Hours (vazio sem conclusão; a Simulação não usa).
+	column HHReal
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 6b332136-6c62-421f-8f1c-59d2170eb43f
+		summarizeBy: none
+		sourceColumn: HHReal
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Cycle Id da geração das WOs.
+	column Ciclo
+		dataType: string
+		lineageTag: fef0586f-3800-4670-a188-d1d0505fbd23
+		summarizeBy: none
+		sourceColumn: Ciclo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// WO Create Date.
+	column Criacao
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8e3e8baa-99f9-427c-a144-b375c12a5881
+		summarizeBy: none
+		sourceColumn: Criacao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// WO Creator, sem a vírgula final que o relatório traz.
+	column Criador
+		dataType: string
+		lineageTag: 4f390929-1b45-491d-8aa5-98a71ed5ceb9
+		summarizeBy: none
+		sourceColumn: Criador
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Generated Date do relatório de WOs (ReportDetails).
+	column ExtracaoEAM
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 6d90228e-d86c-4018-9159-3499b817472d
+		summarizeBy: none
+		sourceColumn: ExtracaoEAM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Work Order Type (REPAIR no padrão; ADMINISTRATIVE nas WOs do atendimento semanal).
+	column TipoWO
+		dataType: string
+		lineageTag: d344c124-b24e-47dc-a6ed-e0b275e17abd
+		summarizeBy: none
+		sourceColumn: TipoWO
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Owning Department da WO (T801-CIVIL no padrão; 010A-MANUT em exceções).
+	column DepartamentoWO
+		dataType: string
+		lineageTag: ba28c8eb-72bb-41dc-b381-77e6ebd4afc9
+		summarizeBy: none
+		sourceColumn: DepartamentoWO
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Activity Type da WO (ADJUST/CALIBRATE).
+	column TipoAtividadeWO
+		dataType: string
+		lineageTag: f6054f46-a06e-4b83-98fb-509df698dc73
+		summarizeBy: none
+		sourceColumn: TipoAtividadeWO
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Cycle Id como número. Ciclo é o texto original.
+	column CicloNumero
+		dataType: int64
+		formatString: 0
+		lineageTag: 014efcd7-2cb4-4e07-b884-7ec8d0bba5f5
+		summarizeBy: none
+		sourceColumn: CicloNumero
+
+		annotation SummarizationSetBy = Automatic
+
+	/// "Sim" = WO de 2º ciclo ou posterior em atividade que não é o atendimento semanal (o semanal gera um ciclo por semana). Contagem de referência: 40.
+	column CicloExtra
+		dataType: string
+		lineageTag: 5fae688a-5eed-4da0-a2a6-3333095ab5d6
+		summarizeBy: none
+		sourceColumn: CicloExtra
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sched Start Date com a hora (SchedInicio guarda só a data). Usada no horário da WO em Atividade_Ocorrencia[HorarioWO].
+	column InicioWO
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 1a2b8ebc-0cc9-46b5-9ffe-a516cdd3c525
+		summarizeBy: none
+		sourceColumn: InicioWO
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sched Completion Date com a hora (SchedFim guarda só a data).
+	column FimWO
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 1adee151-a13a-4de3-a6d7-fad279f2ec89
+		summarizeBy: none
+		sourceColumn: FimWO
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Pm Suggested Start Date (opcional no relatório): data da grade que o PM do eAM sugeriu para a WO. Casa a WO cancelada com a data da grade em Atividade_Ocorrencia (regra de 03/12/2026).
+	column PmSugerida
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: daf0f739-57ca-4dcf-9f5e-37a50870af3d
+		summarizeBy: none
+		sourceColumn: PmSugerida
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Fato_WO = m
+		mode: import
+		source =
+				let
+				    // WOs das atividades da Quasar: filtro de WOs_Base (o arquivo de 22 MB é lido uma vez, lá).
+				    CodigosAtividade = List.Buffer(List.RemoveNulls(Dim_Atividade_eAM[Atividade])),
+				    DasAtividades = Table.SelectRows(
+				        WOs_Base,
+				        each [Atividade] <> null and List.Contains(CodigosAtividade, [Atividade])
+				    )
+				in
+				    DasAtividades
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

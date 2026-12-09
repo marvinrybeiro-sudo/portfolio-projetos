@@ -1,0 +1,97 @@
+table InovEmpresaX/Atitude
+	lineageTag: 5777acdf-400f-44c9-bedb-a73ce066743e
+
+	column Código
+		dataType: string
+		lineageTag: a850c6b0-4299-4cee-b3d7-d1110e2ddb10
+		summarizeBy: none
+		sourceColumn: Código
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Remetente
+		dataType: string
+		lineageTag: 6a945315-3063-451e-af67-3fd127d84258
+		summarizeBy: none
+		sourceColumn: Remetente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: dfc06b86-7550-4265-9407-057e8ef80baa
+		summarizeBy: none
+		sourceColumn: Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Iniciativa já implementada?'
+		dataType: string
+		lineageTag: da3991c4-985a-46b3-8c02-b53103589479
+		summarizeBy: none
+		sourceColumn: Iniciativa já implementada?
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		lineageTag: 0199badb-1bf9-4325-a6b5-8618f79d1c1a
+		summarizeBy: none
+		sourceColumn: Nome
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Envio'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f2ad97d1-fe1d-4844-8eae-ed099ae23a55
+		summarizeBy: none
+		sourceColumn: Data Envio
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition InovEmpresaX/Atitude = m
+		mode: import
+		queryGroup: 'GerenciamentoRotina [Pessoas]'
+		source =
+				let
+				    Fonte = Arquivos_PCI,
+				    #"Linhas Filtradas3" = Table.SelectRows(Fonte, each Text.StartsWith([Name], "REPORT_INOVEMPRESAX_-_CADASTRO_DE_INICIATIVAS_-_")),
+				    #"Linhas Classificadas" = Table.Sort(#"Linhas Filtradas3",{{"Date created", Order.Descending}}),
+				    #"Primeiras Linhas Mantidas" = Table.FirstN(#"Linhas Classificadas",1),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Primeiras Linhas Mantidas", "Conteudo", each Excel.Workbook([Content])),
+				    #"Conteudo Expandido" = Table.ExpandTableColumn(#"Personalização Adicionada", "Conteudo", {"Data", "Item"}, {"Data", "Item"}),
+				    #"Linhas Filtradas4" = Table.SelectRows(#"Conteudo Expandido", each ([Item] = "Sheet1")),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas4",{"Data"}),
+				    #"Data Expandido" = Table.ExpandTableColumn(#"Outras Colunas Removidas", "Data", {"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17", "Column18", "Column19", "Column20", "Column21", "Column22", "Column23", "Column24", "Column25", "Column26", "Column27", "Column28", "Column29"}, {"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17", "Column18", "Column19", "Column20", "Column21", "Column22", "Column23", "Column24", "Column25", "Column26", "Column27", "Column28", "Column29"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Data Expandido", each ([Column1] <> "Formulário")),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Linhas Filtradas", [PromoteAllScalars=true]),
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Cabeçalhos Promovidos",{"Código", "Remetente", "Data Envio", "Status", "Iniciativa já implementada?"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Outras Colunas Removidas1",{{"Código", type text}, {"Remetente", type text}, {"Status", type text}, {"Iniciativa já implementada?", type text}}),
+				    #"Linhas Filtradas2" = Table.SelectRows(#"Tipo Alterado", each ([Status] <> "Cancelado" and [Status] <> "Rascunho")),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Linhas Filtradas2", {"Remetente"}, dResponsavel, {"Email"}, "dResponsavel", JoinKind.LeftOuter),
+				    #"dResponsavel Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "dResponsavel", {"Nome"}, {"Nome"}),
+				    #"Data Extraída" = Table.TransformColumns(#"dResponsavel Expandido",{{"Data Envio", DateTime.Date, type date}}),
+				    #"Linhas Filtradas5" = Table.SelectRows(#"Data Extraída", each [Nome] <> null),
+				    #"Texto em Minúscula" = Table.TransformColumns(#"Linhas Filtradas5",{{"Remetente", Text.Lower, type text}})
+				in
+				    #"Texto em Minúscula"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

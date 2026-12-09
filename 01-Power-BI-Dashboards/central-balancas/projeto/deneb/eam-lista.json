@@ -1,0 +1,2371 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Lista das atividades do eAM, ordenada pela próxima execução (Dim_Atividade_eAM[ProximoServico]), com rolagem, e o detalhe da atividade clicada embaixo: descrição, ativo no eAM, intervalo, HH × técnicos, próxima execução, pesos na rota e as WOs lançadas com número, ciclo, data agendada, status, tipo e departamento (fora do padrão em âmbar) e HH. O clique na linha é local (não filtra os outros visuais); o segundo clique fecha o detalhe. Filtrada pelos outros visuais e pela busca nativa (Busca_Atividade[Termo]). Campos: de Dim_Atividade_eAM Atividade, Rotulo (RotuloCurto), RotuloL (RotuloAtividade), Asset (AssetNumber), Per (PeriodicidadeDias), HH, Pessoas, Prox (ProximoServico), Pesos (PesosNaRota), Tipo (TipoAtivo), Dir (DiretoriaCodigo), Desc (DescricaoAtividade); de Fato_WO (isolada, sem relacionamento: o modelo devolve o produto cartesiano atividade × WO e [WOs eAM] = WOsM vale 1 só no par certo): WO (WorkOrder), WOAtiv (Atividade), WOSched (SchedInicio), WOStatus (Status), WOTipo (TipoWO), WODept (DepartamentoWO), WOCiclo (Ciclo), WOCicloN (CicloNumero), WOExtra (CicloExtra), WOHH (HHEstimado); medidas WOsM ([WOs eAM]), TipoPad ([Tipo de WO Padrão]), DeptPad ([Departamento de WO Padrão]). A busca é um segmentador nativo posto sobre o cabeçalho da lista. Entrada ao carregar: linhas em fade/deslize escalonado (até 12); duracaoEntrada = 0 desliga.",
+  "width": {
+    "signal": "pbiContainerWidth"
+  },
+  "height": {
+    "signal": "pbiContainerHeight"
+  },
+  "autosize": {
+    "type": "none"
+  },
+  "padding": 0,
+  "signals": [
+    {
+      "name": "duracaoEntrada",
+      "value": 600
+    },
+    {
+      "name": "passoEntrada",
+      "value": 25
+    },
+    {
+      "name": "t0",
+      "init": "now()"
+    },
+    {
+      "name": "t",
+      "init": "now()",
+      "on": [
+        {
+          "events": {
+            "type": "timer",
+            "throttle": 40
+          },
+          "update": "t - t0 < duracaoEntrada + 80 ? now() : t"
+        }
+      ]
+    },
+    {
+      "name": "entrada",
+      "update": "duracaoEntrada > 0 ? t - t0 : 1e9"
+    },
+    {
+      "name": "duracaoLinha",
+      "update": "max(1, duracaoEntrada - 12 * passoEntrada)"
+    },
+    {
+      "name": "pEntrada",
+      "update": "(1 - pow(1 - clamp(entrada / duracaoEntrada, 0, 1), 3))"
+    },
+    {
+      "name": "topo",
+      "value": 84
+    },
+    {
+      "name": "alturaLinha",
+      "value": 32
+    },
+    {
+      "name": "visiveis",
+      "value": 9
+    },
+    {
+      "name": "areaLinhas",
+      "update": "alturaLinha * visiveis"
+    },
+    {
+      "name": "y0d",
+      "update": "topo + areaLinhas"
+    },
+    {
+      "name": "nAtiv",
+      "update": "length(data('ativ'))"
+    },
+    {
+      "name": "rolagemMax",
+      "update": "max(0, nAtiv * alturaLinha - areaLinhas)"
+    },
+    {
+      "name": "rolagem",
+      "value": 0,
+      "on": [
+        {
+          "events": "wheel!",
+          "force": true,
+          "update": "clamp(rolagem + event.deltaY, 0, rolagemMax)"
+        },
+        {
+          "events": {
+            "signal": "rolagemMax"
+          },
+          "update": "clamp(rolagem, 0, rolagemMax)"
+        }
+      ]
+    },
+    {
+      "name": "selA",
+      "value": "",
+      "on": [
+        {
+          "events": "@linha:click",
+          "update": "selA === datum.Atividade ? '' : datum.Atividade"
+        }
+      ]
+    },
+    {
+      "name": "selOk",
+      "update": "length(data('selAtiv')) > 0"
+    },
+    {
+      "name": "a",
+      "update": "selOk ? data('selAtiv')[0] : {}"
+    },
+    {
+      "name": "nWOsSel",
+      "update": "length(data('wosSel'))"
+    },
+    {
+      "name": "tipoPad",
+      "update": "length(data('dataset')) ? data('dataset')[0].TipoPad || 'REPAIR' : 'REPAIR'"
+    },
+    {
+      "name": "deptPad",
+      "update": "length(data('dataset')) ? data('dataset')[0].DeptPad || 'T801-CIVIL' : 'T801-CIVIL'"
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "ativ",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": [
+            "Atividade",
+            "Rotulo",
+            "RotuloL",
+            "Asset",
+            "Per",
+            "HH",
+            "Pessoas",
+            "Prox",
+            "Pesos",
+            "Tipo",
+            "Dir",
+            "Desc"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "fields": [
+            "WOsM"
+          ],
+          "as": [
+            "nWO"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "proxMs",
+          "expr": "isValid(datum.Prox) ? time(toDate(datum.Prox)) + 43200000 : 9e15"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": [
+              "proxMs",
+              "Atividade"
+            ]
+          }
+        },
+        {
+          "type": "window",
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "n"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "i",
+          "expr": "datum.n - 1"
+        }
+      ]
+    },
+    {
+      "name": "selAtiv",
+      "source": "ativ",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.Atividade === selA"
+        }
+      ]
+    },
+    {
+      "name": "wosSel",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "(datum.WOsM || 0) > 0 && datum.WOAtiv === selA"
+        },
+        {
+          "type": "formula",
+          "as": "schedMs",
+          "expr": "isValid(datum.WOSched) ? time(toDate(datum.WOSched)) + 43200000 : 9e15"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": [
+              "schedMs",
+              "WO"
+            ]
+          }
+        },
+        {
+          "type": "window",
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "n"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "i",
+          "expr": "datum.n - 1"
+        }
+      ]
+    },
+    {
+      "name": "wosVis",
+      "source": "wosSel",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.i < 5"
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "cornerRadius": {
+            "value": 0
+          },
+          "width": {
+            "signal": "width"
+          },
+          "height": {
+            "signal": "height"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 30
+          },
+          "text": {
+            "value": "Atividades"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 20
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#123E60"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 132
+          },
+          "y": {
+            "value": 30
+          },
+          "text": {
+            "signal": "nAtiv == 1 ? '1 atividade' : nAtiv + ' atividades'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 54
+          },
+          "text": {
+            "value": "por próxima execução · clique para o detalhe"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          },
+          "limit": {
+            "value": 340
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 62
+          },
+          "fill": {
+            "value": "#F3F7F9"
+          },
+          "cornerRadius": {
+            "value": 0
+          },
+          "width": {
+            "signal": "width"
+          },
+          "height": {
+            "value": 22
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 79
+          },
+          "text": {
+            "value": "Ativo / rota"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 186
+          },
+          "y": {
+            "value": 79
+          },
+          "text": {
+            "value": "Código no eAM"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 492
+          },
+          "y": {
+            "value": 79
+          },
+          "text": {
+            "value": "Intervalo"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 526
+          },
+          "y": {
+            "value": 79
+          },
+          "text": {
+            "value": "HH"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 596
+          },
+          "y": {
+            "value": 79
+          },
+          "text": {
+            "value": "Próxima"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 640
+          },
+          "y": {
+            "value": 79
+          },
+          "text": {
+            "value": "WOs"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "opacity": {
+            "signal": "pEntrada"
+          }
+        }
+      }
+    },
+    {
+      "type": "group",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "signal": "topo"
+          },
+          "width": {
+            "signal": "width"
+          },
+          "height": {
+            "signal": "areaLinhas"
+          },
+          "clip": {
+            "value": true
+          }
+        }
+      },
+      "marks": [
+        {
+          "type": "rect",
+          "interactive": true,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 0
+              },
+              "y": {
+                "signal": "datum.i * alturaLinha - rolagem + (1 - (1 - pow(1 - clamp((entrada - min(datum.i, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8"
+              },
+              "fill": {
+                "signal": "selA === datum.Atividade ? '#E6EFF8' : '#FFFFFF'"
+              },
+              "cornerRadius": {
+                "value": 0
+              },
+              "width": {
+                "signal": "width"
+              },
+              "height": {
+                "signal": "alturaLinha"
+              },
+              "opacity": {
+                "signal": "(1 - pow(1 - clamp((entrada - min(datum.i, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+              },
+              "tooltip": {
+                "signal": "{'Atividade': datum.Desc, 'Código': datum.Atividade, 'WOs': datum.nWO, 'Clique': selA === datum.Atividade ? 'fecha o detalhe' : 'abre o detalhe e as WOs'}"
+              },
+              "cursor": {
+                "value": "pointer"
+              }
+            },
+            "hover": {
+              "fill": {
+                "signal": "selA === datum.Atividade ? '#E6EFF8' : '#F3F7F9'"
+              }
+            }
+          },
+          "name": "linha",
+          "from": {
+            "data": "ativ"
+          }
+        },
+        {
+          "type": "rect",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 0
+              },
+              "y": {
+                "signal": "datum.i * alturaLinha - rolagem + (1 - (1 - pow(1 - clamp((entrada - min(datum.i, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + alturaLinha - 1"
+              },
+              "fill": {
+                "value": "#E3EBF0"
+              },
+              "cornerRadius": {
+                "value": 0
+              },
+              "width": {
+                "signal": "width"
+              },
+              "height": {
+                "value": 1
+              },
+              "opacity": {
+                "signal": "(1 - pow(1 - clamp((entrada - min(datum.i, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+              }
+            }
+          },
+          "from": {
+            "data": "ativ"
+          }
+        },
+        {
+          "type": "rect",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 0
+              },
+              "y": {
+                "signal": "datum.i * alturaLinha - rolagem + (1 - (1 - pow(1 - clamp((entrada - min(datum.i, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8"
+              },
+              "fill": {
+                "value": "#0057A5"
+              },
+              "cornerRadius": {
+                "value": 0
+              },
+              "width": {
+                "value": 4
+              },
+              "height": {
+                "signal": "alturaLinha"
+              },
+              "opacity": {
+                "signal": "selA === datum.Atividade ? (1 - pow(1 - clamp((entrada - min(datum.i, 12) * passoEntrada) / duracaoLinha, 0, 1), 3)) : 0"
+              }
+            }
+          },
+          "from": {
+            "data": "ativ"
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 16
+              },
+              "y": {
+                "signal": "datum.i * alturaLinha - rolagem + (1 - (1 - pow(1 - clamp((entrada - min(datum.i, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 21"
+              },
+              "text": {
+                "signal": "replace(datum.Rotulo || datum.Atividade, 'Pesos da balança', 'Pesos bal.')"
+              },
+              "font": {
+                "value": "Arial"
+              },
+              "fontSize": {
+                "value": 16
+              },
+              "fontWeight": {
+                "signal": "selA === datum.Atividade ? 'bold' : 'normal'"
+              },
+              "fill": {
+                "signal": "selA === datum.Atividade ? '#0057A5' : '#163247'"
+              },
+              "align": {
+                "value": "left"
+              },
+              "baseline": {
+                "value": "alphabetic"
+              },
+              "opacity": {
+                "signal": "(1 - pow(1 - clamp((entrada - min(datum.i, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+              },
+              "limit": {
+                "value": 164
+              }
+            }
+          },
+          "from": {
+            "data": "ativ"
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 186
+              },
+              "y": {
+                "signal": "datum.i * alturaLinha - rolagem + (1 - (1 - pow(1 - clamp((entrada - min(datum.i, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 21"
+              },
+              "text": {
+                "signal": "datum.Atividade"
+              },
+              "font": {
+                "value": "Arial"
+              },
+              "fontSize": {
+                "value": 14
+              },
+              "fontWeight": {
+                "value": "normal"
+              },
+              "fill": {
+                "value": "#566978"
+              },
+              "align": {
+                "value": "left"
+              },
+              "baseline": {
+                "value": "alphabetic"
+              },
+              "opacity": {
+                "signal": "(1 - pow(1 - clamp((entrada - min(datum.i, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+              },
+              "limit": {
+                "value": 260
+              }
+            }
+          },
+          "from": {
+            "data": "ativ"
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 492
+              },
+              "y": {
+                "signal": "datum.i * alturaLinha - rolagem + (1 - (1 - pow(1 - clamp((entrada - min(datum.i, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 21"
+              },
+              "text": {
+                "signal": "isValid(datum.Per) ? datum.Per + ' d' : '—'"
+              },
+              "font": {
+                "value": "Arial"
+              },
+              "fontSize": {
+                "value": 14
+              },
+              "fontWeight": {
+                "value": "normal"
+              },
+              "fill": {
+                "value": "#163247"
+              },
+              "align": {
+                "value": "right"
+              },
+              "baseline": {
+                "value": "alphabetic"
+              },
+              "opacity": {
+                "signal": "(1 - pow(1 - clamp((entrada - min(datum.i, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+              }
+            }
+          },
+          "from": {
+            "data": "ativ"
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 526
+              },
+              "y": {
+                "signal": "datum.i * alturaLinha - rolagem + (1 - (1 - pow(1 - clamp((entrada - min(datum.i, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 21"
+              },
+              "text": {
+                "signal": "replace(replace(replace(format(datum.HH || 0, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.')"
+              },
+              "font": {
+                "value": "Arial"
+              },
+              "fontSize": {
+                "value": 14
+              },
+              "fontWeight": {
+                "value": "normal"
+              },
+              "fill": {
+                "value": "#163247"
+              },
+              "align": {
+                "value": "right"
+              },
+              "baseline": {
+                "value": "alphabetic"
+              },
+              "opacity": {
+                "signal": "(1 - pow(1 - clamp((entrada - min(datum.i, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+              }
+            }
+          },
+          "from": {
+            "data": "ativ"
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 596
+              },
+              "y": {
+                "signal": "datum.i * alturaLinha - rolagem + (1 - (1 - pow(1 - clamp((entrada - min(datum.i, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 21"
+              },
+              "text": {
+                "signal": "datum.proxMs < 9e15 ? timeFormat(datum.proxMs, '%d/%m/%y') : '—'"
+              },
+              "font": {
+                "value": "Arial"
+              },
+              "fontSize": {
+                "value": 14
+              },
+              "fontWeight": {
+                "value": "normal"
+              },
+              "fill": {
+                "value": "#163247"
+              },
+              "align": {
+                "value": "right"
+              },
+              "baseline": {
+                "value": "alphabetic"
+              },
+              "opacity": {
+                "signal": "(1 - pow(1 - clamp((entrada - min(datum.i, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+              }
+            }
+          },
+          "from": {
+            "data": "ativ"
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "update": {
+              "x": {
+                "value": 640
+              },
+              "y": {
+                "signal": "datum.i * alturaLinha - rolagem + (1 - (1 - pow(1 - clamp((entrada - min(datum.i, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))) * 8 + 21"
+              },
+              "text": {
+                "signal": "datum.nWO"
+              },
+              "font": {
+                "value": "Arial"
+              },
+              "fontSize": {
+                "value": 14
+              },
+              "fontWeight": {
+                "signal": "datum.nWO > 0 ? 'normal' : 'bold'"
+              },
+              "fill": {
+                "signal": "datum.nWO > 0 ? '#163247' : '#8A5A00'"
+              },
+              "align": {
+                "value": "right"
+              },
+              "baseline": {
+                "value": "alphabetic"
+              },
+              "opacity": {
+                "signal": "(1 - pow(1 - clamp((entrada - min(datum.i, 12) * passoEntrada) / duracaoLinha, 0, 1), 3))"
+              }
+            }
+          },
+          "from": {
+            "data": "ativ"
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width / 2"
+          },
+          "y": {
+            "signal": "topo + 90"
+          },
+          "text": {
+            "signal": "nAtiv == 0 ? 'Nenhuma atividade com estes filtros' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width / 2"
+          },
+          "y": {
+            "signal": "topo + 114"
+          },
+          "text": {
+            "signal": "nAtiv == 0 ? 'Limpe a busca ou escolha outra periodicidade, diretoria ou mês.' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 8"
+          },
+          "y": {
+            "signal": "topo"
+          },
+          "fill": {
+            "value": "#E3EBF0"
+          },
+          "cornerRadius": {
+            "value": 2
+          },
+          "width": {
+            "value": 4
+          },
+          "height": {
+            "signal": "areaLinhas"
+          },
+          "opacity": {
+            "signal": "rolagemMax > 0 ? 1 : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 8"
+          },
+          "y": {
+            "signal": "topo + (areaLinhas - max(24, areaLinhas * areaLinhas / max(1, nAtiv * alturaLinha))) * rolagem / max(1, rolagemMax)"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "cornerRadius": {
+            "value": 2
+          },
+          "width": {
+            "value": 4
+          },
+          "height": {
+            "signal": "max(24, areaLinhas * areaLinhas / max(1, nAtiv * alturaLinha))"
+          },
+          "opacity": {
+            "signal": "rolagemMax > 0 ? 1 : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "x2": {
+            "signal": "width"
+          },
+          "y": {
+            "signal": "y0d + 0.5"
+          },
+          "y2": {
+            "signal": "y0d + 0.5"
+          },
+          "stroke": {
+            "value": "#C5D8EA"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width / 2"
+          },
+          "y": {
+            "signal": "y0d + 100"
+          },
+          "text": {
+            "signal": "selOk ? '' : 'Escolha uma atividade na lista'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width / 2"
+          },
+          "y": {
+            "signal": "y0d + 124"
+          },
+          "text": {
+            "signal": "selOk ? '' : 'O detalhe mostra a descrição, o ativo no eAM e as WOs lançadas com número e data.'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "signal": "width - 32"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "y0d + 30"
+          },
+          "text": {
+            "signal": "selOk ? a.RotuloL || a.Atividade : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 20
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#123E60"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "value": 360
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "min(16 + length(a.RotuloL || a.Atividade || '') * 11.4 + 12, 388)"
+          },
+          "y": {
+            "signal": "y0d + 30"
+          },
+          "text": {
+            "signal": "selOk ? (a.Tipo == 'Rota' ? 'rota de pesos' : a.Tipo == 'Apoio' ? 'atendimento semanal' : a.Tipo == 'Balança' ? 'balança' : '') + ' · ' + (a.Dir || '—') : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "value": 240
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "y0d + 52"
+          },
+          "text": {
+            "signal": "selOk ? a.Desc || '' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "value": 612
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "y0d + 80"
+          },
+          "text": {
+            "signal": "selOk && (true) ? 'Ativo no eAM' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "y0d + 100"
+          },
+          "text": {
+            "signal": "selOk ? a.Asset || '—' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "value": 214
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 238
+          },
+          "y": {
+            "signal": "y0d + 80"
+          },
+          "text": {
+            "signal": "selOk && (true) ? 'Intervalo' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 238
+          },
+          "y": {
+            "signal": "y0d + 100"
+          },
+          "text": {
+            "signal": "selOk ? isValid(a.Per) ? a.Per + ' d · ' + (a.Per == 7 ? 'semanal' : a.Per == 84 ? 'trimestral' : a.Per == 168 ? 'semestral' : a.Per == 336 ? 'anual' : '') : '—' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "value": 140
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 384
+          },
+          "y": {
+            "signal": "y0d + 80"
+          },
+          "text": {
+            "signal": "selOk && (true) ? 'HH × técnicos' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 384
+          },
+          "y": {
+            "signal": "y0d + 100"
+          },
+          "text": {
+            "signal": "selOk ? replace(replace(replace(format(a.HH || 0, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.') + ' × ' + (isValid(a.Pessoas) ? a.Pessoas : '—') : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "value": 94
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 484
+          },
+          "y": {
+            "signal": "y0d + 80"
+          },
+          "text": {
+            "signal": "selOk && (true) ? 'Próxima execução' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 484
+          },
+          "y": {
+            "signal": "y0d + 100"
+          },
+          "text": {
+            "signal": "selOk ? isValid(a.Prox) ? timeFormat(time(toDate(a.Prox)) + 43200000, '%d/%m/%Y') : '—' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "value": 114
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 604
+          },
+          "y": {
+            "signal": "y0d + 80"
+          },
+          "text": {
+            "signal": "selOk && (a.Tipo == 'Rota') ? 'Pesos' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 604
+          },
+          "y": {
+            "signal": "y0d + 100"
+          },
+          "text": {
+            "signal": "selOk ? a.Tipo == 'Rota' && isValid(a.Pesos) ? '' + a.Pesos : '' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "value": 36
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "x2": {
+            "signal": "width - 16"
+          },
+          "y": {
+            "signal": "y0d + 112"
+          },
+          "y2": {
+            "signal": "y0d + 112"
+          },
+          "stroke": {
+            "value": "#E3EBF0"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "opacity": {
+            "signal": "selOk ? 1 : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "y0d + 132"
+          },
+          "text": {
+            "signal": "selOk ? 'WO' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 104
+          },
+          "y": {
+            "signal": "y0d + 132"
+          },
+          "text": {
+            "signal": "selOk ? 'Ciclo' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154
+          },
+          "y": {
+            "signal": "y0d + 132"
+          },
+          "text": {
+            "signal": "selOk ? 'Agendada' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 244
+          },
+          "y": {
+            "signal": "y0d + 132"
+          },
+          "text": {
+            "signal": "selOk ? 'Status' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 338
+          },
+          "y": {
+            "signal": "y0d + 132"
+          },
+          "text": {
+            "signal": "selOk ? 'Tipo' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 476
+          },
+          "y": {
+            "signal": "y0d + 132"
+          },
+          "text": {
+            "signal": "selOk ? 'Departamento' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 640
+          },
+          "y": {
+            "signal": "y0d + 132"
+          },
+          "text": {
+            "signal": "selOk ? 'HH' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "y0d + 158"
+          },
+          "text": {
+            "signal": "selOk && nWOsSel == 0 ? 'Nenhuma WO lançada para esta atividade' : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "fill": {
+            "value": "#8A5A00"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "y0d + 156 + datum.i * 22"
+          },
+          "text": {
+            "signal": "datum.WO || '—'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "tooltip": {
+            "signal": "upper(slice(datum.WO || '', 0, 2)) == 'WO' ? 'Código com prefixo WO: aberta manualmente' : 'Código sem prefixo WO: gerada automaticamente pelo sistema'"
+          },
+          "cursor": {
+            "value": "help"
+          }
+        }
+      },
+      "from": {
+        "data": "wosVis"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 104
+          },
+          "y": {
+            "signal": "y0d + 156 + datum.i * 22"
+          },
+          "text": {
+            "signal": "isValid(datum.WOCicloN) ? '' + datum.WOCicloN : (datum.WOCiclo || '—')"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      },
+      "from": {
+        "data": "wosVis"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154
+          },
+          "y": {
+            "signal": "y0d + 156 + datum.i * 22"
+          },
+          "text": {
+            "signal": "isValid(datum.WOSched) ? timeFormat(datum.schedMs, '%d/%m/%Y') : '—'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      },
+      "from": {
+        "data": "wosVis"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 244
+          },
+          "y": {
+            "signal": "y0d + 156 + datum.i * 22"
+          },
+          "text": {
+            "signal": "datum.WOStatus || '—'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "value": 88
+          }
+        }
+      },
+      "from": {
+        "data": "wosVis"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": true,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 338
+          },
+          "y": {
+            "signal": "y0d + 156 + datum.i * 22"
+          },
+          "text": {
+            "signal": "datum.WOTipo || '—'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "signal": "datum.WOTipo == tipoPad ? 'normal' : 'bold'"
+          },
+          "fill": {
+            "signal": "datum.WOTipo == tipoPad ? '#163247' : '#8A5A00'"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "value": 132
+          },
+          "tooltip": {
+            "signal": "datum.WOTipo != tipoPad ? 'Tipo fora do padrão (' + tipoPad + ')' : ''"
+          },
+          "cursor": {
+            "value": "help"
+          }
+        }
+      },
+      "from": {
+        "data": "wosVis"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 476
+          },
+          "y": {
+            "signal": "y0d + 156 + datum.i * 22"
+          },
+          "text": {
+            "signal": "datum.WODept || '—'"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          },
+          "limit": {
+            "value": 132
+          }
+        }
+      },
+      "from": {
+        "data": "wosVis"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 640
+          },
+          "y": {
+            "signal": "y0d + 156 + datum.i * 22"
+          },
+          "text": {
+            "signal": "replace(replace(replace(format(datum.WOHH || 0, ',.1~f'), regexp(',', 'g'), '§'), regexp('[.]', 'g'), ','), regexp('§', 'g'), '.')"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#163247"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      },
+      "from": {
+        "data": "wosVis"
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "update": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "y0d + 156 + 5 * 22 + 4"
+          },
+          "text": {
+            "signal": "nWOsSel > 5 ? 'e mais ' + (nWOsSel - 5) + (nWOsSel - 5 == 1 ? ' WO' : ' WOs') : ''"
+          },
+          "font": {
+            "value": "Arial"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "fill": {
+            "value": "#566978"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "alphabetic"
+          }
+        }
+      }
+    }
+  ]
+}

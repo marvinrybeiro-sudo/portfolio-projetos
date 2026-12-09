@@ -1,0 +1,648 @@
+expression AnoInicio = 2026 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: b8cf5b08-e4e2-4bc7-a1e4-002e41bb6a72
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Number
+
+expression AnoFim = 0 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: 5c9c9563-bc21-451d-a047-2a2334f31636
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Number
+
+expression Site_TIMEPLAN = "https://contoso.sharepoint.com/teams/TIMEPLAN/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 24cf8909-934a-47d7-8504-713ece8540c1
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+expression Site_PCI = "https://contoso.sharepoint.com/teams/SITEPLANEJAMENTO" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3083dd01-6978-4258-bd28-d05c9b22edc0
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+expression Site_EHS = "https://contoso.sharepoint.com/teams/SITESEGURANCA" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 39f3581e-a3b8-46f7-998a-21a9f36ceec0
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+expression Pasta_Config = "Shared Documents/PC&S REF/02. Planejamento/DMS/Construção - Painel de Gestão/1º Fase/Base de Dados/CONFIG_ROTINA" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0e76bfa6-880f-4bae-9ba4-16010bf0d705
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+expression Pasta_Ferias = "Shared Documents/PC&S REF/02. Planejamento/DMS/Construção - Painel de Gestão/1º Fase/Base de Dados/CONTROLE DE FERIAS" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 784e473d-fa59-498c-bc41-c3ce4efd171e
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+expression Pasta_Justificativa = "A CONFIRMAR" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 2adcf07e-630b-40ea-a99a-06b41f0810ad
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+expression Pasta_Treinamento = "A CONFIRMAR" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3eabaa84-6b9f-40e5-8c29-4546a6b27b77
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+expression Pasta_TreinamentoFotos = "NENHUMA" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a4026db4-43a3-46b3-8800-603a6eab09f6
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+expression Pasta_CCFV = "A CONFIRMAR" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 430d1068-89d4-498f-be00-b89fa754fe6c
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+expression Pasta_Inova = "A CONFIRMAR" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: cf30d723-cd17-4689-88d9-8e52f5a8d207
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+expression Pasta_NotifPare = "A CONFIRMAR" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 324d738c-57ef-477a-97f4-44c29241fffc
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Text
+
+expression PeriodoCarga =
+		let
+		    Hoje = DateTime.Date(DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.UtcNow(), -3))),
+		    AnoFinal = if AnoFim = null or AnoFim = 0 then Date.Year(Hoje) else AnoFim,
+		    Checado = if AnoFinal < AnoInicio then error Error.Record("Parametros", "AnoFim (" & Text.From(AnoFinal) & ") menor que AnoInicio (" & Text.From(AnoInicio) & ").") else AnoFinal,
+		    Periodo = [Inicio = #date(AnoInicio, 1, 1), Fim = #date(Checado, 12, 31), Hoje = Hoje]
+		in
+		    Periodo
+	lineageTag: 5b583ac6-10fb-43bc-b2df-9e04545361b2
+	queryGroup: Parametros
+
+	annotation PBI_ResultType = Record
+
+expression fnTexto =
+		(valor as any) as nullable text =>
+		let
+		    Bruto = if valor = null then null else if Value.Is(valor, type text) then valor else Text.From(valor, "en-US"),
+		    SemNbsp = if Bruto = null then null else Text.Replace(Bruto, "#(00A0)", " "),
+		    Limpo = if SemNbsp = null then null else Text.Trim(Text.Clean(SemNbsp))
+		in
+		    if Limpo = null or Limpo = "" then null else Limpo
+	lineageTag: 92e41b23-df56-46b4-b87d-6f015fbbc3cf
+	queryGroup: Funcoes
+
+	annotation PBI_ResultType = Function
+
+expression fnChave =
+		(valor as any) as nullable text =>
+		let
+		    Texto = fnTexto(valor)
+		in
+		    if Texto = null then null else Text.Lower(Texto)
+	lineageTag: b0b78109-f158-4f75-8840-5e90e2fa9067
+	queryGroup: Funcoes
+
+	annotation PBI_ResultType = Function
+
+expression fnDobra =
+		(valor as any) as nullable text =>
+		let
+		    Texto = fnTexto(valor),
+		    Minusculo = if Texto = null then null else Text.Lower(Texto),
+		    Pares = {{"á", "a"}, {"à", "a"}, {"â", "a"}, {"ã", "a"}, {"ä", "a"}, {"é", "e"}, {"è", "e"}, {"ê", "e"}, {"ë", "e"}, {"í", "i"}, {"ì", "i"}, {"î", "i"}, {"ï", "i"}, {"ó", "o"}, {"ò", "o"}, {"ô", "o"}, {"õ", "o"}, {"ö", "o"}, {"ú", "u"}, {"ù", "u"}, {"û", "u"}, {"ü", "u"}, {"ç", "c"}, {"ñ", "n"}},
+		    SemAcento = if Minusculo = null then null else List.Accumulate(Pares, Minusculo, (s, p) => Text.Replace(s, p{0}, p{1})),
+		    UmEspaco = if SemAcento = null then null else Text.Combine(List.Select(Text.Split(SemAcento, " "), each _ <> ""), " "),
+		    Final = if UmEspaco = null then null else Text.Trim(UmEspaco, {" ", "."})
+		in
+		    if Final = null or Final = "" then null else Final
+	lineageTag: 343e0390-232e-4c0c-b46b-7c9f07f08fb8
+	queryGroup: Funcoes
+
+	annotation PBI_ResultType = Function
+
+expression fnSim =
+		(valor as any) as logical =>
+		let
+		    Texto = fnTexto(valor)
+		in
+		    Texto <> null and List.Contains({"SIM", "S", "TRUE", "VERDADEIRO", "1", "X", "YES", "Y"}, Text.Upper(Texto))
+	lineageTag: 6383d5c1-aebe-48fe-8897-aff1ca1c18b5
+	queryGroup: Funcoes
+
+	annotation PBI_ResultType = Function
+
+expression fnData =
+		(valor as any) as nullable date =>
+		    if valor = null then null
+		    else if Value.Is(valor, type text) then (try Date.From(fnTexto(valor), "pt-BR") otherwise null)
+		    else (try Date.From(valor) otherwise null)
+	lineageTag: 79e75301-2b1e-4b7e-959a-4416dfedb4f0
+	queryGroup: Funcoes
+
+	annotation PBI_ResultType = Function
+
+expression fnDataPt =
+		(valor as any) as nullable date =>
+		let
+		    Direta = if valor <> null and not Value.Is(valor, type text) then (try Date.From(valor) otherwise null) else null,
+		    Texto = if Direta <> null then null else fnDobra(valor),
+		    Partes = if Texto = null then null else Text.Split(Text.Remove(Texto, {"."}), "/"),
+		    Meses = [jan = 1, fev = 2, mar = 3, abr = 4, mai = 5, jun = 6, jul = 7, ago = 8, set = 9, out = 10, nov = 11, dez = 12],
+		    Mes = if Partes = null or List.Count(Partes) <> 3 then null else Record.FieldOrDefault(Meses, Partes{1}, null),
+		    Ano = if Mes = null then null else (try Number.From(Partes{2}) otherwise null),
+		    Resultado = if Direta <> null then Direta else if Mes = null or Ano = null then null else (try #date(if Ano < 100 then Ano + 2000 else Ano, Mes, Number.From(Partes{0})) otherwise null)
+		in
+		    Resultado
+	lineageTag: 21e54e97-4cb9-4456-8912-9c743bdb42e7
+	queryGroup: Funcoes
+
+	annotation PBI_ResultType = Function
+
+expression fnTrava =
+		(tabela as table, obrigatorias as list, fonte as text) as table =>
+		let
+		    Faltam = List.Difference(obrigatorias, Table.ColumnNames(tabela))
+		in
+		    if List.IsEmpty(Faltam) then tabela
+		    else error Error.Record("ColunasObrigatorias", fonte & ": faltam as colunas " & Text.Combine(Faltam, ", ") & ". A planilha mudou? Ver decisoes/data-model.md (Contrato da planilha).", [Fonte = fonte, Faltam = Text.Combine(Faltam, ", ")])
+	lineageTag: d3cf28ca-7553-4fd8-885e-1213bb20e627
+	queryGroup: Funcoes
+
+	annotation PBI_ResultType = Function
+
+expression fnPasta =
+		(raiz as table, caminho as text, parametro as text) as table =>
+		let
+		    Texto = Text.Trim(caminho, {" ", "/"}),
+		    Definido = if Texto = "" or Text.StartsWith(Text.Upper(Texto), "A CONFIRMAR") then error Error.Record("PastaNaoDefinida", "Parâmetro " & parametro & " sem pasta: informe o caminho da pasta no site (Página Inicial > Transformar dados > Editar parâmetros). Ver decisoes/data-model.md, seção Fontes.") else Texto,
+		    Segmentos = List.Select(Text.Split(Definido, "/"), each _ <> ""),
+		    Pasta = List.Accumulate(Segmentos, raiz, (atual, nome) =>
+		        let Passo = try atual{[Name = nome]}[Content]
+		        in if Passo[HasError] then error Error.Record("PastaNaoEncontrada", parametro & ": a pasta '" & nome & "' não foi encontrada no caminho '" & Definido & "'.") else Passo[Value])
+		in
+		    Pasta
+	lineageTag: 18f422e0-7734-4f9f-8503-489ce12b1c2b
+	queryGroup: Funcoes
+
+	annotation PBI_ResultType = Function
+
+expression fnArquivoRecente =
+		(pasta as table, trecho as text, descricao as text) as record =>
+		let
+		    Arquivos = Table.SelectRows(pasta, each Value.Is([Content], type binary) and Text.Contains([Name], trecho, Comparer.OrdinalIgnoreCase) and not Text.StartsWith([Name], "~$")),
+		    Ordenados = Table.Sort(Arquivos, {{"Date modified", Order.Descending}}),
+		    Escolhido = if Table.IsEmpty(Ordenados) then error Error.Record("ArquivoNaoEncontrado", descricao & ": nenhum arquivo com '" & trecho & "' no nome na pasta informada.") else Ordenados{0}
+		in
+		    Escolhido
+	lineageTag: e55be28f-a25e-48e0-8b65-6c2f951b44b0
+	queryGroup: Funcoes
+
+	annotation PBI_ResultType = Function
+
+expression fnAba =
+		(conteudo as binary, item as text, tipo as text, descricao as text) as table =>
+		let
+		    Livro = Excel.Workbook(conteudo, null, true),
+		    Achados = Table.SelectRows(Livro, each [Item] = item and [Kind] = tipo),
+		    Resultado = if Table.IsEmpty(Achados) then error Error.Record("AbaNaoEncontrada", descricao & ": '" & item & "' (" & tipo & ") não encontrada. Itens do arquivo: " & Text.Combine(List.Transform(Table.ToRecords(Livro), each [Item] & " (" & [Kind] & ")"), ", ")) else Achados{0}[Data]
+		in
+		    Resultado
+	lineageTag: cdf172f1-1540-40de-ab50-6bfe6aefffc1
+	queryGroup: Funcoes
+
+	annotation PBI_ResultType = Function
+
+expression fnCabecalho =
+		(tabela as table, marcador as text, descricao as text) as table =>
+		let
+		    Primeiras = Table.ToRows(Table.FirstN(tabela, 30)),
+		    Posicao = List.PositionOf(List.Transform(Primeiras, each List.Contains(List.Transform(_, fnTexto), marcador)), true),
+		    Resultado = if Posicao < 0 then error Error.Record("ColunasObrigatorias", descricao & ": linha de cabeçalho com '" & marcador & "' não encontrada nas 30 primeiras linhas.") else Table.PromoteHeaders(Table.Skip(tabela, Posicao), [PromoteAllScalars = true])
+		in
+		    Resultado
+	lineageTag: 6a6bee48-29e0-4a0d-b56b-526d5ae1a747
+	queryGroup: Funcoes
+
+	annotation PBI_ResultType = Function
+
+expression SP_TIMEPLAN =
+		let
+		    Fonte = SharePoint.Contents(Site_TIMEPLAN, [ApiVersion = 15])
+		in
+		    Fonte
+	lineageTag: 1663880b-8ab8-4a70-a821-7d23568de64d
+	queryGroup: Fontes
+
+	annotation PBI_ResultType = Table
+
+expression SP_PCI =
+		let
+		    Fonte = SharePoint.Contents(Site_PCI, [ApiVersion = 15])
+		in
+		    Fonte
+	lineageTag: 6e0d479f-ff1f-48a9-baa7-aae9f59fe97d
+	queryGroup: Fontes
+
+	annotation PBI_ResultType = Table
+
+expression SP_EHS =
+		let
+		    Fonte = SharePoint.Contents(Site_EHS, [ApiVersion = 15])
+		in
+		    Fonte
+	lineageTag: 51f805c7-d8d8-4632-8e0e-87b093c24a67
+	queryGroup: Fontes
+
+	annotation PBI_ResultType = Table
+
+expression Listas_TIMEPLAN =
+		let
+		    Fonte = SharePoint.Tables(Site_TIMEPLAN, [Implementation = "2.0", ViewMode = "All"])
+		in
+		    Fonte
+	lineageTag: 70e4d6a4-5fcb-4a19-9621-2547c5fc7c68
+	queryGroup: Fontes
+
+	annotation PBI_ResultType = Table
+
+expression ListasATP_TIMEPLAN =
+		let
+		    // conector 1.0, como no modelo antigo (Author vem como registro); trocar para 2.0 exige teste lado a lado
+		    Fonte = SharePoint.Tables(Site_TIMEPLAN, [Implementation = null, ApiVersion = "Auto"])
+		in
+		    Fonte
+	lineageTag: 222940d3-ec48-401f-bf3d-d660e521759a
+	queryGroup: Fontes
+
+	annotation PBI_ResultType = Table
+
+expression cfgPasta =
+		let
+		    Pasta = fnPasta(SP_TIMEPLAN, Pasta_Config, "Pasta_Config")
+		in
+		    Pasta
+	lineageTag: 473c8365-88e4-43d9-a30f-1ce21d890548
+	queryGroup: Configuracao
+
+	annotation PBI_ResultType = Table
+
+expression cfgLivroPessoas =
+		let
+		    Arquivo = fnArquivoRecente(cfgPasta, "Pessoas", "Configuração de pessoas (Pessoas.xlsx)"),
+		    Livro = Excel.Workbook(Arquivo[Content], null, true)
+		in
+		    Livro
+	lineageTag: 0ca34d03-9350-4dfd-848a-80a1baefec09
+	queryGroup: Configuracao
+
+	annotation PBI_ResultType = Table
+
+expression cfgLivroMetas =
+		let
+		    Arquivo = fnArquivoRecente(cfgPasta, "Metas", "Configuração de metas (Metas.xlsx)"),
+		    Livro = Excel.Workbook(Arquivo[Content], null, true)
+		in
+		    Livro
+	lineageTag: 8a3e6cc1-c38f-4d2e-877e-213bd6869a50
+	queryGroup: Configuracao
+
+	annotation PBI_ResultType = Table
+
+expression cfgLivroMotivos =
+		let
+		    Arquivo = fnArquivoRecente(cfgPasta, "Motivos", "Configuração de motivos (Motivos.xlsx)"),
+		    Livro = Excel.Workbook(Arquivo[Content], null, true)
+		in
+		    Livro
+	lineageTag: 4dca8eb0-e1f4-45bc-974f-31a26fac9a31
+	queryGroup: Configuracao
+
+	annotation PBI_ResultType = Table
+
+expression stgPessoas =
+		let
+		    Aba = fnCabecalho(cfgLivroPessoas{[Item = "Pessoas", Kind = "Sheet"]}[Data], "Email", "Pessoas.xlsx > Pessoas"),
+		    Trava = fnTrava(Aba, {"Matricula", "Nome", "Email", "Area", "Funcao", "Empresa", "ParticipaRotina", "DataEntrada", "DataSaida"}, "Pessoas.xlsx > Pessoas"),
+		    Colunas = Table.SelectColumns(Trava, {"Matricula", "Nome", "Email", "Area", "Funcao", "Empresa", "ParticipaRotina", "DataEntrada", "DataSaida"}),
+		    Limpo = Table.TransformColumns(Colunas, {{"Matricula", fnTexto, type nullable text}, {"Nome", fnTexto, type nullable text}, {"Email", fnChave, type nullable text}, {"Area", fnTexto, type nullable text}, {"Funcao", fnTexto, type nullable text}, {"Empresa", fnTexto, type nullable text}, {"ParticipaRotina", fnSim, type logical}, {"DataEntrada", fnData, type nullable date}, {"DataSaida", fnData, type nullable date}}),
+		    ComEmail = Table.RenameColumns(Table.SelectRows(Limpo, each [Email] <> null), {{"Email", "ChavePessoa"}}),
+		    EmailRepetido = List.Select(List.Distinct(ComEmail[ChavePessoa]), (k) => List.Count(List.Select(ComEmail[ChavePessoa], each _ = k)) > 1),
+		    Matriculas = List.Select(ComEmail[Matricula], each _ <> null),
+		    MatriculaRepetida = List.Select(List.Distinct(Matriculas), (m) => List.Count(List.Select(Matriculas, each _ = m)) > 1),
+		    Checado = if not List.IsEmpty(EmailRepetido) then error Error.Record("CadastroDuplicado", "Pessoas.xlsx: e-mail repetido: " & Text.Combine(EmailRepetido, ", "))
+		        else if not List.IsEmpty(MatriculaRepetida) then error Error.Record("CadastroDuplicado", "Pessoas.xlsx: matrícula repetida: " & Text.Combine(MatriculaRepetida, ", "))
+		        else ComEmail
+		in
+		    Checado
+	lineageTag: d542a82c-d12d-4f9e-9510-b5d561b46c1d
+	queryGroup: Configuracao
+
+	annotation PBI_ResultType = Table
+
+expression stgPessoasRotina =
+		let
+		    Participantes = Table.Buffer(Table.SelectRows(stgPessoas, each [ParticipaRotina] = true))
+		in
+		    Participantes
+	lineageTag: 0a98e62b-dd50-4480-b6c0-a96bf8a62a92
+	queryGroup: Configuracao
+
+	annotation PBI_ResultType = Table
+
+expression PessoasVigencia =
+		let
+		    Linhas = Table.ToRecords(stgPessoasRotina),
+		    Vigencia = Record.FromList(List.Transform(Linhas, each [Entrada = [DataEntrada], Saida = [DataSaida]]), List.Transform(Linhas, each [ChavePessoa]))
+		in
+		    Vigencia
+	lineageTag: 17cbb449-6736-41df-805d-b643df6677fc
+	queryGroup: Configuracao
+
+	annotation PBI_ResultType = Record
+
+expression MatriculaParaChave =
+		let
+		    ComMatricula = Table.SelectRows(stgPessoas, each [Matricula] <> null),
+		    Mapa = Record.FromList(ComMatricula[ChavePessoa], ComMatricula[Matricula])
+		in
+		    Mapa
+	lineageTag: e8d56909-daf4-4525-99a7-ad5f67b30fc9
+	queryGroup: Configuracao
+
+	annotation PBI_ResultType = Record
+
+expression fnAtivo =
+		let
+		    Vigencia = PessoasVigencia,
+		    Inicio = PeriodoCarga[Inicio],
+		    Fim = PeriodoCarga[Fim],
+		    Ativo = (chave as nullable text, data as nullable date) as logical =>
+		        chave <> null and data <> null and data >= Inicio and data <= Fim and Record.HasFields(Vigencia, chave)
+		        and (let v = Record.Field(Vigencia, chave) in (v[Entrada] = null or data >= v[Entrada]) and (v[Saida] = null or data <= v[Saida]))
+		in
+		    Ativo
+	lineageTag: 81b5ca9c-edc1-488a-8f7b-1fabe6fbdea9
+	queryGroup: Funcoes
+
+	annotation PBI_ResultType = Function
+
+expression stgAliasATP =
+		let
+		    Aba = fnCabecalho(cfgLivroPessoas{[Item = "AliasATP", Kind = "Sheet"]}[Data], "TextoDigitado", "Pessoas.xlsx > AliasATP"),
+		    Trava = fnTrava(Aba, {"TextoDigitado", "Email"}, "Pessoas.xlsx > AliasATP"),
+		    Apelidos = Table.TransformColumns(Table.SelectColumns(Trava, {"TextoDigitado", "Email"}), {{"TextoDigitado", fnDobra, type nullable text}, {"Email", fnChave, type nullable text}}),
+		    Nomes = Table.FromColumns({List.Transform(stgPessoas[Nome], fnDobra), stgPessoas[ChavePessoa]}, {"TextoDigitado", "Email"}),
+		    Juntos = Table.Distinct(Table.SelectRows(Table.Combine({Apelidos, Nomes}), each [TextoDigitado] <> null and [Email] <> null), {"TextoDigitado"})
+		in
+		    Juntos
+	lineageTag: 896ddfd4-7c84-46f4-9810-d2077e0d9b4f
+	queryGroup: Configuracao
+
+	annotation PBI_ResultType = Table
+
+expression stgIndicadores =
+		let
+		    Aba = fnCabecalho(cfgLivroMetas{[Item = "Indicadores", Kind = "Sheet"]}[Data], "Indicador", "Metas.xlsx > Indicadores"),
+		    Trava = fnTrava(Aba, {"Indicador", "Nome", "Grupo", "Tipo", "Ordem"}, "Metas.xlsx > Indicadores"),
+		    Colunas = Table.SelectColumns(Trava, {"Indicador", "Nome", "Grupo", "Tipo", "Ordem", "FonteRealizado", "RegraContagem", "Observacao"}, MissingField.UseNull),
+		    Limpo = Table.TransformColumns(Colunas, {{"Indicador", each Text.Upper(fnTexto(_)), type nullable text}, {"Nome", fnTexto, type nullable text}, {"Grupo", fnTexto, type nullable text}, {"Tipo", fnTexto, type nullable text}, {"Ordem", each try Int64.From(_) otherwise null, Int64.Type}, {"FonteRealizado", fnTexto, type nullable text}, {"RegraContagem", fnTexto, type nullable text}, {"Observacao", fnTexto, type nullable text}}),
+		    ComCodigo = Table.SelectRows(Limpo, each [Indicador] <> null)
+		in
+		    ComCodigo
+	lineageTag: 911615d5-52bd-4a26-ac06-09c44f643721
+	queryGroup: Configuracao
+
+	annotation PBI_ResultType = Table
+
+expression stgMetas =
+		let
+		    Aba = fnCabecalho(cfgLivroMetas{[Item = "Metas", Kind = "Sheet"]}[Data], "Quantidade", "Metas.xlsx > Metas"),
+		    Trava = fnTrava(Aba, {"Indicador", "Quantidade", "Cadencia", "Publico", "VigenciaInicio", "VigenciaFim"}, "Metas.xlsx > Metas"),
+		    Colunas = Table.SelectColumns(Trava, {"Indicador", "Quantidade", "Cadencia", "Publico", "VigenciaInicio", "VigenciaFim", "Fonte", "Observacao"}, MissingField.UseNull),
+		    Limpo = Table.TransformColumns(Colunas, {{"Indicador", each Text.Upper(fnTexto(_)), type nullable text}, {"Quantidade", each try Number.From(_) otherwise null, type nullable number}, {"Cadencia", fnTexto, type nullable text}, {"Publico", fnTexto, type nullable text}, {"VigenciaInicio", fnData, type nullable date}, {"VigenciaFim", fnData, type nullable date}, {"Fonte", fnTexto, type nullable text}, {"Observacao", fnTexto, type nullable text}}),
+		    Validas = Table.SelectRows(Limpo, each [Indicador] <> null and [Quantidade] <> null),
+		    Tipos = Record.FromList(stgIndicadores[Tipo], stgIndicadores[Indicador]),
+		    SemCadastro = List.Select(List.Distinct(Validas[Indicador]), each not Record.HasFields(Tipos, _)),
+		    ComTipo = if not List.IsEmpty(SemCadastro) then error Error.Record("MetaSemIndicador", "Metas.xlsx: indicador sem linha na aba Indicadores: " & Text.Combine(SemCadastro, ", "))
+		        else Table.AddColumn(Validas, "Tipo", each Record.Field(Tipos, [Indicador]), type nullable text),
+		    ComChave = Table.AddColumn(ComTipo, "CadenciaChave", each fnDobra([Cadencia]), type nullable text)
+		in
+		    ComChave
+	lineageTag: d11c1d0d-9b28-48b9-9511-57df8e87b1cf
+	queryGroup: Configuracao
+
+	annotation PBI_ResultType = Table
+
+expression stgFeriados =
+		let
+		    Pasta = cfgPasta,
+		    Arquivo = fnArquivoRecente(Pasta, "Feriados", "Configuração de feriados (Feriados.xlsx)"),
+		    Aba = fnCabecalho(fnAba(Arquivo[Content], "Feriados", "Sheet", "Feriados.xlsx"), "Situacao", "Feriados.xlsx > Feriados"),
+		    Trava = fnTrava(Aba, {"Data", "Nome", "Abrangencia", "Situacao"}, "Feriados.xlsx > Feriados"),
+		    Limpo = Table.TransformColumns(Table.SelectColumns(Trava, {"Data", "Nome", "Situacao"}), {{"Data", fnData, type nullable date}, {"Nome", fnTexto, type nullable text}, {"Situacao", fnDobra, type nullable text}}),
+		    Confirmados = Table.SelectRows(Limpo, each [Data] <> null and [Situacao] = "confirmado"),
+		    PorData = Table.Group(Confirmados, {"Data"}, {{"Nome", each Text.Combine(List.Distinct(List.RemoveNulls([Nome])), " / "), type text}})
+		in
+		    PorData
+	lineageTag: d8a7ae54-0fac-443c-898c-e4b8414beb23
+	queryGroup: Configuracao
+
+	annotation PBI_ResultType = Table
+
+expression stgMotivos =
+		let
+		    Aba = fnCabecalho(cfgLivroMotivos{[Item = "Motivos", Kind = "Sheet"]}[Data], "CodMotivo", "Motivos.xlsx > Motivos"),
+		    Trava = fnTrava(Aba, {"CodMotivo", "Motivo", "DescontaMeta", "Ordem"}, "Motivos.xlsx > Motivos"),
+		    Colunas = Table.SelectColumns(Trava, {"CodMotivo", "Motivo", "DescontaMeta", "Ordem", "Descricao"}, MissingField.UseNull),
+		    Limpo = Table.TransformColumns(Colunas, {{"CodMotivo", each Text.Upper(fnTexto(_)), type nullable text}, {"Motivo", fnTexto, type nullable text}, {"DescontaMeta", fnSim, type logical}, {"Ordem", each try Int64.From(_) otherwise null, Int64.Type}, {"Descricao", fnTexto, type nullable text}}),
+		    Validos = Table.Distinct(Table.SelectRows(Limpo, each [CodMotivo] <> null), {"CodMotivo"}),
+		    ComNaoMapeado = if List.Contains(Validos[CodMotivo], "NAO_MAPEADO") then Validos
+		        else Table.InsertRows(Validos, Table.RowCount(Validos), {[CodMotivo = "NAO_MAPEADO", Motivo = "Texto novo sem categoria", DescontaMeta = true, Ordem = 99, Descricao = "Criado pelo modelo: texto fora do de-para"]})
+		in
+		    ComNaoMapeado
+	lineageTag: 16c214c5-b680-4d6a-a239-0ca8336cd105
+	queryGroup: Configuracao
+
+	annotation PBI_ResultType = Table
+
+expression stgDeParaMotivo =
+		let
+		    Aba = fnCabecalho(cfgLivroMotivos{[Item = "DePara", Kind = "Sheet"]}[Data], "TextoNormalizado", "Motivos.xlsx > DePara"),
+		    Trava = fnTrava(Aba, {"TextoNormalizado", "CodMotivo"}, "Motivos.xlsx > DePara"),
+		    Limpo = Table.TransformColumns(Table.SelectColumns(Trava, {"TextoNormalizado", "CodMotivo"}), {{"TextoNormalizado", fnDobra, type nullable text}, {"CodMotivo", each Text.Upper(fnTexto(_)), type nullable text}}),
+		    Validos = Table.Distinct(Table.SelectRows(Limpo, each [TextoNormalizado] <> null and [CodMotivo] <> null), {"TextoNormalizado"}),
+		    Mapa = Record.FromList(Validos[CodMotivo], Validos[TextoNormalizado])
+		in
+		    Mapa
+	lineageTag: 0dc59710-73c1-4771-95cf-e321611cf64a
+	queryGroup: Configuracao
+
+	annotation PBI_ResultType = Record
+
+expression stgDDS =
+		let
+		    Itens = Listas_TIMEPLAN{[Id = "346e3ec5-202f-5ba6-a5c2-d4bffe3f6517"]}[Items],
+		    Trava = fnTrava(Itens, {"Created By", "DATA DO DDS"}, "Lista DDS"),
+		    Colunas = Table.SelectColumns(Trava, {"Created By", "DATA DO DDS"}),
+		    Autor = Table.ExpandRecordColumn(Table.ExpandListColumn(Colunas, "Created By"), "Created By", {"email"}, {"email"}),
+		    Base = Table.FromColumns({List.Transform(Autor[email], fnChave), List.Transform(Autor[DATA DO DDS], fnData)}, {"ChavePessoa", "Data"}),
+		    Marcado = Table.AddColumn(Table.AddColumn(Table.AddColumn(Base, "Indicador", each "DDS"), "Origem", each "Lista DDS"), "DataArquivo", each null),
+		    Ativos = Table.SelectRows(Marcado, each fnAtivo([ChavePessoa], [Data])),
+		    Final = Table.TransformColumnTypes(Table.SelectColumns(Ativos, {"ChavePessoa", "Data", "Indicador", "Origem", "DataArquivo"}), {{"ChavePessoa", type text}, {"Data", type date}, {"Indicador", type text}, {"Origem", type text}, {"DataArquivo", type date}})
+		in
+		    Final
+	lineageTag: 09350520-a812-42bd-a725-e6d9a83514cc
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stgInspecao =
+		let
+		    Itens = Listas_TIMEPLAN{[Id = "56d0a625-97ab-5df5-b770-4eef5ca5e617"]}[Items],
+		    Trava = fnTrava(Itens, {"Created By", "DATA DA INSPECAO", "RISCO CRÍTICO IDENTIFICADO"}, "Lista Inspeção de Atividades"),
+		    Colunas = Table.SelectColumns(Trava, {"Created By", "DATA DA INSPECAO", "RISCO CRÍTICO IDENTIFICADO"}),
+		    Autor = Table.ExpandRecordColumn(Table.ExpandListColumn(Colunas, "Created By"), "Created By", {"email"}, {"email"}),
+		    Base = Table.FromColumns({List.Transform(Autor[email], fnChave), List.Transform(Autor[DATA DA INSPECAO], fnData), List.Transform(Autor[RISCO CRÍTICO IDENTIFICADO], fnDobra)}, {"ChavePessoa", "Data", "RiscoCritico"}),
+		    // transição D-2: toda inspeção = 1 AST; risco crítico = SIM também = 1 RC
+		    ComIndicador = Table.AddColumn(Base, "Indicador", each if [RiscoCritico] = "sim" then {"AST", "RC"} else {"AST"}),
+		    Expandido = Table.ExpandListColumn(ComIndicador, "Indicador"),
+		    Marcado = Table.AddColumn(Table.AddColumn(Expandido, "Origem", each "Lista Inspeção de Atividades"), "DataArquivo", each null),
+		    Ativos = Table.SelectRows(Marcado, each fnAtivo([ChavePessoa], [Data])),
+		    Final = Table.TransformColumnTypes(Table.SelectColumns(Ativos, {"ChavePessoa", "Data", "Indicador", "Origem", "DataArquivo"}), {{"ChavePessoa", type text}, {"Data", type date}, {"Indicador", type text}, {"Origem", type text}, {"DataArquivo", type date}})
+		in
+		    Final
+	lineageTag: b4b06364-8cfe-4e3a-a91d-c74750ebd7c4
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stgATP =
+		let
+		    Itens = ListasATP_TIMEPLAN{[Id = "1500653d-58b9-5895-8519-25f8ef9923d2"]}[Items],
+		    Trava = fnTrava(Itens, {"Created", "Aprovador"}, "Lista ATP"),
+		    Colunas = Table.SelectColumns(Trava, {"Created", "Aprovador"}),
+		    Apelidos = Record.FromList(stgAliasATP[Email], stgAliasATP[TextoDigitado]),
+		    // PREMISSA P3: crédito ao Aprovador (nome digitado -> apelido -> pessoa do cadastro)
+		    Base = Table.FromColumns({List.Transform(Colunas[Aprovador], each let k = fnDobra(_) in if k = null then null else Record.FieldOrDefault(Apelidos, k, null)), List.Transform(Colunas[Created], fnData)}, {"ChavePessoa", "Data"}),
+		    Marcado = Table.AddColumn(Table.AddColumn(Table.AddColumn(Base, "Indicador", each "ATP"), "Origem", each "Lista ATP"), "DataArquivo", each null),
+		    Ativos = Table.SelectRows(Marcado, each fnAtivo([ChavePessoa], [Data])),
+		    Final = Table.TransformColumnTypes(Table.SelectColumns(Ativos, {"ChavePessoa", "Data", "Indicador", "Origem", "DataArquivo"}), {{"ChavePessoa", type text}, {"Data", type date}, {"Indicador", type text}, {"Origem", type text}, {"DataArquivo", type date}})
+		in
+		    Final
+	lineageTag: 528a96b9-e114-48ad-9019-19b06ac4b193
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stgTM =
+		let
+		    Itens = Listas_TIMEPLAN{[Id = "4c2ae453-a896-5f31-a02d-92a5547dd096"]}[Items],
+		    Trava = fnTrava(Itens, {"Created By", "Data de Inicio"}, "Lista Produtividade (T&M)"),
+		    Colunas = Table.SelectColumns(Trava, {"Created By", "Data de Inicio"}),
+		    Autor = Table.ExpandRecordColumn(Table.ExpandListColumn(Colunas, "Created By"), "Created By", {"email"}, {"email"}),
+		    Base = Table.FromColumns({List.Transform(Autor[email], fnChave), List.Transform(Autor[Data de Inicio], fnData)}, {"ChavePessoa", "Data"}),
+		    Marcado = Table.AddColumn(Table.AddColumn(Table.AddColumn(Base, "Indicador", each "TM"), "Origem", each "Lista Produtividade"), "DataArquivo", each null),
+		    Ativos = Table.SelectRows(Marcado, each fnAtivo([ChavePessoa], [Data])),
+		    Final = Table.TransformColumnTypes(Table.SelectColumns(Ativos, {"ChavePessoa", "Data", "Indicador", "Origem", "DataArquivo"}), {{"ChavePessoa", type text}, {"Data", type date}, {"Indicador", type text}, {"Origem", type text}, {"DataArquivo", type date}})
+		in
+		    Final
+	lineageTag: 5224486e-cd27-449c-adf7-bbce91724c59
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stgCCFV =
+		let
+		    Arquivo = fnArquivoRecente(fnPasta(SP_PCI, Pasta_CCFV, "Pasta_CCFV"), "safetyincidentselfreport", "Export CCFV"),
+		    Aba = fnCabecalho(fnAba(Arquivo[Content], "Sheet1", "Sheet", "Export CCFV " & Arquivo[Name]), "CreatedBy", "Export CCFV " & Arquivo[Name]),
+		    Trava = fnTrava(Aba, {"CreatedBy", "DateOccurred", "Event Report Type"}, "Export CCFV > Sheet1"),
+		    Colunas = Table.SelectColumns(Trava, {"CreatedBy", "DateOccurred", "Event Report Type"}),
+		    SoCCFV = Table.SelectRows(Colunas, each fnTexto([Event Report Type]) = "CCFV - Critical Control Field Verification"),
+		    Base = Table.FromColumns({List.Transform(SoCCFV[CreatedBy], fnChave), List.Transform(SoCCFV[DateOccurred], fnData)}, {"ChavePessoa", "Data"}),
+		    Marcado = Table.AddColumn(Table.AddColumn(Table.AddColumn(Base, "Indicador", each "CCFV"), "Origem", each "Export CCFV"), "DataArquivo", each Date.From(Arquivo[Date modified])),
+		    Ativos = Table.SelectRows(Marcado, each fnAtivo([ChavePessoa], [Data])),
+		    Final = Table.TransformColumnTypes(Table.SelectColumns(Ativos, {"ChavePessoa", "Data", "Indicador", "Origem", "DataArquivo"}), {{"ChavePessoa", type text}, {"Data", type date}, {"Indicador", type text}, {"Origem", type text}, {"DataArquivo", type date}})
+		in
+		    Final
+	lineageTag: 0512daae-526a-449c-a5e4-58fb39cbe1a1
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stgInova =
+		let
+		    Arquivo = fnArquivoRecente(fnPasta(SP_PCI, Pasta_Inova, "Pasta_Inova"), "REPORT_INOVEMPRESAX", "Export Inova"),
+		    Aba = fnCabecalho(fnAba(Arquivo[Content], "Sheet1", "Sheet", "Export Inova " & Arquivo[Name]), "Remetente", "Export Inova " & Arquivo[Name]),
+		    Trava = fnTrava(Aba, {"Remetente", "Data Envio", "Status"}, "Export Inova > Sheet1"),
+		    Colunas = Table.SelectColumns(Trava, {"Remetente", "Data Envio", "Status"}),
+		    // D-6: conta o remetente; status elegível a confirmar (hoje: tudo menos Cancelado e Rascunho)
+		    Elegiveis = Table.SelectRows(Colunas, each not List.Contains({"cancelado", "rascunho"}, fnDobra([Status]))),
+		    Base = Table.FromColumns({List.Transform(Elegiveis[Remetente], fnChave), List.Transform(Elegiveis[Data Envio], fnData)}, {"ChavePessoa", "Data"}),
+		    Marcado = Table.AddColumn(Table.AddColumn(Table.AddColumn(Base, "Indicador", each "INOVA"), "Origem", each "Export Inova"), "DataArquivo", each Date.From(Arquivo[Date modified])),
+		    Ativos = Table.SelectRows(Marcado, each fnAtivo([ChavePessoa], [Data])),
+		    Final = Table.TransformColumnTypes(Table.SelectColumns(Ativos, {"ChavePessoa", "Data", "Indicador", "Origem", "DataArquivo"}), {{"ChavePessoa", type text}, {"Data", type date}, {"Indicador", type text}, {"Origem", type text}, {"DataArquivo", type date}})
+		in
+		    Final
+	lineageTag: 7831e678-1a0d-4000-a879-b6f276017152
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stgNotifPare =
+		let
+		    Arquivo = fnArquivoRecente(fnPasta(SP_EHS, Pasta_NotifPare, "Pasta_NotifPare"), "Notificação de Perigo e PARE", "Forms Notificação/PARE"),
+		    Tabela = fnAba(Arquivo[Content], "OfficeForms.Table", "Table", "Forms Notificação/PARE " & Arquivo[Name]),
+		    Trava = fnTrava(Tabela, {"Start time", "ID1", "Ferramenta"}, "Forms Notificação/PARE > OfficeForms.Table"),
+		    Colunas = Table.SelectColumns(Trava, {"Start time", "ID1", "Ferramenta"}),
+		    // D-3: só contagem. Data = Start time (como no modelo antigo; D15 em aberto)
+		    ComIndicador = Table.AddColumn(Colunas, "Indicador", each let f = fnDobra([Ferramenta]) in if f = "notificacao de perigo" then "NOTIF" else if f = "pare" then "PARE" else null),
+		    SoNP = Table.SelectRows(ComIndicador, each [Indicador] <> null),
+		    Mapa = MatriculaParaChave,
+		    Base = Table.FromColumns({List.Transform(SoNP[ID1], each let m = fnTexto(_) in if m = null then null else Record.FieldOrDefault(Mapa, m, null)), List.Transform(SoNP[Start time], each if _ = null then null else if Value.Is(_, type text) then (try Date.From(DateTime.FromText(_, [Culture = "en-US"])) otherwise null) else (try Date.From(_) otherwise null)), SoNP[Indicador]}, {"ChavePessoa", "Data", "Indicador"}),
+		    Marcado = Table.AddColumn(Table.AddColumn(Base, "Origem", each "Forms Notificação/PARE"), "DataArquivo", each Date.From(Arquivo[Date modified])),
+		    Ativos = Table.SelectRows(Marcado, each fnAtivo([ChavePessoa], [Data])),
+		    Final = Table.TransformColumnTypes(Table.SelectColumns(Ativos, {"ChavePessoa", "Data", "Indicador", "Origem", "DataArquivo"}), {{"ChavePessoa", type text}, {"Data", type date}, {"Indicador", type text}, {"Origem", type text}, {"DataArquivo", type date}})
+		in
+		    Final
+	lineageTag: 68b48ed9-b0f3-4712-a80f-fd201b926170
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table
+
+expression stgJustificativa =
+		let
+		    Arquivo = fnArquivoRecente(fnPasta(SP_TIMEPLAN, Pasta_Justificativa, "Pasta_Justificativa"), "Gerenciamento da Rotina", "Planilha de justificativas"),
+		    Aba = fnAba(Arquivo[Content], "Gerenciamento da Rotina", "Sheet", "Planilha de justificativas " & Arquivo[Name]),
+		    Linhas = Table.ToRows(Aba),
+		    PosicaoCab = List.PositionOf(List.Transform(Linhas, each List.Contains(List.Transform(_, fnTexto), "Email")), true),
+		    Cabecalho = if PosicaoCab < 0 then error Error.Record("ColunasObrigatorias", "Planilha de justificativas: coluna 'Email' não encontrada.") else Linhas{PosicaoCab},
+		    DataDaColuna = List.Transform(Cabecalho, each if _ = null then null else if Value.Is(_, type text) then (try Date.FromText(fnTexto(_), [Culture = "pt-BR"]) otherwise null) else (try Date.From(_) otherwise null)),
+		    PosicaoEmail = List.PositionOf(List.Transform(Cabecalho, fnTexto), "Email"),
+		    ColunasData = List.Select(List.Positions(Cabecalho), each DataDaColuna{_} <> null),
+		    Trava = if List.IsEmpty(ColunasData) then error Error.Record("ColunasObrigatorias", "Planilha de justificativas: nenhuma coluna de data no cabeçalho.") else ColunasData,
+		    // grade pessoa x dia -> uma linha por célula preenchida (qualquer ano: sem lista fixa de colunas)
+		    Celulas = List.Combine(List.Transform(List.Skip(Linhas, PosicaoCab + 1), (linha) =>
+		        let Chave = fnChave(linha{PosicaoEmail})
+		        in if Chave = null then {} else List.Transform(List.Select(Trava, each fnTexto(linha{_}) <> null), each {Chave, DataDaColuna{_}, fnDobra(linha{_})}))),
+		    Tabela = Table.FromRows(Celulas, type table [ChavePessoa = text, Data = date, TextoNormalizado = nullable text]),
+		    DePara = stgDeParaMotivo,
+		    ComMotivo = Table.AddColumn(Table.SelectRows(Tabela, each [TextoNormalizado] <> null), "CodMotivo", each Record.FieldOrDefault(DePara, [TextoNormalizado], "NAO_MAPEADO"), type text),
+		    // mesma pessoa e dia em duas linhas da planilha: fica a primeira
+		    SemDuplicata = Table.Distinct(ComMotivo, {"ChavePessoa", "Data"}),
+		    Desconta = Record.FromList(stgMotivos[DescontaMeta], stgMotivos[CodMotivo]),
+		    Final = Table.AddColumn(Table.SelectColumns(SemDuplicata, {"ChavePessoa", "Data", "CodMotivo"}), "DescontaMeta", each Record.FieldOrDefault(Desconta, [CodMotivo], true), type logical)
+		in
+		    Final
+	lineageTag: bb5df839-1a11-4c82-a3fb-15f3b7f6d268
+	queryGroup: Staging
+
+	annotation PBI_ResultType = Table

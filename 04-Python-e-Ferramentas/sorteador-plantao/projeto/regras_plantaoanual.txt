@@ -1,0 +1,9 @@
+restrições:
+1.Quem ficou no carnaval 2026, não pode ficar no feriado de carnaval 2027
+2.Quem ficou no natal2026, não pode ficar no natal 2027
+3.Quem ficou com feriado prolongado  ou plantão de 4 dias nas datas de vermelho da planilha do plantão de 2026 n fica na de 2027
+4. plantão de 2 dias 1 pessoa, de 4 em diante é 2 pessoas
+5. a Helena só vai pegar a partir do segundo semestre
+6. Otávio Lacerda só pode pegar a partir do segundo semestre
+7. sugerir pela lógica os próximos para cada plantão
+8. verificar a planilha de férias para n coincidir com dia q ele vai cair

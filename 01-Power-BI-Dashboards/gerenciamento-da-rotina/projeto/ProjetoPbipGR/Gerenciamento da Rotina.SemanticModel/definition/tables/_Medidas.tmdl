@@ -1,0 +1,983 @@
+table _Medidas
+	lineageTag: 300d2511-0dee-4467-828c-625faa7845ea
+
+	measure TemposeMovimentos = COUNTROWS(TMProdutividade)+0
+		formatString: 0
+		displayFolder: _Produtividade
+		lineageTag: bb1032a0-d96d-4b77-b1f1-3b7affa3d266
+
+		changedProperty = IsHidden
+
+	measure ATP = [InspecaoAtividade]+[ccfv]+0
+		formatString: 0
+		displayFolder: _HS
+		lineageTag: 3757eaec-dfae-4361-aa80-246456dd49ae
+
+		changedProperty = IsHidden
+
+	measure TotalDDS = COUNTROWS(DDS)+0
+		formatString: 0
+		displayFolder: _HS
+		lineageTag: 329d8bc3-0e5a-4d1a-a788-d274f8385454
+
+		changedProperty = IsHidden
+
+	measure TituloHS =
+			
+			
+			SELECTEDVALUE(dIndicador[Indicador])
+		displayFolder: _HS
+		lineageTag: 39142787-a681-48ac-8f6e-856cdf3b54ee
+
+		changedProperty = IsHidden
+
+	measure InspecaoAST = [InspecaoAtividade]+[ccfv]+0
+		formatString: 0
+		displayFolder: _HS
+		lineageTag: 80011bcb-cd2e-407e-89d7-771d9a427637
+
+		changedProperty = IsHidden
+
+	measure InspecoesCanteiros = COUNTROWS('InspeçãoCanteiro')+0
+		formatString: 0
+		displayFolder: _HS
+		lineageTag: cd38fba7-db09-4ec8-99db-1d91e4a52422
+
+		changedProperty = IsHidden
+
+	measure %DDS = ```
+			
+			VAR vReal = [TotalDDS]
+			VAR vPrevisto =  
+			COUNTX(
+			     FILTER(Dcalendario, 
+			            Dcalendario[DiaUtil] = 1
+			        ),
+			       Dcalendario[Date]
+			)*COUNTROWS(dResponsavel)
+			
+			RETURN vReal/vPrevisto
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: _HS
+		lineageTag: 1ee0de4d-62c2-4abf-ac45-3f58673485b5
+
+		changedProperty = IsHidden
+
+	measure %ATP = ```
+			
+			VAR vReal = [ATP]
+			VAR vPrevisto =  
+			COUNTX(
+			     FILTER(Dcalendario, 
+			            Dcalendario[DiaUtil] = 1
+			        ),
+			       Dcalendario[Date]
+			)*COUNTROWS(dResponsavel)
+			
+			RETURN vReal/vPrevisto
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: _HS
+		lineageTag: f1feacef-6ea5-4b1d-aed0-84fff6b71a0f
+
+		changedProperty = IsHidden
+
+	measure All = COUNTROWS(Dcalendario)
+		formatString: 0
+		displayFolder: _Calendario
+		lineageTag: 1eaca7e8-351f-4f36-97e8-e5b9d38f3ade
+
+		changedProperty = IsHidden
+
+	measure Min = MIN(Dcalendario[Date])
+		formatString: Short Date
+		displayFolder: _Calendario
+		lineageTag: 17ebc8f1-fdb9-478c-acae-f79b4b8ac6e9
+
+		changedProperty = IsHidden
+
+	measure Max = MAX(Dcalendario[Date])
+		formatString: Short Date
+		displayFolder: _Calendario
+		lineageTag: 58dcd9e3-d4db-4f1d-8705-27366ef6ed1d
+
+		changedProperty = IsHidden
+
+	measure Meta = ```
+			
+			
+			COUNTX(
+			     FILTER(Dcalendario, 
+			            Dcalendario[DiaUtil] = 1
+			        ),
+			       Dcalendario[Date]
+			)
+			```
+		formatString: 0
+		displayFolder: _HS
+		lineageTag: c09b902f-ee5c-4f9b-9795-d7e0e917ced5
+
+		changedProperty = IsHidden
+
+	measure %AST = ```
+			
+			VAR vReal = [InspecaoAST]
+			VAR vPrevisto =  
+			COUNTX(
+			     FILTER(Dcalendario, 
+			            Dcalendario[DiaUtil] = 1
+			        ),
+			       Dcalendario[Date]
+			)*COUNTROWS(dResponsavel)
+			
+			RETURN vReal/vPrevisto
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: _HS
+		lineageTag: 2687a88d-7a60-491d-b8bf-0168dee4d872
+
+		changedProperty = IsHidden
+
+	measure %TemposMovimentos =
+			
+			VAR vReal = [TemposeMovimentos]
+			VAR vPrevisto =  DISTINCTCOUNT(Dcalendario[Nome do Mês])*4*COUNTROWS(dResponsavel)
+			
+			RETURN vReal/vPrevisto
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: _Produtividade
+		lineageTag: f9d53438-0185-4886-ba10-bd829f749f46
+
+		changedProperty = IsHidden
+
+	measure MetaTM = DISTINCTCOUNT(Dcalendario[Nome do Mês])*4*COUNTROWS(dResponsavel)
+		formatString: 0
+		displayFolder: _Produtividade
+		lineageTag: d223f40a-41cc-42fa-80b5-64082e7e7a7d
+
+		changedProperty = IsHidden
+
+	measure CorProd = IF([TemposeMovimentos]>=[MetaTM], "#5CCD63", "#C22525")
+		displayFolder: _Produtividade
+		lineageTag: 236e4bad-acb8-4916-bb2e-309946f1150b
+
+		changedProperty = IsHidden
+
+	measure %HSDiário =
+			
+			VAR vTotal = [HSRealizado]
+			VAR vMeta = [HSMetaDiária]
+			RETURN DIVIDE(vTotal,vMeta,0)
+		formatString: 0%;-0%;0%
+		displayFolder: _IndicadorDiario
+		lineageTag: fb98acb0-0d29-4345-ace0-fbfb38e4b1d4
+
+		changedProperty = IsHidden
+
+	measure %Ferias =
+			
+			
+			VAR vTotal = COUNTROWS(Ferias)
+			
+			VAR vPessoasRetorno = COUNTAX(
+			    FILTER(
+			        Ferias,
+			        Ferias[Status 2] = "Concluido"
+			    ),
+			    Ferias[Nome]
+			)
+			
+			RETURN vPessoasRetorno/vTotal
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: _Pessoas
+		lineageTag: 07fb057a-246e-4877-9257-93b5835f2ae0
+
+		changedProperty = IsHidden
+
+	measure InspecaoRiscosCriticos = [InspecaoAtividade]+[ccfv]+0
+		formatString: 0
+		displayFolder: _HS
+		lineageTag: 84fca68e-6be0-4b8d-85e3-33b54ef1df60
+
+		changedProperty = IsHidden
+
+	measure %RiscosCriticos = ```
+			
+			VAR vReal = [InspecaoRiscosCriticos]
+			VAR vPrevisto =  
+			COUNTX(
+			     FILTER(Dcalendario, 
+			            Dcalendario[DiaUtil] = 1
+			        ),
+			       Dcalendario[Date]
+			)*COUNTROWS(dResponsavel)
+			
+			RETURN vReal/vPrevisto
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: _HS
+		lineageTag: 4832ae7a-105c-4c07-a313-80393039e8f5
+
+		changedProperty = IsHidden
+
+	measure InoEmpresaX = COUNTROWS('InovEmpresaX/Atitude')+0
+		formatString: 0
+		displayFolder: _Pessoas
+		lineageTag: 3dfcfb33-6448-467c-aed4-8766fb325aa2
+
+		changedProperty = IsHidden
+
+	measure 'Ideia Implementada' =
+			CALCULATE(
+			    [InoEmpresaX],
+			    FILTER(
+			        'InovEmpresaX/Atitude',
+			        'InovEmpresaX/Atitude'[Iniciativa já implementada?] = "Sim"
+			    )
+			)+0
+		formatString: 0
+		displayFolder: _Pessoas
+		lineageTag: 5e985f86-8a4b-4a0a-a9ad-4fa617823794
+
+		changedProperty = IsHidden
+
+	measure %InovEmpresaX = ```
+			
+			VAR vReal = [InoEmpresaX]
+			VAR vPrevisto =  
+			COUNTX(
+			     FILTER(Dcalendario, 
+			            Dcalendario[DiaUtil] = 1
+			        ),
+			       Dcalendario[Date]
+			)*COUNTROWS(dResponsavel)*2
+			
+			RETURN vReal/vPrevisto
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: _Pessoas
+		lineageTag: 43da606a-85d6-4f49-9679-cd0b44108f94
+
+		changedProperty = IsHidden
+
+	measure %Pessoas = DIVIDE(([%Ferias] +[%InovEmpresaX]), 2,0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: _Pessoas
+		lineageTag: fcf1a0d0-baa7-47ef-9bfc-f56f8be2a034
+
+		changedProperty = IsHidden
+
+	measure 'Qtde Pessoas Treinadas' = ```
+			
+			
+			    COUNTROWS('Treinamento')
+			```
+		formatString: 0
+		displayFolder: _Treinamento
+		lineageTag: d4b5d6ce-fe52-4fd3-ba76-616f2f3850bf
+
+		changedProperty = IsHidden
+
+	measure 'A Vencer 30 dias' =
+			
+			COUNTAX(
+			    FILTER(
+			    Treinamento,
+			    'Treinamento'[Situação] = "A Vencer 30 dias"),
+			    Treinamento[Colaborador]
+			)+0
+		formatString: 0
+		displayFolder: _Treinamento
+		lineageTag: accd8836-b601-4ca2-956d-17978ae87543
+
+		changedProperty = IsHidden
+
+	measure 'A Vencer 7 dias' =
+			
+			COUNTAX(
+			    FILTER(
+			    Treinamento,
+			    'Treinamento'[Situação] = "A Vencer 7 dias"),
+			    Treinamento[Colaborador]
+			)+0
+		formatString: 0
+		displayFolder: _Treinamento
+		lineageTag: 740bf4e1-1c0e-48a1-a1e8-07e5861ecd99
+
+		changedProperty = IsHidden
+
+	measure Vencidos =
+			
+			COUNTAX(
+			    FILTER(
+			        'Treinamento',
+			        'Treinamento'[Situação] = "Vencido"
+			    ),
+			    'Treinamento'[Colaborador]
+			)+0
+		formatString: 0
+		displayFolder: _Treinamento
+		lineageTag: c6762481-4c04-4f79-9d1b-805a89de20a4
+
+		changedProperty = IsHidden
+
+	measure 'A Vencer 60 dias' =
+			
+			COUNTAX(
+			    FILTER(
+			    Treinamento,
+			    'Treinamento'[Situação] = "A Vencer 60 dias"),
+			    Treinamento[Colaborador]
+			)+0
+		formatString: 0
+		displayFolder: _Treinamento
+		lineageTag: c94d4ff0-5b06-4d6a-9bca-7713c0adc20d
+
+		changedProperty = IsHidden
+
+	measure OK =
+			
+			COALESCE(COUNTAX(
+			    FILTER(
+			    Treinamento,
+			    'Treinamento'[Situação] = "OK"),
+			    Treinamento[Colaborador]
+			),0)
+		formatString: 0
+		displayFolder: _Treinamento
+		lineageTag: b282c2ad-18df-41c5-9fba-d59bfb4515aa
+
+		changedProperty = IsHidden
+
+	measure %Treinamento =
+			COALESCE(VAR vTotal =
+			    [Vencidos]
+			RETURN
+			    DIVIDE([OK], vTotal),1)
+		formatString: 0%;-0%;0%
+		displayFolder: _Treinamento
+		lineageTag: 2abcb3dc-d294-4efe-9eda-162502cc6c81
+
+		changedProperty = IsHidden
+
+	measure InspecaoAtividade = COUNTROWS('InspeçãodeAtividades')
+		formatString: 0
+		displayFolder: _HS
+		lineageTag: 5f4a89cc-3872-44c5-803e-bbaf3f56a7d9
+
+		changedProperty = IsHidden
+
+	measure %ATIVIDADE = ```
+			
+			VAR vReal = [InspecaoAtividade]
+			VAR vPrevisto =  
+			COUNTX(
+			     FILTER(Dcalendario, 
+			            Dcalendario[DiaUtil] = 1
+			        ),
+			       Dcalendario[Date]
+			)*COUNTROWS(dResponsavel)
+			
+			RETURN vReal/vPrevisto
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: _HS
+		lineageTag: 2109887a-2c4c-4895-9735-abcaf6a2093e
+
+		changedProperty = IsHidden
+
+	measure 'Meta de Hora Extra' = 0
+		formatString: 0
+		displayFolder: _CCFV
+		lineageTag: 3b60b74d-00ac-4622-a735-52ec95fee878
+
+		changedProperty = IsHidden
+
+	measure HSMetaDiária =
+			
+			SUMX(
+			    FILTER(
+			        VALUES(DResponsavel[Nome]),
+			        CALCULATE(
+			            COUNTROWS(DResponsavel),
+			            dResponsavel[Função] = "Coordenador"
+			        ) > 0
+			    ),
+			    VAR DatasValidas =
+			        COUNTROWS(
+			            EXCEPT(
+			                VALUES(Dcalendario[Date]),
+			                CALCULATETABLE(
+			                    VALUES(JustificativaGerenciamento[Data]),
+			                    KEEPFILTERS(dResponsavel)
+			                )
+			            )
+			        )
+			    RETURN
+			        DatasValidas * SUM(dIndicador[Diário])
+			)
+		formatString: #,0
+		displayFolder: _IndicadorDiario
+		lineageTag: ab299fe0-e018-4fc5-85ca-825b822ee521
+
+		changedProperty = IsHidden
+
+	measure HSRealizado = ```
+			
+			SWITCH(
+			    TRUE(),
+			    SELECTEDVALUE(dIndicador[Indicador]) = "AST", [InspecaoAST],
+			    SELECTEDVALUE(dIndicador[Indicador]) = "DDS", [TotalDDS],  
+			    SELECTEDVALUE(dIndicador[Indicador]) = "ATP", [ATP],
+			    SELECTEDVALUE(dIndicador[Indicador]) = "RISCO CRÍTICO", [InspecaoRiscosCriticos], 
+			    SELECTEDVALUE(dIndicador[Indicador]) = "TEMPOS E MOV.", [TemposeMovimentos],
+			    SELECTEDVALUE(dIndicador[Indicador]) = "NOTIFCAÇÃO", [InspecaoNOTIFICACAO],
+			    SELECTEDVALUE(dIndicador[Indicador]) = "PARE", [InspecaoPARE],
+			    SELECTEDVALUE(dIndicador[Indicador]) = "CCFV", [ccfv],
+			    SELECTEDVALUE(dIndicador[Indicador]) = "Inova / Atitude", [InoEmpresaX], [InspecaoAST] + [InspecaoAtividade] + [ATP] + [InspecaoRiscosCriticos] + [TotalDDS] + [TemposeMovimentos]   
+			)
+			```
+		formatString: 0
+		displayFolder: _HS
+		lineageTag: 06d30ba9-1123-4a7d-9920-f00b049d2eba
+
+		changedProperty = IsHidden
+
+	measure CorHSDiário = IF([HSRealizado]>=[HSMetaDiária], "#1E9137", "#C22525")
+		displayFolder: _IndicadorDiario
+		lineageTag: c35b2cfb-29b9-4b97-8346-4c7d72224f63
+
+		changedProperty = IsHidden
+
+	measure %HSDiário2 =
+			
+			VAR vTotal = [HSRealizado]
+			VAR vMeta = [HSMetaDiária]
+			RETURN vTotal
+		displayFolder: _IndicadorDiario
+		lineageTag: 4eb972bf-6727-4c32-a952-64562308c29d
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure HSMetaSemanal =
+			
+			VAR vMetaSemanalBase = SUM(dIndicador[Semanal])
+			
+			VAR vPropCoord =
+			    SUMX(
+			        FILTER(VALUES(DResponsavel[Nome]),
+			            CALCULATE(COUNTROWS(DResponsavel), DResponsavel[Função] = "Coordenador") > 0
+			        ),
+			        SUMX(
+			            VALUES(Dcalendario[Semana do Mês]),
+			            VAR TotalDiasSemana =
+			                CALCULATE(COUNTROWS(VALUES(Dcalendario[Date])))
+			            VAR DiasJustificados =
+			                CALCULATE(
+			                    COUNTROWS(JustificativaGerenciamento),
+			                    KEEPFILTERS(DResponsavel)
+			                )
+			            RETURN
+			                DIVIDE(
+			                    TotalDiasSemana - IF(ISBLANK(DiasJustificados), 0, DiasJustificados),
+			                    TotalDiasSemana
+			                )
+			        )
+			    )
+			
+			VAR vPropTodos =
+			    SUMX(
+			        VALUES(DResponsavel[Nome]),
+			        SUMX(
+			            VALUES(Dcalendario[Semana do Mês]),
+			            VAR TotalDiasSemana =
+			                CALCULATE(COUNTROWS(VALUES(Dcalendario[Date])))
+			            VAR DiasJustificados =
+			                CALCULATE(
+			                    COUNTROWS(JustificativaGerenciamento),
+			                    KEEPFILTERS(DResponsavel)
+			                )
+			            RETURN
+			                DIVIDE(
+			                    TotalDiasSemana - IF(ISBLANK(DiasJustificados), 0, DiasJustificados),
+			                    TotalDiasSemana
+			                )
+			        )
+			    )
+			
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        SELECTEDVALUE(dIndicador[Indicador]) = "TEMPOS E MOV.", vMetaSemanalBase * vPropTodos,
+			                SELECTEDVALUE(dIndicador[Indicador]) = "NOTIFCAÇÃO", COUNTROWS(dResponsavel),
+			        SELECTEDVALUE(dIndicador[Indicador]) = "PARE", COUNTROWS(dResponsavel),
+			        vMetaSemanalBase * vPropCoord
+			    )
+		formatString: 0
+		displayFolder: _IndicadorSemanal
+		lineageTag: 512ad5f9-a80f-4b4d-b59a-9637aa3e85cb
+
+		changedProperty = IsHidden
+
+	measure %HSSemanal =
+			
+			VAR vTotal = [HSRealizado]
+			VAR vMeta = [HSMetaSemanal]
+			RETURN DIVIDE(vTotal,vMeta,0)
+		formatString: 0%;-0%;0%
+		displayFolder: _IndicadorSemanal
+		lineageTag: e5a48295-83da-4dbf-92e2-044f41092812
+
+		changedProperty = IsHidden
+
+	measure CorHSSemanal = IF([HSRealizado]>=[HSMetaSemanal], "#1E9137", "#C22525")
+		displayFolder: _IndicadorSemanal
+		lineageTag: dbe8d505-4913-48eb-b6b5-f7ea1f812657
+
+		changedProperty = IsHidden
+
+	measure HSMetaMensal =
+			
+			VAR vMetaMensalBase = SUM(dIndicador[Mensal])
+			
+			-- Bloco reutilizável: soma de (dias válidos / dias do mês) por pessoa filtrada
+			-- = equivale a "meses proporcionais trabalhados" por pessoa
+			
+			VAR vPropCoord =
+			    SUMX(
+			        FILTER(VALUES(DResponsavel[Nome]),
+			            CALCULATE(COUNTROWS(DResponsavel)) > 0
+			        ),
+			        SUMX(
+			            VALUES(Dcalendario[Nome do Mês]),
+			            VAR TotalDiasMes =
+			                CALCULATE(COUNTROWS(VALUES(Dcalendario[Date])), FILTER(Dcalendario, Dcalendario[DiaUtil] = 1))
+			            VAR DiasJustificados =
+			                CALCULATE(
+			                    COUNTROWS(JustificativaGerenciamento),
+			                    KEEPFILTERS(DResponsavel)
+			                )
+			            RETURN
+			                DIVIDE(
+			                    TotalDiasMes - IF(ISBLANK(DiasJustificados), 0, DiasJustificados),
+			                    TotalDiasMes
+			                )
+			        )
+			    )
+			
+			VAR vPropTempMov =
+			    SUMX(
+			        FILTER(VALUES(DResponsavel[Nome]),
+			            CALCULATE(COUNTROWS(DResponsavel), DResponsavel[Visão Semanal] = "SIM") > 0
+			        ),
+			        SUMX(
+			            VALUES(Dcalendario[Nome do Mês]),
+			            VAR TotalDiasMes =
+			                CALCULATE(COUNTROWS(VALUES(Dcalendario[Date])), FILTER(Dcalendario, Dcalendario[DiaUtil] = 1))
+			            VAR DiasJustificados =
+			                CALCULATE(
+			                    COUNTROWS(JustificativaGerenciamento),
+			                    KEEPFILTERS(DResponsavel)
+			                )
+			            RETURN
+			                DIVIDE(
+			                    TotalDiasMes - IF(ISBLANK(DiasJustificados), 0, DiasJustificados),
+			                    TotalDiasMes
+			                )
+			        )
+			    )
+			
+			VAR vPropInova =
+			    SUMX(
+			        FILTER(VALUES(DResponsavel[Nome]),
+			            CALCULATE(COUNTROWS(DResponsavel),  dResponsavel[Função] = "Coordenador") > 0
+			        ),
+			        SUMX(
+			            VALUES(Dcalendario[Nome do Mês]),
+			            VAR TotalDiasMes =
+			                CALCULATE(COUNTROWS(VALUES(Dcalendario[Date])), FILTER(Dcalendario, Dcalendario[DiaUtil] = 1))
+			            VAR DiasJustificados =
+			                CALCULATE(
+			                    COUNTROWS(JustificativaGerenciamento),
+			                    KEEPFILTERS(DResponsavel)
+			                )
+			            RETURN
+			                DIVIDE(
+			                    TotalDiasMes - IF(ISBLANK(DiasJustificados), 0, DiasJustificados),
+			                    TotalDiasMes
+			                )
+			        )
+			    )
+			
+			VAR vPropGeral =
+			    COUNTROWS(
+			        FILTER(VALUES(DResponsavel[Nome]),
+			            CALCULATE(COUNTROWS(DResponsavel),  dResponsavel[Função] = "Coordenador") > 0
+			        ))
+			
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        SELECTEDVALUE(dIndicador[Indicador]) = "TEMPOS E MOV.",  [HSMetaSemanal],
+			        SELECTEDVALUE(dIndicador[Indicador]) = "Inova / Atitude", vMetaMensalBase * vPropInova,
+			                SELECTEDVALUE(dIndicador[Indicador]) = "NOTIFCAÇÃO", COUNTROWS(dResponsavel),
+			        SELECTEDVALUE(dIndicador[Indicador]) = "PARE", COUNTROWS(dResponsavel),
+			        SELECTEDVALUE(dIndicador[Indicador]) = "DDS", vMetaMensalBase * vPropInova,
+			        SELECTEDVALUE(dIndicador[Indicador]) = "CCFV", vMetaMensalBase * vPropInova,
+			        SELECTEDVALUE(dIndicador[Indicador]) = "ATP", vMetaMensalBase * vPropInova,
+			        SELECTEDVALUE(dIndicador[Indicador]) = "AST", vMetaMensalBase * vPropInova,
+			        SELECTEDVALUE(dIndicador[Indicador]) = "RISCO CRÍTICO", vMetaMensalBase * vPropInova,
+			       [HSMetaDiária]
+			    )
+		formatString: 0
+		displayFolder: _IndicadorMensal
+		lineageTag: b426df26-92d3-4ada-af4f-5b2b44fe1b2d
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure %HSMês =
+			
+			VAR vTotal = [HSRealizado]
+			VAR vMeta = [HSMetaMensal]
+			RETURN vTotal/vMeta
+		formatString: 0%;-0%;0%
+		displayFolder: _IndicadorMensal
+		lineageTag: cdd1f8c5-2e69-4f90-a31a-487974709f05
+
+		changedProperty = IsHidden
+
+	measure CorHSMensal = IF([HSRealizado]>=[HSMetaMensal], "#1E9137", "#C22525")
+		displayFolder: _IndicadorMensal
+		lineageTag: 5fbdcbfa-e443-4d3e-ba86-6152c4b24f99
+
+		changedProperty = IsHidden
+
+	measure check = SELECTEDVALUE(dIndicador[Indicador]) = "TEMPOS E MOV." && SELECTEDVALUE(dResponsavel[Área]) = "Refinaria"
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cf33350a-2ff7-4da4-8ce7-527ebae1db0b
+
+		changedProperty = IsHidden
+
+	measure DiasTrabalhados = ```
+			
+			SUMX(
+			   VALUES(DResponsavel[Nome]),
+			   VAR DiasPeriodo =
+			       CALCULATE(
+			           COUNTROWS(Dcalendario)
+			       )
+			   VAR DiasJustificados =
+			       CALCULATE(
+			           COUNTROWS(JustificativaGerenciamento),
+			           TREATAS(
+			               VALUES(Dcalendario[Date]),
+			               JustificativaGerenciamento[Data]
+			           )
+			       )
+			   RETURN
+			      DiasPeriodo
+			)
+			
+			```
+		formatString: 0
+		lineageTag: ee628ba9-06ef-4511-abf7-1be168e42e82
+
+	measure IconMensal = ```
+			
+			SWITCH(
+			    TRUE(),
+			    [HSRealizado]>=[Meta Dinâmica], "OK", 
+			        COUNTROWS(JustificativaGerenciamento) > 0, "JUSTIFICADO", 
+			    COUNTROWS(JustificativaGerenciamento) = 0 && SELECTEDVALUE(dResponsavel[Função]) = "Planejador", "DESCONSIDERAR",
+			    "PENDENTE"
+			)
+			```
+		displayFolder: _IndicadorMensal
+		lineageTag: df79712b-683e-48ab-9136-914f91519b2c
+		dataCategory: Uncategorized
+
+	measure InspecaoNOTIFICACAO =
+			
+			CALCULATE(
+			    COUNTROWS('notificacao/pare'),
+			    FILTER(
+			        'notificacao/pare',
+			        'notificacao/pare'[Ferramenta] = "Notificação de Perigo"
+			    )
+			)+0
+		formatString: 0
+		displayFolder: _Notificacao
+		lineageTag: 8eb920c0-b6bd-484d-a0c5-68731c25679f
+
+	measure MetaNotificao/Pare = DISTINCTCOUNT(Dcalendario[Nome do Mês])*COUNTROWS(dResponsavel)
+		formatString: 0
+		displayFolder: _Notificacao
+		lineageTag: 6024390a-a90a-49c2-bd5e-2b459c52a984
+
+	measure %AderenciaNOTIFICAO_Total =
+			
+			AVERAGEX(
+			    VALUES(dResponsavel[Nome]),
+			    [%AderenciaNOTIFICAO]
+			)
+		formatString: 0%;-0%;0%
+		displayFolder: _Notificacao
+		lineageTag: 5b03d0c3-a7e4-4d9c-88ca-87b902a6caf2
+
+	measure %AderenciaNOTIFICAO =
+			
+			VAR vAderencia =
+			AVERAGEX( dResponsavel,DIVIDE([InspecaoNOTIFICACAO], [MetaNotificao/Pare]))
+			
+			RETURN vAderencia
+		formatString: 0%;-0%;0%
+		displayFolder: _Notificacao
+		lineageTag: 7b214313-9912-47b2-8725-f94de234f438
+
+	measure InspecaoPARE =
+			
+			CALCULATE(
+			    COUNTROWS('notificacao/pare'),
+			    FILTER(
+			        'notificacao/pare',
+			        'notificacao/pare'[Ferramenta] = "Pare"
+			    )
+			)+0
+		formatString: 0
+		displayFolder: _Pare
+		lineageTag: b9110c96-3d11-4dcd-ac04-5b1081d2fe83
+
+	measure 'A Vencer 90 dias' =
+			
+			COUNTAX(
+			    FILTER(
+			    Treinamento,
+			    'Treinamento'[Situação] = "A Vencer 90 dias"),
+			    Treinamento[Colaborador]
+			)+0
+		formatString: 0
+		displayFolder: _Treinamento
+		lineageTag: 45710011-643e-4f3c-9a8b-b0a207fc5ecc
+
+	measure %AderenciaPARE =
+			
+			VAR vAderencia =
+			AVERAGEX( dResponsavel,DIVIDE([InspecaoPARE], [MetaNotificao/Pare]))
+			
+			RETURN if(vAderencia>1, 1, vAderencia)
+		formatString: 0%;-0%;0%
+		displayFolder: _Pare
+		lineageTag: d5e0d57b-beb2-4af5-a186-c4995f450360
+
+	measure VariaçãoMensal = [HSRealizado] - [HSMetaMensal]
+		formatString: 0
+		displayFolder: _IndicadorMensal
+		lineageTag: 649bf908-f9ae-4903-b155-ce345c489f06
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure VariaçãoDiario = [HSMetaDiária] - [HSRealizado]
+		formatString: 0
+		displayFolder: _IndicadorDiario
+		lineageTag: eb5effd7-c8ff-4934-9a5e-276fd366238d
+
+	measure VariaçãoSemanal = [HSMetaSemanal] - [HSRealizado]
+		formatString: 0
+		displayFolder: _IndicadorSemanal
+		lineageTag: bf961ca2-a7a6-44aa-be81-30e80f6e3845
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure ccfv = COUNTROWS(CCFV)
+		formatString: 0
+		displayFolder: _CCFV
+		lineageTag: 6c3a3cf5-79c0-415b-9a7b-d0700a3d9d2b
+
+	measure IconSemanal = ```
+			
+			SWITCH(
+			    TRUE(),
+			    COUNTROWS(JustificativaGerenciamento) > 0, "JUSTIFICADO", 
+			    [HSRealizado] >=[HSMetaSemanal], "OK", 
+			    COUNTROWS(JustificativaGerenciamento) = 0 && SELECTEDVALUE(dResponsavel[Função]) = "Planejador", "DESCONSIDERAR",
+			    "PENDENTE"
+			)
+			```
+		displayFolder: _IndicadorSemanal
+		lineageTag: 71433551-6882-4828-aaef-f0d67c53468e
+
+	measure IconDia = ```
+			
+			SWITCH(
+			    TRUE(),
+			    COUNTROWS(JustificativaGerenciamento) > 0, "JUSTIFICADO", 
+			    [HSRealizado] >=[HSMetaDiária], "OK", 
+			    COUNTROWS(JustificativaGerenciamento) = 0 && SELECTEDVALUE(dResponsavel[Função]) = "Planejador", "DESCONSIDERAR",
+			    "PENDENTE"
+			)
+			```
+		displayFolder: _IndicadorDiario
+		lineageTag: 81f3f0cd-adac-4757-88b7-3a11dde30ec7
+
+	measure HSMensal =
+			
+			SUMX(
+			    VALUES(DResponsavel[Nome]),
+			    [HSProporcao] * SUM(dIndicador[Mensal])
+			)
+		formatString: 0
+		displayFolder: _IndicadorMensal
+		lineageTag: 13c06f24-f0c7-4709-8563-a8b00d940ef2
+
+	measure HSProporcao =
+			
+			VAR TotalDiasPeriodo =
+			    CALCULATE(
+			        DISTINCTCOUNT(DCalendario[Date])
+			    )
+			
+			VAR DiasJustificados =
+			    CALCULATE(
+			        DISTINCTCOUNT(
+			            JustificativaGerenciamento[Data]
+			        )
+			    )
+			
+			RETURN
+			    DIVIDE(
+			        TotalDiasPeriodo - COALESCE(DiasJustificados, 0),
+			        TotalDiasPeriodo
+			    )
+		displayFolder: _IndicadorMensal
+		lineageTag: e963273d-e406-451d-aa58-44a7e0eb496d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '%Aderencia Indicador' =
+			
+			MIN(
+			    DIVIDE(
+			        [HSRealizado],
+			        [HSMetaMensal]
+			    ),
+			    1
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: _IndicadorMensal
+		lineageTag: 31e24c38-3b6f-4b92-adec-b01a3981cd46
+
+	measure '%Aderencia Ponderada' =
+			
+			VAR vIndicadores =
+			    ADDCOLUMNS(
+			        VALUES(dIndicador[Indicador]),
+			        "Peso", CALCULATE(MAX(dIndicador[Peso])),
+			        "Aderencia",
+			            MIN(
+			                DIVIDE(
+			                    CALCULATE([HSRealizado]),
+			                    CALCULATE([HSMetaMensal])
+			                ),
+			                1
+			            )
+			    )
+			RETURN
+			DIVIDE(
+			    SUMX(
+			        vIndicadores,
+			        [Peso] * [Aderencia]
+			    ),
+			    SUMX(
+			        vIndicadores,
+			        [Peso]
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: _IndicadorMensal
+		lineageTag: 9b838bcd-2ae2-424e-8918-8bdd792b3d89
+
+	measure HSRealizado2 =
+			
+			[InspecaoAST] + [InspecaoAtividade] + [ATP] + [InspecaoRiscosCriticos] + [TotalDDS] + [TemposeMovimentos] + [InspecaoNOTIFICACAO] + [InspecaoPARE] + [ccfv] + [InoEmpresaX]
+		formatString: 0
+		displayFolder: _HS
+		lineageTag: 163b8a1a-9f9f-4a05-b28a-8e2bbdd5d816
+
+	measure 'Meta Dinâmica' = ```
+			
+			VAR vSemanasSelecionadas =
+			    COUNTROWS(
+			        VALUES(Dcalendario[Semana do Mês])
+			    )
+			
+			VAR vTotalSemanasMes =
+			    CALCULATE(
+			        DISTINCTCOUNT(Dcalendario[Semana do Mês]),
+			        REMOVEFILTERS(Dcalendario[Semana do Mês])
+			    )
+			
+			RETURN
+			    IF(
+			        vSemanasSelecionadas < vTotalSemanasMes,
+			        [HSMetaSemanal],
+			        [HSMetaMensal]
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: 56b94da6-6f2c-4b18-a8ec-c4ce302f98a5
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Variação Dinâmica' = ```
+			
+			VAR vSemanasSelecionadas =
+			    COUNTROWS(
+			        VALUES(Dcalendario[Semana do Mês])
+			    )
+			
+			VAR vTotalSemanasMes =
+			    CALCULATE(
+			        DISTINCTCOUNT(Dcalendario[Semana do Mês]),
+			        REMOVEFILTERS(Dcalendario[Semana do Mês])
+			    )
+			
+			RETURN
+			    IF(
+			        vSemanasSelecionadas < vTotalSemanasMes,
+			        [VariaçãoSemanal],
+			        [VariaçãoMensal]
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: c69196e5-02f6-4318-8459-6cf9af026437
+
+	measure '%Aderencia Indicador 2' = ```
+			
+			[HSRealizado2] / [Meta Dinâmica]
+			
+			```
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: e2a3af79-01c0-4b82-925d-584cbbf19097
+
+	partition _Medidas = m
+		mode: import
+		queryGroup: _Auxiliar
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

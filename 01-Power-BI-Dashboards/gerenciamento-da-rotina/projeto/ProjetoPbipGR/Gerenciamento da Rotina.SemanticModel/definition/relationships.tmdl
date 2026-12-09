@@ -1,0 +1,105 @@
+relationship ae439588-6ea8-4005-a2a9-d219dcf639e1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: LastUpdate.'Data de Atualização'
+	toColumn: LocalDateTable_5daafdac-651f-426f-9d46-0a99ede8cf8f.Date
+
+relationship aec6f383-f554-0fc8-d5b6-520151a6c9bf
+	fromColumn: DDS.'DATA DO DDS'
+	toColumn: Dcalendario.Date
+
+relationship AutoDetected_2a6c4e36-7bde-42c8-bb31-aa96cacafac7
+	fromColumn: TMProdutividade.email
+	toColumn: dResponsavel.Email
+
+relationship 1156c0cd-b018-c18e-0b06-ef8a299159cf
+	fromColumn: DDS.email
+	toColumn: dResponsavel.Email
+
+relationship 10c639c5-11fd-9329-d111-c988c7e22928
+	fromColumn: InspeçãodeAtividades.email
+	toColumn: dResponsavel.Email
+
+relationship 511e5ef5-8c60-d49d-6d33-abefddb18276
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Feriados.Data
+	toColumn: Dcalendario.Date
+
+relationship d37b2e1d-0471-4278-8b92-e01d81a33062
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Ferias.Início
+	toColumn: LocalDateTable_fc45c364-6169-416e-8117-6a7f82d2aa8f.Date
+
+relationship 71889efd-130a-49ba-8976-a97cadab73f0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Ferias.Fim
+	toColumn: LocalDateTable_f1391616-d697-4c01-9b80-3dce306c82de.Date
+
+relationship 3deeaa41-eabc-a8b7-296d-4254aa4e0fd8
+	fromColumn: TMProdutividade.Data
+	toColumn: Dcalendario.Date
+
+relationship 4eff0f60-aa01-40a6-b96a-a0931dc6bbe8
+	fromColumn: InovEmpresaX/Atitude.Remetente
+	toColumn: dResponsavel.Email
+
+relationship 260e980a-4bf6-6716-f263-b75afb7b4b15
+	fromColumn: InovEmpresaX/Atitude.'Data Envio'
+	toColumn: Dcalendario.Date
+
+relationship f92b4910-0d2a-b947-0b7a-a6fc0fe92e4a
+	fromColumn: InspeçãodeAtividades.Created
+	toColumn: Dcalendario.Date
+
+relationship 9d5bbb51-69a8-40e6-9e8c-4cc8524eeb70
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ATP.Created
+	toColumn: LocalDateTable_24c969cd-abe8-42d6-8858-fe737d786925.Date
+
+relationship 8915d5e4-e812-5b58-7879-c6bb31efd71d
+	fromColumn: ATP.Modified
+	toColumn: Dcalendario.Date
+
+relationship AutoDetected_09405021-4dbf-40fc-8109-758f83a4db7b
+	fromColumn: JustificativaGerenciamento.Email
+	toColumn: dResponsavel.Email
+
+relationship 092dfde0-3480-e7de-fad0-479d28d386e8
+	fromColumn: JustificativaGerenciamento.Data
+	toColumn: Dcalendario.Date
+
+relationship 64b469f5-ff5e-462f-a1bd-5da94a808533
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Treinamento.Realização
+	toColumn: LocalDateTable_aabbc99f-04fa-4696-ae13-122b6cd4b781.Date
+
+relationship 14cf9054-1c3d-4590-93d4-0ca00753c950
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dcalendario.Date
+	toColumn: LocalDateTable_030aaa6f-e310-4be2-835d-9f32a316d07f.Date
+
+relationship 6ea38575-b918-4741-b2b6-3dba09c6fa49
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dcalendario.Feriado
+	toColumn: LocalDateTable_d610c176-aaba-45dc-ba51-8a0d7e667d02.Date
+
+relationship a2758bba-7a68-8866-dc0b-aae77eb82fdb
+	fromColumn: notificacao/pare.Data
+	toColumn: Dcalendario.Date
+
+relationship 2330da5c-ab68-48c4-ce23-51e2f6160ef7
+	fromColumn: notificacao/pare.ID
+	toColumn: dResponsavel.ID
+
+relationship c29155db-7c40-db00-22a0-335f7428480c
+	fromColumn: Treinamento.'Dia, Mês e Ano'
+	toColumn: Dcalendario.Date
+
+relationship AutoDetected_b1a47b7b-2d90-41de-a745-222005fe1a19
+	fromColumn: CCFV.Email
+	toColumn: dResponsavel.Email
+
+relationship 01ad024c-41da-6e46-5c8c-f591a7de03d0
+	fromColumn: CCFV.DateOccurred
+	toColumn: Dcalendario.Date
+

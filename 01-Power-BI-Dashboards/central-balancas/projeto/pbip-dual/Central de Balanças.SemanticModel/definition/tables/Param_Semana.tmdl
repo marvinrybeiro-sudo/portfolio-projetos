@@ -1,0 +1,66 @@
+/// Semanas ISO da Programação semanal (tabela desconectada, sem relação com a planilha nem com Atividade_Ocorrencia): da semana de hoje (ou antes, desde a semana da atrasada mais antiga: atrasável com data anterior a hoje) até a última semana gerada em Atividade_Ocorrencia. O segmentador Semana ISO usa Semana; sem escolha única, [Início da Semana Ativa] = semana da data de referência. A faixa é calculada na atualização (hoje).
+table Param_Semana
+	lineageTag: 5f482df3-d848-44e8-8098-631498fd33fb
+
+	/// Segunda-feira da semana ISO (chave da semana; [Início da Semana Ativa]).
+	column InicioSemana
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: a11e1293-d81a-4f37-bfe2-28c9bbe8d74e
+		summarizeBy: none
+		sourceColumn: [InicioSemana]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Semana ISO em texto (ex.: 2026-S48), igual a Atividade_Ocorrencia[SemanaISO]. Ordenada por Ordem.
+	column SemanaISO
+		dataType: string
+		lineageTag: cb0e30bb-3470-420c-a7ba-7f072ab1af0b
+		summarizeBy: none
+		sourceColumn: [SemanaISO]
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Posição da semana na lista (1 = mais antiga). Chave para o Deneb filtrar e para as setas (Ordem - 1 e Ordem + 1).
+	column Ordem
+		dataType: int64
+		formatString: 0
+		lineageTag: 363683a5-5bce-4189-ac7b-b5fbaa15b8fd
+		summarizeBy: none
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Rótulo do segmentador: semana e datas de segunda a sábado (ex.: 2026-S51 · 14/12 a 19/12). Ordenado por Ordem.
+	column Semana
+		dataType: string
+		lineageTag: ad352ecf-e7e5-43e1-8c46-d56df2b34d26
+		summarizeBy: none
+		sourceColumn: [Semana]
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Param_Semana = calculated
+		mode: import
+		source =
+				VAR Hoje = TODAY()
+				VAR SemanaHoje = Hoje - WEEKDAY(Hoje, 2) + 1
+				VAR PrimeiraAtrasavel =
+				    MINX(FILTER(Atividade_Ocorrencia, Atividade_Ocorrencia[Atrasavel] = 1 && Atividade_Ocorrencia[Data] < Hoje), Atividade_Ocorrencia[InicioSemana])
+				VAR Inicio = IF(ISBLANK(PrimeiraAtrasavel), SemanaHoje, MIN(PrimeiraAtrasavel, SemanaHoje))
+				VAR Fim = MAX(MAX(Atividade_Ocorrencia[InicioSemana]), SemanaHoje)
+				VAR Quantidade = INT((Fim - Inicio) / 7)
+				RETURN
+				    SELECTCOLUMNS(
+				        GENERATESERIES(0, Quantidade, 1),
+				        "InicioSemana", Inicio + [Value] * 7,
+				        "SemanaISO", YEAR(Inicio + [Value] * 7 + 3) & "-S" & FORMAT(WEEKNUM(Inicio + [Value] * 7, 21), "00"),
+				        "Ordem", [Value] + 1,
+				        "Semana", YEAR(Inicio + [Value] * 7 + 3) & "-S" & FORMAT(WEEKNUM(Inicio + [Value] * 7, 21), "00")
+				            & " · " & FORMAT(Inicio + [Value] * 7, "dd\/mm") & " a " & FORMAT(Inicio + [Value] * 7 + 5, "dd\/mm")
+				    )
+

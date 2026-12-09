@@ -1,0 +1,74 @@
+/// Troca de tubos (grão: 1 linha = 1 tag num fechamento de um contrato; chave Periodo_Fech + ID_Contrato + Tag, vale a última linha). Fonte: Hist_TT + Fech_TT.
+table Fato_TT
+	lineageTag: 2743f2be-b625-4411-940b-b08b1fd0628e
+
+	/// Fechamento AAAA-MM.
+	column Periodo_Fech
+		dataType: string
+		isHidden
+		lineageTag: 2fcc3b17-a024-44f7-a2d3-c0850f041977
+		summarizeBy: none
+		sourceColumn: Periodo_Fech
+
+		annotation SummarizationSetBy = User
+
+	/// Contrato (TT-MON).
+	column ID_Contrato
+		dataType: string
+		isHidden
+		lineageTag: 212ce934-c242-4725-8f79-303f1d5d68cc
+		summarizeBy: none
+		sourceColumn: ID_Contrato
+
+		annotation SummarizationSetBy = User
+
+	/// Tag (chave para Dim_Tag; a área vem do cadastro).
+	column Tag_Chave
+		dataType: string
+		isHidden
+		lineageTag: 88f0d79f-a944-4682-9f0f-c91f7bca26a1
+		summarizeBy: none
+		sourceColumn: Tag_Chave
+
+		annotation SummarizationSetBy = User
+
+	/// Tubos trocados (und). Use [Tubos Trocados].
+	column Tubos_Trocados
+		dataType: double
+		isHidden
+		formatString: #,##0
+		lineageTag: 49b85022-2fc0-47bd-8820-8ec54bcc534b
+		summarizeBy: none
+		sourceColumn: Tubos_Trocados
+
+		annotation SummarizationSetBy = User
+
+	/// Justificativa em texto livre.
+	column Justificativa
+		dataType: string
+		lineageTag: 5480e34f-31da-4e8d-b67d-d27583b84862
+		summarizeBy: none
+		sourceColumn: Justificativa
+
+		annotation SummarizationSetBy = User
+
+	partition Fato_TT = m
+		mode: import
+		source =
+				let
+				    Lancamentos = fnLancamentos(
+				        "Hist_TT", "Fech_TT", {"ID_Contrato", "Tag"},
+				        {"Fechamento", "Tag", "ID_Contrato", "Tubos trocados (und)", "Origem"},
+				        {"Justificativa"}
+				    ),
+				    Tipadas = Table.TransformColumns(Lancamentos, {
+				        {"Tubos trocados (und)", fnNumero, type nullable number},
+				        {"Justificativa", fnTexto, type nullable text}
+				    }),
+				    Renomeadas = Table.RenameColumns(Tipadas, {{"Tag", "Tag_Chave"}, {"Tubos trocados (und)", "Tubos_Trocados"}}),
+				    Saida = Table.SelectColumns(Renomeadas, {"Periodo_Fech", "ID_Contrato", "Tag_Chave", "Tubos_Trocados", "Justificativa"})
+				in
+				    Saida
+
+	annotation PBI_ResultType = Table
+

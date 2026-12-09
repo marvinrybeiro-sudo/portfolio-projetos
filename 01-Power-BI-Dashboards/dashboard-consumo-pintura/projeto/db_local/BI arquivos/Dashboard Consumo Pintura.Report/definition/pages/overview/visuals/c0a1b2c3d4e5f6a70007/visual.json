@@ -1,0 +1,186 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "c0a1b2c3d4e5f6a70007",
+  "position": {
+    "x": 24.709372471646962,
+    "y": 101.7444748832522,
+    "z": 8,
+    "height": 36.337312458304353,
+    "width": 1550.8764957204298,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "f_os_fechamento"
+                    }
+                  },
+                  "Property": "Frase Resumo"
+                }
+              },
+              "queryRef": "f_os_fechamento.Frase Resumo",
+              "nativeQueryRef": "Frase",
+              "displayName": "Frase"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega/v5.json\",\n  \"description\": \"Frase-resumo do topo (16 px): prefixo em negrito azul (até os dois-pontos) e resto em texto normal. Campo: Frase ([Frase Resumo]). O nome de área já vem do modelo em Title Case (d_area[AreaRotulo] / p_area[AreaRotulo]; sem conversão de caixa na spec desde 03/11/2026); a largura do prefixo em negrito vem da tabela de larguras Arial Bold (dataset larg). Sem interação. Altura do visual: 26.\",\n  \"width\": {\n    \"signal\": \"pbiContainerWidth\"\n  },\n  \"height\": {\n    \"signal\": \"pbiContainerHeight\"\n  },\n  \"autosize\": {\n    \"type\": \"none\"\n  },\n  \"padding\": 0,\n  \"signals\": [\n    {\n      \"name\": \"duracaoEntrada\",\n      \"value\": 600\n    },\n    {\n      \"name\": \"t0\",\n      \"init\": \"now()\"\n    },\n    {\n      \"name\": \"t\",\n      \"init\": \"now()\",\n      \"on\": [\n        {\n          \"events\": {\n            \"type\": \"timer\",\n            \"throttle\": 40\n          },\n          \"update\": \"t - t0 < duracaoEntrada + 600 ? now() : t\"\n        }\n      ]\n    },\n    {\n      \"name\": \"entrada\",\n      \"update\": \"duracaoEntrada > 0 ? t - t0 : 1e9\"\n    },\n    {\n      \"name\": \"xResto\",\n      \"update\": \"length(data(''larguraPre'')) ? data(''larguraPre'')[0].soma * 16 / 1000 : 0\"\n    },\n    {\n      \"name\": \"opac\",\n      \"update\": \"(1 - pow(1 - clamp((entrada - 200) / 350, 0, 1), 3))\"\n    }\n  ],\n  \"data\": [\n    {\n      \"name\": \"dataset\"\n    },\n    {\n      \"name\": \"larg\",\n      \"values\": [\n        {\n          \"ch\": \" \",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"!\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \"\\\"\",\n          \"w\": 474\n        },\n        {\n          \"ch\": \"#\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"$\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"%\",\n          \"w\": 889\n        },\n        {\n          \"ch\": \"&\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"''\",\n          \"w\": 238\n        },\n        {\n          \"ch\": \"(\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \")\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \"*\",\n          \"w\": 389\n        },\n        {\n          \"ch\": \"+\",\n          \"w\": 584\n        },\n        {\n          \"ch\": \",\",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"-\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \".\",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"/\",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"0\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"1\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"2\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"3\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"4\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"5\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"6\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"7\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"8\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"9\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \":\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \";\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \"<\",\n          \"w\": 584\n        },\n        {\n          \"ch\": \"=\",\n          \"w\": 584\n        },\n        {\n          \"ch\": \">\",\n          \"w\": 584\n        },\n        {\n          \"ch\": \"?\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"@\",\n          \"w\": 975\n        },\n        {\n          \"ch\": \"A\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"B\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"C\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"D\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"E\",\n          \"w\": 667\n        },\n        {\n          \"ch\": \"F\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"G\",\n          \"w\": 778\n        },\n        {\n          \"ch\": \"H\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"I\",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"J\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"K\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"L\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"M\",\n          \"w\": 833\n        },\n        {\n          \"ch\": \"N\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"O\",\n          \"w\": 778\n        },\n        {\n          \"ch\": \"P\",\n          \"w\": 667\n        },\n        {\n          \"ch\": \"Q\",\n          \"w\": 778\n        },\n        {\n          \"ch\": \"R\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"S\",\n          \"w\": 667\n        },\n        {\n          \"ch\": \"T\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"U\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"V\",\n          \"w\": 667\n        },\n        {\n          \"ch\": \"W\",\n          \"w\": 944\n        },\n        {\n          \"ch\": \"X\",\n          \"w\": 667\n        },\n        {\n          \"ch\": \"Y\",\n          \"w\": 667\n        },\n        {\n          \"ch\": \"Z\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"a\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"b\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"c\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"d\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"e\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"f\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \"g\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"h\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"i\",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"j\",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"k\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"l\",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"m\",\n          \"w\": 889\n        },\n        {\n          \"ch\": \"n\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"o\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"p\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"q\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"r\",\n          \"w\": 389\n        },\n        {\n          \"ch\": \"s\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"t\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \"u\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"v\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"w\",\n          \"w\": 778\n        },\n        {\n          \"ch\": \"x\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"y\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"z\",\n          \"w\": 500\n        },\n        {\n          \"ch\": \"²\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \"·\",\n          \"w\": 333\n        },\n        {\n          \"ch\": \"À\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"Á\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"Â\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"Ã\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"Ç\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"É\",\n          \"w\": 667\n        },\n        {\n          \"ch\": \"Ê\",\n          \"w\": 667\n        },\n        {\n          \"ch\": \"Í\",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"Ó\",\n          \"w\": 778\n        },\n        {\n          \"ch\": \"Ô\",\n          \"w\": 778\n        },\n        {\n          \"ch\": \"Õ\",\n          \"w\": 778\n        },\n        {\n          \"ch\": \"Ú\",\n          \"w\": 722\n        },\n        {\n          \"ch\": \"à\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"á\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"â\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"ã\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"ç\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"é\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"ê\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"í\",\n          \"w\": 278\n        },\n        {\n          \"ch\": \"ó\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"ô\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"õ\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"÷\",\n          \"w\": 584\n        },\n        {\n          \"ch\": \"ú\",\n          \"w\": 611\n        },\n        {\n          \"ch\": \"–\",\n          \"w\": 556\n        },\n        {\n          \"ch\": \"—\",\n          \"w\": 1000\n        }\n      ]\n    },\n    {\n      \"name\": \"fraseBase\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"isValid(datum.Frase)\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"F\",\n          \"expr\": \"isValid(datum.Frase) ? trim(datum.Frase) : ''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"i\",\n          \"expr\": \"indexof(datum.F, '': '')\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"pre\",\n          \"expr\": \"datum.i >= 0 ? slice(datum.F, 0, datum.i + 1) : ''''\"\n        },\n        {\n          \"type\": \"formula\",\n          \"as\": \"resto\",\n          \"expr\": \"datum.i >= 0 ? slice(datum.F, datum.i + 2) : datum.F\"\n        }\n      ]\n    },\n    {\n      \"name\": \"larguraPre\",\n      \"source\": \"fraseBase\",\n      \"transform\": [\n        {\n          \"type\": \"formula\",\n          \"as\": \"cs\",\n          \"expr\": \"split(datum.pre, '''')\"\n        },\n        {\n          \"type\": \"flatten\",\n          \"fields\": [\n            \"cs\"\n          ],\n          \"as\": [\n            \"c\"\n          ]\n        },\n        {\n          \"type\": \"lookup\",\n          \"from\": \"larg\",\n          \"key\": \"ch\",\n          \"fields\": [\n            \"c\"\n          ],\n          \"values\": [\n            \"w\"\n          ],\n          \"as\": [\n            \"wc\"\n          ],\n          \"default\": 600\n        },\n        {\n          \"type\": \"aggregate\",\n          \"ops\": [\n            \"sum\"\n          ],\n          \"fields\": [\n            \"wc\"\n          ],\n          \"as\": [\n            \"soma\"\n          ]\n        }\n      ]\n    }\n  ],\n  \"marks\": [\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"fraseBase\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"value\": 0\n          },\n          \"y\": {\n            \"value\": 19\n          },\n          \"text\": {\n            \"field\": \"pre\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 16\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"value\": \"#0057A5\"\n          },\n          \"align\": {\n            \"value\": \"left\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"opacity\": {\n            \"signal\": \"opac\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"fraseBase\"\n      },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": {\n            \"signal\": \"xResto + 5\"\n          },\n          \"y\": {\n            \"value\": 19\n          },\n          \"text\": {\n            \"field\": \"resto\"\n          },\n          \"font\": {\n            \"value\": \"Arial\"\n          },\n          \"fontSize\": {\n            \"value\": 16\n          },\n          \"fontWeight\": {\n            \"value\": \"normal\"\n          },\n          \"fill\": {\n            \"value\": \"#163247\"\n          },\n          \"align\": {\n            \"value\": \"left\"\n          },\n          \"baseline\": {\n            \"value\": \"alphabetic\"\n          },\n          \"limit\": {\n            \"signal\": \"max(40, width - xResto - 5)\"\n          },\n          \"opacity\": {\n            \"signal\": \"opac\"\n          }\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"autosize\": {\n    \"type\": \"none\"\n  }\n}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'advanced'"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "26D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1541D"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"Frase\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Frase-resumo do mês de referência: consumo e área que mais concentra, ou valor do recorte de área e tag'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

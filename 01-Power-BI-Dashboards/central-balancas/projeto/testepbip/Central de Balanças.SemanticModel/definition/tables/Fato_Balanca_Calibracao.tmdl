@@ -1,0 +1,378 @@
+table Fato_Balanca_Calibracao
+	lineageTag: 1c798063-44c7-41f3-8e8c-d793aa39e103
+
+	column TipoAtivo
+		dataType: string
+		lineageTag: 572e3c4d-d786-484a-a09c-1dd8441b0ca9
+		summarizeBy: none
+		sourceColumn: TipoAtivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column TagProcedimento
+		dataType: string
+		lineageTag: 147ca67d-69fe-427d-b6e4-5dd44381c518
+		summarizeBy: none
+		sourceColumn: TagProcedimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tag_eAM
+		dataType: string
+		lineageTag: 6a7b9cd8-e56d-4f84-8a2b-cbf3e9e22d72
+		summarizeBy: none
+		sourceColumn: Tag_eAM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fabricante
+		dataType: string
+		lineageTag: e4f51950-cb9d-4885-b3f8-21c658bd8fb4
+		summarizeBy: none
+		sourceColumn: Fabricante
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modelo
+		dataType: string
+		lineageTag: f3920ded-52e3-4e08-adea-8decfb806280
+		summarizeBy: none
+		sourceColumn: Modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Serie
+		dataType: string
+		lineageTag: 877d772b-6c20-4172-8369-d08889476cd8
+		summarizeBy: none
+		sourceColumn: Serie
+
+		annotation SummarizationSetBy = Automatic
+
+	column CapacidadeDivisao
+		dataType: string
+		lineageTag: f12e763e-a0a0-45fb-9c18-856021029521
+		summarizeBy: none
+		sourceColumn: CapacidadeDivisao
+
+		annotation SummarizationSetBy = Automatic
+
+	column ErroMaximo
+		dataType: string
+		lineageTag: bc2295fd-9875-45fe-aece-2aca8cd62409
+		summarizeBy: none
+		sourceColumn: ErroMaximo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		lineageTag: f0171083-abf1-4cb7-8c42-5a8b546e36d5
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocalizacaoOperacional
+		dataType: string
+		lineageTag: ad246825-edcc-40be-be27-0bd7d53f43de
+		summarizeBy: none
+		sourceColumn: LocalizacaoOperacional
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusCadastro
+		dataType: string
+		lineageTag: be350389-5e4d-4c83-99b3-6da4250153f1
+		summarizeBy: none
+		sourceColumn: StatusCadastro
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodicidadeDias
+		dataType: int64
+		formatString: 0
+		lineageTag: 18bddfe3-3c12-461b-a1c5-a5c6fc872a1c
+		summarizeBy: sum
+		sourceColumn: PeriodicidadeDias
+
+		annotation SummarizationSetBy = Automatic
+
+	column UltimaCalibracao
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 344a2cd2-c27f-4090-bf9e-03f8f942bd6a
+		summarizeBy: none
+		sourceColumn: UltimaCalibracao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ProximaCalibracao
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ff6e7f5d-8dd2-46df-ad97-2055d6d4c9a1
+		summarizeBy: none
+		sourceColumn: ProximaCalibracao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Responsaveis
+		dataType: string
+		lineageTag: 2107f64e-a336-4044-b115-d44f7c495690
+		summarizeBy: none
+		sourceColumn: Responsaveis
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChaveAtivo
+		dataType: string
+		isHidden
+		lineageTag: a14be5b4-9407-404e-9fd7-fb75e9f9cd41
+		summarizeBy: none
+		sourceColumn: ChaveAtivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Observacoes
+		dataType: string
+		lineageTag: 6c2e8a41-9b3d-4f75-a1e0-5d7f2c9b4e18
+		summarizeBy: none
+		sourceColumn: Observacoes
+
+		annotation SummarizationSetBy = Automatic
+
+	/// "Não" = a aba do SharePoint não tem a coluna Manutenível (todos contam como manuteníveis); alimenta o aviso da Simulação.
+	column ColunaManutenivel
+		dataType: string
+		isHidden
+		lineageTag: b3c0d1e2-7a41-4f55-9b6c-2d8e5f1a0c91
+		summarizeBy: none
+		sourceColumn: ColunaManutenivel
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Rota de pesos da balança (coluna Rota dos pesos da aba BALANÇAS - GERAL = Asset Number da rota na aba ATIVIDADES). Vazio = NA/sem rota: sem restrição de certificado.
+	column RotaPesos
+		dataType: string
+		lineageTag: 41908040-e8b6-4c6d-83bd-f4cd8ae8f4e5
+		summarizeBy: none
+		sourceColumn: RotaPesos
+
+		annotation SummarizationSetBy = Automatic
+
+	/// "Não" = a aba do SharePoint não tem a coluna Rota dos pesos; alimenta o aviso da Simulação (alerta de certificado desligado).
+	column ColunaRotaPesos
+		dataType: string
+		isHidden
+		lineageTag: d4955697-bed2-4c12-b6de-def5c8c52e03
+		summarizeBy: none
+		sourceColumn: ColunaRotaPesos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fato_Balanca_Calibracao = m
+		mode: import
+		source =
+				let
+				    Site = "https://contoso.sharepoint.com/teams/CentralBalancasEmpX",
+				    Pasta = "https://contoso.sharepoint.com/teams/CentralBalancasEmpX/Shared Documents/General/",
+				    NomeArquivo = "CONTROLE AUXILIAR DE PLANEJAMENTO.xlsx",
+				    SegmentosPasta = List.Select(
+				        Text.Split(Text.AfterDelimiter(Pasta, Site & "/"), "/"),
+				        each _ <> ""
+				    ),
+				    ConteudoPasta = List.Accumulate(
+				        SegmentosPasta,
+				        SharePoint.Contents(Site, [ApiVersion = 15]),
+				        (Nivel, NomeSubpasta) => Nivel{[Name = NomeSubpasta]}[Content]
+				    ),
+				
+				    ArquivoEncontrado = Table.SelectRows(
+				        ConteudoPasta,
+				        each [Name] = NomeArquivo
+				    ),
+				
+				    QuantidadeArquivos = Table.RowCount(ArquivoEncontrado),
+				    ConteudoArquivo =
+				        if QuantidadeArquivos = 1 then
+				            ArquivoEncontrado{0}[Content]
+				        else
+				            error Error.Record(
+				                "ArquivoSharePoint",
+				                "Era esperado encontrar exatamente um arquivo de controle na pasta informada.",
+				                [Arquivo = NomeArquivo, QuantidadeEncontrada = QuantidadeArquivos, Pasta = Pasta]
+				            ),
+				
+				    PastaDeTrabalho = Excel.Workbook(ConteudoArquivo, null, true),
+				    Dados = PastaDeTrabalho{[Item = "BALANÇAS - GERAL", Kind = "Sheet"]}[Data],
+				    Cabecalhos = Table.TransformColumnNames(
+				        Table.PromoteHeaders(Dados, [PromoteAllScalars = true]),
+				        each Text.Trim(_)
+				    ),
+				
+				    // Cabeçalho renomeado na planilha chegaria vazio sem aviso: melhor parar a atualização.
+				    // Manutenível é opcional: sem a coluna todos contam como manuteníveis e a Simulação mostra um aviso (ColunaManutenivel).
+				    ColunasObrigatorias = {"TAG", "Asset Number", "ÁREA", "ÚLTIMA CALIBRAÇÃO", "PRÓX. CALIBRAÇÃO"},
+				    ColunasFaltando = List.Difference(ColunasObrigatorias, Table.ColumnNames(Cabecalhos)),
+				    CabecalhosValidados =
+				        if List.IsEmpty(ColunasFaltando) then
+				            Cabecalhos
+				        else
+				            error Error.Record(
+				                "ColunasObrigatorias",
+				                "A aba BALANÇAS - GERAL não tem a(s) coluna(s): " & Text.Combine(ColunasFaltando, ", ")
+				                    & ". Confira se o cabeçalho foi renomeado na planilha de controle.",
+				                [Arquivo = NomeArquivo, Aba = "BALANÇAS - GERAL"]
+				            ),
+				
+				    Colunas = Table.SelectColumns(
+				        CabecalhosValidados,
+				        {
+				            "TAG", "Asset Number", "FABRICANTE", "MODELO", "SÉRIE", "CAPACID./DIVISÃO", "ERRO MAX.",
+				            "ÁREA", "LOCALIZAÇÃO", "PERIOD.", "ÚLTIMA CALIBRAÇÃO", "PRÓX. CALIBRAÇÃO",
+				            "OBSERVAÇÕES", "RESPONSÁVEIS (ENG)", "Manutenível", "Rota dos pesos"
+				        },
+				        MissingField.UseNull
+				    ),
+				
+				    Renomeadas = Table.RenameColumns(
+				        Colunas,
+				        {
+				            {"TAG", "TagProcedimento"},
+				            {"Asset Number", "Tag_eAM"},
+				            {"FABRICANTE", "Fabricante"},
+				            {"MODELO", "Modelo"},
+				            {"SÉRIE", "Serie"},
+				            {"CAPACID./DIVISÃO", "CapacidadeDivisao"},
+				            {"ERRO MAX.", "ErroMaximo"},
+				            {"ÁREA", "Area"},
+				            {"LOCALIZAÇÃO", "LocalizacaoOperacional"},
+				            {"PERIOD.", "PeriodicidadeDias"},
+				            {"ÚLTIMA CALIBRAÇÃO", "UltimaCalibracao"},
+				            {"PRÓX. CALIBRAÇÃO", "ProximaCalibracao"},
+				            {"OBSERVAÇÕES", "Observacoes"},
+				            {"RESPONSÁVEIS (ENG)", "Responsaveis"},
+				            {"Manutenível", "Manutenivel"},
+				            {"Rota dos pesos", "RotaPesos"}
+				        }
+				    ),
+				
+				    RegistrosComTag = Table.SelectRows(
+				        Renomeadas,
+				        each [TagProcedimento] <> null and Text.Trim(Text.From([TagProcedimento])) <> ""
+				    ),
+				
+				// Coluna Manutenível (1 = aparece no BI; 0 = fora do BI inteiro; vazio com TAG = 1, tratado como manutenível).
+				EhMantenivel = (Valor as any) as logical =>
+				    if Valor = null then true
+				    else if Value.Is(Valor, type logical) then Valor
+				    else
+				        let T = Text.Upper(Text.Trim(Text.Replace(Text.From(Valor), "#(00A0)", " "))) in
+				            if T = "" then true
+				            else if List.Contains({"NAO", "NÃO", "N", "FALSE", "FALSO"}, T) then false
+				            else (try Number.From(Text.Replace(T, ",", "."), "en-US") otherwise 1) <> 0,
+				    // Filtra cedo (antes de constantes e chaves): balança com Manutenível = 0 não entra no modelo.
+				    Manutenivel = Table.RemoveColumns(
+				        Table.SelectRows(RegistrosComTag, each EhMantenivel([Manutenivel])),
+				        {"Manutenivel"}
+				    ),
+				
+				    TemColunaManutenivel = Table.HasColumns(Cabecalhos, "Manutenível"),
+				    // Rota dos pesos é opcional: sem a coluna, o alerta de certificado vencido fica desligado e a Simulação avisa.
+				    TemColunaRotaPesos = Table.HasColumns(Cabecalhos, "Rota dos pesos"),
+				    ComConstantes = Table.AddColumn(
+				        Table.AddColumn(
+				            Table.AddColumn(
+				                Table.AddColumn(Manutenivel, "TipoAtivo", each "Balança", type text),
+				                "StatusCadastro",
+				                each "Ativo",
+				                type text
+				            ),
+				            "ColunaManutenivel",
+				            each if TemColunaManutenivel then "Sim" else "Não",
+				            type text
+				        ),
+				        "ColunaRotaPesos",
+				        each if TemColunaRotaPesos then "Sim" else "Não",
+				        type text
+				    ),
+				
+				    Normaliza = (Valor as any) as nullable text =>
+				        let
+				            Texto = if Valor = null then null else Text.Upper(Text.Trim(Text.From(Valor))),
+				            ParesAcentos = {
+				                {"Ç", "C"},
+				                {"Á", "A"}, {"À", "A"}, {"Â", "A"}, {"Ã", "A"},
+				                {"É", "E"}, {"Ê", "E"}, {"Í", "I"},
+				                {"Ó", "O"}, {"Ô", "O"}, {"Ú", "U"}
+				            },
+				            SemAcentos =
+				                if Texto = null then
+				                    null
+				                else
+				                    List.Accumulate(
+				                        ParesAcentos,
+				                        Texto,
+				                        (Estado, Par) => Text.Replace(Estado, Par{0}, Par{1})
+				                    )
+				        in
+				            if SemAcentos = "ELETRODO" then "ELETRODOS"
+				            else if SemAcentos = "CALCINACAO" then "CALCINAÇÃO"
+				            else if SemAcentos = "DIGESTAO" then "DIGESTÃO"
+				            else if SemAcentos = "REDUCAO" then "REDUÇÃO"
+				            else SemAcentos,
+				
+				    ParaData = (Valor as any) as nullable date =>
+				        if Valor = null or (Value.Is(Valor, type text) and List.Contains({"", "-"}, Text.Trim(Valor)))
+				        then null
+				        else Date.From(Valor, "pt-BR"),
+				
+				    Tratadas = Table.TransformColumns(
+				        ComConstantes,
+				        {
+				            {"TagProcedimento", each Text.Trim(Text.From(_)), type text},
+				            {"Tag_eAM", each if _ = null then null else Text.Trim(Text.From(_)), type text},
+				            {"Area", each Normaliza(_), type text},
+				            {"PeriodicidadeDias", each try Int64.From(_) otherwise null, Int64.Type},
+				            {"UltimaCalibracao", ParaData, type date},
+				            {"ProximaCalibracao", ParaData, type date},
+				            // NA (ou vazio) = sem rota de pesos.
+				            {
+				                "RotaPesos",
+				                each
+				                    let T = if _ = null then "" else Text.Trim(Text.Replace(Text.From(_), "#(00A0)", " "))
+				                    in if T = "" or List.Contains({"NA", "N/A", "-"}, Text.Upper(T)) then null else T,
+				                type text
+				            }
+				        }
+				    ),
+				
+				    Tipos = Table.TransformColumnTypes(
+				        Tratadas,
+				        {
+				            {"Fabricante", type text},
+				            {"Modelo", type text},
+				            {"Serie", type text},
+				            {"CapacidadeDivisao", type text},
+				            {"ErroMaximo", type text},
+				            {"LocalizacaoOperacional", type text},
+				            {"Observacoes", type text},
+				            {"Responsaveis", type text}
+				        },
+				        "pt-BR"
+				    ),
+				    ComChave = Table.TransformColumns(
+				        Table.AddIndexColumn(Tipos, "ChaveAtivo", 1, 1, Int64.Type),
+				        {{"ChaveAtivo", each "B-" & Text.From(_), type text}}
+				    )
+				in
+				    ComChave
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

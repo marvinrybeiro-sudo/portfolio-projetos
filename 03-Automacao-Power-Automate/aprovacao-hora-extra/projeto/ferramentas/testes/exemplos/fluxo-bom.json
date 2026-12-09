@@ -1,0 +1,100 @@
+{
+  "name": "exemplo-bom",
+  "properties": {
+    "displayName": "Exemplo aplicando os padrões (dados fictícios)",
+    "connectionReferences": {
+      "shared_office365": {"source": "Embedded", "id": "/providers/Microsoft.PowerApps/apis/shared_office365", "apiName": "office365"},
+      "shared_excelonlinebusiness": {"source": "Embedded", "id": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness", "apiName": "excelonlinebusiness"}
+    },
+    "flowFailureAlertSubscribed": true,
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {"defaultValue": {}, "type": "SecureObject"},
+        "$connections": {"defaultValue": {}, "type": "Object"},
+        "origem": {"defaultValue": "fonte-ficticia", "type": "String"},
+        "drive": {"defaultValue": "drive-ficticio", "type": "String"},
+        "arquivo": {"defaultValue": "arquivo-ficticio", "type": "String"},
+        "tabela": {"defaultValue": "tabela-ficticia", "type": "String"},
+        "destinatario": {"defaultValue": "dono@empresa.example", "type": "String"}
+      },
+      "triggers": {
+        "Todo_dia_as_oito": {"type": "Recurrence", "recurrence": {"frequency": "Day", "interval": 1, "timeZone": "E. South America Standard Time", "startTime": "2030-01-10T08:00:00"}}
+      },
+      "actions": {
+        "Executar_processo": {
+          "type": "Scope",
+          "runAfter": {},
+          "actions": {
+            "Ler_pedidos": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {"apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness", "connectionName": "shared_excelonlinebusiness", "operationId": "GetItems"},
+                "parameters": {"source": "@parameters('origem')", "drive": "@parameters('drive')", "file": "@parameters('arquivo')", "table": "@parameters('tabela')", "dateTimeFormat": "ISO 8601"},
+                "retryPolicy": {"type": "exponential", "count": 4, "interval": "PT1M", "minimumInterval": "PT1M", "maximumInterval": "PT10M"}
+              },
+              "runtimeConfiguration": {"paginationPolicy": {"minimumItemCount": 5000}}
+            },
+            "Formatar_pedidos": {
+              "type": "Select",
+              "runAfter": {"Ler_pedidos": ["Succeeded"]},
+              "inputs": {
+                "from": "@outputs('Ler_pedidos')?['body/value']",
+                "select": {"Valor": "@if(empty(item()?['VALOR']), '—', formatNumber(float(item()?['VALOR']), 'N2', 'pt-BR'))", "Inicio": "@item()?['DATA INICIO']"}
+              }
+            },
+            "Tem_pedidos": {
+              "type": "If",
+              "runAfter": {"Formatar_pedidos": ["Succeeded"]},
+              "expression": {"greater": ["@length(body('Formatar_pedidos'))", 0]},
+              "actions": {
+                "Montar_tabela": {
+                  "type": "Table",
+                  "runAfter": {},
+                  "inputs": {"from": "@body('Formatar_pedidos')", "format": "HTML"}
+                },
+                "Enviar_resumo_ao_dono": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {"Montar_tabela": ["Succeeded"]},
+                  "inputs": {
+                    "host": {"apiId": "/providers/Microsoft.PowerApps/apis/shared_office365", "connectionName": "shared_office365", "operationId": "SendEmailV2"},
+                    "parameters": {
+                      "emailMessage/To": "@parameters('destinatario')",
+                      "emailMessage/Subject": "Resumo diário",
+                      "emailMessage/Body": "<p>Pedidos:</p>@{body('Montar_tabela')}"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Tratar_falha": {
+          "type": "Scope",
+          "runAfter": {"Executar_processo": ["Failed", "TimedOut"]},
+          "actions": {
+            "Avisar_dono_da_falha": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {"apiId": "/providers/Microsoft.PowerApps/apis/shared_office365", "connectionName": "shared_office365", "operationId": "SendEmailV2"},
+                "parameters": {
+                  "emailMessage/To": "@parameters('destinatario')",
+                  "emailMessage/Subject": "[FALHA] Resumo diário",
+                  "emailMessage/Body": "<p>Execução @{workflow()?['run']?['name']} falhou.</p>"
+                }
+              }
+            },
+            "Encerrar_como_falha": {
+              "type": "Terminate",
+              "runAfter": {"Avisar_dono_da_falha": ["Succeeded", "Failed"]},
+              "inputs": {"runStatus": "Failed", "runError": {"code": "ProcessoFalhou", "message": "Ver histórico."}}
+            }
+          }
+        }
+      }
+    }
+  }
+}

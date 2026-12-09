@@ -1,0 +1,377 @@
+table Hierarquia_Ativos
+	lineageTag: 76ffb878-320b-4754-ac3d-ef1922eaa867
+
+	column ChaveAtivo
+		dataType: string
+		isHidden
+		lineageTag: ec649be2-7c39-4033-aa7e-bb54fb7c9539
+		summarizeBy: none
+		sourceColumn: [ChaveAtivo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoAtivo
+		dataType: string
+		lineageTag: 93f032ff-9765-432a-870f-7b03df96f323
+		summarizeBy: none
+		sourceColumn: [TipoAtivo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		isHidden
+		lineageTag: 64e15a06-ce41-4aa6-844a-f4b087300c0c
+		summarizeBy: none
+		sourceColumn: [Area]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChaveBalanca
+		dataType: string
+		isHidden
+		lineageTag: 1dfbf8e0-e1df-4bcf-a7be-717b470a5361
+		summarizeBy: none
+		sourceColumn: [ChaveBalanca]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Balanca
+		dataType: string
+		lineageTag: 204ec92d-e53d-4554-ae4d-7488e22820ed
+		summarizeBy: none
+		sourceColumn: [Balanca]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Peso
+		dataType: string
+		lineageTag: 47f45d92-9d21-43da-be94-7543183ba580
+		summarizeBy: none
+		sourceColumn: [Peso]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Compartilhada
+		dataType: string
+		isHidden
+		lineageTag: 62ff71ea-58a1-460b-b9a0-48b7bd0e25ec
+		summarizeBy: none
+		sourceColumn: [Compartilhada]
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompartilhadaTexto
+		dataType: string
+		lineageTag: 535f3032-fc27-4ab5-a363-0f50ef964252
+		summarizeBy: none
+		sourceColumn: [CompartilhadaTexto]
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetDescricao
+		dataType: string
+		lineageTag: 4b8d2f60-7c15-49e3-a0d9-1e6a3c5b7f48
+		summarizeBy: none
+		sourceColumn: [AssetDescricao]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Rota de calibração do peso (Fato_Peso_Calibracao[AssetRoute], ex.: AR-LC01-INST-Z01-001); vazia nas balanças e quando a planilha diz "SEM ROTA", "NA", "N/A" ou "-".
+	column Rota
+		dataType: string
+		lineageTag: c8dd40ee-d620-4a5b-beba-f915066d404c
+		summarizeBy: none
+		sourceColumn: [Rota]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Rótulo da rota: Dim_Atividade_eAM[RotuloAtividade] da atividade com AssetNumber = Rota (ex.: Pesos da balança B17); rota fora do eAM = Asset Route Desc do peso. Vazio sem rota.
+	column RotaTexto
+		dataType: string
+		lineageTag: 155024d8-8329-45c2-ae4f-ebf8bf84308f
+		summarizeBy: none
+		sourceColumn: [RotaTexto]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Próxima execução da rota no eAM (Quasar) e intervalo: "15/04/2027 · a cada 336 dias" ("sem data" sem Próxima Execução). Vazio sem rota ou com a rota fora do eAM. Não depende da data de referência.
+	column RotaServicoTexto
+		dataType: string
+		lineageTag: c3e401af-101e-423c-b578-a6ae339d83f3
+		summarizeBy: none
+		sourceColumn: [RotaServicoTexto]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Asset Number do ativo: Tag_eAM da balança; Tag do peso (= Asset Number). Chave da TAG dos certificados.
+	column AssetNumber
+		dataType: string
+		lineageTag: 3124d6cc-8076-4631-91ad-11ebe7f4eda6
+		summarizeBy: none
+		sourceColumn: [AssetNumber]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// "Ativo" (balanças e PESOS - GERAL) ou "Desativado" (PESOS DESATIVADOS). Os certificados contam só os ativos.
+	column StatusCadastro
+		dataType: string
+		isHidden
+		lineageTag: d3ff608e-e847-4b5b-bf31-8ad959a34ed5
+		summarizeBy: none
+		sourceColumn: [StatusCadastro]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Atividade do eAM que calibra o ativo: na balança, a atividade com Número do Ativo = Asset Number; no peso, a da rota (AssetRoute). Vazia se não houver ou houver mais de uma.
+	column AtividadeEAM
+		dataType: string
+		isHidden
+		lineageTag: c8f6de5d-b374-42c8-8002-dbcf001be327
+		summarizeBy: none
+		sourceColumn: [AtividadeEAM]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Frequência da calibração em dias para a validade do certificado: PERIOD. da planilha de controle (balança: da balança; peso: do peso); PERIOD. vazio = Intervalo em Dias da atividade do eAM (reserva). Origem em FrequenciaOrigem.
+	column FrequenciaDias
+		dataType: int64
+		formatString: 0
+		lineageTag: 25b78c62-91cb-4345-a773-748cc9990ed4
+		summarizeBy: none
+		sourceColumn: [FrequenciaDias]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// "Planilha (PERIOD.)" (regra), "eAM" (reserva, PERIOD. vazio) ou "Sem frequência".
+	column FrequenciaOrigem
+		dataType: string
+		lineageTag: 65be66dc-321e-497c-982a-8df69a94fda9
+		summarizeBy: none
+		sourceColumn: [FrequenciaOrigem]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Conclusão da última WO concluída (StatusGrupo = Concluída) da atividade do ativo em Fato_WO; reserva Sched Completion. Hoje vazia: o relatório de WOs só traz Released/Cancelled dessas atividades.
+	column UltimaWOConcluida
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: cac280b8-a53a-4419-bbde-fe223de6576e
+		summarizeBy: none
+		sourceColumn: [UltimaWOConcluida]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// PRÓX. CALIBRAÇÃO da planilha de controle (balança ou peso). Só para a divergência com a validade do certificado.
+	column ProximaCalibracaoPlanilha
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ef3f138f-4b47-4f8b-b746-1a1a1e2e0b55
+		summarizeBy: none
+		sourceColumn: [ProximaCalibracaoPlanilha]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Linha da lista de Certificados: balança = Asset Number (Tag_eAM); peso com rota = a rota (Asset Route, "AR-..."), um certificado vale para todos os pesos dela; peso sem rota = o próprio Asset Number.
+	column Unidade
+		dataType: string
+		lineageTag: 13f6735a-86c2-41ef-9b20-aa737929772e
+		summarizeBy: none
+		sourceColumn: [Unidade]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// "Balança", "Rota de pesos" ou "Peso" (peso sem rota).
+	column TipoUnidade
+		dataType: string
+		lineageTag: 0f80282d-b6e6-4a83-87fb-af50d1954c76
+		summarizeBy: none
+		sourceColumn: [TipoUnidade]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Balança: TAG do procedimento · localização; rota: descrição da atividade do eAM (reserva: descrição da rota da planilha); peso sem rota: descrição do ativo.
+	column UnidadeDescricao
+		dataType: string
+		lineageTag: 8d47d431-8661-45c0-ae8c-0c7cc40193ed
+		summarizeBy: none
+		sourceColumn: [UnidadeDescricao]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Hierarquia_Ativos = calculated
+		mode: import
+		source =
+				VAR Pesos =
+				    SELECTCOLUMNS(
+				        ADDCOLUMNS(
+				            Fato_Peso_Calibracao,
+				            "@ChaveBalanca",
+				                IF(
+				                    NOT ISBLANK(Fato_Peso_Calibracao[ParentAssetKey]),
+				                    LOOKUPVALUE(
+				                        Fato_Balanca_Calibracao[ChaveAtivo],
+				                        Fato_Balanca_Calibracao[Tag_eAM], Fato_Peso_Calibracao[ParentAssetKey],
+				                        BLANK()
+				                    )
+				                ),
+				            // Rota do peso; marcadores de "sem rota" da planilha viram vazio.
+				            "@Rota",
+				                VAR R = Fato_Peso_Calibracao[AssetRoute]
+				                RETURN
+				                    IF(NOT ISBLANK(R) && NOT (UPPER(R) IN {"SEM ROTA", "NA", "N/A", "-"}), R),
+				            // Atividade do eAM da rota (AssetNumber = Asset Route); vazia se a rota não estiver no eAM ou estiver repetida.
+				            "@AtividadeRota",
+				                VAR R = Fato_Peso_Calibracao[AssetRoute]
+				                RETURN
+				                    IF(NOT ISBLANK(R), LOOKUPVALUE(Dim_Atividade_eAM[Atividade], Dim_Atividade_eAM[AssetNumber], R, BLANK()))
+				        ),
+				        "ChaveAtivo", Fato_Peso_Calibracao[ChaveAtivo],
+				        "TipoAtivo", "Peso",
+				        "Area",
+				            IF(
+				                ISBLANK([@ChaveBalanca]),
+				                Fato_Peso_Calibracao[Area],
+				                LOOKUPVALUE(Fato_Balanca_Calibracao[Area], Fato_Balanca_Calibracao[ChaveAtivo], [@ChaveBalanca])
+				            ),
+				        "ChaveBalanca", COALESCE([@ChaveBalanca], "SV-" & Fato_Peso_Calibracao[Area]),
+				        "Balanca",
+				            IF(
+				                ISBLANK([@ChaveBalanca]),
+				                "Sem vínculo",
+				                LOOKUPVALUE(Fato_Balanca_Calibracao[TagProcedimento], Fato_Balanca_Calibracao[ChaveAtivo], [@ChaveBalanca])
+				            ),
+				        "Peso", Fato_Peso_Calibracao[Tag],
+				        "AssetDescricao", Fato_Peso_Calibracao[AssetDescricao],
+				        // Balanças citadas em OBSERVAÇÕES quando o peso não tem Parent Asset (ver Fato_Peso_Calibracao).
+				        "Compartilhada",
+				            VAR Obs = Fato_Peso_Calibracao[BalancasObservacao]
+				            RETURN
+				                IF(
+				                    NOT ISBLANK(Obs),
+				                    "|" & CONCATENATEX(FILTER(Fato_Balanca_Calibracao, CONTAINSSTRING(Obs, "|" & Fato_Balanca_Calibracao[Tag_eAM] & "|")), Fato_Balanca_Calibracao[ChaveAtivo], "|") & "|"
+				                ),
+				        "CompartilhadaTexto",
+				            VAR Obs = Fato_Peso_Calibracao[BalancasObservacao]
+				            RETURN
+				                IF(
+				                    NOT ISBLANK(Obs),
+				                    CONCATENATEX(FILTER(Fato_Balanca_Calibracao, CONTAINSSTRING(Obs, "|" & Fato_Balanca_Calibracao[Tag_eAM] & "|")), Fato_Balanca_Calibracao[TagProcedimento], " e ", Fato_Balanca_Calibracao[TagProcedimento], ASC)
+				                ),
+				        // Rota: sem relação com Dim_Atividade_eAM, LOOKUPVALUE pela chave Atividade (não cria ciclo com as relações desta tabela).
+				        "Rota", [@Rota],
+				        "RotaTexto",
+				            IF(
+				                NOT ISBLANK([@Rota]),
+				                IF(
+				                    ISBLANK([@AtividadeRota]),
+				                    Fato_Peso_Calibracao[AssetRouteDesc],
+				                    LOOKUPVALUE(Dim_Atividade_eAM[RotuloAtividade], Dim_Atividade_eAM[Atividade], [@AtividadeRota])
+				                )
+				            ),
+				        "RotaServicoTexto",
+				            VAR Atividade = IF(NOT ISBLANK([@Rota]), [@AtividadeRota])
+				            VAR Proxima = LOOKUPVALUE(Dim_Atividade_eAM[ProximoServico], Dim_Atividade_eAM[Atividade], Atividade)
+				            VAR Intervalo = LOOKUPVALUE(Dim_Atividade_eAM[PeriodicidadeDias], Dim_Atividade_eAM[Atividade], Atividade)
+				            RETURN
+				                IF(
+				                    NOT ISBLANK(Atividade),
+				                    IF(ISBLANK(Proxima), "sem data", FORMAT(Proxima, "dd/mm/yyyy"))
+				                        & IF(NOT ISBLANK(Intervalo), " · a cada " & Intervalo & " dias")
+				                ),
+				        // Certificados (03/12/2026): Asset Number, situação no cadastro, atividade/frequência do eAM (rota) e última WO concluída.
+				        "AssetNumber", Fato_Peso_Calibracao[Tag],
+				        "StatusCadastro", Fato_Peso_Calibracao[StatusCadastro],
+				        "AtividadeEAM", [@AtividadeRota],
+				        "FrequenciaDias",
+				            VAR FrequenciaEAM = LOOKUPVALUE(Dim_Atividade_eAM[PeriodicidadeDias], Dim_Atividade_eAM[Atividade], [@AtividadeRota])
+				            RETURN
+				                IF(Fato_Peso_Calibracao[PeriodicidadeDias] > 0, Fato_Peso_Calibracao[PeriodicidadeDias], IF(FrequenciaEAM > 0, FrequenciaEAM)),
+				        "FrequenciaOrigem",
+				            VAR FrequenciaEAM = LOOKUPVALUE(Dim_Atividade_eAM[PeriodicidadeDias], Dim_Atividade_eAM[Atividade], [@AtividadeRota])
+				            RETURN
+				                IF(Fato_Peso_Calibracao[PeriodicidadeDias] > 0, "Planilha (PERIOD.)", IF(FrequenciaEAM > 0, "eAM", "Sem frequência")),
+				        "UltimaWOConcluida",
+				            VAR Atividade = [@AtividadeRota]
+				            RETURN
+				                IF(
+				                    NOT ISBLANK(Atividade),
+				                    MAXX(
+				                        FILTER(Fato_WO, Fato_WO[Atividade] = Atividade && Fato_WO[StatusGrupo] = "Concluída"),
+				                        COALESCE(Fato_WO[Conclusao], Fato_WO[SchedFim])
+				                    )
+				                ),
+				        "ProximaCalibracaoPlanilha", Fato_Peso_Calibracao[ProximaCalibracao],
+				        // Lista de Certificados (04/12/2026): linha = balança ou rota de pesos (peso sem rota = ele mesmo).
+				        "Unidade", IF(NOT ISBLANK([@Rota]), [@Rota], Fato_Peso_Calibracao[Tag]),
+				        "TipoUnidade", IF(NOT ISBLANK([@Rota]), "Rota de pesos", "Peso"),
+				        "UnidadeDescricao",
+				            IF(
+				                NOT ISBLANK([@Rota]),
+				                IF(
+				                    ISBLANK([@AtividadeRota]),
+				                    Fato_Peso_Calibracao[AssetRouteDesc],
+				                    LOOKUPVALUE(Dim_Atividade_eAM[RotuloAtividade], Dim_Atividade_eAM[Atividade], [@AtividadeRota])
+				                ),
+				                Fato_Peso_Calibracao[AssetDescricao]
+				            )
+				    )
+				VAR Balancas =
+				    SELECTCOLUMNS(
+				        ADDCOLUMNS(
+				            Fato_Balanca_Calibracao,
+				            // Atividade do eAM da própria balança (Número do Ativo = Asset Number); vazia se não houver ou houver mais de uma.
+				            "@Atividade",
+				                IF(
+				                    NOT ISBLANK(Fato_Balanca_Calibracao[Tag_eAM]),
+				                    LOOKUPVALUE(Dim_Atividade_eAM[Atividade], Dim_Atividade_eAM[AssetNumber], Fato_Balanca_Calibracao[Tag_eAM], BLANK())
+				                )
+				        ),
+				        "ChaveAtivo", Fato_Balanca_Calibracao[ChaveAtivo],
+				        "TipoAtivo", "Balança",
+				        "Area", Fato_Balanca_Calibracao[Area],
+				        "ChaveBalanca", Fato_Balanca_Calibracao[ChaveAtivo],
+				        "Balanca", Fato_Balanca_Calibracao[TagProcedimento],
+				        "Peso", BLANK(),
+				        "AssetDescricao", BLANK(),
+				        "Compartilhada", BLANK(),
+				        "CompartilhadaTexto", BLANK(),
+				        "Rota", BLANK(),
+				        "RotaTexto", BLANK(),
+				        "RotaServicoTexto", BLANK(),
+				        // Certificados (03/12/2026): mesma lógica dos pesos, com a atividade da própria balança.
+				        "AssetNumber", Fato_Balanca_Calibracao[Tag_eAM],
+				        "StatusCadastro", "Ativo",
+				        "AtividadeEAM", [@Atividade],
+				        "FrequenciaDias",
+				            VAR FrequenciaEAM = LOOKUPVALUE(Dim_Atividade_eAM[PeriodicidadeDias], Dim_Atividade_eAM[Atividade], [@Atividade])
+				            RETURN
+				                IF(Fato_Balanca_Calibracao[PeriodicidadeDias] > 0, Fato_Balanca_Calibracao[PeriodicidadeDias], IF(FrequenciaEAM > 0, FrequenciaEAM)),
+				        "FrequenciaOrigem",
+				            VAR FrequenciaEAM = LOOKUPVALUE(Dim_Atividade_eAM[PeriodicidadeDias], Dim_Atividade_eAM[Atividade], [@Atividade])
+				            RETURN
+				                IF(Fato_Balanca_Calibracao[PeriodicidadeDias] > 0, "Planilha (PERIOD.)", IF(FrequenciaEAM > 0, "eAM", "Sem frequência")),
+				        "UltimaWOConcluida",
+				            VAR Atividade = [@Atividade]
+				            RETURN
+				                IF(
+				                    NOT ISBLANK(Atividade),
+				                    MAXX(
+				                        FILTER(Fato_WO, Fato_WO[Atividade] = Atividade && Fato_WO[StatusGrupo] = "Concluída"),
+				                        COALESCE(Fato_WO[Conclusao], Fato_WO[SchedFim])
+				                    )
+				                ),
+				        "ProximaCalibracaoPlanilha", Fato_Balanca_Calibracao[ProximaCalibracao],
+				        "Unidade", COALESCE(Fato_Balanca_Calibracao[Tag_eAM], Fato_Balanca_Calibracao[TagProcedimento]),
+				        "TipoUnidade", "Balança",
+				        "UnidadeDescricao",
+				            Fato_Balanca_Calibracao[TagProcedimento]
+				                & IF(NOT ISBLANK(Fato_Balanca_Calibracao[LocalizacaoOperacional]), " · " & Fato_Balanca_Calibracao[LocalizacaoOperacional])
+				    )
+				RETURN
+				    UNION(Pesos, Balancas)
+

@@ -1,0 +1,66 @@
+/// Medição (grão: 1 linha = 1 contrato num fechamento; chave Periodo_Fech + ID_Contrato, vale a última linha). Fonte: Hist_Medicao + Medicao. Carga inicial = colunas mensais da Vigência (mês civil tratado como fechamento AAAA-MM, premissa).
+table Fato_Medicao
+	lineageTag: 38a6b23c-3649-44d8-8206-ddd7694590d9
+
+	/// Fechamento AAAA-MM.
+	column Periodo_Fech
+		dataType: string
+		isHidden
+		lineageTag: c7686a2e-bb55-4a95-8c98-2b0f6f7fad48
+		summarizeBy: none
+		sourceColumn: Periodo_Fech
+
+		annotation SummarizationSetBy = User
+
+	/// Contrato.
+	column ID_Contrato
+		dataType: string
+		isHidden
+		lineageTag: d2d945b6-f6b9-4e50-bbc8-689e41ddd07e
+		summarizeBy: none
+		sourceColumn: ID_Contrato
+
+		annotation SummarizationSetBy = User
+
+	/// Valor medido no fechamento (R$). Use [Valor Medido].
+	column Valor_Medido
+		dataType: double
+		isHidden
+		formatString: "R$" #,##0.00;-"R$" #,##0.00
+		lineageTag: dcae4750-6d79-483c-b1b7-de1a05193226
+		summarizeBy: none
+		sourceColumn: Valor_Medido
+
+		annotation SummarizationSetBy = User
+
+	/// PAS do contrato no fechamento (0 a 1). Use [PAS].
+	column PAS_Percentual
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: 8de08bd7-840a-414b-ba11-339e3650c7ab
+		summarizeBy: none
+		sourceColumn: PAS_Percentual
+
+		annotation SummarizationSetBy = User
+
+	partition Fato_Medicao = m
+		mode: import
+		source =
+				let
+				    Lancamentos = fnLancamentos(
+				        "Hist_Medicao", "Medicao", {"ID_Contrato"},
+				        {"Fechamento", "ID_Contrato", "Valor medido (R$)", "Origem"},
+				        {"PAS (%)"}
+				    ),
+				    Tipadas = Table.TransformColumns(Lancamentos, {
+				        {"Valor medido (R$)", fnNumero, type nullable number},
+				        {"PAS (%)", fnNumero, type nullable number}
+				    }),
+				    Renomeadas = Table.RenameColumns(Tipadas, {{"Valor medido (R$)", "Valor_Medido"}, {"PAS (%)", "PAS_Percentual"}}),
+				    Saida = Table.SelectColumns(Renomeadas, {"Periodo_Fech", "ID_Contrato", "Valor_Medido", "PAS_Percentual"})
+				in
+				    Saida
+
+	annotation PBI_ResultType = Table
+

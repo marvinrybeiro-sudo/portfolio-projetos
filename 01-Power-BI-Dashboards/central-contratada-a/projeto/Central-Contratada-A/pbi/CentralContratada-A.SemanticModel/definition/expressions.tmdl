@@ -1,0 +1,288 @@
+/// Onde está a planilha de coleta: "Local" (cópia em Pasta_Local, só análise e testes) ou "SharePoint" (fonte oficial; preencher SharePoint_Site e SharePoint_Pasta).
+expression Origem_Fonte = "Local" meta [IsParameterQuery = true, List = {"Local", "SharePoint"}, DefaultValue = "Local", Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 4020dd69-f3a4-49ac-b32e-308e93b26f32
+
+	annotation PBI_ResultType = Text
+
+/// Pasta da cópia local da planilha de coleta (termina com \). Só para análise e testes.
+expression Pasta_Local = "C:\Users\usuario\Downloads\CentralContratada-A\Central-Contratada-A\coleta\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: c8581b8f-cfdc-4ca1-a6d3-d5e64e7546bb
+
+	annotation PBI_ResultType = Text
+
+/// Nome fixo do arquivo da planilha de coleta (sem data no nome), igual no local e no SharePoint.
+expression Arquivo_Fonte = "Contratada-A - Fechamento Mensal.xlsx" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 067ff030-2b4a-45ca-867f-d4e1b9b70641
+
+	annotation PBI_ResultType = Text
+
+/// URL do site do SharePoint (pendente A8). Usado só com Origem_Fonte = SharePoint.
+expression SharePoint_Site = "https://contoso.sharepoint.com/sites/SITE" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 9f62a5ac-e9f6-4cd2-8bf4-2bd087ca3884
+
+	annotation PBI_ResultType = Text
+
+/// Caminho da pasta dentro do site, separado por / (ex.: Shared Documents/Contratos/Contratada-A). Pendente A8.
+expression SharePoint_Pasta = "Shared Documents/PASTA" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: c5059dc5-fe9c-4253-9369-3544dd3b9f23
+
+	annotation PBI_ResultType = Text
+
+/// Texto limpo: troca NBSP por espaço, remove caracteres de controle e apara; vazio vira null.
+expression fnTexto =
+		(x as any) as nullable text =>
+		    let
+		        Bruto =
+		            if x = null then null
+		            else if x is text then x
+		            else if x is number then Text.From(x, "en-US")
+		            else Text.From(x, "pt-BR"),
+		        Limpo = if Bruto = null then null else Text.Trim(Text.Clean(Text.Replace(Bruto, "#(00A0)", " ")))
+		    in
+		        if Limpo = null or Limpo = "" then null else Limpo
+	lineageTag: 46051176-fef1-4b8a-80d0-4fdc06f85bff
+
+	annotation PBI_ResultType = Function
+
+/// Chave normalizada: texto limpo (fnTexto) em maiúsculas.
+expression fnChave =
+		(x as any) as nullable text =>
+		    let
+		        Limpo = fnTexto(x)
+		    in
+		        if Limpo = null then null else Text.Upper(Limpo)
+	lineageTag: 6dd731cc-6be5-4406-92c8-1947cc9ae7d9
+
+	annotation PBI_ResultType = Function
+
+/// Número a partir de número ou texto (com vírgula = pt-BR; sem vírgula = ponto decimal); inválido vira null.
+expression fnNumero =
+		(x as any) as nullable number =>
+		    if x = null or x is logical then null
+		    else if x is number then x
+		    else if x is text then
+		        let
+		            Limpo = Text.Trim(Text.Replace(x, "#(00A0)", " "))
+		        in
+		            if Limpo = "" then null
+		            else if Text.Contains(Limpo, ",") then try Number.FromText(Limpo, "pt-BR") otherwise null
+		            else try Number.FromText(Limpo, "en-US") otherwise null
+		    else null
+	lineageTag: 668fa0f7-4799-4182-acea-57db58c78c6c
+
+	annotation PBI_ResultType = Function
+
+/// Data e hora a partir de data, número de série do Excel ou texto dd/mm/aaaa hh:mm (pt-BR); inválido vira null.
+expression fnDataHora =
+		(x as any) as nullable datetime =>
+		    if x = null then null
+		    else if x is datetime then x
+		    else if x is date then DateTime.From(x)
+		    else if x is datetimezone then DateTimeZone.RemoveZone(x)
+		    else if x is number then try DateTime.From(x) otherwise null
+		    else if x is text then
+		        let
+		            Limpo = Text.Trim(Text.Replace(x, "#(00A0)", " "))
+		        in
+		            if Limpo = "" then null else try DateTime.FromText(Limpo, [Culture = "pt-BR"]) otherwise null
+		    else null
+	lineageTag: 66e502e0-7a3f-4ab5-94d0-0c15efe1139b
+
+	annotation PBI_ResultType = Function
+
+/// Fechamento normalizado como texto AAAA-MM. Aceita "2026-11", "2026/11", "11/2026", data ou número de série (o Excel converte o que é digitado). Inválido vira null (contado na medida Aviso de Dados).
+expression fnPeriodo =
+		(x as any) as nullable text =>
+		    let
+		        Data =
+		            if x = null then null
+		            else if x is date then x
+		            else if x is datetime then Date.From(x)
+		            else if x is number then try Date.From(x) otherwise null
+		            else null,
+		        Texto = if x is text then Text.Trim(Text.Replace(x, "#(00A0)", " ")) else null,
+		        Partes = if Texto = null then {} else Text.Split(Text.Replace(Texto, "/", "-"), "-"),
+		        AnoMes =
+		            if Data <> null then {Date.Year(Data), Date.Month(Data)}
+		            else if Texto = null or Texto = "" then null
+		            else if List.Count(Partes) = 2 then
+		                try List.Buffer(
+		                    if Text.Length(Partes{0}) = 4
+		                    then {Number.FromText(Partes{0}), Number.FromText(Partes{1})}
+		                    else {Number.FromText(Partes{1}), Number.FromText(Partes{0})}
+		                ) otherwise null
+		            else
+		                try List.Buffer(
+		                    let D = Date.FromText(Texto, [Format = "dd/MM/yyyy", Culture = "pt-BR"]) in {Date.Year(D), Date.Month(D)}
+		                ) otherwise null,
+		        Valido =
+		            AnoMes <> null and AnoMes{0} >= 2000 and AnoMes{1} >= 1 and AnoMes{1} <= 12
+		            and AnoMes{1} = Number.Round(AnoMes{1}),
+		        Resultado =
+		            if Valido then Text.From(AnoMes{0}) & "-" & Text.PadStart(Text.From(AnoMes{1}), 2, "0") else null
+		    in
+		        Resultado
+	lineageTag: 2a49505f-b5ea-4ee6-b4ce-9999478b5760
+
+	annotation PBI_ResultType = Function
+
+/// Lê uma tabela do Excel pelo NOME (não pela aba) e aplica a trava de cabeçalhos: falta coluna obrigatória = erro ColunasObrigatorias; coluna opcional ausente = criada vazia. Devolve só as colunas pedidas.
+expression fnTabela =
+		(Nome as text, Obrigatorias as list, Opcionais as list) as table =>
+		    let
+		        Achadas = Table.SelectRows(Fonte_Coleta, each [Item] = Nome),
+		        Dados =
+		            if Table.RowCount(Achadas) = 1 then Achadas{0}[Data]
+		            else error Error.Record(
+		                "TabelaAusente",
+		                "A planilha de coleta não tem a tabela do Excel '" & Nome & "' (o modelo lê pelo nome da tabela, não da aba).",
+		                [Tabela = Nome, Encontradas = Table.RowCount(Achadas)]
+		            ),
+		        NomesOriginais = Table.ColumnNames(Dados),
+		        Renomes = List.Select(
+		            List.Zip({NomesOriginais, List.Transform(NomesOriginais, each Text.Trim(Text.Replace(_, "#(00A0)", " ")))}),
+		            each _{0} <> _{1}
+		        ),
+		        Aparada = Table.RenameColumns(Dados, Renomes),
+		        Nomes = Table.ColumnNames(Aparada),
+		        Faltando = List.Difference(Obrigatorias, Nomes),
+		        Checada =
+		            if List.IsEmpty(Faltando) then Aparada
+		            else error Error.Record(
+		                "ColunasObrigatorias",
+		                "Tabela '" & Nome & "' sem as colunas obrigatórias: " & Text.Combine(Faltando, ", ")
+		                    & ". O cabeçalho foi renomeado ou apagado na planilha de coleta?",
+		                [Tabela = Nome, Faltando = Text.Combine(Faltando, ", ")]
+		            ),
+		        ComOpcionais = List.Accumulate(List.Difference(Opcionais, Nomes), Checada, (t, c) => Table.AddColumn(t, c, each null)),
+		        Selecionada = Table.SelectColumns(ComOpcionais, Obrigatorias & Opcionais)
+		    in
+		        Selecionada
+	lineageTag: 6dbefd52-9946-49e9-a8da-b8a99bba4d93
+
+	annotation PBI_ResultType = Function
+
+/// Lançamentos de um tipo: Hist_X + X (nesta ordem, mesma trava de cabeçalhos nas duas), chaves normalizadas, Periodo_Fech AAAA-MM; linha sem a chave = vazia (descartada); linha de contrato em Contratos_Fora (frente fora do painel) sai aqui, antes de ordenar; por Periodo_Fech + chaves vale a ÚLTIMA linha (correção). Remove a coluna Fechamento.
+expression fnLancamentos =
+		(Historico as text, Visivel as text, Chaves as list, Obrigatorias as list, Opcionais as list) as table =>
+		    let
+		        Unidas = Table.Combine({
+		            fnTabela(Historico, Obrigatorias, Opcionais),
+		            fnTabela(Visivel, Obrigatorias, Opcionais)
+		        }),
+		        ComOrdem = Table.AddIndexColumn(Unidas, "_Ordem", 0, 1, Int64.Type),
+		        Chaveadas = Table.TransformColumns(ComOrdem, List.Transform(Chaves, each {_, fnChave, type nullable text})),
+		        ComPeriodo = Table.AddColumn(Chaveadas, "Periodo_Fech", each fnPeriodo([Fechamento]), type nullable text),
+		        ComChave = Table.SelectRows(
+		            ComPeriodo,
+		            each List.NonNullCount(Record.FieldValues(Record.SelectFields(_, Chaves))) = List.Count(Chaves)
+		        ),
+		        Fora = List.Buffer(Contratos_Fora),
+		        NoPainel =
+		            if List.Contains(Table.ColumnNames(ComChave), "ID_Contrato")
+		            then Table.SelectRows(ComChave, each not List.Contains(Fora, [ID_Contrato]))
+		            else ComChave,
+		        UltimaPrimeiro = Table.Buffer(Table.Sort(NoPainel, {{"_Ordem", Order.Descending}})),
+		        UltimaPorChave = Table.Distinct(UltimaPrimeiro, {"Periodo_Fech"} & Chaves),
+		        Ordenada = Table.Sort(UltimaPorChave, {{"_Ordem", Order.Ascending}}),
+		        Saida = Table.RemoveColumns(Ordenada, {"_Ordem", "Fechamento"})
+		    in
+		        Saida
+	lineageTag: 2a0f9de6-4267-420e-b9d1-e3b334ec0bf0
+
+	annotation PBI_ResultType = Function
+
+/// Trava de chave única de cadastro: chave repetida = erro ChaveDuplicada com a lista (nunca escolhe uma em silêncio).
+expression fnUnica =
+		(Tabela as table, Coluna as text, NomeTabela as text) as table =>
+		    let
+		        Grupos = Table.Group(Tabela, {Coluna}, {{"_N", Table.RowCount, Int64.Type}}),
+		        Repetidas = List.Transform(Table.Column(Table.SelectRows(Grupos, each [_N] > 1), Coluna), each Text.From(_))
+		    in
+		        if List.IsEmpty(Repetidas) then Tabela
+		        else error Error.Record(
+		            "ChaveDuplicada",
+		            NomeTabela & ": " & Coluna & " repetido(a) no cadastro: " & Text.Combine(List.FirstN(Repetidas, 20), ", "),
+		            [Tabela = NomeTabela, Coluna = Coluna]
+		        )
+	lineageTag: c6ba4dc4-126a-4147-b9d3-75eb40b17d3b
+
+	annotation PBI_ResultType = Function
+
+/// Consulta-base (não carregada): abre a planilha de coleta UMA vez e lista só as tabelas do Excel. Local = File.Contents na Pasta_Local; SharePoint = SharePoint.Contents navegando pelos segmentos da pasta (nunca SharePoint.Files do site inteiro).
+expression Fonte_Coleta =
+		let
+		    Conteudo =
+		        if Origem_Fonte = "SharePoint" then
+		            let
+		                Site = SharePoint.Contents(SharePoint_Site, [ApiVersion = 15]),
+		                Segmentos = List.Select(Text.Split(SharePoint_Pasta, "/"), each _ <> ""),
+		                Pasta = List.Accumulate(Segmentos, Site, (Nivel, Nome) => Nivel{[Name = Nome]}[Content]),
+		                Achados = Table.SelectRows(Pasta, each [Name] = Arquivo_Fonte)
+		            in
+		                if Table.RowCount(Achados) = 1 then Achados{0}[Content]
+		                else error Error.Record(
+		                    "ArquivoSharePoint",
+		                    "Esperado exatamente um arquivo '" & Arquivo_Fonte & "' na pasta do SharePoint.",
+		                    [Pasta = SharePoint_Pasta, Encontrados = Table.RowCount(Achados)]
+		                )
+		        else
+		            File.Contents((if Text.EndsWith(Pasta_Local, "\") then Pasta_Local else Pasta_Local & "\") & Arquivo_Fonte),
+		    Livro = Excel.Workbook(Conteudo, null, true),
+		    Tabelas = Table.SelectRows(Livro, each [Kind] = "Table")
+		in
+		    Tabelas
+	lineageTag: f2f4c55f-4999-4acf-a7a2-a071e1671787
+
+	annotation PBI_ResultType = Table
+
+/// Frentes fora do painel (v2, usuário 30/11/2026: sai o SOI). Nomes como no cadastro (comparados em maiúsculas). Para tirar outra frente, acrescente o nome (ex.: "Hidrojato"). Nada é apagado da planilha: as consultas filtram cedo.
+expression Frentes_Fora = {"SOI"}
+	lineageTag: 7b7a490a-70fa-4dae-9841-7764d76f0ce5
+
+	annotation PBI_ResultType = List
+
+/// IDs de contrato (maiúsculas) das Frentes_Fora, lidos do cadastro Contratos (só 2 colunas). As fatos descartam essas linhas logo depois de ler (fnLancamentos, Fato_Execucao, Fato_Metas). ID sem cadastro NÃO é descartado (continua visível como problema de dados).
+expression Contratos_Fora =
+		let
+		    FrentesFora = List.Buffer(List.Transform(Frentes_Fora, fnChave)),
+		    Tabela = fnTabela("Contratos", {"ID_Contrato", "Frente"}, {}),
+		    DaFrenteFora = Table.SelectRows(Tabela, each List.Contains(FrentesFora, fnChave([Frente]))),
+		    Ids = List.Buffer(List.Distinct(List.RemoveNulls(List.Transform(DaFrenteFora[ID_Contrato], fnChave))))
+		in
+		    Ids
+	lineageTag: f6a6afde-1280-452d-8c2d-01c7c6969ce5
+
+	annotation PBI_ResultType = List
+
+/// Cadastro Programacao (não carregado), tipado e com chave única; alimenta Fato_Execucao pelo ID_Programacao (Table.Join com tabela em memória, sem consulta por linha).
+expression Programacao_Base =
+		let
+		    Tabela = fnTabela(
+		        "Programacao",
+		        {"ID_Programacao", "ID_Contrato", "Tag", "Periodo_Previsto", "Termino_Previsto"},
+		        {"Servico", "Tipo", "Custo_Previsto"}
+		    ),
+		    Tratada = Table.TransformColumns(Tabela, {
+		        {"ID_Programacao", fnChave, type nullable text},
+		        {"ID_Contrato", fnChave, type nullable text},
+		        {"Tag", fnChave, type nullable text},
+		        {"Servico", fnTexto, type nullable text},
+		        {"Tipo", fnTexto, type nullable text},
+		        {"Termino_Previsto", fnDataHora, type nullable datetime},
+		        {"Custo_Previsto", fnNumero, type nullable number}
+		    }),
+		    ComChave = Table.SelectRows(Tratada, each [ID_Programacao] <> null),
+		    Checada = fnUnica(ComChave, "ID_Programacao", "Programacao"),
+		    Colunas = Table.SelectColumns(Checada, {"ID_Programacao", "ID_Contrato", "Tag", "Servico", "Tipo", "Termino_Previsto", "Custo_Previsto"}),
+		    Renomeada = Table.RenameColumns(Colunas, {
+		        {"ID_Programacao", "Prog_ID"}, {"ID_Contrato", "Prog_Contrato"}, {"Tag", "Prog_Tag"}, {"Servico", "Prog_Servico"},
+		        {"Tipo", "Prog_Tipo"}, {"Termino_Previsto", "Prog_Termino"}, {"Custo_Previsto", "Prog_Custo"}
+		    }),
+		    Memoria = Table.Buffer(Renomeada)
+		in
+		    Memoria
+	lineageTag: b710c111-0a81-4127-be41-f582efd98922
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,71 @@
+/// Fonte original preservada e identificacao da linha Excel. Navega direto na pasta (SharePoint.Contents), trava de cabecalhos e so as colunas usadas.
+expression stg_pintura =
+		let
+		 ColunasObrigatorias = {
+		 "N° OS","FECHAMENTO","ÁREA","ÁREA BASE","VALOR TOTAL (R$)","VALOR EXECUTADO (R$)",
+		 "m² TOTAL","M° ² TOTAL","TOTAL GERAL","EXEC. (%)","DATA INÍCIO","DATA FIM",
+		 "SOLICITANTE","TAG","WO/ST/EDAP","STATUS FINANCEIRO","DESCRIÇÃO DO ORÇAMENTO","DESCRIÇÃO DO TRABALHO",
+		 "DESCRIÇÃO DO ITEM DE FORNECIMENTO / SERVIÇO","STATUS"},
+		 PrefixoSite = Text.TrimEnd(Text.Trim(SiteSharePointPintura),"/") & "/",
+		 CaminhoPasta = Text.Trim(PastaSharePointPintura),
+		 RelativoPasta = if Text.StartsWith(CaminhoPasta, PrefixoSite, Comparer.OrdinalIgnoreCase)
+		  then Text.Middle(CaminhoPasta, Text.Length(PrefixoSite))
+		  else error ("PastaSharePointPintura deve comecar com o endereco do site (SiteSharePointPintura): " & CaminhoPasta),
+		 SegmentosPasta = List.Buffer(List.Select(Text.Split(RelativoPasta,"/"), each _ <> "")),
+		 Raiz = SharePoint.Contents(SiteSharePointPintura, [ApiVersion=15]),
+		 EntrarNaPasta = (Nivel as table, Segmento as text) as table =>
+		  let Achados = Table.SelectRows(Nivel, each [Name]=Segmento)
+		  in if Table.RowCount(Achados)=1 then Achados{0}[Content]
+		     else error ("Pasta nao encontrada no SharePoint: '" & Segmento & "'. Itens disponiveis neste nivel: " & Text.Combine(List.Transform(Table.Column(Nivel,"Name"), each Text.From(_)), "; ")),
+		 ConteudoPasta = List.Accumulate(SegmentosPasta, Raiz, EntrarNaPasta),
+		 Selecionados = Table.SelectRows(ConteudoPasta, each [Name]=NomeArquivoPintura),
+		 Quantidade = Table.RowCount(Selecionados),
+		 Binario = if Quantidade=1 then Selecionados{0}[Content] else error ("Esperado exatamente um arquivo '" & NomeArquivoPintura & "' na pasta; encontrados " & Text.From(Quantidade) & ". Confira site, pasta e nome."),
+		 Fonte = Excel.Workbook(Binario, null, true),
+		 Dados = Fonte{[Item="Sheet1",Kind="Sheet"]}[Data],
+		 Cabecalhos = Table.PromoteHeaders(Dados,[PromoteAllScalars=true]),
+		 Faltando = List.Difference(ColunasObrigatorias, Table.ColumnNames(Cabecalhos)),
+		 Validado = if List.IsEmpty(Faltando) then Cabecalhos
+		  else error ("Sheet1: colunas obrigatorias ausentes (cabecalho renomeado ou removido): " & Text.Combine(Faltando, "; ")),
+		 Linha = Table.AddIndexColumn(Validado,"LinhaExcel",2,1,Int64.Type),
+		 LinhasStatusFinanceiro = Table.SelectRows(Linha, each
+		  let Valor = [#"STATUS FINANCEIRO"]
+		  in Valor <> null and Text.Trim(Text.From(Valor)) <> ""),
+		 Colunas = Table.SelectColumns(LinhasStatusFinanceiro, ColunasObrigatorias & {"LinhaExcel"}),
+		 Tipos = Table.TransformColumnTypes(Colunas, {
+		 {"N° OS",type text},{"FECHAMENTO",type date},{"ÁREA",type text},{"ÁREA BASE",type text},
+		 {"VALOR TOTAL (R$)",type number},{"VALOR EXECUTADO (R$)",type number},
+		 {"m² TOTAL",type number},{"M° ² TOTAL",type number},{"TOTAL GERAL",type number},
+		 {"EXEC. (%)",type number},{"DATA INÍCIO",type date},{"DATA FIM",type date},
+		 {"SOLICITANTE",type text},{"TAG",type text},{"WO/ST/EDAP",type text},
+		 {"STATUS FINANCEIRO",type text},{"DESCRIÇÃO DO ORÇAMENTO",type text},{"DESCRIÇÃO DO TRABALHO",type text},
+		 {"DESCRIÇÃO DO ITEM DE FORNECIMENTO / SERVIÇO",type text},{"STATUS",type text}}, "pt-BR"),
+		 Chave = Table.AddColumn(Tipos,"ChaveOSMes",each
+		  let OS = if [#"N° OS"]=null then "" else Text.Trim([#"N° OS"])
+		  in if OS="" or [FECHAMENTO]=null
+		     then error ("OS ou fechamento ausente na linha Excel " & Text.From([LinhaExcel]))
+		     else OS & "|" & Date.ToText([FECHAMENTO],"yyyy-MM-dd","en-US"),type text)
+		in Chave
+	lineageTag: aa37475c-bc00-4190-8eea-e8bc0eaa2831
+
+expression SiteSharePointPintura = "https://contoso.sharepoint.com/teams/TIMEPLAN" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f9ffa531-8bb7-4e6f-8dd0-521345c4633e
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+
+expression PastaSharePointPintura = "https://contoso.sharepoint.com/teams/TIMEPLAN/Shared Documents/Planejamento/Pintura/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8e1cf28d-c1cb-4450-8c3b-8448a50875f5
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+
+expression NomeArquivoPintura = "Consumo Pintura.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 2036c85e-7835-4ef4-867a-0779405d1b32
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+

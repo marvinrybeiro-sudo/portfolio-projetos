@@ -1,0 +1,71 @@
+/// Dimensão de equipamentos/equipes do Hidrojato (grão: 1 linha = 1 equipamento ou equipe). Fonte: tabela Equipamentos (vazia até o cadastro). Filtra Fato_HJ.
+table Dim_Equipamento
+	lineageTag: b79f3d10-ad0e-41df-bc47-173b76fa0722
+
+	/// Chave do equipamento/equipe (aparada, maiúsculas).
+	column Equipamento_Chave
+		dataType: string
+		isHidden
+		lineageTag: 14aa53c6-d919-4b16-918e-5621af5968e2
+		summarizeBy: none
+		sourceColumn: Equipamento_Chave
+
+		annotation SummarizationSetBy = User
+
+	/// Equipamento (HJ-FER) ou equipe (HJ-MON) como cadastrado.
+	column Equipamento
+		dataType: string
+		lineageTag: e2883633-64c1-47b6-a121-5b89d8bb90f6
+		summarizeBy: none
+		sourceColumn: Equipamento
+
+		annotation SummarizationSetBy = User
+
+	/// Descrição.
+	column Descricao
+		dataType: string
+		lineageTag: 32c23f31-1150-4ede-bb63-50603727c54d
+		summarizeBy: none
+		sourceColumn: Descricao
+
+		annotation SummarizationSetBy = User
+
+	/// Contrato do cadastro do equipamento (só informativo; o filtro de contrato vem de Dim_Contrato pela fato).
+	column Contrato_Equipamento
+		dataType: string
+		lineageTag: 725f19ef-828f-475a-bd45-9c2cb7992248
+		summarizeBy: none
+		sourceColumn: Contrato_Equipamento
+
+		annotation SummarizationSetBy = User
+
+	/// S/N.
+	column Ativo
+		dataType: string
+		lineageTag: a251c18d-17b4-4b1b-8131-62f6acf7765d
+		summarizeBy: none
+		sourceColumn: Ativo
+
+		annotation SummarizationSetBy = User
+
+	partition Dim_Equipamento = m
+		mode: import
+		source =
+				let
+				    Tabela = fnTabela("Equipamentos", {"Equipamento", "ID_Contrato"}, {"Descricao", "Ativo"}),
+				    ComChave = Table.AddColumn(Tabela, "Equipamento_Chave", each fnChave([Equipamento]), type nullable text),
+				    Tratada = Table.TransformColumns(ComChave, {
+				        {"Equipamento", fnTexto, type nullable text},
+				        {"ID_Contrato", fnChave, type nullable text},
+				        {"Descricao", fnTexto, type nullable text},
+				        {"Ativo", fnChave, type nullable text}
+				    }),
+				    Validas = Table.SelectRows(Tratada, each [Equipamento_Chave] <> null),
+				    Checada = fnUnica(Validas, "Equipamento_Chave", "Equipamentos"),
+				    Renomeada = Table.RenameColumns(Checada, {{"ID_Contrato", "Contrato_Equipamento"}}),
+				    Saida = Table.SelectColumns(Renomeada, {"Equipamento_Chave", "Equipamento", "Descricao", "Contrato_Equipamento", "Ativo"})
+				in
+				    Saida
+
+	annotation PBI_ResultType = Table
+

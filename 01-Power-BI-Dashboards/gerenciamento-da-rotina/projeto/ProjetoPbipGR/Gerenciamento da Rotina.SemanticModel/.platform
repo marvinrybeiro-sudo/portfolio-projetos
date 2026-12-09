@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Gerenciamento da Rotina"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0eb582bf-1d51-40ed-8aa1-3b95f263aff1"
+  }
+}

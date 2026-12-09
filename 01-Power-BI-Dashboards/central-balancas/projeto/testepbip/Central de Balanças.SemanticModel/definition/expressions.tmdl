@@ -1,0 +1,11 @@
+/// Site do SharePoint onde ficam os relatórios do Orbit/eAM (outro site da planilha de controle: a credencial do SharePoint é por site).
+expression Orbit_Site = "https://contoso.sharepoint.com/sites/RelatoriosEAM" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 10dced92-60c9-4c17-ae16-0f8c3fad1c7c
+
+	annotation PBI_ResultType = Text
+
+/// Pasta (biblioteca Shared Documents) com os relatórios do Orbit: quasar_atividades_contratada_c_cs_calib.xlsx e WOs_contratada_c_cs_calib.xlsx. Sem parâmetros de rastreio da URL.
+expression Orbit_Pasta = "https://contoso.sharepoint.com/sites/RelatoriosEAM/Shared Documents/SOA-PROD/EAM/" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: f92307f6-e77b-4f30-ae5b-c6613cb8bb1b
+
+	annotation PBI_ResultType = Text

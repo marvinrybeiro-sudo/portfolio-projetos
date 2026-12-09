@@ -1,0 +1,114 @@
+/* Tokens do design system EMPRESAX (templates/design-system-empresax.md, decisões de 23/10/2026). Nenhuma cor fora desta lista e das séries de periodicidade (app.js). */
+:root {
+  --azul: #0057A5; --azul-hover: #004A8C; --descritor: #135B93;
+  --surface-page: #F3F7F9; --surface-card: #FFFFFF; --surface-bloco: #E6EFF8;
+  --text-primary: #163247; --text-title: #123E60; --text-secondary: #566978;
+  --border-subtle: #E3EBF0; --border-azul: #C5D8EA; --campo: #C9D5DD;
+  --raio-botao: 4px; --raio-cartao: 6px; --raio-painel: 10px;
+  --fonte: Arial, Helvetica, sans-serif;   /* Helvetica é a oficial; Arial no Power BI/web */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #DDE5EB; font-family: var(--fonte); color: var(--text-primary); }
+svg text { font-family: var(--fonte); }
+
+/* ---------- barra e rodapé do protótipo (fora da página do Power BI) ---------- */
+.barra-prototipo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 8px 16px; font-size: 14px; background: #FFFFFF; border-bottom: 1px solid var(--border-subtle); }
+.barra-prototipo label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.barra-prototipo a { color: var(--azul); font-weight: bold; }
+.barra-prototipo button { font: bold 14px var(--fonte); color: var(--azul); background: #FFFFFF; border: 1px solid var(--azul); border-radius: var(--raio-botao); padding: 6px 12px; cursor: pointer; }
+.barra-prototipo button:hover { background: var(--surface-bloco); }
+.captura .barra-prototipo, .captura .rodape { display: none; }
+.captura .palco-externo { margin: 0; }
+.rodape { max-width: 1280px; margin: 8px auto 40px; padding: 0 16px; font-size: 14px; line-height: 1.5; }
+.rodape h2 { font-size: 20px; color: var(--text-title); margin: 20px 0 8px; }
+.rodape table { border-collapse: collapse; background: #FFFFFF; width: 100%; }
+.rodape th, .rodape td { text-align: left; vertical-align: top; padding: 6px 10px; border: 1px solid var(--border-subtle); }
+.rodape th { background: var(--surface-bloco); color: var(--text-title); }
+.rodape code { font-size: 14px; background: var(--surface-page); padding: 0 3px; border-radius: 3px; }
+.rodape .nota { color: var(--text-secondary); }
+
+/* ---------- palco 1600 x 900, ajustado à janela ---------- */
+.palco-externo { position: relative; overflow: hidden; margin: 12px auto; }
+.palco { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; overflow: hidden; background: var(--surface-page); transform-origin: 0 0; box-shadow: 0 2px 10px rgba(22, 50, 71, 0.15); }
+.visual { position: absolute; }
+.conteiner-borda { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--raio-cartao); overflow: hidden; }
+.conteiner-borda svg { position: absolute; left: -1px; top: -1px; }
+.mostrar-visuais .visual { outline: 2px dashed var(--azul); outline-offset: -1px; }
+.mostrar-visuais .visual.nativo { outline-color: var(--text-secondary); }
+.mostrar-visuais .visual::after { content: attr(data-tipo); position: absolute; right: 2px; bottom: 2px; z-index: 5; font: bold 14px var(--fonte); color: #FFFFFF; background: var(--azul); padding: 2px 6px; border-radius: 3px; pointer-events: none; max-width: 100%; white-space: nowrap; overflow: hidden; }
+.mostrar-visuais .visual.nativo::after { background: var(--text-secondary); }
+.mostrar-visuais .menu { outline: 2px dashed var(--text-secondary); }
+
+/* ---------- cabeçalho ---------- */
+.logo-link { display: block; width: 100%; height: 100%; }
+.logo { width: 100%; height: 100%; object-fit: contain; display: block; }
+.traco { background: var(--border-azul); }
+.descritor { display: flex; flex-direction: column; justify-content: center; color: var(--descritor); font-weight: bold; font-size: 20px; line-height: 24px; white-space: nowrap; }
+.menu a { position: absolute; top: 40px; display: flex; align-items: center; justify-content: center; height: 44px; font: bold 16px var(--fonte); color: var(--azul); text-decoration: none; background: #FFFFFF; border: 1px solid var(--border-azul); border-radius: var(--raio-botao); }
+.menu a:hover { background: var(--surface-bloco); border-color: var(--azul); }
+.menu a[aria-current="page"] { background: var(--azul); color: #FFFFFF; border-color: var(--azul); }
+.menu a[aria-current="page"]:hover { background: var(--azul-hover); }
+.menu a:focus-visible, .logo-link:focus-visible { outline: 3px solid var(--text-title); outline-offset: 2px; }
+
+/* ---------- controles (aparência dos segmentadores nativos com o tema EMPRESAX) ---------- */
+.linha-controles { position: absolute; left: 24px; top: 120px; width: 1552px; height: 76px; display: flex; gap: 12px; }
+.linha-controles > .visual { position: relative; height: 76px; flex: 0 0 auto; }
+.segmentador { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+.seg-titulo { font-size: 14px; line-height: 18px; color: var(--text-secondary); white-space: nowrap; }
+.ctl-visao { width: 232px; }
+.ctl-horizonte { width: 148px; }
+.ctl-periodo { width: 264px; }
+.ctl-filtro { width: 140px; }
+.bloco-capacidade { width: 428px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 4px 12px; background: var(--surface-bloco); border: 1px solid var(--border-azul); border-radius: var(--raio-painel); }
+.bloco-capacidade .segmentador { padding: 0; }
+.linha-controles input[type="text"], .linha-controles input[type="date"] { height: 32px; width: 100%; font: 16px var(--fonte); color: var(--text-primary); padding: 0 8px; text-align: center; border: 1px solid var(--border-azul); border-radius: var(--raio-botao); background: #FFFFFF; }
+.linha-controles input[type="date"] { text-align: left; padding: 0 4px; font-size: 14px; }
+.linha-controles input:disabled { background: var(--surface-page); color: var(--text-secondary); }
+.linha-controles input.invalido { border-color: #B83740; outline: 2px solid #B83740; }
+.linha-controles input:focus-visible, .alterna button:focus-visible, .lista-suspensa button:focus-visible { outline: 3px solid var(--text-title); outline-offset: 1px; }
+.par-datas input { min-width: 0; flex: 1; }
+.par-datas { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--text-secondary); }
+.opc { font-size: 14px; }
+.seg-titulo button { font: 14px var(--fonte); color: var(--azul); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 0 0 0 6px; }
+.aviso-campo { border-color: #B83740; color: #B83740; font-weight: bold; white-space: normal; max-width: 300px; }
+.alterna { display: flex; height: 36px; }
+.alterna button { flex: 1; font: bold 16px var(--fonte); color: var(--azul); background: #FFFFFF; border: 1px solid var(--azul); cursor: pointer; padding: 0; }
+.alterna button:first-child { border-radius: var(--raio-botao) 0 0 var(--raio-botao); }
+.alterna button:last-child { border-radius: 0 var(--raio-botao) var(--raio-botao) 0; border-left: 0; }
+.alterna button:hover { background: var(--surface-bloco); }
+.alterna button[aria-checked="true"] { background: var(--azul); color: #FFFFFF; }
+.carimbo { flex: 1 1 auto !important; text-align: right; font-size: 14px; line-height: 18px; color: var(--text-secondary); padding-top: 4px; }
+.inativo .seg-titulo { color: var(--text-secondary); }
+
+.lista-suspensa { position: relative; }
+.lista-suspensa > button { width: 100%; height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; font: 16px var(--fonte); color: var(--text-primary); text-align: left; background: #FFFFFF; border: 1px solid var(--border-azul); border-radius: var(--raio-botao); cursor: pointer; }
+.lista-suspensa > button span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lista-suspensa > button:hover { border-color: var(--azul); }
+.opcoes { position: absolute; right: 0; top: 36px; z-index: 20; width: 220px; max-height: 360px; overflow: auto; padding: 6px 0; background: #FFFFFF; border: 1px solid var(--border-azul); border-radius: var(--raio-botao); box-shadow: 0 4px 12px rgba(22, 50, 71, 0.18); }
+.opcoes label { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; font-size: 16px; cursor: pointer; }
+.opcoes label:hover { background: var(--surface-page); }
+.opcoes input { accent-color: var(--azul); width: 16px; height: 16px; }
+.opcoes .tudo { border-bottom: 1px solid var(--border-subtle); }
+
+/* ---------- interação dos visuais Deneb ---------- */
+.clicavel { cursor: pointer; }
+.ajuda { cursor: help; }
+.dica { position: absolute; z-index: 30; max-width: 420px; padding: 8px 10px; pointer-events: none; font-size: 14px; line-height: 1.4; color: var(--text-primary); background: #FFFFFF; border: 1px solid var(--border-azul); border-radius: var(--raio-botao); box-shadow: 0 2px 8px rgba(22, 50, 71, 0.2); white-space: pre-line; }
+
+/* marca de regra nova (23/11, 2ª rodada), só nas notas do protótipo */
+.rodape .novo { display: inline-block; margin-right: 6px; padding: 0 6px; font-size: 14px; font-weight: bold; color: var(--text-title); background: var(--surface-bloco); border: 1px solid var(--border-azul); border-radius: var(--raio-botao); }
+.captura .rodape { display: none; }
+.captura .barra-prototipo { display: none; }
+
+/* protótipo depto-wo: página dentro do index.html (iframe) */
+.embutido .barra-prototipo, .embutido .rodape { display: none; }
+.embutido { background: var(--surface-page); }
+.embutido .palco-externo { margin: 12px auto; }
+/* notas ficam no index.html do protótipo depto-wo */
+.rodape { display: none; }
+
+/* protótipo dicas-wo: dica chave–valor, como o Power BI desenha a dica do Deneb (nome à esquerda, valor à direita, na ordem das chaves) */
+.dica.kv { white-space: normal; max-width: 560px; padding: 8px 12px; }
+.dica-pbi { border-collapse: collapse; font-size: 14px; }
+.dica-pbi th { text-align: left; font-weight: normal; color: var(--text-secondary); padding: 2px 16px 2px 0; white-space: nowrap; vertical-align: top; }
+.dica-pbi td { color: var(--text-primary); font-weight: bold; padding: 2px 0; vertical-align: top; }

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulação — protótipo</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra-prototipo">
+  <span><strong>Protótipo para aprovação</strong> · página Simulação · 1600 × 900, ajustada à janela</span>
+  <details class="notas" id="notas">
+    <summary>Notas do protótipo</summary>
+    <div class="notas-corpo">
+      <div class="notas-acoes">
+        <label><input type="checkbox" id="mostrarVisuais"> Destacar os visuais (nativo / Deneb)</label>
+        <label><input type="checkbox" id="porArea"> Modo reservado: colunas empilhadas por área (paleta provisória)</label>
+        <button type="button" id="reverAnimacao">Rever animação de entrada</button>
+      </div>
+      <fieldset class="variantes">
+        <legend>Período (histórico previsto pela periodicidade)</legend>
+        <label><input type="radio" name="periodo" value="opcional" checked> P1 · Horizonte + período opcional (recomendada)</label>
+        <label><input type="radio" name="periodo" value="so"> P2 · Só período</label>
+      </fieldset>
+      <table>
+        <thead><tr><th>Parte da página</th><th>No Power BI</th></tr></thead>
+        <tbody>
+          <tr><td>Marca, traço, título e menu</td><td>Nativo: imagem (link para Início), linha, caixa de texto, 4 botões de navegação</td></tr>
+          <tr><td>Horizonte (semanas)</td><td>Nativo: segmentador de valor único em <code>Param_Horizonte</code> (1–52, salvo em 12)</td></tr>
+          <tr><td>Capacidade do técnico</td><td>Nativo: 3 segmentadores de valor único (parâmetros what-if <code>Técnicos</code>, <code>Horas seg–sex</code>, <code>Horas sábado</code>) num bloco de texto (região comum, como o bloco do período na Visão Operacional)</td></tr>
+          <tr><td>Diretoria e Área</td><td>Nativo: segmentadores em <code>Dim_Area_Diretoria</code> (área da balança)</td></tr>
+          <tr><td>Resumo, números e gráfico demanda × capacidade</td><td>Deneb (Vega), um visual: <code>simulacao.json</code>. Clique numa semana filtra a lista (filtro cruzado); 2º clique limpa</td></tr>
+          <tr><td>Lista de ocorrências</td><td>Deneb (Vega): <code>simulacao-lista.json</code>, com rolagem e dica</td></tr>
+          <tr><td>Parâmetros (horizonte e capacidade)</td><td>Nativo: segmentadores de valor único em 64 px de altura mostram só título e caixa (com ~100 px o Desktop mostra também o controle deslizante). Valor fora do intervalo ou fora do passo: o Desktop precisa ser testado; o protótipo corrige e avisa</td></tr>
+          <tr><td>Período (de / até)</td><td>Nativo: segmentador de data no modo Entre sobre uma tabela de datas própria (<code>Param_Periodo[Data]</code>, desconectada; 1 ano atrás até 371 dias à frente). As medidas leem o mínimo e o máximo selecionados</td></tr>
+          <tr><td>Resumo da semana clicada (opção A)</td><td>Deneb, dentro do visual da lista (aprovado e já gravado no PBIP). Semanas passadas: barras cinza, sem comparar com capacidade</td></tr>
+          <tr><td>Animação de entrada</td><td>Deneb (timer do Vega). No Power BI pode se repetir quando um filtro recria o visual</td></tr>
+        </tbody>
+      </table>
+      <p id="notaDados"></p>
+      <p><strong>Período e histórico:</strong> a aba ATIVIDADES só guarda <code>Data Último Serviço</code> (1 por atividade). O passado mostrado é a cadência projetada para trás: a ocorrência -1 coincide com o último serviço registrado; as anteriores são inferidas. <strong>Não há dado de execução.</strong> Conclusão, saldo e "cabe?" valem só para a parte futura (de hoje até o fim); o passado aparece em cinza, com capacidade tracejada fraca e sem destaque de excesso. Atrasadas = estoque de hoje, não muda com o período.</p>
+      <p>Regras: cadência original (<code>Próx. Serviço + k × Period.</code>); a 1ª ocorrência antes da referência é atrasada e conta uma vez; repetições antes da referência não contam. Capacidade por dia: seg–sex = horas seg–sex, sábado = horas sábado, domingo = 0, vezes o nº de técnicos; a 1ª e a última semana só contam os dias dentro do horizonte. Feriados não considerados. Diretoria = a do modelo (área da balança).</p>
+      <p><strong>Aprovado em 21/10/2026:</strong> barras de cor única. <strong>Decisão futura reservada:</strong> empilhar cada coluna por área (sinal <code>empilharPorArea</code> na spec, <code>EMPILHAR_POR_AREA = False</code> no gerador). A paleta das ~12 áreas ainda não existe no design system: antes de ligar, protótipo + paleta validada (avaliar agrupar as menores em "Outras").</p>
+    </div>
+  </details>
+</header>
+
+<main class="palco-externo" id="palcoExterno">
+  <div class="palco" id="palco" aria-label="Página Simulação, 1600 por 900">
+
+    <!-- ===== topo: marca | descritor, menu (nativos) ===== -->
+    <div class="visual nativo" style="left:24px;top:28px;width:82px;height:56px" data-tipo="Nativo · Imagem">
+      <a href="#" class="logo-link" title="No Power BI: volta para a Início"><img src="empresax-logo.png" alt="Marca EMPRESAX — voltar ao início" class="logo"></a>
+    </div>
+    <div class="visual nativo traco" style="left:118px;top:32px;width:1px;height:48px" data-tipo="Nativo · Linha"></div>
+    <div class="visual nativo titulo" style="left:131px;top:24px;width:520px;height:64px" data-tipo="Nativo · Caixa de texto">
+      <div class="titulo-produto">CENTRAL DE BALANÇAS</div>
+      <div class="titulo-pagina">Calibrações de balanças e pesos padrão</div>
+    </div>
+    <nav class="menu" aria-label="Menu do relatório" id="menu"></nav>
+
+    <!-- ===== controles (nativos), uma linha de 64 px: só campos de digitar, sem controle deslizante ===== -->
+    <div class="linha-controles">
+      <div class="visual nativo segmentador ctl-horizonte" id="ctlHorizonte" data-tipo="Nativo · Segmentador valor único (64 px: título + caixa)">
+        <label class="seg-titulo" for="horizonteNumero">Horizonte (semanas)</label>
+        <input type="text" inputmode="decimal" id="horizonteNumero" value="12" aria-label="Horizonte em semanas, de 1 a 52">
+      </div>
+      <div class="visual nativo segmentador ctl-periodo" data-tipo="Nativo · Segmentador de data (Entre)">
+        <span class="seg-titulo" id="rotPeriodo">Período <span class="opc">(opcional)</span> <button type="button" id="limpaPeriodo" hidden>limpar</button></span>
+        <div class="par-datas"><input type="date" id="deData" aria-label="Período: de"><span>até</span><input type="date" id="ateData" aria-label="Período: até"></div>
+      </div>
+      <div class="visual nativo bloco-capacidade" data-tipo="Nativo · bloco + 3 segmentadores de valor único (64 px)">
+        <div class="segmentador"><label class="seg-titulo" for="tecnicos">Técnicos</label><input type="text" inputmode="decimal" id="tecnicos" value="1" aria-label="Técnicos, de 1 a 10"></div>
+        <div class="segmentador"><label class="seg-titulo" for="horasUteis">Horas seg–sex</label><input type="text" inputmode="decimal" id="horasUteis" value="7" aria-label="Horas por dia de segunda a sexta"></div>
+        <div class="segmentador"><label class="seg-titulo" for="horasSabado">Horas sábado</label><input type="text" inputmode="decimal" id="horasSabado" value="5" aria-label="Horas no sábado"></div>
+      </div>
+      <div class="visual nativo segmentador ctl-filtro" data-tipo="Nativo · Segmentador">
+        <span class="seg-titulo" id="rotDiretoria">Diretoria</span>
+        <div class="lista-suspensa" id="segDiretoria"></div>
+      </div>
+      <div class="visual nativo segmentador ctl-filtro" data-tipo="Nativo · Segmentador">
+        <span class="seg-titulo" id="rotArea">Área</span>
+        <div class="lista-suspensa" id="segArea"></div>
+      </div>
+    </div>
+    <div class="dica aviso-campo" id="avisoCampo" role="alert" hidden></div>
+
+    <!-- ===== Deneb: resumo + demanda × capacidade ===== -->
+    <div class="visual deneb" style="left:24px;top:176px;width:1120px;height:700px" data-tipo="Deneb · simulacao.json">
+      <svg id="grafico" width="1120" height="700" role="img"
+           aria-label="Resumo da simulação e gráfico de demanda de HH por semana com a linha de capacidade do técnico. Clique numa semana para filtrar a lista."></svg>
+    </div>
+
+    <!-- ===== Deneb: lista de ocorrências ===== -->
+    <div class="visual deneb conteiner-borda" style="left:1156px;top:100px;width:420px;height:776px" data-tipo="Deneb · simulacao-lista.json">
+      <svg id="lista" width="420" height="776" role="img"
+           aria-label="Lista das ocorrências: atrasadas no topo, depois as do horizonte por data."></svg>
+    </div>
+
+    <div class="dica" id="dica" role="tooltip" hidden></div>
+  </div>
+</main>
+
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

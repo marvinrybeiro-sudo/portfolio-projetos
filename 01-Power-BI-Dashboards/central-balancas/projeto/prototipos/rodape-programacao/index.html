@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rodapé da Programação semanal e feriados — protótipo</title>
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="gantt.css">
+<link rel="stylesheet" href="lateral.css">
+</head>
+<body>
+<header class="barra-prototipo">
+  <span><strong>Protótipo para aprovação</strong> · rodapé da grade e feriados/pontes · 1600 × 900, ajustada à janela</span>
+  <div class="grupo" role="group" aria-label="Versão"><span>Versão</span>
+    <div class="botoes"><button type="button" data-modo="proposta">Proposta</button><button type="button" data-modo="atual">Atual</button></div>
+  </div>
+  <div class="grupo" role="group" aria-label="Texto do rodapé"><span>Texto</span>
+    <div class="botoes"><button type="button" data-texto="A" title="Recomendada">A · tabela</button><button type="button" data-texto="B">B · frase</button></div>
+  </div>
+  <div class="grupo" role="group" aria-label="Semanas de exemplo"><span>Semana</span><div class="botoes" id="exemplos"></div></div>
+  <a href="horizonte/index.html">Horizonte de Atividades ↗</a>
+  <label><input type="checkbox" id="mostrarVisuais"> Destacar os visuais</label>
+  <a href="#rodape">Notas ↓</a>
+</header>
+
+<main class="palco-externo" id="palcoExterno">
+  <div class="palco" id="palco" aria-label="Página Programação semanal, 1600 por 900">
+    <svg class="lateral-fundo visual-grupo" id="lateralFundo" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true"><path id="lateralPath" fill="#0057A5"/></svg>
+    <nav class="lateral" id="lateral" aria-label="Menu do relatório" data-tipo="Nativo · 5 botões">
+      <button type="button" class="recolher" id="recolher" aria-expanded="true" aria-label="Recolher o menu" title="Recolher / expandir o menu">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+      </button>
+      <ul id="itens"></ul>
+    </nav>
+
+    <div class="conteudo" id="conteudo">
+      <div class="visual nativo" style="left:0;top:24px;width:114px;height:77px" data-tipo="Nativo · Imagem">
+        <a href="#" class="logo-link" title="No Power BI: volta para a Início"><img src="img/empresax-assinatura-cor-456.png" alt="Assinatura EMPRESAX — voltar ao início" class="logo"></a>
+      </div>
+      <div class="visual nativo traco" style="left:124px;top:30px;width:1px;height:66px" data-tipo="Nativo · Caixa"></div>
+      <div class="visual nativo descritor" style="left:135px;top:24px;width:124px;height:77px" data-tipo="Nativo · Caixa de texto"><span>Central de</span><span>Balanças</span></div>
+      <div class="visual nativo nome-pagina" style="left:290px;top:24px;width:420px;height:77px" data-tipo="Nativo · Caixa de texto"><span>Programação semanal</span></div>
+
+      <div class="linha-controles" id="linhaControles">
+        <div class="visual nativo segmentador ctl-semana" data-tipo="Nativo · Segmentador (Param_Semana)">
+          <span class="seg-titulo" id="rotSemana">Semana ISO</span><div class="lista-suspensa" id="segSemana"></div>
+        </div>
+        <div class="visual nativo ctl-hoje" data-tipo="Nativo · Botão"><button type="button" id="btnHoje" title="Volta para a semana de hoje">Hoje</button></div>
+        <div class="visual nativo segmentador ctl-visao" data-tipo="Nativo · Segmentador (Param_Visao)">
+          <span class="seg-titulo" id="rotVisao">Visão</span>
+          <div class="alterna" role="radiogroup" aria-labelledby="rotVisao">
+            <button type="button" role="radio" data-visao="ideal" aria-checked="false">Ideal</button>
+            <button type="button" role="radio" data-visao="planejado" aria-checked="true">Planejado</button>
+          </div>
+        </div>
+        <div class="visual nativo segmentador ctl-filtro" data-tipo="Nativo · Segmentador">
+          <span class="seg-titulo">Diretoria</span><div class="lista-suspensa"><button type="button" disabled><span>Todos</span></button></div>
+        </div>
+        <div class="visual nativo segmentador ctl-filtro" data-tipo="Nativo · Segmentador">
+          <span class="seg-titulo">Área</span><div class="lista-suspensa"><button type="button" disabled><span>Todos</span></button></div>
+        </div>
+        <div class="visual nativo bloco-export" data-tipo="Nativo · botões + cartão (sem mudança)">
+          <button type="button" class="exportar" title="Sem mudança neste protótipo">Exportar</button>
+          <div class="export-texto">Exportação sem mudança neste protótipo</div>
+        </div>
+      </div>
+
+      <div class="visual deneb conteiner-borda" id="gradeBox" style="left:0;top:208px;width:1332px;height:668px" data-tipo="Deneb · programacao-semanal.json">
+        <svg id="grade" width="1332" height="668" role="img" aria-label="Programação da semana com as HH programadas e a capacidade por dia, já descontados feriados e pontes."></svg>
+      </div>
+    </div>
+    <div class="dica" id="dica" role="tooltip" hidden></div>
+  </div>
+</main>
+
+<footer class="rodape" id="rodape">
+  <section>
+    <h2>O problema e as duas variações</h2>
+    <p>Hoje o rodapé diz <strong>"Total de HH · semana 21 de 35 · folga 14 HH"</strong>: "semana 21 de 35" se lê como "a 21ª semana de 35". E a capacidade não desconta feriados (a S52 mostra 35 HH, mas 24/12 e 25/12 não têm expediente).</p>
+    <div class="variacoes">
+      <div class="recomendada">
+        <h3>A · tabela (recomendada)</h3>
+        <p>Duas linhas com rótulo, como uma tabela: <strong>HH programadas</strong> e <strong>Capacidade</strong>. O total da semana fica numa coluna logo antes dos dias, sempre com "HH" (<strong>21 HH</strong> sobre <strong>21 HH</strong>), e o resumo ao lado do rótulo: "folga 0 HH" ou, em âmbar, "8 HH acima da capacidade" (com ▲ no total).</p>
+        <p class="nota">Por que: os números da semana e dos dias ficam alinhados na mesma linha e se comparam de relance (escala comum); não sobra nenhum "de" ou "semana" encostado num número; o regime (1 técnico × 7 h) aparece uma vez, na linha de capacidade.</p>
+      </div>
+      <div>
+        <h3>B · frase</h3>
+        <p>Linha 1: <strong>"21 HH programadas de 21 HH de capacidade · folga 0 HH"</strong>; linha 2: "Capacidade do dia (1 técnico × 7 h)" e os valores por dia.</p>
+        <p class="nota">Também é inequívoca, mas o total da semana fica no meio de uma frase longe da coluna de dias, e a frase muda de largura com os números.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Feriados e pontes</h2>
+    <ul>
+      <li><strong>Grade:</strong> a coluna do dia fica em cinza, como o sábado (o cinza desce também pelas duas linhas do rodapé). No cabeçalho, o nome do dia ("qui") dá lugar ao rótulo curto em negrito: <strong>ponte</strong> (Tipo Ponte), <strong>½ dia</strong> (Meio expediente) ou a própria Descrição do feriado quando cabe em 80 px (<strong>Natal</strong>, <strong>Finados</strong>, <strong>São Pedro</strong>, <strong>Tiradentes</strong>); senão <strong>feriado</strong>. A data fica. Sem coluna nova no modelo: a regra está na spec.</li>
+      <li><strong>Rodapé:</strong> capacidade <strong>0</strong> no feriado/ponte; meio expediente (suporte genérico, nenhum caso no calendário atual) mostraria <strong>3,5</strong> em negrito e "½ dia" no cabeçalho. Serviço marcado num dia sem expediente aparece com ▲ (ex.: Ideal, S52: 24/12 e 25/12).</li>
+      <li><strong>Dicas:</strong> cabeçalho do dia = "qui 24/12/2026 · Véspera de Natal / Ponte: sem expediente"; rodapé do dia = "4 HH programadas · capacidade 0 HH · 4 HH acima da capacidade".</li>
+      <li><strong>Legenda:</strong> um item só, "Sem expediente: sábado, feriado ou ponte (nome na dica)", e "½ dia = meio expediente" só quando a semana tem um.</li>
+      <li><strong>Horizonte de Atividades:</strong> linha de capacidade em degraus, valor do patamar nas semanas reduzidas, dica da semana com os feriados, resumo e rodapé corrigidos — ver <a href="horizonte/index.html">horizonte/index.html</a>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Semanas de exemplo (dados fictícios: eAM de 02/12/2026, regra da WO cancelada, hoje = 03/12/2026)</h2>
+    <div id="conferencia"></div>
+    <p class="nota">Planejado S52 = 21 HH (WOs 94076834, 93487028, 97773220 e 92675467; as 6 "a lançar" saem pela WO cancelada). Com feriados, a S52 do Planejado fecha em 21 de 21 HH (folga 0); o Ideal (29 HH) passa 8 HH, todas em 24 e 25/12. S53: 29 de 21 (▲ 8). S50: ponte 07/12 + feriado 08/12 = 21 HH. 2027-S06: Carnaval (08 e 09/02) + Quarta de Cinzas (10/02), as três como ponte = 14 HH para 29 programadas (▲ 15). Batem com a referência do modelo (6o).</p>
+  </section>
+
+  <section>
+    <h2>O que vira Deneb e o que vira nativo</h2>
+    <table>
+      <thead><tr><th>Parte</th><th>No Power BI</th></tr></thead>
+      <tbody>
+        <tr><td>Rodapé (HH programadas, capacidade, total, folga/▲, legenda), cinza do dia sem expediente, rótulo no cabeçalho, dicas</td><td><strong>Deneb</strong> — só <code>programacao-semanal.json</code> (<code>construir_programacao.py</code>), dataset <code>dias</code> e marcas do rodapé. Sem visual novo.</td></tr>
+        <tr><td>Segmentadores, Hoje, Exportar, menu e cabeçalho</td><td><strong>Nativo</strong>, sem mudança.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Campos do modelo usados (já criados pelo especialista-dados, 6o) e o que muda nas specs/gerador</h2>
+    <table>
+      <thead><tr><th>Onde</th><th>Campo</th><th>Uso na spec</th></tr></thead>
+      <tbody>
+        <tr><td>Programação (grade)</td><td><code>[Feriados da Semana Ativa]</code> — <code>aaaa-mm-dd|fator %|Tipo|Descrição</code> separados por <code>;</code></td><td>Vai para a consulta da grade (uma coluna repetida, como <code>Cap</code>). A spec faz <code>split(…, ';')</code> e <code>split(…, '|')</code> num dataset <code>feriados</code> e junta ao dataset <code>dias</code> pela data: <code>fator</code>, <code>tipo</code>, <code>nome</code>, <code>curto</code> (regra acima). <strong>Capacidade do dia = <code>CapU</code>/<code>CapS</code> × fator</strong> (hoje nominal).</td></tr>
+        <tr><td>Programação (grade)</td><td><code>Cap</code> / <code>[Folga da Semana Ativa (HH)]</code></td><td>Já vêm com feriado; o total do rodapé passa a ser <code>Cap</code> (a spec não soma mais 5 × 7).</td></tr>
+        <tr><td>Horizonte (gráfico, <code>simulacao.json</code>)</td><td><code>[Feriados na Análise]</code> + <code>[Capacidade da Semana (HH)]</code> por semana</td><td>A spec deixa de calcular 35 fixo: patamar por semana = <code>[Capacidade da Semana (HH)]</code> (já com feriado e semana parcial); linha em degraus (<code>rule</code>/<code>line</code> com <code>interpolate: step</code>); valor do patamar quando &lt; nominal e banda ≥ 30 px; dica da semana filtra <code>[Feriados na Análise]</code> pelas datas da semana. Rodapé sem "capacidade sem feriados". Resumo: <code>[Capacidade no Horizonte (HH)]</code> e "N a menos por feriados" (= nominal − real; nominal = <code>[Capacidade por Semana (HH)]</code> × dias úteis da janela ou medida nova pequena, a combinar).</td></tr>
+        <tr><td>Horizonte (lista, <code>simulacao-lista.json</code>)</td><td><code>[Feriados na Análise (Linha)]</code></td><td>Resumo da semana clicada: rótulo curto no lugar do dia e capacidade do dia × fator (sem tracejado no dia 0).</td></tr>
+      </tbody>
+    </table>
+    <p class="nota">Gerador/construtores: <code>construir_programacao.py</code> (rodapé, cabeçalho dos dias, dataset <code>feriados</code>, legenda), <code>construir_simulacao_dual.py</code> (degraus, dicas, resumo, rodapé), projeções novas em <code>gerar_pagina.py</code> (as 3 medidas de feriado). Nenhum visual novo; nada nativo muda.</p>
+  </section>
+
+  <section>
+    <h2>Redundâncias cortadas</h2>
+    <ul>
+      <li>"semana" colado no número ("semana 21 de 35") e "Total de HH" (o rótulo "HH programadas" já diz o que é).</li>
+      <li>Na variação A, "Capacidade do dia · semana 35 HH": o total de capacidade vai para a coluna do total; o regime (1 técnico × 7 h) aparece uma vez.</li>
+      <li>Nome do dia da semana no cabeçalho dos feriados (a posição já diz o dia; o rótulo é mais útil). Nome completo do feriado só na dica.</li>
+      <li>Legenda: um item para sábado, feriado e ponte (mesma marca, mesmo significado). "▲ = dia acima" virou "▲ = acima da capacidade" (vale para o dia e para a semana).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Premissas e dúvidas</h2>
+    <ol>
+      <li><strong>Quarta de Cinzas 2027:</strong> dia inteiro sem expediente (ponte), como no calendário oficial — decisão do usuário de 03/12. Não há mais meio expediente; a spec mantém o suporte (fator 0,5) por segurança.</li>
+      <li><strong>2026:</strong> lista do modelo (07/12 ponte, 08/12, 24/12 ponte, 25/12, 31/12 ponte; 31 linhas no total).</li>
+      <li>Rótulo do cabeçalho: as pontes do Carnaval aparecem como "ponte" (Tipo do modelo); "Compensação do Carnaval" vai na dica. Ok, ou preferem "Carnaval" (exigiria rótulo curto no modelo)?</li>
+      <li>Feriados de sábado (01/05 e 20/11/2027) não mudam a capacidade com Horas Sábado = 0; com sábado ligado, zeram.</li>
+    </ol>
+  </section>
+</footer>
+<script src="dados.js"></script>
+<script src="feriados.js"></script>
+<script src="dica.js"></script>
+<script src="app.js"></script>
+<script src="lateral.js"></script>
+</body>
+</html>

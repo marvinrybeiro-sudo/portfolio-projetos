@@ -1,0 +1,180 @@
+/// Calendário dinâmico (01/01/AnoInicio a 31/12/AnoFim; AnoFim 0 = ano atual). Dia útil = seg–sex exceto feriado confirmado (D-4); semana ISO seg–dom. Marcado como tabela de datas.
+table dCalendario
+	dataCategory: Time
+	lineageTag: 369cbc48-977d-495b-87a0-49626d938e0a
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: bf25153e-3e95-4751-af38-8d0cff9ebfe2
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = User
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: b3453101-400b-4323-aca3-77ee0427aff9
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = User
+
+	column MesNum
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6a232f24-e1b6-46e9-9c5e-54ca984571f3
+		summarizeBy: none
+		sourceColumn: MesNum
+
+		annotation SummarizationSetBy = User
+
+	column Mes
+		dataType: string
+		lineageTag: 35528067-3f9c-496a-b5b1-44334a9666e5
+		summarizeBy: none
+		sourceColumn: Mes
+		sortByColumn: MesNum
+
+		annotation SummarizationSetBy = User
+
+	column MesAno
+		dataType: string
+		lineageTag: 861264e3-35b8-4f81-a777-99a75183fe2c
+		summarizeBy: none
+		sourceColumn: MesAno
+		sortByColumn: AnoMes
+
+		annotation SummarizationSetBy = User
+
+	column AnoMes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 54816376-de17-49e9-9638-f4406d76c575
+		summarizeBy: none
+		sourceColumn: AnoMes
+
+		annotation SummarizationSetBy = User
+
+	column Trimestre
+		dataType: string
+		lineageTag: a6907de2-f9b6-40db-8934-e0e2dc4d3bd9
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = User
+
+	column DiaSemanaNum
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 99b0930a-afe4-45af-92cf-2f2bdd17921d
+		summarizeBy: none
+		sourceColumn: DiaSemanaNum
+
+		annotation SummarizationSetBy = User
+
+	column DiaSemana
+		dataType: string
+		lineageTag: 7777ca19-61ad-4b64-9d94-87df45400700
+		summarizeBy: none
+		sourceColumn: DiaSemana
+		sortByColumn: DiaSemanaNum
+
+		annotation SummarizationSetBy = User
+
+	/// Nome do feriado confirmado (vazio = não é feriado).
+	column Feriado
+		dataType: string
+		lineageTag: d6b17085-8f6a-49bc-a226-74b102bbc46a
+		summarizeBy: none
+		sourceColumn: Feriado
+
+		annotation SummarizationSetBy = User
+
+	/// 1 = seg–sex e não feriado confirmado (D-4).
+	column DiaUtil
+		dataType: int64
+		formatString: 0
+		lineageTag: bdbfe215-a91a-4d1e-8f6d-d1e7eede192d
+		summarizeBy: none
+		sourceColumn: DiaUtil
+
+		annotation SummarizationSetBy = User
+
+	column AnoISO
+		dataType: int64
+		formatString: 0
+		lineageTag: 4149476e-8da3-4c47-b3e6-24f9ccd69a92
+		summarizeBy: none
+		sourceColumn: AnoISO
+
+		annotation SummarizationSetBy = User
+
+	column SemanaISO
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c07c823-3b83-4bbe-9a3c-6685d145a68c
+		summarizeBy: none
+		sourceColumn: SemanaISO
+
+		annotation SummarizationSetBy = User
+
+	column AnoSemanaISO
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bf102d59-c27e-4c64-a48f-67fd9d83a393
+		summarizeBy: none
+		sourceColumn: AnoSemanaISO
+
+		annotation SummarizationSetBy = User
+
+	column InicioSemanaISO
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 43af2f24-442a-4f67-aec0-b8fd8c5eafd7
+		summarizeBy: none
+		sourceColumn: InicioSemanaISO
+
+		annotation SummarizationSetBy = User
+
+	/// Ex.: 2026-S48 (23/11–29/11).
+	column SemanaRotulo
+		dataType: string
+		lineageTag: 3e11264b-599c-4721-99ed-067690f9cc55
+		summarizeBy: none
+		sourceColumn: SemanaRotulo
+		sortByColumn: AnoSemanaISO
+
+		annotation SummarizationSetBy = User
+
+	partition dCalendario = m
+		mode: import
+		queryGroup: Modelo
+		source =
+				let
+				    Inicio = PeriodoCarga[Inicio],
+				    Fim = PeriodoCarga[Fim],
+				    Feriados = stgFeriados,
+				    Mapa = Record.FromList(Feriados[Nome], List.Transform(Feriados[Data], each Date.ToText(_, "yyyyMMdd"))),
+				    Datas = List.Dates(Inicio, Duration.Days(Fim - Inicio) + 1, #duration(1, 0, 0, 0)),
+				    Linhas = List.Transform(Datas, (d) =>
+				        let
+				            Semana = Date.DayOfWeek(d, Day.Monday),
+				            Quinta = Date.AddDays(d, 3 - Semana),
+				            SemanaISO = Number.IntegerDivide(Date.DayOfYear(Quinta) - 1, 7) + 1,
+				            Feriado = Record.FieldOrDefault(Mapa, Date.ToText(d, "yyyyMMdd"), null),
+				            InicioSemana = Date.AddDays(d, -Semana),
+				            Mes = Text.Start(Date.MonthName(d, "pt-BR"), 3)
+				        in
+				            {d, Date.Year(d), Date.Month(d), Mes, Mes & "/" & Text.From(Date.Year(d)), Date.Year(d) * 100 + Date.Month(d), "T" & Text.From(Date.QuarterOfYear(d)), Semana + 1, Text.Start(Date.DayOfWeekName(d, "pt-BR"), 3), Feriado, if Semana < 5 and Feriado = null then 1 else 0, Date.Year(Quinta), SemanaISO, Date.Year(Quinta) * 100 + SemanaISO, InicioSemana, Text.From(Date.Year(Quinta)) & "-S" & Text.PadStart(Text.From(SemanaISO), 2, "0") & " (" & Date.ToText(InicioSemana, "dd/MM") & "–" & Date.ToText(Date.AddDays(InicioSemana, 6), "dd/MM") & ")"}),
+				    Tabela = Table.FromRows(Linhas, type table [Data = date, Ano = Int64.Type, MesNum = Int64.Type, Mes = text, MesAno = text, AnoMes = Int64.Type, Trimestre = text, DiaSemanaNum = Int64.Type, DiaSemana = text, Feriado = nullable text, DiaUtil = Int64.Type, AnoISO = Int64.Type, SemanaISO = Int64.Type, AnoSemanaISO = Int64.Type, InicioSemanaISO = date, SemanaRotulo = text])
+				in
+				    Tabela
+
+	annotation PBI_ResultType = Table

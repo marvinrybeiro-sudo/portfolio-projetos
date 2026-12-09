@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 — Melhorias do modelo semântico e do DAX · Gerenciamento da Rotina</title>
+<style>/* Design system EMPRESAX — variáveis CSS do site (HEX)
+   GERADO por design-system-empresax/tokens/gerar.py a partir de tokens/tokens.json — não editar à mão.
+   Mesmos nomes do shadcn/ui (--background, --primary...) + extensões EMPRESAX.
+   O modo escuro (.dark) vale só na tela; impresso, sempre claro. */
+
+:root {
+  /* Primitivos */
+  --cor-azul-empresax: #0057A5;
+  --cor-azul-descritor: #135B93;
+  --cor-azul-10: #E6EEF6;
+  --cor-traco-marca: #C5D8EA;
+  --cor-branco: #FFFFFF;
+  --cor-preto: #221F1F;
+  --cor-cinza-k90: #403F41;
+  --cor-cinza-k80: #57585A;
+  --cor-cinza-k60: #808284;
+  --cor-cinza-k30: #BBBDBF;
+  --cor-cinza-k10: #E6E7E8;
+  --cor-cinza-k05: #F1F2F2;
+  --cor-escuro-fundo: #17202A;
+  --cor-escuro-cartao: #1F2A36;
+  --cor-escuro-realce: #2A3644;
+  --cor-escuro-borda: #3A4756;
+  --cor-escuro-input: #7D8A97;
+  --cor-escuro-texto-secundario: #B4C0CB;
+  --cor-escuro-azul: #7FB0EA;
+  --cor-escuro-azul-realce: #112E49;
+  --cor-dashboard-texto: #163247;
+  --cor-dashboard-texto-secundario: #566978;
+  --cor-dashboard-pagina: #F3F7F9;
+  --cor-dashboard-cartao: #FFFFFF;
+  --cor-dashboard-borda: #E3EBF0;
+  /* Tema (claro) */
+  --radius: 0.375rem;
+  --background: #FFFFFF; /* branco */
+  --foreground: #221F1F; /* preto */
+  --card: #FFFFFF; /* branco */
+  --card-foreground: #221F1F; /* preto */
+  --popover: #FFFFFF; /* branco */
+  --popover-foreground: #221F1F; /* preto */
+  --primary: #0057A5; /* azul-empresax */
+  --primary-foreground: #FFFFFF; /* branco */
+  --secondary: #F1F2F2; /* cinza.k05 */
+  --secondary-foreground: #221F1F; /* preto */
+  --muted: #F1F2F2; /* cinza.k05 */
+  --muted-foreground: #57585A; /* cinza.k80 */
+  --accent: #E6EEF6; /* azul-10 */
+  --accent-foreground: #0057A5; /* azul-empresax */
+  --destructive: #B83740; /* status.claro.vencida.texto */
+  --destructive-foreground: #FFFFFF; /* branco */
+  --border: #E6E7E8; /* cinza.k10 */
+  --input: #808284; /* cinza.k60 */
+  --ring: #0057A5; /* azul-empresax */
+  --chart-1: #0057A5; /* azul-empresax */
+  --chart-2: #3795BE; /* serie.claro.ceu */
+  --chart-3: #A98C70; /* serie.claro.areia */
+  --chart-4: #B36A8F; /* serie.claro.malva */
+  --chart-5: #1F3A4D; /* serie.claro.petroleo */
+  --chart-6: #4A3B2A; /* serie.claro.cafe */
+  --sidebar: #F1F2F2; /* cinza.k05 */
+  --sidebar-foreground: #221F1F; /* preto */
+  --sidebar-primary: #0057A5; /* azul-empresax */
+  --sidebar-primary-foreground: #FFFFFF; /* branco */
+  --sidebar-accent: #E6EEF6; /* azul-10 */
+  --sidebar-accent-foreground: #0057A5; /* azul-empresax */
+  --sidebar-border: #E6E7E8; /* cinza.k10 */
+  --sidebar-ring: #0057A5; /* azul-empresax */
+  /* Extensões EMPRESAX */
+  --status-vencida: #D84A52; /* status.claro.vencida.grafico */
+  --status-vencida-texto: #B83740; /* status.claro.vencida.texto */
+  --status-vencida-fundo: #F9E2E3; /* status.claro.vencida.fundo */
+  --status-esta-semana: #8A5A00; /* status.claro.esta-semana.grafico */
+  --status-esta-semana-texto: #8A5A00; /* status.claro.esta-semana.texto */
+  --status-esta-semana-fundo: #F5EBD9; /* status.claro.esta-semana.fundo */
+  --status-ate-30: #C2820F; /* status.claro.ate-30.grafico */
+  --status-ate-30-texto: #8A5A00; /* status.claro.ate-30.texto */
+  --status-ate-30-fundo: #F5EBD9; /* status.claro.ate-30.fundo */
+  --status-em-dia: #239874; /* status.claro.em-dia.grafico */
+  --status-em-dia-texto: #17694F; /* status.claro.em-dia.texto */
+  --status-em-dia-fundo: #DCEFE9; /* status.claro.em-dia.fundo */
+  --status-sem-data: #7D8D99; /* status.claro.sem-data.grafico */
+  --status-sem-data-texto: #56697A; /* status.claro.sem-data.texto */
+  --status-sem-data-fundo: #EAEDEF; /* status.claro.sem-data.fundo */
+  --success: #17694F; /* status.claro.em-dia.texto */
+  --success-foreground: #FFFFFF; /* branco */
+  --warning: #8A5A00; /* status.claro.esta-semana.texto */
+  --warning-foreground: #FFFFFF; /* branco */
+  --info: #0057A5; /* azul-empresax */
+  --info-foreground: #FFFFFF; /* branco */
+  --serie-seq-1: #092340; /* serie-seq.claro.1 */
+  --serie-seq-2: #0057A5; /* azul-empresax */
+  --serie-seq-3: #5590CC; /* serie-seq.claro.3 */
+  --serie-seq-4: #A9C6E8; /* serie-seq.claro.4 */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 10px;
+  --radius-full: 9999px;
+  --font-sans: Helvetica, Arial, sans-serif;
+  --font-mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+  --shadow-xs: 0px 1px 2px 0px rgb(34 31 31 / 0.05);
+  --shadow-sm: 0px 1px 3px 0px rgb(34 31 31 / 0.1), 0px 1px 2px -1px rgb(34 31 31 / 0.1);
+  --shadow-md: 0px 4px 6px -1px rgb(34 31 31 / 0.1), 0px 2px 4px -2px rgb(34 31 31 / 0.1);
+}
+
+@media screen {
+  .dark {
+    color-scheme: dark;
+    --background: #17202A; /* escuro.fundo */
+    --foreground: #F1F2F2; /* cinza.k05 */
+    --card: #1F2A36; /* escuro.cartao */
+    --card-foreground: #F1F2F2; /* cinza.k05 */
+    --popover: #1F2A36; /* escuro.cartao */
+    --popover-foreground: #F1F2F2; /* cinza.k05 */
+    --primary: #7FB0EA; /* escuro.azul */
+    --primary-foreground: #17202A; /* escuro.fundo */
+    --secondary: #2A3644; /* escuro.realce */
+    --secondary-foreground: #F1F2F2; /* cinza.k05 */
+    --muted: #2A3644; /* escuro.realce */
+    --muted-foreground: #B4C0CB; /* escuro.texto-secundario */
+    --accent: #112E49; /* escuro.azul-realce */
+    --accent-foreground: #7FB0EA; /* escuro.azul */
+    --destructive: #F29CA0; /* status.escuro.vencida.texto */
+    --destructive-foreground: #17202A; /* escuro.fundo */
+    --border: #3A4756; /* escuro.borda */
+    --input: #7D8A97; /* escuro.input */
+    --ring: #7FB0EA; /* escuro.azul */
+    --chart-1: #6288E3; /* serie.escuro.azul */
+    --chart-2: #63BDE8; /* serie.escuro.ceu */
+    --chart-3: #E6BB91; /* serie.escuro.areia */
+    --chart-4: #BB7196; /* serie.escuro.malva */
+    --chart-5: #C2DCE9; /* serie.escuro.petroleo */
+    --chart-6: #A99C8F; /* serie.escuro.cafe */
+    --sidebar: #1F2A36; /* escuro.cartao */
+    --sidebar-foreground: #F1F2F2; /* cinza.k05 */
+    --sidebar-primary: #7FB0EA; /* escuro.azul */
+    --sidebar-primary-foreground: #17202A; /* escuro.fundo */
+    --sidebar-accent: #112E49; /* escuro.azul-realce */
+    --sidebar-accent-foreground: #7FB0EA; /* escuro.azul */
+    --sidebar-border: #3A4756; /* escuro.borda */
+    --sidebar-ring: #7FB0EA; /* escuro.azul */
+    /* Extensões EMPRESAX */
+    --status-vencida: #C35557; /* status.escuro.vencida.grafico */
+    --status-vencida-texto: #F29CA0; /* status.escuro.vencida.texto */
+    --status-vencida-fundo: #40333D; /* status.escuro.vencida.fundo */
+    --status-esta-semana: #F9D691; /* status.escuro.esta-semana.grafico */
+    --status-esta-semana-texto: #EBC26E; /* status.escuro.esta-semana.texto */
+    --status-esta-semana-fundo: #4B4C48; /* status.escuro.esta-semana.fundo */
+    --status-ate-30: #D4932C; /* status.escuro.ate-30.grafico */
+    --status-ate-30-texto: #EBC26E; /* status.escuro.ate-30.texto */
+    --status-ate-30-fundo: #433F34; /* status.escuro.ate-30.fundo */
+    --status-em-dia: #64B496; /* status.escuro.em-dia.grafico */
+    --status-em-dia-texto: #74D3B0; /* status.escuro.em-dia.texto */
+    --status-em-dia-fundo: #2D4649; /* status.escuro.em-dia.fundo */
+    --status-sem-data: #737F89; /* status.escuro.sem-data.grafico */
+    --status-sem-data-texto: #B9C3CA; /* status.escuro.sem-data.texto */
+    --status-sem-data-fundo: #303B47; /* status.escuro.sem-data.fundo */
+    --success: #74D3B0; /* status.escuro.em-dia.texto */
+    --success-foreground: #17202A; /* escuro.fundo */
+    --warning: #EBC26E; /* status.escuro.esta-semana.texto */
+    --warning-foreground: #17202A; /* escuro.fundo */
+    --info: #7FB0EA; /* escuro.azul */
+    --info-foreground: #17202A; /* escuro.fundo */
+    --serie-seq-1: #D3E3F6; /* serie-seq.escuro.1 */
+    --serie-seq-2: #8DB6E8; /* serie-seq.escuro.2 */
+    --serie-seq-3: #4F82C4; /* serie-seq.escuro.3 */
+    --serie-seq-4: #2D5486; /* serie-seq.escuro.4 */
+  }
+}
+</style><style>
+html{font-size:15px;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--font-sans);color:var(--cor-dashboard-texto);background:var(--cor-dashboard-pagina);line-height:1.5;font-variant-numeric:tabular-nums}
+a{color:var(--cor-azul-empresax)}
+.topo{background:var(--cor-azul-empresax);color:#fff;display:flex;align-items:center;gap:24px;padding:14px 32px;position:sticky;top:0;z-index:10;box-shadow:var(--shadow-md)}
+.topo img{height:46px;width:auto}
+.topo .traco{width:1px;height:40px;background:var(--cor-traco-marca);opacity:.8}
+.topo .area{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;opacity:.9}
+.topo .area b{display:block;font-size:1.05rem;letter-spacing:0;text-transform:none;opacity:1}
+.topo nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.topo nav a{color:#fff;text-decoration:none;font-size:.8rem;padding:6px 10px;border-radius:var(--radius-md);opacity:.85}
+.topo nav a:hover{background:rgb(255 255 255/.12);opacity:1}
+.topo nav a.ativo{background:#fff;color:var(--cor-azul-empresax);opacity:1;font-weight:700}
+.grade{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;max-width:1440px;margin:0 auto;padding:28px 32px 64px}
+.sumario{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;font-size:.82rem;padding-right:8px}
+.sumario h2{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--cor-dashboard-texto-secundario);margin:0 0 8px}
+.sumario a{display:block;text-decoration:none;color:var(--cor-dashboard-texto);padding:4px 8px;border-left:2px solid var(--cor-dashboard-borda)}
+.sumario a.n3{padding-left:20px;color:var(--cor-dashboard-texto-secundario);font-size:.78rem}
+.sumario a:hover{border-left-color:var(--cor-azul-empresax);color:var(--cor-azul-empresax);background:var(--cor-azul-10)}
+main{background:var(--cor-dashboard-cartao);border:1px solid var(--cor-dashboard-borda);border-radius:var(--radius-xl);padding:36px 44px;box-shadow:var(--shadow-xs);min-width:0}
+.cab-doc{border-bottom:3px solid var(--cor-azul-empresax);padding-bottom:16px;margin-bottom:24px}
+.cab-doc .rotulo{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--cor-azul-descritor);font-weight:700}
+.cab-doc h1{font-size:2rem;line-height:1.15;margin:6px 0 0;color:var(--cor-preto)}
+h2{font-size:1.4rem;color:var(--cor-azul-empresax);margin:40px 0 14px;padding-top:8px;border-top:1px solid var(--cor-dashboard-borda);scroll-margin-top:96px}
+h3{font-size:1.1rem;color:var(--cor-preto);margin:28px 0 10px;scroll-margin-top:96px}
+h4{font-size:1rem;margin:20px 0 8px}
+p,ul,ol{margin:0 0 14px;max-width:95ch}
+ul,ol{padding-left:1.4em}
+li+li{margin-top:4px}
+li>ul,li>ol{margin:6px 0 0}
+strong{color:var(--cor-preto)}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--cor-cinza-k05);border:1px solid var(--cor-cinza-k10);border-radius:var(--radius-sm);padding:0 4px;word-break:break-word}
+pre.codigo{background:var(--cor-escuro-fundo);color:#E6EEF6;padding:16px 18px;border-radius:var(--radius-lg);overflow:auto;font-size:.84rem;line-height:1.45;margin:0 0 16px}
+pre.codigo code{background:none;border:0;padding:0;color:inherit}
+.tabela{overflow-x:auto;margin:0 0 18px;border:1px solid var(--cor-dashboard-borda);border-radius:var(--radius-lg)}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th{background:var(--cor-azul-10);color:var(--cor-azul-descritor);text-align:left;font-weight:700;padding:9px 12px;border-bottom:2px solid var(--cor-azul-empresax);position:sticky;top:0;white-space:nowrap}
+td{padding:8px 12px;border-bottom:1px solid var(--cor-dashboard-borda);vertical-align:top}
+tbody tr:nth-child(even) td{background:#FAFCFD}
+tbody tr:hover td{background:var(--cor-azul-10)}
+hr{border:0;border-top:1px solid var(--cor-dashboard-borda);margin:28px 0}
+.nota{border-left:4px solid var(--cor-azul-empresax);background:var(--cor-azul-10);padding:12px 16px;border-radius:0 var(--radius-md) var(--radius-md) 0;margin:0 0 18px;font-size:.9rem}
+.nota p:last-child,.nota ul:last-child{margin-bottom:0}
+.selo{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:var(--radius-full);white-space:nowrap}
+.selo-vencida{background:var(--status-vencida-fundo);color:var(--status-vencida-texto)}
+.selo-ate-30{background:var(--status-ate-30-fundo);color:var(--status-ate-30-texto)}
+.selo-esta-semana{background:var(--status-esta-semana-fundo);color:var(--status-esta-semana-texto)}
+.selo-em-dia{background:var(--status-em-dia-fundo);color:var(--status-em-dia-texto)}
+.diagrama{margin:0 0 18px;padding:16px;border:1px solid var(--cor-dashboard-borda);border-radius:var(--radius-lg);overflow:auto;background:#fff}
+.diagrama pre{margin:0;font-size:.8rem}
+.rodape{max-width:1440px;margin:0 auto;padding:0 32px 32px;font-size:.75rem;color:var(--cor-dashboard-texto-secundario)}
+.confidencial{display:inline-block;background:var(--status-vencida-fundo);color:var(--status-vencida-texto);font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:var(--radius-sm);margin-left:8px}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:8px}
+.cartao{display:block;text-decoration:none;color:inherit;border:1px solid var(--cor-dashboard-borda);border-top:4px solid var(--cor-azul-empresax);border-radius:var(--radius-lg);padding:18px 20px;background:#fff;box-shadow:var(--shadow-xs);transition:box-shadow .15s,transform .15s}
+.cartao:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.cartao .num{font-size:.72rem;font-weight:700;color:var(--cor-azul-descritor);letter-spacing:.1em}
+.cartao h3{margin:6px 0 8px;font-size:1.05rem;color:var(--cor-azul-empresax)}
+.cartao p{margin:0;font-size:.85rem;color:var(--cor-dashboard-texto-secundario)}
+@media (max-width:1000px){.grade{grid-template-columns:1fr}.sumario{position:static;max-height:none}.topo nav{display:none}main{padding:24px}}
+@media print{
+  html{font-size:10pt}body{background:#fff}
+  .topo{position:static;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topo nav,.sumario{display:none}.grade{display:block;padding:0}
+  main{border:0;box-shadow:none;padding:0}
+  th,.selo,.nota,.confidencial{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2,h3{break-after:avoid}tr,pre{break-inside:avoid}
+  @page{size:A4;margin:14mm}
+}
+</style></head>
+<body>
+<header class="topo">
+  <img src="assets/empresax-assinatura-negativa.png" alt="EMPRESAX">
+  <span class="traco"></span>
+  <div class="area">Documentação BI<b>Gerenciamento da Rotina</b></div>
+  <nav><a href="index.html" class="">Início</a><a href="00-resumo-executivo.html" class="">00 · Resumo</a><a href="01-regras-de-negocio.html" class="">01 · Regras</a><a href="02-mapa-fontes-de-dados.html" class="">02 · Mapa</a><a href="03-melhorias-modelo.html" class="ativo">03 · Melhorias</a><a href="04-melhorias-relatorio.html" class="">04 · Melhorias</a><a href="05-briefing-copilot.html" class="">05 · Briefing</a><a href="06-contexto-corporativo.html" class="">06 · Contexto</a><a href="07-otimizacao-consultas.html" class="">07 · Otimizacao</a><a href="q-reconciliacao-2026-02.html" class="">Q · Reconciliação 2026-02</a><a href="q-reconciliacao-2026-11.html" class="">Q · Reconciliação 2026-11</a><a href="q-perfil-2026-12-02.html" class="">Q · Perfil 2026-12</a></nav>
+</header>
+<div class="grade">
+<aside class="sumario"><h2>Nesta página</h2><a class="n2" href="#1-resumo-do-modelo-como-está">1. Resumo do modelo (como está)</a><a class="n2" href="#2-ganhos-rápidos-esforço-p-baixo-risco">2. Ganhos rápidos (esforço P, baixo risco)</a><a class="n2" href="#3-itens-estruturais-esforço-mg-ou-risco-de-mudar-número">3. Itens estruturais (esforço M/G ou risco de mudar número)</a><a class="n2" href="#4-como-medir-linha-de-base-antes-de-m06-m29-m30-m31-m32">4. Como medir (linha de base, antes de M06, M29, M30, M31, M32)</a><a class="n2" href="#5-ordem-sugerida">5. Ordem sugerida</a></aside>
+<main>
+<div class="cab-doc"><div class="rotulo">Documento 03<span class="confidencial">Uso interno</span></div><h1>03 — Melhorias do modelo semântico e do DAX</h1></div>
+<p><strong>Data:</strong> 02/12/2026 · <strong>Escopo:</strong> <code>ProjetoPbipGR/Gerenciamento da Rotina.SemanticModel/definition</code> (somente leitura) cruzado com <code>Gerenciamento da Rotina.Report/definition/pages/**/visual.json</code> e <code>page.json</code> (17 páginas, 442 JSONs). <strong>Método:</strong> leitura dos <code>.tmdl</code>; inventário de campos usados no relatório (script em scratchpad, varre <code>SourceRef/Property</code> de consultas e filtros); decodificação das tabelas embutidas <code>dResponsavel</code> (28 pessoas) e <code>dIndicador</code> (9 indicadores). <strong>Não há medições de tempo neste documento.</strong> Onde o ganho é de desempenho, a coluna "Como medir" indica o procedimento (seção 4).</p>
+<p>Caminhos abreviados: <code>T/</code> = <code>…SemanticModel/definition/tables/</code>, <code>R/</code> = <code>…SemanticModel/definition/relationships.tmdl</code>, <code>M/</code> = <code>…/model.tmdl</code>, <code>E/</code> = <code>…/expressions.tmdl</code>, <code>P/</code> = <code>…Report/definition/pages/</code>.</p>
+<p>Legenda: <strong>Impacto</strong> C = correção, D = desempenho, Mn = manutenção. <strong>Esforço</strong> P (&lt; 1 h), M (meio dia a 1 dia), G (&gt; 1 dia). <strong>Muda número?</strong> = se a mudança altera valores exibidos (exige linha de base antes e réplica/validação depois).</p>
+<aside class="nota"><p>Aviso: o projeto ainda não tem números de referência registrados (só <code>CLAUDE.md.tmpl</code>). Antes de qualquer item que "muda número", exportar a matriz da página <strong>Mês</strong> (Função/Nome × Grupo/Indicador: HSRealizado, Meta Dinâmica, Variação Dinâmica) e as das páginas <strong>Semanal</strong> e <strong>Diário</strong> para <code>performance/dados/</code> como linha de base.</p></aside>
+<hr>
+<h2 id="1-resumo-do-modelo-como-está">1. Resumo do modelo (como está)</h2>
+<ul><li><strong>Fatos</strong> (uma por indicador, todas filtradas a 2026 no M): <code>DDS</code>, <code>ATP</code>, <code>CCFV</code>, <code>InspeçãodeAtividades</code>, <code>TMProdutividade</code>, <code>InovEmpresaX/Atitude</code>, <code>notificacao/pare</code>, <code>JustificativaGerenciamento</code> (pessoa × dia com justificativa), <code>Treinamento</code>, <code>Ferias</code>.</li><li><strong>Dimensões:</strong> <code>dResponsavel</code> (chave <code>Email</code>; <code>notificacao/pare</code> liga por <code>ID</code>), <code>Dcalendario</code> (tabela DAX), <code>dIndicador</code> (<strong>desconectada</strong>, selecionada por <code>SELECTEDVALUE</code> em <code>SWITCH</code>), <code>Feriados</code>.</li><li><strong>Relacionamentos:</strong> 26 no total, sendo 8 com <code>LocalDateTable_*</code> (data/hora automática) e 1 bidirecional 1:1 (<code>Feriados</code>–<code>Dcalendario</code>). Sem M:N e sem relação inativa. <code>Ferias</code> e <code>ATP</code> não ligam a <code>dResponsavel</code>; <code>Ferias</code> também não liga a <code>Dcalendario</code>.</li><li><strong>Medidas:</strong> 68 em <code>_Medidas</code>, 4 em <code>JustificativaGerenciamento</code>; <strong>nenhuma</strong> tem descrição <code>///</code>.</li></ul>
+<hr>
+<h2 id="2-ganhos-rápidos-esforço-p-baixo-risco">2. Ganhos rápidos (esforço P, baixo risco)</h2>
+<div class="tabela"><table><thead><tr><th>Id</th><th>Problema</th><th>Evidência (arquivo:linha)</th><th>Impacto</th><th>Esforço</th><th>Muda número?</th><th>Recomendação</th></tr></thead><tbody><tr><td><strong>M01</strong></td><td>Divisão com <code>/</code> em vez de <code>DIVIDE</code>. <code>%HSMês</code> aparece em <strong>60</strong> campos de visuais; meta 0 ou vazia gera ∞/NaN</td><td><code>T/_Medidas.tmdl:647</code> (<code>%HSMês</code>), <code>:963</code> (<code>%Aderencia Indicador 2</code>), <code>:59, :78, :134, :147, :191, :216, :256, :382</code></td><td>C</td><td>P</td><td>Só onde hoje aparece ∞/NaN (passa a vazio)</td><td><code>RETURN DIVIDE ( vTotal, vMeta )</code>. Em <code>%Aderencia Indicador 2</code>: <code>DIVIDE ( [HSRealizado2], [Meta Dinâmica] )</code></td></tr><tr><td><strong>M02</strong></td><td>Medida quebrada: referencia a tabela <code>&#x27;InspeçãoCanteiro&#x27;</code>, que não existe</td><td><code>T/_Medidas.tmdl:41</code></td><td>C/Mn</td><td>P</td><td>Não</td><td>Apagar <code>InspecoesCanteiros</code> (não é usada em visual nem em medida)</td></tr><tr><td><strong>M03</strong></td><td>Sinal invertido entre variações: <code>VariaçãoMensal = Realizado − Meta</code>, mas <code>VariaçãoDiario</code>/<code>VariaçãoSemanal = Meta − Realizado</code>. <code>Variação Dinâmica</code> alterna entre as duas, e o sinal troca conforme o filtro de semana</td><td><code>T/_Medidas.tmdl:777, :784, :789, :937-955</code>; usada em <code>P/a1f699…</code> (Mês)</td><td>C</td><td>P</td><td><strong>Sim</strong>: o sinal de Diário e Semanal ou o de Mensal</td><td>Definir <strong>uma</strong> convenção com o usuário (sugestão: <code>Realizado − Meta</code>, em que negativo = abaixo da meta) e aplicar nas três medidas</td></tr><tr><td><strong>M04</strong></td><td>Precedência diferente entre os ícones: <code>IconMensal</code> avalia "OK" antes de "JUSTIFICADO"; <code>IconSemanal</code>/<code>IconDia</code> avaliam "JUSTIFICADO" antes. <code>COUNTROWS(JustificativaGerenciamento)</code> é calculado 2× em cada</td><td><code>T/_Medidas.tmdl:694-696, :805-807, :818-820</code></td><td>C/D</td><td>P</td><td><strong>Sim</strong> em células com realização e justificativa ao mesmo tempo</td><td>Regra única, com <code>VAR</code>: <code>VAR vJust = COUNTROWS ( JustificativaGerenciamento ) VAR vOk = [HSRealizado] &gt;= &lt;meta&gt; RETURN SWITCH ( TRUE (), vOk, &quot;OK&quot;, vJust &gt; 0, &quot;JUSTIFICADO&quot;, vJust = 0 &amp;&amp; SELECTEDVALUE ( dResponsavel[Função] ) = &quot;Planejador&quot;, &quot;DESCONSIDERAR&quot;, &quot;PENDENTE&quot; )</code></td></tr><tr><td><strong>M05</strong></td><td>Limite de 100% só em PARE: <code>%AderenciaPARE</code> corta em 1; <code>%AderenciaNOTIFICAO</code> não</td><td><code>T/_Medidas.tmdl:772</code> × <code>:735</code></td><td>C</td><td>P</td><td>Sim (NOTIFICAÇÃO &gt; 100%)</td><td>Decidir a regra; se for limitar, usar <code>MIN ( x, 1 )</code> nas duas</td></tr><tr><td><strong>M06</strong></td><td>Data/hora automática ligada: 7 <code>LocalDateTable_*</code> + <code>DateTableTemplate</code> e 8 relações ocultas. <strong>Nenhum</strong> visual usa hierarquia automática (0 ocorrências de <code>HierarchyLevel</code>/<code>Variation</code> no Report)</td><td><code>M/model.tmdl:33</code>; <code>R/:1, :28, :33, :54, :71, :76, :81</code>; <code>T/Dcalendario.tmdl:11-14, :64-67</code></td><td>D/Mn</td><td>P</td><td>Não</td><td>Desktop › Opções › Arquivo atual › Carregamento de dados › desmarcar "Data/hora automática" (o Desktop remove tabelas, relações e <code>variation</code>). Medir o tamanho antes e depois no VertiPaq Analyzer</td></tr><tr><td><strong>M07</strong></td><td>Tabelas e expressões sem uso: <code>ParametrosPessoas</code> e <code>_IndicadoresProdutividade</code> (0 referências no Report); <code>CheckAtpNome</code> duplica <code>&#x27;CheckAtpNome (2)&#x27;</code>; <code>_Medidas_</code> é uma cópia vazia</td><td><code>T/ParametrosPessoas.tmdl</code>, <code>T/_IndicadoresProdutividade.tmdl</code>; <code>E/expressions.tmdl:1-12</code> × <code>:14-25</code>, <code>:27-36</code></td><td>Mn</td><td>P</td><td>Não</td><td>Remover. <code>ATP</code> usa só <code>&#x27;CheckAtpNome (2)&#x27;</code> (<code>T/ATP.tmdl:142</code>)</td></tr><tr><td><strong>M08</strong></td><td>Medidas sem uso (nem em visual nem em outra medida): <code>%DDS</code>, <code>%ATP</code>, <code>%AST</code>, <code>%ATIVIDADE</code>, <code>%RiscosCriticos</code>, <code>%TemposMovimentos</code>, <code>MetaTM</code>, <code>CorProd</code>, <code>Meta</code>, <code>All</code>, <code>%HSDiário2</code>, <code>%Pessoas</code>, <code>Meta de Hora Extra</code> (= 0), <code>DiasTrabalhados</code>, <code>%AderenciaNOTIFICAO_Total</code>, <code>Ideia Implementada</code> (só em <code>ParametrosPessoas</code>, ver M07), <code>Justificativas Texto</code></td><td><code>T/_Medidas.tmdl:48, :67, :107, :123, :142, :154, :161, :205, :264, :371, :390, :453, :666, :722</code>; <code>T/JustificativaGerenciamento.tmdl:20</code></td><td>Mn</td><td>P</td><td>Não</td><td>Primeiro mover para a pasta <code>Z - Obsoletas</code> (ocultas); depois de um ciclo sem reclamação, apagar. Obs.: <code>Justificativas Texto</code> também tem erro (<code>ALL(...)</code> dentro do <code>CONCATENATEX</code> anula o <code>ALLEXCEPT</code> e concatena a tabela inteira)</td></tr><tr><td><strong>M09</strong></td><td>Medida-texto constante <code>Comments</code> em <strong>12</strong> <code>tableEx</code> (uma por página): cada uma dispara uma consulta DAX só para mostrar uma legenda fixa</td><td><code>T/JustificativaGerenciamento.tmdl:32-35</code>; visuais <code>tableEx</code> com <code>Values: [Comments]</code> em 12 páginas</td><td>D</td><td>P</td><td>Não</td><td>Trocar por caixa de texto (é tarefa do relatório: <code>especialista-relatorio</code>). Mover as medidas de <code>JustificativaGerenciamento</code> para <code>_Medidas</code></td></tr><tr><td><strong>M10</strong></td><td><code>FILTER(tabela inteira, coluna = valor)</code> onde basta um predicado de coluna</td><td><code>T/_Medidas.tmdl:234-237</code> (<code>Ideia Implementada</code>), <code>:708-711</code> (<code>InspecaoNOTIFICACAO</code>), <code>:746-749</code> (<code>InspecaoPARE</code>), <code>:284-346, :757-761</code> (Treinamento: A Vencer/Vencidos/OK), <code>:184-187</code> (<code>%Ferias</code>)</td><td>D/Mn</td><td>P</td><td>Não (equivalente)</td><td><code>InspecaoPARE = CALCULATE ( COUNTROWS ( &#x27;notificacao/pare&#x27; ), &#x27;notificacao/pare&#x27;[Ferramenta] = &quot;Pare&quot; ) + 0</code>; <code>Vencidos = CALCULATE ( COUNTROWS ( Treinamento ), Treinamento[Situação] = &quot;Vencido&quot; ) + 0</code>. Equivalência: <code>COUNTAX(FILTER(T,…),T[Colaborador])</code> ignora <code>Colaborador</code> vazio. Conferir se há linhas sem colaborador; se houver, usar <code>COUNT ( Treinamento[Colaborador] )</code> no <code>CALCULATE</code></td></tr><tr><td><strong>M11</strong></td><td>Contagem de dias úteis copiada 7× (<code>COUNTX(FILTER(Dcalendario, DiaUtil = 1), Date)</code>)</td><td><code>T/_Medidas.tmdl:52, :71, :110, :127, :209, :249, :376</code></td><td>Mn/D</td><td>P</td><td>Não</td><td>Uma medida <code>Dias Úteis = CALCULATE ( COUNTROWS ( Dcalendario ), Dcalendario[DiaUtil] = 1 )</code>, referenciada nas demais (a maioria cai com M08)</td></tr><tr><td><strong>M12</strong></td><td><code>SELECTEDVALUE(dIndicador[Indicador])</code> repetido até 9× por medida; nomes de indicador escritos à mão (inclusive o erro "NOTIFCAÇÃO", que precisa bater com o dado)</td><td><code>T/_Medidas.tmdl:430-438</code>, <code>:514-516</code>, <code>:624-632</code></td><td>D/Mn</td><td>P</td><td>Não</td><td><code>VAR vInd = SELECTEDVALUE ( dIndicador[Indicador] ) RETURN SWITCH ( vInd, &quot;AST&quot;, [InspecaoAST], &quot;DDS&quot;, [TotalDDS], … , &lt;padrão&gt; )</code> (forma simples do <code>SWITCH</code>)</td></tr><tr><td><strong>M13</strong></td><td>Código morto em <code>HSMetaMensal</code>: as <code>VAR</code> <code>vPropCoord</code>, <code>vPropTempMov</code> e <code>vPropGeral</code> não são usadas no <code>RETURN</code>; <code>DiasTrabalhados</code> tem <code>DiasJustificados</code> sem uso</td><td><code>T/_Medidas.tmdl:549-619</code>, <code>:674-681</code></td><td>Mn</td><td>P</td><td>Não</td><td>Apagar as VARs mortas. O motor avalia VAR de forma preguiçosa, então o ganho é de leitura, não de tempo</td></tr><tr><td><strong>M14</strong></td><td>Duplicatas e colunas sem uso em <code>Dcalendario</code>: <code>&#x27;Semana do Mês&#x27;</code> ≡ <code>SemanaDoMes</code> ≡ <code>&quot;S&quot; &amp; NºSemanaDoMes</code>; <code>Mes Ano</code>, <code>AnoMes_SemanaMes</code>, <code>Mes_SemanaMes</code>, <code>Ordem_MesSemana</code>, <code>&#x27;Até a Data de Hoje&#x27;</code> (com <code>TODAY()</code> congelado na atualização) e <code>&#x27;Dia da Semana No&#x27;</code> sem uso; <code>&#x27;Dia da Semana&#x27;</code> sem <code>sortByColumn</code></td><td><code>T/Dcalendario.tmdl:46, :52, :87-89, :96-170</code></td><td>Mn/D</td><td>P</td><td>Não</td><td>Ficar só com <code>Semana do Mês</code> (usada em 38 campos). <code>&#x27;Dia da Semana&#x27;</code> com <code>sortByColumn: &#x27;Dia da Semana No&#x27;</code>. Remover o resto</td></tr><tr><td><strong>M15</strong></td><td><code>summarizeBy: sum</code> em colunas que não se somam (<code>Ano</code>, <code>MesNo</code>, <code>Dia</code>, <code>DiaUtil</code>, <code>Dia da Semana No</code>, <code>Ordem_MesSemana</code>, <code>Ano</code> das fatos, <code>dIndicador[Peso]</code>, <code>Diário/Semanal/Mensal</code>). Datas das fatos com <code>Long Date</code></td><td><code>T/Dcalendario.tmdl:21, :35, :42, :83</code>; <code>T/dIndicador.tmdl:18, :29, :40, :68</code>; <code>T/DDS.tmdl:6</code> etc.</td><td>Mn</td><td>P</td><td>Não</td><td><code>summarizeBy: none</code>; datas <code>Short Date</code></td></tr><tr><td><strong>M16</strong></td><td>Nomes, pastas e descrições: erros de digitação (<code>InoEmpresaX</code>, <code>NOTIFICAO</code>, <code>MetaNotificao/Pare</code> com <code>/</code>); nomes genéricos (<code>All</code>, <code>Min</code>, <code>Max</code>, <code>OK</code>, <code>Meta</code>, <code>check</code>) com risco de colisão; medidas sem pasta (<code>check</code>, <code>DiasTrabalhados</code>, <code>Meta Dinâmica</code>, <code>Variação Dinâmica</code>, <code>%Aderencia Indicador 2</code>); <code>Meta de Hora Extra</code> na pasta <code>_CCFV</code>; 0 descrições <code>///</code>; <code>HSMetaMensal</code> com <code>formatString: 0</code> e <code>FormatHint</code> decimal</td><td><code>T/_Medidas.tmdl:86-105, :224, :660, :717, :911, :937, :961</code>, <code>:390</code>, <code>:635-641</code></td><td>Mn</td><td>P</td><td>Não</td><td>Renomear pelo painel de campos do Desktop (ele corrige as referências nos visuais) ou com script, nunca à mão no JSON. Pastas por tema (<code>HS</code>, <code>Produtividade</code>, <code>Pessoas</code>, <code>Metas</code>, <code>Conferência</code>). <code>///</code> com regra e unidade em cada medida de negócio</td></tr></tbody></table></div>
+<hr>
+<h2 id="3-itens-estruturais-esforço-mg-ou-risco-de-mudar-número">3. Itens estruturais (esforço M/G ou risco de mudar número)</h2>
+<div class="tabela"><table><thead><tr><th>Id</th><th>Problema</th><th>Evidência (arquivo:linha)</th><th>Impacto</th><th>Esforço</th><th>Muda número?</th><th>Recomendação</th></tr></thead><tbody><tr><td><strong>M17</strong></td><td><strong>Contagem repetida no total geral.</strong> <code>[ATP]</code>, <code>[InspecaoAST]</code> e <code>[InspecaoRiscosCriticos]</code> têm a mesma fórmula (<code>[InspecaoAtividade] + [ccfv]</code>). O ramo padrão de <code>HSRealizado</code> (sem indicador único) soma <code>AST + Atividade + ATP + RiscosCriticos + …</code>: <code>InspecaoAtividade</code> entra 4× e <code>ccfv</code> 3×. <code>HSRealizado2</code> repete o padrão</td><td><code>T/_Medidas.tmdl:11, :34, :198, :438, :906</code></td><td>C</td><td>P (fórmula) / M (regra)</td><td><strong>Sim</strong></td><td>Confirmar a regra com o usuário: qual fonte conta para cada indicador? Depois, total = soma por indicador <strong>distinto</strong> (<code>SUMX ( VALUES ( dIndicador[Indicador] ), [HSRealizado] )</code>), ou fato única (M30)</td></tr><tr><td><strong>M18</strong></td><td>A medida <code>[ATP]</code> não lê a tabela <code>ATP</code>. A tabela <code>ATP</code> (SharePoint) só define o intervalo de <code>Dcalendario</code>; não tem relação com <code>dResponsavel</code>; liga a <code>Dcalendario</code> por <code>Modified</code>, enquanto <code>Created</code> vai para a data automática e o filtro de ano no M usa <code>Created</code></td><td><code>T/_Medidas.tmdl:11</code>; <code>T/Dcalendario.tmdl:180-181</code>; <code>R/:54-62</code>; <code>T/ATP.tmdl:149-150</code></td><td>C/Mn</td><td>M</td><td><strong>Sim</strong>, se a regra mudar</td><td>Decidir com o usuário: (a) ATP = registros da lista ATP por aprovador/e-mail, com relação <code>ATP[email]</code> → <code>dResponsavel[Email]</code> e data única (<code>Created</code>); ou (b) a tabela sai do modelo e o calendário passa a ter fonte própria (M19)</td></tr><tr><td><strong>M19</strong></td><td><code>DiaUtil</code> errado para feriados: <code>WEEKDAY &lt;= 5 || NOT ISBLANK(Feriado)</code> marca feriado em dia de semana como útil <strong>e</strong> feriado em fim de semana como útil</td><td><code>T/Dcalendario.tmdl:71-78</code></td><td>C</td><td>P</td><td><strong>Sim</strong> (metas mensais)</td><td><code>DiaUtil = IF ( WEEKDAY ( Dcalendario[Date], 2 ) &lt;= 5 &amp;&amp; ISBLANK ( Dcalendario[Feriado] ), 1, 0 )</code>. Validar com uma conta independente: dias úteis por mês de 2026 menos os feriados da lista</td></tr><tr><td><strong>M20</strong></td><td>Em <code>HSMetaMensal</code>, <code>TotalDiasMes = CALCULATE(COUNTROWS(VALUES(Date)), FILTER(Dcalendario, DiaUtil = 1))</code>. O <code>FILTER</code> sobre a tabela inteira é avaliado fora da transição de contexto e <strong>sobrescreve</strong> o mês iterado: com mais de um mês visível, o denominador vira os dias úteis de todos os meses. Além disso, <code>DiasJustificados</code> conta todos os dias (inclusive não úteis), enquanto o denominador conta só os úteis</td><td><code>T/_Medidas.tmdl:557, :579, :601</code> (e <code>:559-562</code>)</td><td>C/D</td><td>M</td><td><strong>Sim</strong> (só com &gt; 1 mês ou com justificativa em fim de semana)</td><td><code>VAR TotalDiasMes = CALCULATE ( COUNTROWS ( Dcalendario ), KEEPFILTERS ( Dcalendario[DiaUtil] = 1 ) ) VAR DiasJustificados = CALCULATE ( COUNTROWS ( JustificativaGerenciamento ), KEEPFILTERS ( Dcalendario[DiaUtil] = 1 ) )</code>. Validar com réplica em Python (pessoa × mês) antes de gravar</td></tr><tr><td><strong>M21</strong></td><td><code>%Treinamento = DIVIDE([OK], [Vencidos])</code> com <code>COALESCE(…, 1)</code> é uma razão OK/Vencidos (pode passar de 100%) e mostra 100% quando não há vencidos</td><td><code>T/_Medidas.tmdl:353-357</code></td><td>C</td><td>P</td><td><strong>Sim</strong></td><td>Confirmar a definição. Provável: <code>DIVIDE ( [OK], [OK] + [Vencidos] + [A Vencer 7 dias] + … )</code> ou <code>DIVIDE ( [OK], [Qtde Pessoas Treinadas] )</code></td></tr><tr><td><strong>M22</strong></td><td>Chave <code>dResponsavel[ID]</code> com <strong>2 valores vazios</strong> (dados embutidos). É o lado 1 de <code>notificacao/pare[ID]</code>; o merge no M por <code>ID1</code> pode duplicar linhas com ID vazio, e o Desktop pode recusar duplicados no lado 1</td><td><code>T/dResponsavel.tmdl:64, :85</code>; <code>R/:90-92</code>; <code>T/notificacao%2Fpare.tmdl:101-103</code></td><td>C</td><td>P</td><td>Possível</td><td>No M de <code>dResponsavel</code>: <code>Table.ReplaceValue(…, &quot;&quot;, null, Replacer.ReplaceValue, {&quot;ID&quot;})</code>; no M de <code>notificacao/pare</code>, filtrar <code>[ID1] &lt;&gt; null and [ID1] &lt;&gt; &quot;&quot;</code> antes do merge. Remover a coluna duplicada <code>ID1</code> (= <code>ID</code>)</td></tr><tr><td><strong>M23</strong></td><td>Ano <strong>2026 cravado</strong>: filtro <code>[Ano] = 2026</code> em 6 consultas; <code>Feriados2026</code>; cabeçalhos "01/01/2026…31/12/2026" de Justificativa; nome de arquivo "Controle de férias PC&amp;S 2026". Na virada para 2027, o painel esvazia ou a atualização falha</td><td><code>T/ATP.tmdl:150</code>, <code>T/CCFV.tmdl:83</code>, <code>T/DDS.tmdl:109</code>, <code>T/InspeçãodeAtividades.tmdl:90</code>, <code>T/TMProdutividade.tmdl:63</code>, <code>T/notificacao%2Fpare.tmdl:100</code>, <code>T/Feriados.tmdl:32-47</code>, <code>T/JustificativaGerenciamento.tmdl:105</code>, <code>T/Ferias.tmdl:132</code></td><td>C/Mn</td><td>M</td><td>Não (enquanto o ano for 2026)</td><td>Parâmetro M <code>AnoReferencia</code> em <code>expressions.tmdl</code> (<code>2026 meta [IsParameterQuery=true, Type=&quot;Number&quot;]</code>), usado em todos os filtros: <code>each [Ano] = AnoReferencia</code>. Feriados numa planilha ou lista por ano. As colunas <code>Ano</code> das fatos (sempre 2026) saem do modelo</td></tr><tr><td><strong>M24</strong></td><td>M frágil em <code>JustificativaGerenciamento</code>: tipagem explícita de <code>Column2…Column369</code> e de 365 cabeçalhos de data. Coluna nova ou ano novo quebra a consulta</td><td><code>T/JustificativaGerenciamento.tmdl:103, :105</code></td><td>Mn/D</td><td>P-M</td><td>Não</td><td>Remover os dois <code>TransformColumnTypes</code> gigantes: <code>PromoteHeaders</code> → <code>UnpivotOtherColumns({&quot;Área&quot;,&quot;Função&quot;,&quot;Email&quot;}, &quot;Data&quot;, &quot;Valor&quot;)</code> → <code>TransformColumnTypes({{&quot;Data&quot;, type date}, {&quot;Valor&quot;, type text}}, &quot;pt-BR&quot;)</code> → <code>Text.Lower</code> em <code>Email</code>. Colunas <code>Área</code>/<code>Função</code> repetem <code>dResponsavel</code>: remover (atributo de dimensão não fica na fato)</td></tr><tr><td><strong>M25</strong></td><td><code>Dcalendario</code> é uma tabela DAX que depende de <code>ATP[Created]</code>; não está marcada como tabela de datas; <code>Feriado</code> usa <code>RELATED</code> por uma relação <strong>bidirecional 1:1</strong> com <code>Feriados</code>, criada só para isso</td><td><code>T/Dcalendario.tmdl:59, :176-183</code>; <code>R/:22-26</code></td><td>Mn/C</td><td>M</td><td>Não (se o intervalo for mantido)</td><td>Calendário em M a partir de <code>AnoReferencia</code> (ou mín./máx. das fatos), com <code>DiaUtil</code> e <code>Semana do Mês</code> calculados no M e feriados por merge com <code>Feriados</code>. Apagar a relação <code>Feriados</code>–<code>Dcalendario</code>. Marcar como tabela de datas (<code>dataCategory: Time</code>, <code>Date</code> como chave). Alternativa mínima em DAX: <code>Feriado = IF ( Dcalendario[Date] IN VALUES ( Feriados[Data] ), Dcalendario[Date] )</code>, sem relação</td></tr><tr><td><strong>M26</strong></td><td><code>Treinamento[Dia, Mês e Ano]</code> → <code>Dcalendario</code> (ativa), mas o calendário cobre só 2026 e <code>Treinamento</code> não é filtrado por ano: linhas de outros anos caem no membro em branco, e o filtro de Ano/Mês do calendário afeta a página de Treinamento</td><td><code>R/:94-96</code>; <code>T/Treinamento.tmdl:76, :158</code></td><td>C</td><td>P</td><td>Possível</td><td>Confirmar a intenção. Se a página de Treinamento não deve seguir o calendário, inativar a relação e usar <code>USERELATIONSHIP</code> só nas medidas que precisarem</td></tr><tr><td><strong>M27</strong></td><td><code>Ferias</code> sem relação com <code>dResponsavel</code> ou <code>Dcalendario</code>; <code>&#x27;Status 2&#x27;</code> usa <code>TODAY()</code> em coluna calculada (congelado na última atualização); <code>Rotulo</code> é coluna DAX de texto</td><td><code>T/Ferias.tmdl:101-120</code>; <code>R/:28-37</code> (só data automática)</td><td>Mn/C</td><td>P</td><td>Não</td><td><code>Status 2</code> e <code>Rotulo</code> no M (<code>DateTime.Date(DateTime.LocalNow())</code>), ou <code>Status 2</code> como medida com <code>[Data de Referência]</code>, que permite reproduzir uma data. Ligar <code>Ferias</code> a <code>dResponsavel</code> se houver chave (hoje só <code>Nome</code> em <code>Text.Proper</code>, que não bate com o formato "Sobrenome, Nome")</td></tr><tr><td><strong>M28</strong></td><td>Metas, limites e regras cravados no DAX e no relatório: <code>*4</code> (TM/mês) e <code>*2</code> (Inova/mês) duplicam <code>dIndicador[Mensal]</code> (4 e 2); <code>&quot;Coordenador&quot;</code>, <code>&quot;Planejador&quot;</code>, <code>&quot;SIM&quot;</code>; cores hex; teto de 100%; exclusão de pessoas por nome no M e em filtros de página</td><td><code>T/_Medidas.tmdl:145, :154, :254, :404, :472, :596, :618, :696, :807, :820, :161, :447, :536, :654, :772</code>; <code>T/dResponsavel.tmdl:89</code>; <code>P/35d4482bad69e5aa3beb/page.json</code> (filtro <code>Nome</code> NOT IN 2 pessoas)</td><td>Mn</td><td>M</td><td>Não (se os valores forem os mesmos)</td><td>Ler a meta de <code>dIndicador</code> (<code>SELECTEDVALUE ( dIndicador[Mensal] )</code>). Criar colunas de regra em <code>dResponsavel</code> (<code>Conta na Meta</code> S/N, <code>Perfil Meta</code>) no lugar de nomes e funções no código. Cores numa medida única <code>Cor Status</code> ou no tema</td></tr><tr><td><strong>M29</strong></td><td>Cálculo de meta por célula, pesado e repetido: <code>HSMetaSemanal</code> e <code>HSMetaMensal</code> iteram Nome × Semana/Mês com <code>CALCULATE(COUNTROWS(JustificativaGerenciamento))</code> por iteração, em blocos copiados (3 em <code>HSMetaSemanal</code>/<code>HSMetaMensal</code>); <code>%Aderencia Ponderada</code> chama <code>HSMetaMensal</code> por indicador; <code>Meta Dinâmica</code> e <code>Variação Dinâmica</code> duplicam a regra "mês inteiro selecionado?"</td><td><code>T/_Medidas.tmdl:465-518, :542-634, :874-899, :911-955</code></td><td>D/Mn</td><td>M</td><td>Não (se equivalente)</td><td>(1) Medida auxiliar <code>[Proporção Disponível]</code> (dias úteis − justificados) ÷ dias úteis, no grão pessoa × período, reutilizada nas metas. (2) <code>[Mês Completo?]</code> única para <code>Meta Dinâmica</code>/<code>Variação Dinâmica</code>. <strong>Só depois de medir</strong> (seção 4): com 28 pessoas, o custo pode ser aceitável</td></tr><tr><td><strong>M30</strong></td><td><strong>Estrela fragmentada:</strong> 8 fatos com o mesmo grão (evento × pessoa × data) e <code>dIndicador</code> desconectada exigem <code>SWITCH</code> por indicador em todas as medidas; o "total" não sai de uma soma simples (origem de M17)</td><td><code>T/_Medidas.tmdl:426-440</code>; <code>R/</code> (8 pares fato→<code>dResponsavel</code> e fato→<code>Dcalendario</code>)</td><td>D/C/Mn</td><td>G</td><td>Pode mudar (corrige M17)</td><td>Fato única <code>fEvento</code> (Indicador, Email, Data, Fonte) montada no M com <code>Table.Combine</code> das fontes. Uma ponte <code>Fonte → Indicador</code> resolve o caso "InspeçãodeAtividades + CCFV contam para ATP/AST/RISCO CRÍTICO". <code>dIndicador</code> 1:N <code>fEvento</code>; <code>HSRealizado = COUNTROWS ( fEvento )</code>. Remove o <code>SWITCH</code> e as relações duplicadas. Fazer só depois de fechar M17 e M18</td></tr><tr><td><strong>M31</strong></td><td>Atualização: <code>SharePoint.Files</code> na <strong>raiz</strong> do site em 5 consultas (lista todos os arquivos do site a cada atualização; TIMEPLAN 3×, PCI 2×); <code>Table.Sort</code> sem efeito no modelo; <code>dResponsavel</code> digitada no PBIX ("Inserir dados")</td><td><code>T/JustificativaGerenciamento.tmdl:96</code>, <code>T/Ferias.tmdl:131</code>, <code>T/Treinamento.tmdl:148</code>, <code>T/CCFV.tmdl:69</code>, <code>T/InovEmpresaX%2FAtitude.tmdl:72</code>; <code>T/ATP.tmdl:147</code>, <code>T/TMProdutividade.tmdl:54, :59</code>; <code>T/dResponsavel.tmdl:85</code></td><td>D/Mn</td><td>M</td><td>Não</td><td>Uma consulta-base por site (sem carga), referenciada pelas demais, filtrando <code>[Folder Path]</code> logo no início; remover os <code>Table.Sort</code>. <code>dResponsavel</code> numa planilha ou lista no SharePoint (mantida pelo dono do processo)</td></tr><tr><td><strong>M32</strong></td><td>Colunas de fato sem uso (nenhum visual, medida ou relação), algumas de texto longo: <code>DDS</code> (CONTRATADA, CONTRATO, DIRETORIA, TAREFA, TEMA…, OBSERVAÇÃO), <code>ATP</code> (ID, Contratada, Contrato, DIRETORIA, TAG, Observação, Aprovador, CENTRO OPERACIONAL), <code>CCFV</code> (Entity, Description of Activity, CreatedBy, Event Report Type), <code>InspeçãodeAtividades</code> (4 colunas), <code>TMProdutividade[Descrição da Atividade]</code>, <code>InovEmpresaX</code> (Código, Status, Nome), <code>notificacao/pare</code> (ID1, Nome, Contratada, Perigo de Fatalidade), <code>Treinamento</code> (ID, Centro de Custo, Escala, Cargo, Departamento, Elegível), <code>dResponsavel[login]</code>, <code>Ano</code> em 6 fatos</td><td><code>T/DDS.tmdl:17-92</code>, <code>T/ATP.tmdl:22-126</code>, <code>T/CCFV.tmdl:4-60</code>, <code>T/InspeçãodeAtividades.tmdl:14-72</code>, <code>T/TMProdutividade.tmdl:14</code>, <code>T/InovEmpresaX%2FAtitude.tmdl:4-48</code>, <code>T/notificacao%2Fpare.tmdl:4-68</code>, <code>T/Treinamento.tmdl:4-40, :111, :135</code>, <code>T/dResponsavel.tmdl:44</code></td><td>D/Mn</td><td>P-M</td><td>Não</td><td>Antes, confirmar com o usuário se alguma coluna é usada em detalhamento ou exportação. Depois, <code>Table.SelectColumns</code> no M só com o necessário. Ganho a medir no VertiPaq Analyzer (tamanho por coluna)</td></tr></tbody></table></div>
+<hr>
+<h2 id="4-como-medir-linha-de-base-antes-de-m06-m29-m30-m31-m32">4. Como medir (linha de base, antes de M06, M29, M30, M31, M32)</h2>
+<ol><li><strong>Consulta dos visuais.</strong> Desktop › Exibir › Performance Analyzer › Iniciar gravação › Atualizar visuais nas páginas <strong>Mês</strong> (<code>a1f699184a34bb64a3b4</code>), <strong>Semanal</strong> (<code>1900755e268a2d2a5a5b</code>) e <strong>Diário</strong> (<code>dc94e44e15c8dd10775d</code>), que têm as matrizes com <code>HSRealizado</code>/metas por Nome × Indicador × período. Exportar para <code>performance/dados/2026-12-DD-&lt;pagina&gt;.json</code>. Fazer 3 rodadas e usar a mediana. Orçamento: consulta &lt; 500 ms, página &lt; 3 s.</li><li><strong>DAX Studio.</strong> Copiar a consulta da matriz da página Mês, ligar Server Timings, limpar o cache. SE alto = varredura; FE alto ou <code>CALLBACKDATAID</code> = iteração por linha (esperado em <code>HSMetaMensal</code>/<code>HSMetaSemanal</code>). Repetir depois de cada mudança.</li><li><strong>Tamanho.</strong> DAX Studio › Advanced › View Metrics (VertiPaq Analyzer): tamanho por tabela e coluna e cardinalidade. Registrar o total do modelo e o peso de <code>LocalDateTable_*</code> (M06) e das colunas de M32.</li><li><strong>Atualização.</strong> Power Query › Ferramentas › Diagnóstico de consulta, ou cronometrar "Atualizar" (no Serviço: Histórico de atualizações). Comparar antes e depois de M31.</li><li><strong>Números.</strong> Para itens que "mudam número" (M03, M04, M05, M17–M21), exportar as matrizes antes, aplicar e conferir contra uma réplica em Python da regra decidida; registrar a diferença explicada.</li></ol>
+<h2 id="5-ordem-sugerida">5. Ordem sugerida</h2>
+<ol><li>Linha de base de números e de tempos (seção 4).</li><li>Ganhos rápidos sem mudança de número: M02, M06, M07, M08, M10–M16, M09 (relatório).</li><li>Decisões de regra com o usuário: M17, M18, M03, M04, M05, M21, M26; depois M01, M19, M20, M22 com validação.</li><li>Estruturais: M23–M25 e M31 (antes de jan/2027), M27, M28, M32; M29 e M30 só se a medição justificar.</li></ol>
+<p>Toda gravação no PBIP: Desktop fechado, backup em <code>_backup/AAAA-MM-DD-&lt;assunto&gt;/</code>, conferir <code>.pbi/unappliedChanges.json</code>, <code>///</code> só em tabela, coluna e medida.</p>
+</main>
+</div>
+<footer class="rodape">Gerado em 06/12/2026 a partir de <code>documentacao/*.md</code> · Design system EMPRESAX (tokens v0.3) · Documento interno — não publicar fora da EMPRESAX.</footer>
+
+</body></html>

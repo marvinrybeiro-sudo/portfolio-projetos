@@ -1,0 +1,609 @@
+table Fato_Peso_Calibracao
+	lineageTag: 981f892c-8fda-4118-9ba6-3346ead855bf
+
+	column Tag
+		dataType: string
+		lineageTag: aa63e580-516c-4c43-9171-8335e655c561
+		summarizeBy: none
+		sourceColumn: Tag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		lineageTag: 2cc8bf8f-9884-4d03-b520-df9bef5806fe
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Diretoria
+		dataType: string
+		lineageTag: 896ca638-32e6-4e6a-81a3-988b0aa8a87d
+		summarizeBy: none
+		sourceColumn: Diretoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValorNominal
+		dataType: string
+		lineageTag: eefc434a-5444-4d89-9bab-8ab90d16f34a
+		summarizeBy: none
+		sourceColumn: ValorNominal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incerteza
+		dataType: string
+		lineageTag: 8a9996cb-7aa2-48a8-8f49-7d0dd924326a
+		summarizeBy: none
+		sourceColumn: Incerteza
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentAssetRaw
+		dataType: string
+		lineageTag: 4c934d82-237c-417f-b04b-ceea73ae24e1
+		summarizeBy: none
+		sourceColumn: ParentAssetRaw
+
+		annotation SummarizationSetBy = Automatic
+
+	/// PRÓX. CALIBRAÇÃO da planilha (ÚLT. CALIBRAÇÃO + PERIOD.). Não define mais o prazo do peso: o prazo vem de ValidadeCertificado.
+	column ProximaCalibracao
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6a176ce3-8bac-42ac-85b9-6558957c103e
+		summarizeBy: none
+		sourceColumn: ProximaCalibracao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column UltimaCalibracao
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5f0326e5-eb76-4cad-b605-f13a2c9c709b
+		summarizeBy: none
+		sourceColumn: UltimaCalibracao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Validade do certificado do peso = ÚLT. CALIBRAÇÃO + 730 dias (constante DiasValidadeCertificado na consulta). Define o prazo do peso: vencido, até 30 dias, em dia.
+	column ValidadeCertificado
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 88b831c4-82c8-4872-ac0c-71e96db5a2c3
+		summarizeBy: none
+		sourceColumn: ValidadeCertificado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PeriodicidadeDias
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a00115d-3647-40bb-97a9-453083ef610d
+		summarizeBy: sum
+		sourceColumn: PeriodicidadeDias
+
+		annotation SummarizationSetBy = Automatic
+
+	column Observacoes
+		dataType: string
+		lineageTag: da8d3993-200f-4d2f-8c99-d531f6975ca3
+		summarizeBy: none
+		sourceColumn: Observacoes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Certificado
+		dataType: string
+		lineageTag: b0f0a8bf-d72a-4cd6-8340-53ff8184a624
+		summarizeBy: none
+		sourceColumn: Certificado
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusCadastro
+		dataType: string
+		lineageTag: 5051cded-9daf-417f-a759-c3ea3b2a2aa2
+		summarizeBy: none
+		sourceColumn: StatusCadastro
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentAssetKey
+		dataType: string
+		lineageTag: 36327a0d-fb07-4791-9b48-57b7257b76f6
+		summarizeBy: none
+		sourceColumn: ParentAssetKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusVinculo
+		dataType: string
+		lineageTag: 67d4485b-82eb-4f9b-b388-0a9d297b2c8d
+		summarizeBy: none
+		sourceColumn: StatusVinculo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChaveAtivo
+		dataType: string
+		isHidden
+		lineageTag: 43ec2eec-e7c9-4121-812c-b706ecb8f479
+		summarizeBy: none
+		sourceColumn: ChaveAtivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column BalancasObservacao
+		dataType: string
+		isHidden
+		lineageTag: 9d9c322d-ac70-446e-aa69-920b8912ec13
+		summarizeBy: none
+		sourceColumn: BalancasObservacao
+
+		annotation SummarizationSetBy = Automatic
+
+	/// "Não" = a aba do SharePoint não tem a coluna Manutenível (todos contam como manuteníveis); alimenta o aviso da Simulação.
+	column ColunaManutenivel
+		dataType: string
+		isHidden
+		lineageTag: c4d1e2f3-8b52-4a66-8c7d-3e9f6a2b1d02
+		summarizeBy: none
+		sourceColumn: ColunaManutenivel
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Asset Number do peso na aba PESOS - GERAL sem espaços (vazio nos desativados e nos pesos ainda sem Asset Number). Quando preenchido, é o Tag do peso.
+	column AssetNumber
+		dataType: string
+		isHidden
+		lineageTag: 5b7e9a10-3c24-4d8f-9a61-0e2d4f6b8c13
+		summarizeBy: none
+		sourceColumn: AssetNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	/// "Sim" = peso sem Asset Number cujo Tag foi montado como TAG-MARCAÇÃO (ex.: C-08-PP003); "Não" = Tag é o Asset Number ou, sem MARCAÇÃO, a coluna TAG da planilha.
+	column TagProvisoria
+		dataType: string
+		lineageTag: 7c9a1b32-5e46-4fa1-8b73-2f4a6c8d0e24
+		summarizeBy: none
+		sourceColumn: TagProvisoria
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Descrição do ativo (coluna Asset Desc da aba PESOS - GERAL), sem espaços nas pontas. Opcional: sem a coluna na aba fica vazia. Aparece na dica dos pesos.
+	column AssetDescricao
+		dataType: string
+		lineageTag: 9e3b5d71-4a28-4c6f-b1a7-6d0f2c4e8a35
+		summarizeBy: none
+		sourceColumn: AssetDescricao
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Rota de calibração do peso (coluna Asset Route da aba PESOS - GERAL), sem espaços nas pontas. Uma rota é uma linha da aba ATIVIDADES; vazia nos desativados.
+	column AssetRoute
+		dataType: string
+		isHidden
+		lineageTag: 13bc4389-a72b-473e-a4ca-6324395c8e75
+		summarizeBy: none
+		sourceColumn: AssetRoute
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Descrição da rota (coluna Asset Route Desc da aba PESOS - GERAL), sem espaços nas pontas. Opcional.
+	column AssetRouteDesc
+		dataType: string
+		isHidden
+		lineageTag: 20d60651-34eb-47e0-ace9-59069ed6eeb3
+		summarizeBy: none
+		sourceColumn: AssetRouteDesc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fato_Peso_Calibracao = m
+		mode: import
+		source =
+				let
+				    Site = "https://contoso.sharepoint.com/teams/CentralBalancasEmpX",
+				    Pasta = "https://contoso.sharepoint.com/teams/CentralBalancasEmpX/Shared Documents/General/",
+				    NomeArquivo = "CONTROLE AUXILIAR DE PLANEJAMENTO.xlsx",
+				    // Regra do usuário (10/11/2026): o certificado de todos os pesos vale 2 anos a contar da última calibração (data da rota).
+				    DiasValidadeCertificado = 730,
+				    SegmentosPasta = List.Select(
+				        Text.Split(Text.AfterDelimiter(Pasta, Site & "/"), "/"),
+				        each _ <> ""
+				    ),
+				    ConteudoPasta = List.Accumulate(
+				        SegmentosPasta,
+				        SharePoint.Contents(Site, [ApiVersion = 15]),
+				        (Nivel, NomeSubpasta) => Nivel{[Name = NomeSubpasta]}[Content]
+				    ),
+				
+				    ArquivoEncontrado = Table.SelectRows(
+				        ConteudoPasta,
+				        each [Name] = NomeArquivo
+				    ),
+				
+				    QuantidadeArquivos = Table.RowCount(ArquivoEncontrado),
+				    ConteudoArquivo =
+				        if QuantidadeArquivos = 1 then
+				            ArquivoEncontrado{0}[Content]
+				        else
+				            error Error.Record(
+				                "ArquivoSharePoint",
+				                "Era esperado encontrar exatamente um arquivo de controle na pasta informada.",
+				                [Arquivo = NomeArquivo, QuantidadeEncontrada = QuantidadeArquivos, Pasta = Pasta]
+				            ),
+				
+				    PastaDeTrabalho = Excel.Workbook(ConteudoArquivo, null, true),
+				
+				    NormalizaArea = (Valor as any) as nullable text =>
+				        let
+				            Texto = if Valor = null then null else Text.Upper(Text.Trim(Text.From(Valor))),
+				            ParesAcentos = {
+				                {"Ç", "C"},
+				                {"Á", "A"}, {"À", "A"}, {"Â", "A"}, {"Ã", "A"},
+				                {"É", "E"}, {"Ê", "E"}, {"Í", "I"},
+				                {"Ó", "O"}, {"Ô", "O"}, {"Ú", "U"}
+				            },
+				            SemAcentos =
+				                if Texto = null then
+				                    null
+				                else
+				                    List.Accumulate(
+				                        ParesAcentos,
+				                        Texto,
+				                        (Estado, Par) => Text.Replace(Estado, Par{0}, Par{1})
+				                    )
+				        in
+				            if SemAcentos = "ELETRODO" then "ELETRODOS"
+				            else if SemAcentos = "CALCINACAO" then "CALCINAÇÃO"
+				            else if SemAcentos = "DIGESTAO" then "DIGESTÃO"
+				            else SemAcentos,
+				
+				// Coluna Manutenível (1 = aparece no BI; 0 = fora do BI inteiro; vazio com TAG = 1, tratado como manutenível).
+				EhMantenivel = (Valor as any) as logical =>
+				    if Valor = null then true
+				    else if Value.Is(Valor, type logical) then Valor
+				    else
+				        let T = Text.Upper(Text.Trim(Text.Replace(Text.From(Valor), "#(00A0)", " "))) in
+				            if T = "" then true
+				            else if List.Contains({"NAO", "NÃO", "N", "FALSE", "FALSO"}, T) then false
+				            else (try Number.From(Text.Replace(T, ",", "."), "en-US") otherwise 1) <> 0,
+				
+				    Vazio = (Valor as any) as logical => Valor = null or Text.Trim(Text.From(Valor)) = "",
+				
+				    NormalizaPlanilha = (NomeAba as text, Situacao as text) as table =>
+				        let
+				            Dados = PastaDeTrabalho{[Item = NomeAba, Kind = "Sheet"]}[Data],
+				            Cabecalhos = Table.TransformColumnNames(
+				                Table.PromoteHeaders(Dados, [PromoteAllScalars = true]),
+				                each Text.Trim(_)
+				            ),
+				            Renomeia = Table.RenameColumns(
+				                Cabecalhos,
+				                {
+				                    {"TAG", "Tag"},
+				                    {"ÁREA", "Area"},
+				                    {"AREA", "Area"},
+				                    {"DIRETORIA", "Diretoria"},
+				                    {"VALOR NOMINAL", "ValorNominal"},
+				                    {"INCERTEZA +/-", "Incerteza"},
+				                    {"Parent Asset", "ParentAssetRaw"},
+				                    {"PRÓX. CALIBRAÇÃO", "ProximaCalibracao"},
+				                    {"ÚLT. CALIBRAÇÃO", "UltimaCalibracao"},
+				                    {"ÚLTIMA CALIBRAÇÃO", "UltimaCalibracao"},
+				                    {"PERIOD.", "PeriodicidadeDias"},
+				                    {"OBSERVAÇÕES", "Observacoes"},
+				                    {"CERTIFICADO", "Certificado"},
+				                    {"Manutenível", "Manutenivel"},
+				                    {"MARCAÇÃO", "Marcacao"},
+				                    {"Asset Number", "AssetNumber"},
+				                    {"Asset Desc", "AssetDescricao"},
+				                    {"Asset Route", "AssetRoute"},
+				                    {"Asset Route Desc", "AssetRouteDesc"}
+				                },
+				                MissingField.Ignore
+				            ),
+				            // Cabeçalho renomeado na planilha chegaria vazio sem aviso: melhor parar a atualização.
+				            NomesNaPlanilha = [
+				                Tag = "TAG",
+				                Area = "ÁREA",
+				                ProximaCalibracao = "PRÓX. CALIBRAÇÃO",
+				                UltimaCalibracao = "ÚLT. CALIBRAÇÃO"
+				            ],
+				            ColunasFaltando = List.Difference(Record.FieldNames(NomesNaPlanilha), Table.ColumnNames(Renomeia)),
+				            Validada =
+				                if List.IsEmpty(ColunasFaltando) then
+				                    Renomeia
+				                else
+				                    error Error.Record(
+				                        "ColunasObrigatorias",
+				                        "A aba " & NomeAba & " não tem a(s) coluna(s): "
+				                            & Text.Combine(List.Transform(ColunasFaltando, each Record.Field(NomesNaPlanilha, _)), ", ")
+				                            & ". Confira se o cabeçalho foi renomeado na planilha de controle.",
+				                        [Arquivo = NomeArquivo, Aba = NomeAba]
+				                    ),
+				            Seleciona = Table.SelectColumns(
+				                Validada,
+				                {
+				                    "Tag",
+				                    "Area",
+				                    "Diretoria",
+				                    "ValorNominal",
+				                    "Incerteza",
+				                    "ParentAssetRaw",
+				                    "ProximaCalibracao",
+				                    "UltimaCalibracao",
+				                    "PeriodicidadeDias",
+				                    "Observacoes",
+				                    "Certificado",
+				                    "Manutenivel",
+				                    "Marcacao",
+				                    "AssetNumber",
+				                    "AssetDescricao",
+				                    "AssetRoute",
+				                    "AssetRouteDesc"
+				                },
+				                MissingField.UseNull
+				            ),
+				            // Manutenível é opcional: sem a coluna (aba de ativos) todos contam como manuteníveis e a Simulação avisa.
+				            TemColunaManutenivel = NomeAba <> "PESOS - GERAL" or Table.HasColumns(Renomeia, "Manutenivel"),
+				            ComSituacao = Table.AddColumn(
+				                Table.AddColumn(Seleciona, "StatusCadastro", each Situacao, type text),
+				                "ColunaManutenivel",
+				                each if TemColunaManutenivel then "Sim" else "Não",
+				                type text
+				            ),
+				            AreasNormalizadas = Table.TransformColumns(
+				                ComSituacao,
+				                {
+				                    {"Area", each NormalizaArea(_), type text},
+				                    {
+				                        "Diretoria",
+				                        each
+				                            let
+				                                Valor = if _ = null then null else Text.Upper(Text.Trim(Text.From(_)))
+				                            in
+				                                if Valor = "REDUCAO" then "REDUÇÃO" else Valor,
+				                        type text
+				                    }
+				                }
+				            ),
+				            DatasNormalizadas = Table.TransformColumns(
+				                AreasNormalizadas,
+				                {
+				                    {
+				                        "ProximaCalibracao",
+				                        each
+				                            if _ = null or (Value.Is(_, type text) and List.Contains({"", "-"}, Text.Trim(_)))
+				                            then null
+				                            else Date.From(_, "pt-BR"),
+				                        type date
+				                    },
+				                    {
+				                        "UltimaCalibracao",
+				                        each
+				                            if _ = null or (Value.Is(_, type text) and List.Contains({"", "-"}, Text.Trim(_)))
+				                            then null
+				                            else Date.From(_, "pt-BR"),
+				                        type date
+				                    }
+				                }
+				            ),
+				            Tipos = Table.TransformColumnTypes(
+				                DatasNormalizadas,
+				                {
+				                    {"Tag", type text},
+				                    {"Area", type text},
+				                    {"Diretoria", type text},
+				                    {"ValorNominal", type text},
+				                    {"Incerteza", type text},
+				                    {"ParentAssetRaw", type text},
+				                    {"PeriodicidadeDias", Int64.Type},
+				                    {"Observacoes", type text},
+				                    {"Certificado", type text},
+				                    {"Manutenivel", type text},
+				                    {"Marcacao", type text},
+				                    {"AssetNumber", type text},
+				                    {"AssetDescricao", type text},
+				                    {"AssetRoute", type text},
+				                    {"AssetRouteDesc", type text},
+				                    {"ColunaManutenivel", type text},
+				                    {"StatusCadastro", type text}
+				                },
+				                "pt-BR"
+				            ),
+				            // Filtra cedo: peso com Manutenível = 0 não entra no modelo (a aba de desativados não tem a coluna: tudo passa).
+				            RegistrosComTag = Table.SelectRows(
+				                Tipos,
+				                each [Tag] <> null and Text.Trim([Tag]) <> "" and EhMantenivel([Manutenivel])
+				            ),
+				            // Sem espaços nas pontas em TAG, MARCAÇÃO e Asset Number (vazio vira null).
+				            Aparadas = Table.TransformColumns(
+				                RegistrosComTag,
+				                {
+				                    {"Tag", each Text.Trim(_), type text},
+				                    {"Marcacao", each if Vazio(_) then null else Text.Trim(_), type text},
+				                    {"AssetNumber", each if Vazio(_) then null else Text.Trim(_), type text},
+				                    {"AssetDescricao", each if Vazio(_) then null else Text.Trim(_), type text},
+				                    {"AssetRoute", each if Vazio(_) then null else Text.Trim(_), type text},
+				                    {"AssetRouteDesc", each if Vazio(_) then null else Text.Trim(_), type text}
+				                }
+				            ),
+				            // Tag do peso: Asset Number quando existe; sem ele, TAG provisória TAG-MARCAÇÃO (ex.: C-08-PP003);
+				            // sem MARCAÇÃO fica a TAG da planilha. A chave única segue sendo ChaveAtivo.
+				            ComTagNova = Table.AddColumn(
+				                Table.AddColumn(
+				                    Aparadas,
+				                    "TagProvisoria",
+				                    each if [AssetNumber] = null and [Marcacao] <> null then "Sim" else "Não",
+				                    type text
+				                ),
+				                "TagNova",
+				                each
+				                    if [AssetNumber] <> null then [AssetNumber]
+				                    else if [Marcacao] <> null then [Tag] & "-" & [Marcacao]
+				                    else [Tag],
+				                type text
+				            ),
+				            // Validade do certificado = última calibração + DiasValidadeCertificado (sem usar PERIOD.).
+				            ComValidade = Table.AddColumn(
+				                ComTagNova,
+				                "ValidadeCertificado",
+				                each if [UltimaCalibracao] = null then null else Date.AddDays([UltimaCalibracao], DiasValidadeCertificado),
+				                type nullable date
+				            ),
+				            Final = Table.RenameColumns(
+				                Table.RemoveColumns(ComValidade, {"Tag", "Manutenivel", "Marcacao"}),
+				                {{"TagNova", "Tag"}}
+				            )
+				        in
+				            Final,
+				
+				    AtivosLidos = NormalizaPlanilha("PESOS - GERAL", "Ativo"),
+				
+				    // Sem nenhum Parent Asset todos os pesos ficariam "Não vinculado" sem aviso: melhor parar a atualização.
+				    Ativos =
+				        if List.NonNullCount(AtivosLidos[ParentAssetRaw]) > 0 then
+				            AtivosLidos
+				        else
+				            error Error.Record(
+				                "ColunaParentAsset",
+				                "A aba PESOS - GERAL não tem a coluna Parent Asset preenchida; sem ela nenhum peso é vinculado à balança.",
+				                [Arquivo = NomeArquivo, Pasta = Pasta]
+				            ),
+				    Desativados = NormalizaPlanilha("PESOS DESATIVADOS", "Desativado"),
+				    Anexados = Table.Combine({Ativos, Desativados}),
+				
+				    PaisNormalizados = Table.TransformColumns(
+				        Anexados,
+				        {
+				            {
+				                "ParentAssetRaw",
+				                each if _ = null then null else Text.Trim(Text.From(_)),
+				                type text
+				            }
+				        }
+				    ),
+				
+				    // Vínculo: Parent Asset = Asset Number de exatamente uma balança da aba BALANÇAS - GERAL
+				    // (mesma pasta de trabalho, já carregada; não relê outros arquivos).
+				    // Só as balanças manuteníveis (Manutenível <> 0) contam: peso apontando para balança fora do BI fica "Não vinculado".
+				    BalancasNoBI = Table.SelectRows(
+				        Table.TransformColumnNames(
+				            Table.PromoteHeaders(
+				                PastaDeTrabalho{[Item = "BALANÇAS - GERAL", Kind = "Sheet"]}[Data],
+				                [PromoteAllScalars = true]
+				            ),
+				            each Text.Trim(_)
+				        ),
+				        each EhMantenivel(Record.FieldOrDefault(_, "Manutenível", null))
+				    ),
+				    AssetNumberBalancas = List.Transform(
+				        Table.Column(BalancasNoBI, "Asset Number"),
+				        each if _ = null then null else Text.Trim(Text.From(_))
+				    ),
+				    ChavesValidas = List.Buffer(
+				        List.Select(
+				            List.Distinct(AssetNumberBalancas),
+				            (Chave) =>
+				                Chave <> null
+				                    and Chave <> ""
+				                    and List.Count(List.Select(AssetNumberBalancas, each _ = Chave)) = 1
+				        )
+				    ),
+				    ChavePai = Table.AddColumn(
+				        PaisNormalizados,
+				        "ParentAssetKey",
+				        each
+				            if [ParentAssetRaw] <> null
+				                and [ParentAssetRaw] <> ""
+				                and not Text.Contains([ParentAssetRaw], "/")
+				                and List.Contains(ChavesValidas, [ParentAssetRaw])
+				            then [ParentAssetRaw]
+				            else null,
+				        type text
+				    ),
+				
+				    // Peso sem Parent Asset que cita balanças em OBSERVAÇÕES (ex.: "C13 e C14", "A1 e A2"): o código é o que
+				    // está entre parênteses no TAG da balança ou a LOCALIZAÇÃO dela. Guarda "|Asset|Asset|" das balanças citadas;
+				    // o vínculo único (Parent Asset) continua vazio e a árvore mostra o peso sob cada balança citada.
+				    NormalizaCodigo = (Valor as any) as text =>
+				        Text.Upper(Text.Select(if Valor = null then "" else Text.From(Valor), {"A".."Z", "a".."z", "0".."9"})),
+				    BalancasComCodigo = Table.SelectColumns(
+				        BalancasNoBI,
+				        {"TAG", "LOCALIZAÇÃO", "Asset Number"},
+				        MissingField.UseNull
+				    ),
+				    CodigosBalancas = List.Buffer(
+				        List.Combine(
+				            List.Transform(
+				                Table.ToRecords(BalancasComCodigo),
+				                (Linha) =>
+				                    let
+				                        Asset = if Linha[Asset Number] = null then null else Text.Trim(Text.From(Linha[Asset Number])),
+				                        Tag = if Linha[TAG] = null then "" else Text.From(Linha[TAG]),
+				                        EntreParenteses = if Text.Contains(Tag, "(") then Text.BetweenDelimiters(Tag, "(", ")") else "",
+				                        Codigos = List.Distinct(
+				                            List.Select({NormalizaCodigo(EntreParenteses), NormalizaCodigo(Linha[LOCALIZAÇÃO])}, each _ <> "")
+				                        )
+				                    in
+				                        if Asset = null or not List.Contains(ChavesValidas, Asset)
+				                        then {}
+				                        else List.Transform(Codigos, each {_, Asset})
+				            )
+				        )
+				    ),
+				    ComObservacao = Table.AddColumn(
+				        ChavePai,
+				        "BalancasObservacao",
+				        each
+				            if [ParentAssetKey] <> null or [Observacoes] = null then
+				                null
+				            else
+				                let
+				                    Partes = List.Transform(
+				                        Text.SplitAny(Text.Replace(Text.Upper(Text.From([Observacoes])), " E ", "/"), "/,;"),
+				                        NormalizaCodigo
+				                    ),
+				                    Assets = List.Sort(
+				                        List.Distinct(
+				                            List.Transform(List.Select(CodigosBalancas, (Par) => List.Contains(Partes, Par{0})), each _{1})
+				                        )
+				                    )
+				                in
+				                    if List.IsEmpty(Assets) then null else "|" & Text.Combine(Assets, "|") & "|",
+				        type text
+				    ),
+				
+				    Resultado = Table.AddColumn(
+				        ComObservacao,
+				        "StatusVinculo",
+				        each
+				            if [ParentAssetKey] <> null then "Vinculado"
+				            else if [BalancasObservacao] <> null then "Indicado nas observações"
+				            else "Não vinculado",
+				        type text
+				    ),
+				
+				    ComChave = Table.TransformColumns(
+				        Table.AddIndexColumn(Resultado, "ChaveAtivo", 1, 1, Int64.Type),
+				        {{"ChaveAtivo", each "P-" & Text.From(_), type text}}
+				    )
+				in
+				    ComChave
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

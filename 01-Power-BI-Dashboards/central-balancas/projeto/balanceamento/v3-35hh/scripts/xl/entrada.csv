@@ -1,0 +1,96 @@
+﻿Asset;Desc;Ativ;Pessoas;HH;P;Obs;Tipo;Rota;Ult;Prox;Prop;Ideal;DiaN;Par;AtLbl
+AR-LC20-INST-Z16-001;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA DA A1;Rota de calibração e certificação dos pesos;1.0;7.0;336;;Rota de pesos;;2026-04-10;2027-03-12;2027-02-19;;;;NA (rota)
+AR-LC20-INST-Z16-002;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA DA A2;Rota de calibração e certificação dos pesos;1.0;7.0;336;;Rota de pesos;;2026-04-10;2027-03-12;2027-03-12;;;;NA (rota)
+AR-LC20-INST-Z16-003;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA DA A3;Rota de calibração e certificação dos pesos;1.0;7.0;336;;Rota de pesos;;2026-04-22;2027-03-24;2027-03-15;;;;NA (rota)
+AR-LC20-INST-Z35-001;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA DA A8;Rota de calibração e certificação dos pesos;1.0;7.0;336;;Rota de pesos;;2026-04-10;2027-03-12;2027-02-22;;;;NA (rota)
+AR-LC19-INST-Z19-001;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA DA A6A;Rota de calibração e certificação dos pesos;1.0;7.0;336;;Rota de pesos;;2024-12-20;2025-11-21;2026-12-11;;;;NA (rota)
+AR-LC19-INST-Z19-002;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA DA A6;Rota de calibração e certificação dos pesos;1.0;7.0;336;;Rota de pesos;;2025-05-06;2026-04-07;2027-03-22;;;;NA (rota)
+AR-LC01-INST-Z01-001;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA DA B17;Rota de calibração e certificação dos pesos;1.0;7.0;336;data atual em fim de semana;Rota de pesos;;2026-10-10;2027-09-11;2027-08-27;;;;NA (rota)
+AR-LC01-INST-Z01-002;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA DA B18;Rota de calibração e certificação dos pesos;1.0;7.0;336;data atual em fim de semana;Rota de pesos;;2026-10-10;2027-09-11;2027-06-08;;;;NA (rota)
+AR-LC09-INST-Z03-001;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA DA B22;Rota de calibração e certificação dos pesos;1.0;7.0;336;;Rota de pesos;;2026-03-06;2027-02-05;2027-01-29;;;;NA (rota)
+AR-LC09-INST-Z03-002;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA DA B23;Rota de calibração e certificação dos pesos;1.0;7.0;336;;Rota de pesos;;2026-03-06;2027-02-05;2027-02-05;;;;NA (rota)
+AR-LC09-INST-Z03-003;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA DA B24;Rota de calibração e certificação dos pesos;1.0;7.0;336;;Rota de pesos;;2026-03-05;2027-02-04;2027-01-20;;;;NA (rota)
+AR-LC09-INST-Z03-004;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA DA B25;Rota de calibração e certificação dos pesos;1.0;7.0;336;;Rota de pesos;;2026-03-05;2027-02-04;2027-02-01;;;;NA (rota)
+AR-LC05-INST-Z21-001;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DO PESO Z21-P2-001;Rota de calibração e certificação dos pesos;1.0;3.5;336;;Rota de pesos;;2025-07-30;2026-07-01;2027-02-17;;;;NA (rota)
+AR-LC05-INST-Z21-002;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DO PESO Z21-P2-002;Rota de calibração e certificação dos pesos;1.0;3.5;336;;Rota de pesos;;2025-07-16;2026-06-17;2026-11-09;;;;NA (rota)
+AR-LC05-INST-Z21-003;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DO PESO Z21-P2-003;Rota de calibração e certificação dos pesos;1.0;3.5;336;;Rota de pesos;;2026-02-23;2027-01-25;2027-01-25;;;;NA (rota)
+AR-LC05-INST-Z21-004;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DO PESO Z21-P2-005;Rota de calibração e certificação dos pesos;1.0;3.5;336;;Rota de pesos;;2026-02-23;2027-01-25;2026-11-09;;;;NA (rota)
+AR-LC05-INST-Z21-005;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DO PESO Z21-P2-006;Rota de calibração e certificação dos pesos;1.0;3.5;336;;Rota de pesos;;2026-02-23;2027-01-25;2027-01-25;;;;NA (rota)
+AR-LC05-INST-Z21-006;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DO PESO Z21-P2-007;Rota de calibração e certificação dos pesos;1.0;3.5;336;;Rota de pesos;;2026-07-13;2027-06-14;2027-06-14;;;;NA (rota)
+AR-LC05-INST-Z21-007;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DO PESO Z21-P3-004;Rota de calibração e certificação dos pesos;1.0;3.5;336;;Rota de pesos;;2025-08-07;2026-07-09;2026-11-13;;;;NA (rota)
+AR-LC05-INST-Z21-008;168D ROTA SEMESTRAL DE CALIBRAÇÃO E CERTIFICAÇÃO DO PESO Z21-S2-003;Rota de calibração e certificação dos pesos;1.0;3.5;168;;Rota de pesos;;2026-02-23;2026-08-10;2027-01-15;;;;NA (rota)
+AR-LC05-INST-Z21-009;168D ROTA SEMESTRAL DE CALIBRAÇÃO E CERTIFICAÇÃO DO PESO Z21-S2-006;Rota de calibração e certificação dos pesos;1.0;3.5;168;;Rota de pesos;;2026-06-10;2026-11-25;2026-11-25;;;;NA (rota)
+AR-LC05-INST-Z21-010;168D ROTA SEMESTRAL DE CALIBRAÇÃO E CERTIFICAÇÃO DO PESO Z21-S2-007;Rota de calibração e certificação dos pesos;1.0;3.5;168;;Rota de pesos;;2026-06-10;2026-11-25;2026-11-25;;;;NA (rota)
+AR-LC05-INST-Z21-011;168D ROTA SEMESTRAL DE CALIBRAÇÃO E CERTIFICAÇÃO DO PESO Z21-S2-008;Rota de calibração e certificação dos pesos;1.0;3.5;168;;Rota de pesos;;2026-06-10;2026-11-25;2026-11-13;;;;NA (rota)
+AR-LC05-INST-Z21-012;168D ROTA SEMESTRAL DE CALIBRAÇÃO E CERTIFICAÇÃO DO PESO Z21-S2-009;Rota de calibração e certificação dos pesos;1.0;3.5;168;;Rota de pesos;;2026-06-09;2026-11-24;2026-11-18;;;;NA (rota)
+AR-LC05-INST-Z21-013;168D ROTA SEMESTRAL DE CALIBRAÇÃO E CERTIFICAÇÃO DO PESO Z21-S3-004;Rota de calibração e certificação dos pesos;1.0;3.5;168;;Rota de pesos;;2026-06-08;2026-11-23;2026-11-18;;;;NA (rota)
+AR-LC15-INST-Z17-001;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DO PESOS DAS BALANÇAS C13 E C14;Rota de calibração e certificação dos pesos;1.0;7.0;336;data atual em fim de semana;Rota de pesos;;2026-10-10;2027-09-11;2027-07-19;;;;NA (rota)
+AR-LC16-INST-Z06-001;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA Z06-BL-001;Rota de calibração e certificação dos pesos;1.0;7.0;336;;Rota de pesos;;2025-09-16;2026-08-18;2027-04-26;;;;NA (rota)
+AR-LC16-INST-Z06-002;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA Z06-BL-002;Rota de calibração e certificação dos pesos;1.0;7.0;336;;Rota de pesos;;2025-09-16;2026-08-18;2027-04-14;;;;NA (rota)
+AR-LC16-INST-Z06-003;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA Z06-BL-003;Rota de calibração e certificação dos pesos;1.0;7.0;336;;Rota de pesos;;2025-09-23;2026-08-25;2027-04-23;;;;NA (rota)
+AR-LC16-INST-Z06-004;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA Z06-BL-004;Rota de calibração e certificação dos pesos;1.0;7.0;336;;Rota de pesos;;2025-09-23;2026-08-25;2026-12-28;;;;NA (rota)
+AR-LC16-INST-Z06-005;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA Z06-BL-005;Rota de calibração e certificação dos pesos;1.0;7.0;336;;Rota de pesos;;2025-09-30;2026-09-01;2027-02-08;;;;NA (rota)
+AR-LC11-INST-Z05-001;168D ROTA SEMESTRAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA Z05-BL-003;Rota de calibração e certificação dos pesos;1.0;7.0;168;;Rota de pesos;;2024-10-15;2025-04-01;2026-11-27;;;;NA (rota)
+AR-LC11-INST-Z05-002;168D ROTA SEMESTRAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA Z05-BL-004;Rota de calibração e certificação dos pesos;1.0;7.0;168;;Rota de pesos;;2024-10-15;2025-04-01;2026-12-16;;;;NA (rota)
+AR-LC04-INST-Z10-001;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA Z10-BL-09;Rota de calibração e certificação dos pesos;1.0;4.0;336;;Rota de pesos;;2025-09-12;2026-08-14;2027-04-19;;;;NA (rota)
+AR-LC04-INST-Z30-001;336D ROTA ANUAL DE CALIBRAÇÃO E CERTIFICAÇÃO DOS PESOS DA BALANÇA Z30-BL-001;Rota de calibração e certificação dos pesos;1.0;3.0;336;;Rota de pesos;;2025-09-14;2026-08-16;2027-03-08;;;;NA (rota)
+SCAL-LC14-Z11-BL-002;Z11-BL-002;Calibração da balança;1.0;14.0;168;"data atual em fim de semana; 14 HH: 2 dias seguidos, 7 HH por dia";Balança;NA;2026-10-10;2027-03-27;2027-02-23;Terça;2;;Sim
+SCAL-LC14-Z11-BL-002E;Z11-BL-002E;Calibração da balança;1.0;14.0;84;14 HH: 2 dias seguidos, 7 HH por dia;Balança;NA;2026-09-18;2026-12-11;2026-12-08;Terça;2;;Sim
+SCAL-LC20-Z16-BL-011;Z16-BL-011 (A-1);Calibração da balança;1.0;14.0;168;14 HH: 2 dias seguidos, 7 HH por dia;Balança;AR-LC20-INST-Z16-001;2026-09-15;2027-03-02;2026-11-30;Segunda;1;;Sim
+SCAL-LC20-Z16-BL-012;Z16-BL-012 (A-3);Calibração da balança;1.0;14.0;168;14 HH: 2 dias seguidos, 7 HH por dia;Balança;AR-LC20-INST-Z16-003;2026-10-07;2027-03-24;2026-11-11;Quarta;3;;Sim
+SCAL-LC20-Z16-BL-021;Z16-BL-021 (A-2);Calibração da balança;1.0;14.0;168;"vencida desde 11/10/2026 (PRÓX. CALIBRAÇÃO); 14 HH: 2 dias seguidos, 7 HH por dia";Balança;AR-LC20-INST-Z16-002;2025-10-10;2026-03-27;2026-12-17;Sexta;4;;Sim
+SCAL-LC20-Z35-BL-001;Z35-BL-012 (A-8);Calibração da balança;1.0;14.0;168;14 HH: 2 dias seguidos, 7 HH por dia;Balança;AR-LC20-INST-Z35-001;2026-10-09;2027-03-26;2027-03-09;Terça;2;;Sim
+SCAL-LC19-Z19-BL-013;Z19-BL-013 (A6A);Calibração da balança;1.0;14.0;84;"dia ideal ambíguo, tratado como livre; 14 HH: 2 dias seguidos, 7 HH por dia";Balança;AR-LC19-INST-Z19-001;2026-04-22;2026-07-15;2026-12-24;depende da ocupação do cais;;;Ambíguo (premissa: livre)
+SCAL-LC19-Z19-BL-015;Z19-BL-015 (A6);Calibração da balança;1.0;14.0;84;"dia ideal ambíguo, tratado como livre; 14 HH: 2 dias seguidos, 7 HH por dia";Balança;AR-LC19-INST-Z19-002;2026-04-22;2026-07-15;2027-01-07;depende da ocupação do cais;;;Ambíguo (premissa: livre)
+SCAL-LC22-Z03-BL-021;Z03-BL-021;Calibração da balança;1.0;14.0;168;14 HH: 2 dias seguidos, 7 HH por dia;Balança;AR-LC09-INST-Z03-001;2026-03-17;2026-09-01;2027-02-09;Terça(SEMANA ISO PAR);2;0;Sim
+SCAL-LC22-Z03-BL-031;Z03-BL-031;Calibração da balança;1.0;14.0;168;14 HH: 2 dias seguidos, 7 HH por dia;Balança;AR-LC09-INST-Z03-002;2026-03-24;2026-09-08;2027-02-02;Terça(SEMANA ISO IMPAR);2;1;Sim
+SCAL-LC22-Z03-BL-041;Z03-BL-041;Calibração da balança;1.0;14.0;168;14 HH: 2 dias seguidos, 7 HH por dia;Balança;AR-LC09-INST-Z03-003;2026-03-19;2026-09-03;2027-02-25;Quinta(semana PAR);4;0;Sim
+SCAL-LC22-Z03-BL-051;Z03-BL-051;Calibração da balança;1.0;14.0;168;14 HH: 2 dias seguidos, 7 HH por dia;Balança;AR-LC09-INST-Z03-004;2026-03-26;2026-09-10;2027-03-04;Quinta(SEMANA IMPAR);4;1;Sim
+SCAL-LC01-Z28-BL-011;Z28-BL-011 (B-2);Calibração da balança;1.0;14.0;84;14 HH: 2 dias seguidos, 7 HH por dia;Balança;NA;2026-04-24;2026-07-17;2027-01-21;quinta;4;;Sim
+SCAL-LC01-Z01-BL-022;Z01-BL-022 (B-18);Calibração da balança;1.0;14.0;84;14 HH: 2 dias seguidos, 7 HH por dia;Balança;AR-LC01-INST-Z01-002;2026-10-14;2027-01-06;2027-01-05;Terça;2;;Sim
+SCAL-LC01-WT-Z01-017;WT-15C-017 (B-17);Calibração da balança;1.0;14.0;84;14 HH: 2 dias seguidos, 7 HH por dia;Balança;AR-LC01-INST-Z01-001;2026-10-13;2027-01-05;2026-12-31;Quinta;4;;Sim
+SCAL-LC05-Z21-BL-004;Z21-BL-004;Calibração da balança;1.0;7.0;84;;Balança;NA;2026-06-10;2026-09-02;2027-01-04;segunda;1;;Sim
+SCAL-LC05-Z21-BL-005;Z21-BL-005;Calibração da balança;1.0;7.0;84;;Balança;NA;2026-06-09;2026-09-01;2026-12-23;quarta;3;;Sim
+SCAL-LC05-Z21-BL-007;Z21-BL-007;Calibração da balança;1.0;3.5;84;;Balança;NA;2026-06-13;2026-09-05;2027-01-15;sexta;5;;Sim
+SCAL-LC05-Z21-BL-008;Z21-BL-008;Calibração da balança;1.0;7.0;84;;Balança;NA;2026-06-10;2026-09-02;2026-11-26;quinta;4;;Sim
+SCAL-LC05-Z21-BL-010;Z21-BL-010;Calibração da balança;1.0;3.5;84;;Balança;NA;2026-06-11;2026-09-03;2027-01-26;terça;2;;Sim
+SCAL-LC05-Z21-BL-011;Z21-BL-011;Calibração da balança;1.0;3.5;84;dia ideal ambíguo, tratado como livre;Balança;NA;2026-06-12;2026-09-04;2026-12-14;não tem dia específico;;;Ambíguo (premissa: livre)
+SCAL-LC05-Z21-BL-013;Z21-BL-013;Calibração da balança;1.0;7.0;84;dia ideal ambíguo, tratado como livre;Balança;NA;2026-06-11;2026-09-03;2026-12-07;não tem dia específico;;;Ambíguo (premissa: livre)
+SCAL-LC05-Z21-MF-Z11-325;Z21-MF-002;Calibração da balança;1.0;7.0;84;;Balança;NA;2026-06-10;2026-09-02;2027-01-11;segunda;1;;Sim
+SCAL-LC05-Z21-MF-Z15-325;Z21-MF-010;Calibração da balança;1.0;7.0;84;;Balança;NA;2026-06-11;2026-09-03;2027-01-27;quarta;3;;Sim
+SCAL-LC05-Z21-MF-014-325;Z21-MF-014;Calibração da balança;1.0;7.0;84;;Balança;NA;2026-07-21;2026-10-13;2027-01-28;quinta;4;;Sim
+SCAL-LC15-Z17-BL-011;Z17-BL-011 (C-13);Calibração da balança;1.0;14.0;84;14 HH: 2 dias seguidos, 7 HH por dia;Balança;AR-LC15-INST-Z17-001;2026-10-28;2027-01-20;2026-11-23;Segunda;1;;Sim
+SCAL-LC15-Z17-BL-012;Z17-BL-012 (C-14);Calibração da balança;1.0;14.0;84;14 HH: 2 dias seguidos, 7 HH por dia;Balança;AR-LC15-INST-Z17-001;2026-10-16;2027-01-08;2026-11-19;Sexta;4;;Sim
+SCAL-LC23-Z24-BL-011;Z24-BL-011 (C-2);Calibração da balança;1.0;14.0;84;"dia ideal ambíguo, tratado como livre; 14 HH: 2 dias seguidos, 7 HH por dia";Balança;NA;2026-04-27;2026-07-20;2027-01-18;depende da ocupação do cais;;;Ambíguo (premissa: livre)
+SCAL-LC16-Z06-BL-001;Z06-BL-001;Calibração da balança;1.0;7.0;168;;Balança;AR-LC16-INST-Z06-001;2026-10-20;2027-04-06;2027-03-16;Terça;2;;Sim
+SCAL-LC16-Z06-BL-002;Z06-BL-002;Calibração da balança;1.0;7.0;168;;Balança;AR-LC16-INST-Z06-002;2026-10-20;2027-04-06;2026-11-10;Terça;2;;Sim
+SCAL-LC16-Z06-BL-003;Z06-BL-003;Calibração da balança;1.0;7.0;168;;Balança;AR-LC16-INST-Z06-003;2026-10-20;2027-04-06;2026-11-17;Terça;2;;Sim
+SCAL-LC16-Z06-BL-004;Z06-BL-004;Calibração da balança;1.0;7.0;168;;Balança;AR-LC16-INST-Z06-004;2026-10-20;2027-04-06;2027-01-12;Terça;2;;Sim
+SCAL-LC16-Z06-BL-005;Z06-BL-005;Calibração da balança;1.0;7.0;168;;Balança;AR-LC16-INST-Z06-005;2026-10-20;2027-04-06;2027-04-06;Terça;2;;Sim
+SCAL-LC16-Z06-BL-006;Z06-BL-006;Calibração da balança;1.0;7.0;168;;Balança;NA;2026-08-19;2027-02-03;2026-12-15;Terça;2;;Sim
+SCAL-LC21-Z34-BL-001;Z34-BL-001;Calibração da balança;1.0;3.5;168;"vencida desde 09/10/2026 (PRÓX. CALIBRAÇÃO); mesma data do grupo (premissa)";Balança;NA;2026-04-08;2026-09-23;2026-11-16;qualquer dia lab;;;Livre
+SCAL-LC21-Z34-BL-002;Z34-BL-002;Calibração da balança;1.0;3.5;168;"vencida desde 09/10/2026 (PRÓX. CALIBRAÇÃO); mesma data do grupo (premissa)";Balança;NA;2026-04-08;2026-09-23;2026-11-16;qualquer dia lab;;;Livre
+SCAL-LC11-Z05-BL-001;Z05-BL-001;Calibração da balança;1.0;7.0;168;;Balança;NA;2026-10-08;2027-03-25;2027-03-11;Quinta;4;;Sim
+SCAL-LC11-Z05-BL-002;Z05-BL-002;Calibração da balança;1.0;14.0;168;14 HH: 2 dias seguidos, 7 HH por dia;Balança;NA;2026-10-08;2027-03-25;2026-12-03;Quinta;4;;Sim
+SCAL-LC11-Z05-BL-003;Z05-BL-003;Calibração da balança;1.0;7.0;168;;Balança;AR-LC11-INST-Z05-001;2026-06-25;2026-12-10;2026-12-10;Quinta;4;;Sim
+SCAL-LC11-Z05-BL-004;Z05-BL-004;Calibração da balança;1.0;7.0;168;;Balança;AR-LC11-INST-Z05-002;2026-09-10;2027-02-25;2027-02-04;Quinta;4;;Sim
+SCAL-LC06-Z06-BL-007;Z06-BL-007;Calibração da balança;1.0;2.5;168;"vencida desde 09/10/2026 (PRÓX. CALIBRAÇÃO); mesma data do grupo (premissa)";Balança;NA;2026-04-08;2026-09-23;2026-12-02;qualquer dia lab;;;Livre
+SCAL-LC06-Z06-BL-008;Z06-BL-008;Calibração da balança;1.0;2.5;168;"vencida desde 09/10/2026 (PRÓX. CALIBRAÇÃO); mesma data do grupo (premissa)";Balança;NA;2026-04-08;2026-09-23;2026-12-02;qualquer dia lab;;;Livre
+SCAL-LC06-Z06-BL-009;Z06-BL-009;Calibração da balança;1.0;2.0;168;"vencida desde 09/10/2026 (PRÓX. CALIBRAÇÃO); mesma data do grupo (premissa)";Balança;NA;2026-04-08;2026-09-23;2026-12-02;qualquer dia lab;;;Livre
+SCAL-LC04-Z10-BL-A9;Z10-BL-A9;Calibração da balança;1.0;14.0;84;"dia ideal ambíguo, tratado como livre; 14 HH: 2 dias seguidos, 7 HH por dia";Balança;AR-LC04-INST-Z10-001;2026-10-21;2027-01-13;2027-01-13;todos os dias da semana no turno B;;;Ambíguo (premissa: livre)
+SCAL-LC04-Z30-BL-001;Z30-BL-001;Calibração da balança;1.0;14.0;84;"dia ideal ambíguo, tratado como livre; vencida desde 09/10/2026 (PRÓX. CALIBRAÇÃO); 14 HH: 2 dias seguidos, 7 HH por dia";Balança;AR-LC04-INST-Z30-001;2026-04-09;2026-07-02;2026-12-29;todos os dias da semana no turno B;;;Ambíguo (premissa: livre)
+SCAL-LC02-Z26-BL-006;Z26-BL-006;Calibração da balança;1.0;1.5;336;;Balança;NA;2026-01-19;2026-12-21;2026-12-14;qualquer dia lab;;;Livre
+SCAL-LC02-Z26-BL-026;Z26-BL-026;Calibração da balança;1.0;1.5;336;mesma data do grupo (premissa);Balança;NA;2026-01-20;2026-12-22;2026-12-22;qualquer dia lab;;;Livre
+SCAL-LC02-Z26-BL-027;Z26-BL-027;Calibração da balança;1.0;1.0;336;mesma data do grupo (premissa);Balança;NA;2026-01-19;2026-12-21;2026-12-21;qualquer dia lab;;;Livre
+SCAL-LC02-Z26-BL-028;Z26-BL-028;Calibração da balança;1.0;1.0;336;mesma data do grupo (premissa);Balança;NA;2026-01-20;2026-12-22;2026-12-22;qualquer dia lab;;;Livre
+SCAL-LC02-Z26-BL-030;Z26-BL-030;Calibração da balança;1.0;1.0;336;mesma data do grupo (premissa);Balança;NA;2026-01-19;2026-12-21;2026-12-21;qualquer dia lab;;;Livre
+SCAL-LC02-Z26-BL-033;Z26-BL-033;Calibração da balança;1.0;1.0;336;mesma data do grupo (premissa);Balança;NA;2026-01-19;2026-12-21;2026-12-21;qualquer dia lab;;;Livre
+SCAL-LC02-Z26-BL-034;Z26-BL-034;Calibração da balança;1.0;1.0;336;mesma data do grupo (premissa);Balança;NA;2026-01-20;2026-12-22;2026-12-22;qualquer dia lab;;;Livre
+SCAL-LC02-Z26-BL-036;Z26-BL-036;Calibração da balança;1.0;1.0;336;mesma data do grupo (premissa);Balança;NA;2026-01-19;2026-12-21;2026-12-21;qualquer dia lab;;;Livre
+SCAL-LC02-Z26-BL-038;Z26-BL-038;Calibração da balança;1.0;1.0;336;mesma data do grupo (premissa);Balança;NA;2026-01-20;2026-12-22;2026-12-22;qualquer dia lab;;;Livre
+SCAL-LC02-Z26-BL-039;Z26-BL-039;Calibração da balança;1.0;1.0;336;mesma data do grupo (premissa);Balança;NA;2026-01-19;2026-12-21;2026-12-21;qualquer dia lab;;;Livre
+SCAL-LC02-Z26-BL-040;Z26-BL-040;Calibração da balança;1.0;1.0;336;mesma data do grupo (premissa);Balança;NA;2026-01-19;2026-12-21;2026-12-21;qualquer dia lab;;;Livre
+SCAL-LC02-Z26-BL-041;Z26-BL-041;Calibração da balança;1.0;1.0;336;mesma data do grupo (premissa);Balança;NA;2026-01-20;2026-12-22;2026-12-22;qualquer dia lab;;;Livre
+SCAL-LC02-Z26-BL-042;Z26-BL-042;Calibração da balança;1.0;1.0;336;mesma data do grupo (premissa);Balança;NA;2026-01-20;2026-12-22;2026-12-22;qualquer dia lab;;;Livre
+SCAL-LC10-Z11-BL-002;Z11-BL-002;Calibração da balança;1.0;3.5;84;;Balança;NA;2026-03-10;2026-06-02;2027-01-26;qualquer dia lab;;;Livre
+SCAL-LC10-Z11-BL-003;Z11-BL-003;Calibração da balança;1.0;3.5;168;;Balança;NA;2026-03-10;2026-08-25;2027-02-17;qualquer dia lab;;;Livre

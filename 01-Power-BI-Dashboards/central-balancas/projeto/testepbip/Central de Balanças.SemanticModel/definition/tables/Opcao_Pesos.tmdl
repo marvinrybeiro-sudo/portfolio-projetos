@@ -1,0 +1,16 @@
+/// Caixa "Incluir desativados": sem seleção, [Total de Pesos] conta só pesos ativos.
+table Opcao_Pesos
+	lineageTag: 5c9e1f3a-7b2d-4a68-9d14-e6f0a8c3b952
+
+	column Opcao
+		dataType: string
+		lineageTag: 8b4d2e7f-3a1c-4e96-b5f8-1d7a9c0e2b63
+		summarizeBy: none
+		sourceColumn: [Opcao]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Opcao_Pesos = calculated
+		mode: import
+		source = DATATABLE("Opcao", STRING, {{"Incluir desativados"}})
+
